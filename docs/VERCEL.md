@@ -8,7 +8,9 @@ V4 manifest and images so the public benchmark keeps its exact hashes.
 
 ## Shared storage
 
-Attach a PostgreSQL database and configure `MS_DATABASE_URL` as a secret in
+Vercel’s Neon integration supplies `DATABASE_URL`. When used, the app
+creates distinct Preview and Production schemas. Alternatively, attach a
+PostgreSQL database and configure `MS_DATABASE_URL` as a secret in
 the intended Vercel environments. Use separate preview and production databases
 or database roles with separate default schemas. The connection role must be
 able to create the app tables in its schema. Use the provider's TLS-enabled

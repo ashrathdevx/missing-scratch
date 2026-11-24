@@ -10,14 +10,26 @@ RUNTIME_DIR = Path(os.getenv("MISSING_SCRATCH_RUNTIME", "runtime"))
 
 
 def database_url():
-    return os.getenv("MS_DATABASE_URL")
+    return os.getenv("MS_DATABASE_URL") or (
+        os.getenv("DATABASE_URL") if os.getenv("VERCEL") == "1" else None
+    )
+
+
+def managed_schema():
+    if os.getenv("VERCEL") != "1" or os.getenv("MS_DATABASE_URL"):
+        return None
+    environment = os.getenv("VERCEL_ENV")
+    if environment not in {"preview", "production", "development"}:
+        raise RuntimeError("Cannot isolate Neon storage without VERCEL_ENV")
+    return f"missing_scratch_{environment}"
 
 
 @contextmanager
-def database():
+def database(*, initialize_schema=False):
     url = database_url()
     if url:
         import psycopg
+        from psycopg import sql
         from psycopg.rows import dict_row
 
         def row_factory(cursor):
@@ -25,10 +37,16 @@ def database():
             return lambda values: PostgresRow(build(values))
 
         with psycopg.connect(url, connect_timeout=8, row_factory=row_factory) as connection:
+            if schema := managed_schema():
+                identifier = sql.Identifier(schema)
+                if initialize_schema:
+                    connection.execute("SELECT pg_advisory_xact_lock(663214873)")
+                    connection.execute(sql.SQL("CREATE SCHEMA IF NOT EXISTS {}").format(identifier))
+                connection.execute(sql.SQL("SET LOCAL search_path TO {}").format(identifier))
             yield PostgresDatabase(connection)
         return
     if os.getenv("VERCEL") == "1":
-        raise RuntimeError("Configure MS_DATABASE_URL for durable storage on Vercel")
+        raise RuntimeError("Configure MS_DATABASE_URL or connect the Neon integration on Vercel")
     with closing(sqlite3.connect(RUNTIME_DIR / "missing_scratch.sqlite3", timeout=10)) as db:
         db.row_factory = sqlite3.Row
         db.execute("PRAGMA foreign_keys=ON")
@@ -84,7 +102,7 @@ def initialize() -> None:
     schema = Path(__file__).with_name("v3.sql").read_text(encoding="utf-8-sig")
     if not database_url():
         if os.getenv("VERCEL") == "1":
-            raise RuntimeError("Configure MS_DATABASE_URL for durable storage on Vercel")
+            raise RuntimeError("Configure MS_DATABASE_URL or connect the Neon integration on Vercel")
         RUNTIME_DIR.mkdir(parents=True, exist_ok=True)
         with database() as db:
             db.execute("PRAGMA journal_mode=WAL")
@@ -99,7 +117,7 @@ def initialize() -> None:
     schema = schema.replace("DEFAULT CURRENT_TIMESTAMP", "DEFAULT (CURRENT_TIMESTAMP::text)")
     schema = schema.replace("(strftime('%Y-%m-%dT%H:%M:%fZ','now'))", "(CURRENT_TIMESTAMP::text)")
     schema = schema.replace("expires REAL", "expires DOUBLE PRECISION").replace("started REAL", "started DOUBLE PRECISION")
-    with database() as db:
+    with database(initialize_schema=True) as db:
         db.execute("BEGIN IMMEDIATE")
         for statement in schema.split(";"):
             if statement.strip():
