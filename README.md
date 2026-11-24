@@ -41,6 +41,7 @@ make test
 make build
 ```
 
+For fresh V3 tasks, open [Live inspection](http://127.0.0.1:8000/#live). The integrated service locks predictions on the server and exposes the verified diagram after reveal. See [backend setup](docs/LIVE-BACKEND.md).
 ## Build a custom inspection setup
 
 Open the [setup builder](http://127.0.0.1:8000/#simulator/sandbox). The warehouse preset starts with a rack blocking the incoming ray. Choose **Save baseline**, then **Apply verified repair** to compare the blocked and visible layouts. Drag equipment or set its X and Y coordinates. With the scene focused, the arrow keys move the selected item one plan unit, or ten with Shift.
