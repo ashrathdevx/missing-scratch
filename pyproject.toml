@@ -1,0 +1,19 @@
+[project]
+name = "missing-scratch"
+version = "3.0.0"
+requires-python = "==3.12.*"
+dependencies = [
+    "fastapi==0.165.0",
+    "starlette==1.6.0",
+    "uvicorn==0.40.0",
+    "pydantic==2.14.2",
+    "Pillow==13.0.0",
+    "python-multipart==0.0.34",
+    "psycopg[binary]==3.2.13",
+]
+
+[tool.vercel]
+entrypoint = "integrated_app:app"
+
+[tool.vercel.scripts]
+build = "python -m scratch.vercel_build"

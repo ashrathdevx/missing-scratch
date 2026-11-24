@@ -4,7 +4,7 @@ from pathlib import Path
 from starlette.staticfiles import StaticFiles
 from backend.main import app
 
-public = Path(os.getenv("MS_PUBLIC_DIR", "dist"))
+public = Path(os.getenv("MS_PUBLIC_DIR", str(Path(__file__).resolve().parent / "dist")))
 # Register after all API routes. Only the built public directory is served.
 app.mount("/", StaticFiles(directory=public, html=True), name="playground")
 

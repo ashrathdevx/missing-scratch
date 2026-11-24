@@ -46,7 +46,7 @@ def approve(sha:str,consent_confirmed:bool=Query(...)):
         raise Problem(422,"Confirm permission to show this sanitized frame to judges")
     one("SELECT digest FROM captures WHERE digest=?",(sha,))
     with database() as db:
-        db.execute("INSERT OR IGNORE INTO approved_media(digest) VALUES(?)",(sha,))
+        db.execute("INSERT INTO approved_media(digest) VALUES(?) ON CONFLICT(digest) DO NOTHING",(sha,))
         event(db,"media.approved",sha,sha)
     return {"url":"/api/v1/validation/media/"+sha}
 

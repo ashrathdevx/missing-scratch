@@ -102,6 +102,7 @@ def build(suite="pilot", pairs=3, seed=None):
     key = digest(canonical(manifest))
     did = "D-"+key[:24]
     with database() as db:
+        db.execute("BEGIN IMMEDIATE")
         if not db.execute("SELECT 1 FROM datasets WHERE id=?",(did,)).fetchone():
             db.execute("INSERT INTO datasets(id,suite,seed,manifest,digest) VALUES(?,?,?,?,?)",
                        (did,suite,seed,canonical(manifest),key))

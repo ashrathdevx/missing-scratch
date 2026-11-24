@@ -84,7 +84,7 @@ def calibrate(cid, record):
                 raise Problem(422,f"{stage}: blocker measurements exceed tolerance")
     raw = canonical(record); key = digest(canonical([cid,record]))
     with store.database() as db:
-        db.execute("INSERT OR IGNORE INTO calibrations(id,task,record) VALUES(?,?,?)",(key,cid,raw))
+        db.execute("INSERT INTO calibrations(id,task,record) VALUES(?,?,?) ON CONFLICT(id) DO NOTHING",(key,cid,raw))
         event(db,"calibration.measured",cid,key)
     return {"calibration_sha256":key,"task_id":cid,"stages":list(expected)}
 

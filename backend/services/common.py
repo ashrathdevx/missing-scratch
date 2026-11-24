@@ -51,6 +51,6 @@ def event(db, action, obj, checksum=""):
 
 def consume(db, key, limit):
     cursor = db.execute("""INSERT INTO quotas VALUES(?,1) ON CONFLICT(bucket)
-        DO UPDATE SET count=count+1 WHERE count<?""", (key, limit))
+        DO UPDATE SET count=quotas.count+1 WHERE quotas.count<?""", (key, limit))
     if not cursor.rowcount or limit <= 0:
         raise Problem(429, "Request budget exhausted")

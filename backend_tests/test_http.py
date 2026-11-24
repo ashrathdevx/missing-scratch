@@ -25,11 +25,13 @@ from pathlib import Path
 sock = socket.socket()
 sock.bind(('127.0.0.1', 0))
 Path(sys.argv[1]).write_text(str(sock.getsockname()[1]))
-uvicorn.Server(uvicorn.Config('backend.main:app', log_level='warning')).run(sockets=[sock])
+uvicorn.Server(uvicorn.Config(sys.argv[2], log_level='warning')).run(sockets=[sock])
 """
         with tempfile.TemporaryDirectory() as temp:
             port_file = Path(temp) / "port"
-            proc = subprocess.Popen([sys.executable, "-c", startup, str(port_file)],
+            integrated = os.getenv("MS_TEST_INTEGRATED") == "1"
+            entrypoint = "integrated_app:app" if integrated else "backend.main:app"
+            proc = subprocess.Popen([sys.executable, "-c", startup, str(port_file), entrypoint],
                                     env={**os.environ, "MISSING_SCRATCH_RUNTIME": temp,
                                          "MISSING_SCRATCH_COOKIE_SECURE": "0"})
             try:
@@ -63,6 +65,19 @@ uvicorn.Server(uvicorn.Config('backend.main:app', log_level='warning')).run(sock
                             data = json.loads(data)
                         return response.status, data
 
+                if integrated:
+                    status, home = call("/")
+                    self.assertEqual(status, 200)
+                    self.assertIn(b"Missing Scratch", home)
+                    status, dataset = call("/cases.json")
+                    self.assertEqual(status, 200)
+                    self.assertEqual(len(dataset["cases"]), 200)
+                    case = dataset["cases"][0]
+                    self.assertEqual(case["id"], "0000-0")
+                    self.assertTrue(call("/" + case["image"])[1].startswith(b"\x89PNG"))
+                    self.assertIn(b'data-page="evidence"', home)
+                    self.assertIn(b'data-page="benchmark"', home)
+
                 for kind in ("visibility", "obstruction", "repair"):
                     status, task = call("/api/tasks/generate", {"kind": kind})
                     self.assertEqual(status, 200)
@@ -86,8 +101,12 @@ uvicorn.Server(uvicorn.Config('backend.main:app', log_level='warning')).run(sock
                 route = "/api/tasks/" + first["task_id"]
                 self.assertEqual(call(route + "/predict", {"prediction": "A"})[0], 200)
                 self.assertEqual(call(route + "/reveal")[0], 403)
+                self.assertEqual(call(route + "/reveal/image")[0], 403)
                 self.assertEqual(call("/api/tasks/" + second["task_id"] + "/predict", {"prediction": "B"})[0], 200)
-                self.assertEqual(call(route + "/reveal")[0], 200)
+                status, reveal = call(route + "/reveal")
+                self.assertEqual(status, 200)
+                self.assertTrue(call(reveal["evidence"]["reveal_image_url"])[1].startswith(b"\x89PNG"))
+                self.assertEqual(call(route + "/reveal", client=other)[0], 403)
             finally:
                 if proc.poll() is None:
                     proc.terminate()

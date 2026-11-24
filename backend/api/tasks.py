@@ -21,7 +21,7 @@ def ensure_session(response: Response, session_id: str | None) -> str:
     if not sessions.active(session_id):
         session_id = sessions.issue()
         response.set_cookie(SESSION_COOKIE, session_id, httponly=True, samesite="lax",
-                            secure=os.getenv("MISSING_SCRATCH_COOKIE_SECURE") == "1",
+                            secure=os.getenv("VERCEL") == "1" or os.getenv("MISSING_SCRATCH_COOKIE_SECURE") == "1",
                             max_age=8*60*60, path="/")
     return session_id
 

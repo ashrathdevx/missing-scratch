@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "fastapi",
+  "buildCommand": "python -m scratch.vercel_build",
+  "functions": {
+    "integrated_app.py": {
+      "includeFiles": "{dist/**,backend/db/*.sql}"
+    }
+  }
+}
