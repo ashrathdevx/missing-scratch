@@ -5,7 +5,7 @@ Source: [Hack2Skill's Track 2 criteria](https://hack2skill.com/event/innodata/?s
 | Criterion | Evidence available | Finish before submitting |
 |---|---|---|
 | Implementation · 25% | Seeded generator, exact manifest, Docker demo, reproducible scoring. The [clean rebuild](../site/reproduction.json) matched the v4 manifest and all 200 images. | Have a teammate repeat the rebuild and record their result. |
-| Validity · 25% | Two geometry methods, exact image checksums, and held-out shortcut checks for all three tasks | Have two reviewers independently complete the 72-case packet. Report agreement, ambiguities and any exclusions. Run question-only controls. |
+| Validity · 25% | Two geometry methods, exact image checksums, and held-out shortcut checks for all three tasks | Have two reviewers independently complete the 72-case packet. Report agreement, ambiguities and any exclusions. Complete question-only controls across all 200 cases. |
 | Variation · 20% | Three tasks and 100 pairs. The report computes task-by-difficulty scores for both model modes. | Treat the difficulty labels as generated settings until measured results show how performance changes. |
 | Engineering judgment · 15% | Corrected a synthetic shortcut and measured the effect. The report surfaces both diagrams when a model repeats an answer across an answer-changing pair. | Run three vision models and their question-only controls. Verify the example and publish counts and denominators. |
 | Impact and communication · 15% | Paired judge challenge and live simulator | Show how false coverage can leave a target uninspected. Add 5–10 camera checks when recorded, including mismatches. |
@@ -18,7 +18,7 @@ The following notes document earlier dataset versions. Use the v4 manifest and m
 
 ## Finalist sequence
 
-Show one coverage-changing pair and ask judges to commit both predictions. Reveal the trace. Show one recorded model mistake and its consequence if model runs have completed. Follow with the corresponding physical frames only once captured. Keep the Evidence page one click away for the manifest and diagnostic.
+Show one coverage-changing pair and ask judges to commit both predictions. Reveal the trace. Show the recorded opening-pair mistake and its consequence. Present its one-pair denominator. Follow with the corresponding physical frames only once captured. Keep the Evidence page one click away for the manifest and diagnostic.
 
 ## Second-pass judge audit
 
@@ -26,8 +26,12 @@ The v2 visibility labels still separate perfectly on an in-sample interval of th
 
 ## v3 counterbalance
 
-Visibility pairs now occur in layout groups of two. Each group keeps two obstacle placements fixed and changes which placement intersects the ray by changing camera and target coordinates. A best-fit position-only interval and exact coordinate lookup both score 34/68 on the default dataset. This is an in-sample shortcut diagnostic for visibility, not a claim about other features, task types, or model performance. Review and evaluate v3 only. Before running models, check the other task families and test additional baselines with whole layout groups held out.
+Visibility pairs now occur in layout groups of two. Each group keeps two obstacle placements fixed and changes which placement intersects the ray by changing camera and target coordinates. A best-fit position-only interval and exact coordinate lookup both score 34/68 on the default dataset. This is an in-sample shortcut diagnostic for visibility, not a claim about other features, task types, or model performance. This historical check motivated the wider held-out audit shipped with V4.
 
 ## v4 obstruction and repair checks
 
 In both tasks the two cases share the labeled obstacles and answer option order. The intervention moves the camera. Repair also keeps the alternatives in the same panel order. The tested labeled-obstacle, option-order and repair panel-order rules each scored 33/66 on held-out pairs. The tested camera-side-only rule scored 38/66 for obstruction and 36/66 for repair, so residual predictive cues remain possible. This is a synthetic design diagnostic. Blind review and three real image-versus-text model comparisons are still required before final claims.
+
+## Reference project comparison
+
+[Visual Task Factory](https://github.com/alex-epstein/innodata-hack/) makes its playable task, reported subset, and recorded model results easy to find. It grounds its topographic tasks in USGS elevation data and publishes the model selection protocol and run artifacts. Missing Scratch uses synthetic inspection geometry, frozen counterfactual pairs, and matching question-only controls. Its artifact table makes clear which parts of that evaluation are measured and which still need data. The strongest remaining comparison gap is full matched model runs with raw, traceable evaluation records.

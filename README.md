@@ -1,94 +1,100 @@
 # The Missing Scratch
 
-**Can a vision model tell when moving one obstacle leaves a camera target uninspected?**
+**A reproducible visual reasoning benchmark for camera inspection coverage.**
 
-The Missing Scratch is an Innodata Track 2 benchmark for reflected camera coverage. A seeded generator produces top-down images, questions, and reference answers for three inspection decisions. Each matched pair changes one element of the layout and flips the correct answer.
+A camera can see a mirror and still miss the target. Predict what the camera can see, reveal the reflected ray, and compare your decision with recorded model answers on the same diagrams.
 
-**200 scenes · 100 matched pairs · 3 task types · 2 geometry methods**
+**200 frozen scenes · 100 matched pairs · 3 inspection tasks · 2 geometry methods**
 
-[Run the demo](#quick-start) · [Pilot results](#pilot-results) · [Frozen dataset](datasets/v4/cases.json) · [Validation evidence](#evidence-and-results)
+[Start the opening case](https://missing-scratch-five.vercel.app/#simulator/benchmark/0000-0) · [Live Inspection](https://missing-scratch-five.vercel.app/#live) · [Benchmark](https://missing-scratch-five.vercel.app/#benchmark) · [Evidence](https://missing-scratch-five.vercel.app/#evidence) · [API](https://missing-scratch-five.vercel.app/docs)
 
 ## Problem statement
 
-A camera can have a mirror in view while the target's reflected path is blocked. A false coverage answer could lead an inspector to mark a hidden target as checked. The benchmark asks models to determine whether the target is visible, identify the first obstruction along the reflected route, or choose the change that restores coverage.
+The benchmark tests three decisions: whether a target is visible in a mirror, which obstacle blocks the reflected sightline first, and which proposed repair restores coverage. Each matched pair changes one part of the layout and flips the correct answer. Both scenes must be answered correctly to earn pair credit.
 
-## Example pair
-
-| Obstacle in the reflected path | Obstacle moved clear of the path |
+| 0000-0 · Obstacle in the ray path | 0000-1 · Obstacle moved clear |
 | --- | --- |
-| ![Top-down benchmark diagram, case 0000-0](datasets/v4/images/0000-0.png) | ![Top-down benchmark diagram, case 0000-1](datasets/v4/images/0000-1.png) |
-| **0000-0 · Blocked** | **0000-1 · Visible** |
+| ![Frozen benchmark image 0000-0](datasets/v4/images/0000-0.png) | ![Frozen benchmark image 0000-1](datasets/v4/images/0000-1.png) |
+| **Blocked** | **Visible** |
 
-The camera, target, and mirror stay fixed. Obstacle A changes position. The diagrams are the exact images shipped in the benchmark.
+The camera, target, and mirror stay fixed. These PNGs are the exact inputs for the opening vision pilot.
 
-## Quick start
+## Judge walkthrough
 
-Clone the repository, then run these commands from its root. The release check requires Python 3.12 or later and uses the standard library. The Docker demo requires Docker Compose.
+1. **Predict.** [Open the frozen pair](https://missing-scratch-five.vercel.app/#simulator/benchmark/0000-0) and answer both scenes before revealing the ray.
+2. **Compare.** Review the verified answer and recorded replies for the same cases. Follow the [case study](evidence/PILOT-FINDING.md) to see the Gemini miss and its inspection consequence.
+3. **Explore.** Open [Live Inspection](https://missing-scratch-five.vercel.app/#live) to generate a new task, or use the [setup builder](https://missing-scratch-five.vercel.app/#simulator/sandbox) to move equipment and compare a saved baseline with a verified repair.
 
-```sh
-python3 -m scratch.verify_release
-docker compose up --build
-```
-
-Start with the [opening benchmark pair](http://127.0.0.1:8000/#simulator/benchmark/0000-0). Lock a prediction for each scene, reveal the geometry, and compare your answers with the recorded model replies. Open [the case gallery](http://127.0.0.1:8000/#simulator) for obstruction and repair cases, or [Evidence](http://127.0.0.1:8000/#evidence) for the validation records.
-
-For generation and tests without Docker:
-
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-make test
-make build
-```
-
-For fresh V3 tasks, open [Live inspection](http://127.0.0.1:8000/#live). The integrated service locks predictions on the server and exposes the verified diagram after reveal. See [backend setup](docs/LIVE-BACKEND.md).
-## Build a custom inspection setup
-
-Open the [setup builder](http://127.0.0.1:8000/#simulator/sandbox). The warehouse preset starts with a rack blocking the incoming ray. Choose **Save baseline**, then **Apply verified repair** to compare the blocked and visible layouts. Drag equipment or set its X and Y coordinates. With the scene focused, the arrow keys move the selected item one plan unit, or ten with Shift.
-
-Custom layouts support one camera, one target, one horizontal mirror, and multiple rectangular blockers. Save layouts in the current browser or export a versioned JSON file to share. The builder evaluates the plan-view sightline. The orbit view illustrates that geometry, and custom layouts do not affect frozen benchmark scores.
+The public prediction flow requires no model API key. Live-generated tasks and browser layouts have their own results. The frozen benchmark uses the checked-in V4 release.
 
 ## How the pipeline works
 
-| Stage | Entry point | Output |
+| Stage | Implementation | Output |
 | --- | --- | --- |
-| Generate | `python -m scratch.build --seed 42 --pairs 100` | PNGs, questions, choices, geometry traces, and reference answers |
-| Check geometry | `scratch/geometry.py` | Exact-fraction virtual-target and equal-slope calculations, with separate occlusion checks |
-| Verify release | `python3 -m scratch.verify_release` | Checks image hashes, pair structure, and evidence binding against the shipped manifest |
-| Reproduce | `python3 -m scratch.reproduce datasets/v4 --revision ab5b79d` | Clean Linux ARM64 Docker comparison of the manifest and all 200 images |
-| Evaluate | `python -m scratch.evaluate` | Per-case responses in vision or question-only mode |
-| Report | `python -m scratch.publish_reports` | Run summaries, task and difficulty breakdowns, strict pair accuracy, and paired error examples |
+| Generate | [Seeded factory](scratch/build.py), seed 42 and 100 pairs | Top-down PNGs, questions, ordered options, and reference labels |
+| Verify geometry | [Exact-fraction solvers](scratch/geometry.py) | Virtual-target and equal-slope calculations with separate occlusion checks |
+| Freeze and check | [Release verifier](scratch/verify_release.py) | Hash and pair checks linked to the frozen release record |
+| Evaluate | [Model runner](scratch/evaluate.py) | Per-case responses with matching prompts in vision and question-only modes, plus restart from a saved successful prefix |
+| Score and publish | [Report exporter](scratch/publish_reports.py) | Scene accuracy, task and difficulty counts, strict pair accuracy, and paired failures for complete runs |
+| Serve and reveal | [Integrated app](integrated_app.py) | Static playground and same-origin API, with both server-side predictions required before a paired reveal |
 
-The frozen release has **68 visibility, 66 obstruction, and 66 repair cases**. Both members of a pair must be correct to earn pair credit.
+The frozen optical model uses one finite horizontal mirror, a point camera and target, and opaque rectangular obstacles in a plane. The orbit view illustrates that plan geometry. Difficulty labels are generator settings pending calibration with model and human results.
+
+## Reported artifacts
+
+| Artifact | Measured status |
+| --- | --- |
+| [V4 manifest](datasets/v4/cases.json), [PNGs](datasets/v4/images), [reveal traces](datasets/v4/replay.json) | 200 scenes across 100 pairs. 68 visibility, 66 obstruction, and 66 repair. |
+| [Clean rebuild record](site/reproduction.json) | Frozen manifest and 200 PNGs matched on Linux ARM64 at the recorded commit. A teammate rerun remains pending. |
+| [Shortcut audit](datasets/v4/validity-audit.json) | On held-out layouts, tested visibility position rules scored 34/68. Camera side scored 38/66 for obstruction and 36/66 for repair. |
+| [Opening pilot replies](site/lab-pilot.json) and [case study](evidence/PILOT-FINDING.md) | Two models on the same opening pair in both input modes. The log also includes a separate GPT obstruction pair. |
+| [Aggregate reports](site/model-reports.json) | Full 200-scene model comparisons pending. |
+| [Blind review runbook](evidence/RUNBOOK.md#collect-the-evidence) | 72-case packet checked against the frozen inputs. Independent agreement pending. |
+| [Camera capture protocol](evidence/DEMO.md#physical-camera-pair) | Planned tabletop check. Matching physical frames pending. |
 
 ## Pilot results
 
-Both systems saw the same two frozen cases, with and without the scene images. A strict pair earns one point only when both answers are correct. GPT-6 Luna was run through Codex CLI.
+Both models answered the same opening pair with and without the PNGs. GPT-6 Luna ran through Codex CLI.
 
 | Model | With image | Question only | Strict pair with image | Strict pair with question only |
 | --- | ---: | ---: | ---: | ---: |
 | GPT-6 Luna (`gpt-6-luna`) | 2/2 | 1/2 | 1/1 | 0/1 |
 | Gemini 3 Flash Preview (`gemini-3-flash-preview`) | 1/2 | 0/2 | 0/1 | 0/1 |
 
-Gemini called both scenes **Blocked**, missing the clear scene. In an inspection, that could trigger an unnecessary repeat check. The finding covers one pair. The pilot record also includes a separate GPT-6 Luna obstruction pair. [Exact images, answers, and shortcut checks](evidence/PILOT-FINDING.md) · [Recorded replies](site/lab-pilot.json)
+Gemini answered **Blocked** for both scenes. Its miss on the clear scene could prompt an unnecessary repeat inspection. The result describes this pair.
 
-The full 200-scene model evaluation is pending. Complete runs will be published with per-task, per-difficulty, and strict pair scores.
+## Run and reproduce locally
 
-## Evidence and results
+Requires Git, Python 3.12 or newer for the release commands, and Docker with Compose for the full app.
 
-| Evidence | Status | Inspect |
+```sh
+git clone https://github.com/ashrathdevx/missing-scratch.git
+cd missing-scratch
+python3 -m scratch.verify_release
+docker compose up --build
+```
+
+Open the [local app](http://127.0.0.1:8000/) or [local API docs](http://127.0.0.1:8000/docs). Compose stores live tasks and locked predictions in the local SQLite volume.
+
+To reproduce the release from a clean Git snapshot, build the generator on the original Linux ARM64 platform and compare its fresh output byte for byte. This command records the commit, platform, manifest hash, and image count:
+
+```sh
+python3 -m scratch.reproduce datasets/v4 --revision ab5b79ddd6345f803efb6636110e6a5c93bdc0e0 --platform linux/arm64
+```
+
+For local generator development, install `requirements.txt` in a virtual environment and run `make test` and `make build`. Use [the API setup guide](docs/API-SETUP.md) for optional provider configuration.
+
+## Stack and repository map
+
+| Layer | Stack | Where to look |
 | --- | --- | --- |
-| Frozen dataset | 200 images and 100 pairs checked | [Manifest](datasets/v4/cases.json) · [Images](datasets/v4/images) |
-| Clean rebuild | Manifest and all 200 images matched byte for byte on Linux ARM64 | [Rebuild record](site/reproduction.json) |
-| Shortcut audit | Measured on held-out layouts. Visibility position rules scored 34/68. Camera-side-only scored 38/66 on obstruction and 36/66 on repair. | [Audit output](datasets/v4/validity-audit.json) |
-| Blind human review | Exact inputs verified for the 72-case packet. Independent agreement pending. | [Review protocol](evidence/RUNBOOK.md#collect-the-evidence) |
-| Frontier model comparison | Opening pair recorded in both modes. Full runs pending. | [Published aggregates](site/model-reports.json) · [API setup](docs/API-SETUP.md) |
-| Physical camera check | Opening-pair protocol ready. Physical frames pending. | [Demo protocol](evidence/DEMO.md) |
+| Playground and builder | HTML, CSS, JavaScript, Canvas | [site/](site/) |
+| Frozen dataset and tooling | Python, Pillow, exact rational arithmetic | [datasets/v4/](datasets/v4/), [scratch/](scratch/) |
+| Live API | Python 3.12, FastAPI, Starlette, Pydantic, Uvicorn | [backend/](backend/), [integrated_app.py](integrated_app.py) |
+| Live persistence | SQLite under Compose, Neon PostgreSQL on Vercel | [storage adapter](backend/db/store.py), [deployment guide](docs/VERCEL.md) |
+| Packaging and CI | Docker Compose, Go offline server target, GitHub Actions, pip-audit, Trivy | [Dockerfile](Dockerfile), [workflows](.github/workflows/) |
+| Research protocol and design | Review, scoring, deployment, and maintenance docs | [evidence/](evidence/), [docs/](docs/) |
 
-The synthetic geometry assumes a single finite specular mirror, a point camera and target, and opaque obstacles in a top-down plane. Difficulty labels are generator settings. The shortcut audit covers specific simple features. Blind review will test whether people can interpret the diagrams as intended.
+[Technical design](docs/TRD.md) · [Product requirements](docs/PRD.md) · [Development lifecycle](docs/SDLC.md) · [Evidence runbook](evidence/RUNBOOK.md) · [Track 2 judging checklist](evidence/JUDGING.md)
 
-## Documentation
-
-[Evidence runbook](evidence/RUNBOOK.md) · [System card](evidence/SYSTEM.md) · [Judging checklist](evidence/JUDGING.md) · [Product requirements](docs/PRD.md) · [Technical design](docs/TRD.md) · [Development lifecycle](docs/SDLC.md)
-
-The public playground reveals reference answers. Use the separate blind packet for human review. Keep provider keys, raw review files, and the coordinator key outside the public repo. Model icons are from [Lobe Icons](https://github.com/lobehub/lobe-icons).
+Keep provider credentials, coordinator keys, and raw reviewer submissions in private storage. Model icons are from [Lobe Icons](https://github.com/lobehub/lobe-icons).

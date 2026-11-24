@@ -1,7 +1,25 @@
-# Live inspection
+# Live Inspection API
 
-Run `docker compose up --build`, then visit http://127.0.0.1:8000/#live. Generate any of the three task kinds, choose an option, then reveal the verified diagram. In paired mode both predictions must be locked first. Same-origin HTTP-only cookies bind the predictions to the browser. The results panel reads V3 benchmark and validation counts from the API. Frozen V4 inspection, simulator and reports retain their own data and scoring semantics.
+Open [Live Inspection](https://missing-scratch-five.vercel.app/#live), [Swagger](https://missing-scratch-five.vercel.app/docs), or the [OpenAPI schema](https://missing-scratch-five.vercel.app/openapi.json). For local use, run `docker compose up --build` and open [the local app](http://127.0.0.1:8000/#live).
 
-The combined service exposes /health and /openapi.json and serves only the built public assets at /. SQLite persists in the inspection-data volume. Operator routes require MS_OPERATOR_TOKEN in the service environment. Live model requests require server-side provider configuration and a positive request budget. The ordinary prediction flow is offline.
+## Generate, predict, and reveal
 
-For local development use Python 3.12, install the root requirements.txt and requirements-backend.txt in an environment with compatible dependencies, run python -m scratch.build, overlay datasets/v4/ into dist/ as in the Dockerfile, and run python -m uvicorn integrated_app:app --port 8000.
+| Method and path | Purpose |
+| --- | --- |
+| `GET /health` | Check service readiness and API version. |
+| `POST /api/tasks/generate` | Generate one scene with `{"kind":"visibility"}`. Supported kinds are `visibility`, `obstruction`, and `repair`. |
+| `POST /api/tasks/generate-pair` | Generate two linked scenes with the same request body. |
+| `GET /api/tasks/{task_id}` | Read the question, choices, and input image URL. |
+| `POST /api/tasks/{task_id}/predict` | Lock an exact returned choice using `{"prediction":"<choice>"}`. |
+| `GET /api/tasks/{task_id}/reveal` | Inspect the verified answer, prediction, and evidence. |
+| `GET /api/tasks/{task_id}/reveal/image` | Display the verified diagram and ray. |
+
+Use the same session throughout. When scripting, use a curl cookie jar with `-b` and `-c` on each request. In a pair, both predictions must be locked before either reveal. A second attempt to change a locked answer returns HTTP 409.
+
+## Where data lives
+
+- The [frozen V4 benchmark](../datasets/v4/cases.json) is shipped as static data with exact PNGs and reference answers. Live Inspection runs generate separate V3 tasks.
+- Compose uses SQLite on the `inspection-data` volume. [Vercel uses PostgreSQL](VERCEL.md) to retain live state across invocations.
+- Operator requests use `Authorization: Bearer <operator-token>`. Live judge model calls also require an existing prediction, `X-Judge-Code`, an allowed OpenRouter model, and positive server-side call budgets. See the [provider setup](API-SETUP.md). The ordinary prediction and reveal flow requires no provider credentials.
+
+For backend development outside Docker, use Python 3.12 and install `requirements-backend.txt`. Build the site with `python -m scratch.vercel_build`, then run `python -m uvicorn integrated_app:app --host 127.0.0.1 --port 8000`.

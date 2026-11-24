@@ -18,6 +18,11 @@ jobs:
           python -m scratch.build
           python -m scratch.build --out /tmp/missing-scratch-replay
           diff -r dist /tmp/missing-scratch-replay
+      - name: Verify frozen assets in the Vercel bundle
+        run: |
+          python -m scratch.vercel_build
+          python -m scratch.verify_release dist
+          cmp datasets/v4/replay.json dist/replay.json
       - run: docker compose config -q
       - run: docker build -t missing-scratch:ci .
       - name: Run V3 backend tests in the built image

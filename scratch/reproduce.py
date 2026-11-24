@@ -40,13 +40,15 @@ def main():
         with tarfile.open(fileobj=io.BytesIO(archive)) as snapshot:
             snapshot.extractall(source, filter='data')
         image_tag = 'missing-scratch:reproduction-' + uuid4().hex
-        subprocess.run(['docker', 'build', '--no-cache', '--platform', args.platform,
+        # The runtime image overlays frozen inputs. Verify the generator stage itself.
+        subprocess.run(['docker', 'build', '--no-cache', '--target', 'generator',
+                        '--platform', args.platform,
                         '-t', image_tag, str(source)], check=True)
         try:
             container = subprocess.check_output(['docker', 'create', image_tag], text=True).strip()
             try:
                 reproduced = root / 'rebuilt'
-                subprocess.run(['docker', 'cp', f'{container}:/public', str(reproduced)], check=True)
+                subprocess.run(['docker', 'cp', f'{container}:/app/dist', str(reproduced)], check=True)
                 result = verify_dataset(args.reference, reproduced)
             finally:
                 subprocess.run(['docker', 'rm', container], check=True, capture_output=True)

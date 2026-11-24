@@ -4,7 +4,7 @@
 
 1. **Generator:** Python and Pillow produce PNGs and a sorted JSON manifest from seed 42 and 100 pair indices by default.
 2. **Verification:** Unfold the target across the mirror and solve the reflected point. Independently find it by enforcing equal signed slopes to the normal. Occlusion uses segment clipping in the first method and edge intersections in the second. Use exact fractions through reference computation and reject disagreements before exporting.
-3. **Interface:** Static HTML, CSS and JavaScript. A Go service in Docker serves the offline app. The simulator produces illustrative layouts in the browser; these use numerical geometry and never enter the frozen benchmark or its model results.
+3. **Interface:** Static HTML, CSS and JavaScript. FastAPI serves the built site and the Live Inspection API on the same origin. A Go server in the optional frozen-site Docker target serves the offline build. The simulator produces illustrative layouts in the browser; these use numerical geometry and never enter the frozen benchmark or its model results.
 4. **Evaluation:** Server-side CLI sends the same prompt and choices across providers. Vision mode also sends the exact PNG; question-only mode omits it. Validate the PNG hash when sending it.
 5. **Publication:** Logs have provider, exact model ID, dataset hash, mode and timestamp. The exporter checks full case order, manifest identity and provider error status, then publishes aggregate metrics and limited case IDs for each failure category. The browser checks the report hash against the served manifest.
 
@@ -18,7 +18,7 @@ The target and camera are points in an ideal 2D scene with one finite horizontal
 
 ## Runtime and security
 
-Pillow is pinned; Docker builders are pinned by digest. The final image runs a non-root static server with a read-only filesystem under Compose. No provider secrets belong in assets, HTML, Git or reports. CI scans dependencies and the runtime image. The browser can display only previously published aggregate data; provider calls are authorized and capped in the local runner.
+Pillow is pinned; Docker builders are pinned by digest. The final image runs the non-root FastAPI service with a read-only root filesystem and a SQLite data volume under Compose. Vercel runs Python 3.12 and persists live state in PostgreSQL with isolated deployment schemas. No provider secrets belong in assets, HTML, Git or reports. CI scans dependencies and the runtime image. The frozen benchmark displays manifest-bound published results. The Live Inspection API stores immutable session-scoped predictions and gates paired reveals on both locked answers. Optional provider calls use server-side credentials and request limits.
 
 ## Evidence collection
 

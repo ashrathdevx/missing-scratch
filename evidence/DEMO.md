@@ -1,20 +1,19 @@
-# Demo and model protocol
+# 90-second judge walkthrough
 
-The opening question is whether a vision model notices a coverage change that could leave a target uninspected. The simulator is an ideal layout illustration. The fixed paired benchmark, independent answers and recorded evidence are the submission.
+1. **0–15 seconds.** Open [the frozen visibility pair](https://missing-scratch-five.vercel.app/#simulator/benchmark/0000-0). Ask whether shifting the carton changes what the camera sees through the mirror.
+2. **15–45 seconds.** Let the judge answer both scenes. Reveal the reflection and follow the ray to the first obstruction or the target.
+3. **45–70 seconds.** Compare the recorded replies on those two diagrams. Gemini 3 Flash Preview marked both scenes Blocked. The clear scene is the miss. Show the [case record](PILOT-FINDING.md) and explain how the error could prompt an extra inspection.
+4. **70–90 seconds.** Open [Evidence](https://missing-scratch-five.vercel.app/#evidence) to show where to verify the dataset, pilot, and reproduction. If physical frames are available and reviewed, show them beside their corresponding synthetic scenes and state the actual number of checks.
 
-## 90-second finalist flow
+## Physical camera pair
 
-1. Introduce the inspection decision with a marked target and a camera. Ask whether a moved obstruction changes what the camera can see.
-2. Record findings for both paired scenes in Inspection. Reveal the ideal reflection and compare both findings.
-3. Show the matching physical camera frames when available and state the measured match count. Keep the Evidence page open for the blind review, geometry and capture provenance.
-4. On Benchmark, show per-task accuracy, strict pair accuracy and the gap to question-only performance. Spotlight one measured failure case with its count.
+Recreate the opening pair on a tabletop with a camera, finite mirror, marked target, movable carton, and tape for position marks. Use the plan from the [evidence runbook](RUNBOOK.md#prepare-the-first-physical-session).
 
-## Direct model comparison
+1. Fix the camera pose, mirror, and target. Confirm the target sits outside the direct view in the chosen setup.
+2. Place the carton in the predicted reflected path. Record the prediction and save an overhead setup photo and the camera's actual frame.
+3. Move only the carton clear of the predicted path. Record the prediction, take a second overhead photo, and save the second camera frame.
+4. Log the observed label for each frame, capture provenance, and any mismatch or alignment deviation. The two frames document one physical pair.
 
-Use image-capable IDs for Gemini, Claude and Qwen-VL. Use the existing Gemini route or one common OpenRouter route for the direct comparison. An image-capable OpenAI model is an optional fourth direct entry. Reuse the frozen image bytes, question wording, option order and scoring across providers. Match each vision run with a question-only run. Record the exact endpoint, model and date. No model has been run for this redesign.
+## Model comparison
 
-Codex CLI supports image attachments. Evaluate it separately as an agent workflow, recording the selected model, CLI version and tool policy. Use an isolated workspace containing the input image only, with no repository, answer manifest, saved conversations, or answer keys. If any tools are allowed, record their use and keep the result out of the direct-model ranking.
-
-## Framer handoff
-
-The working app is in the repository. Framer can import the presentation layout or host a landing site that links to the published application. The benchmark routes, dataset and simulator currently run in the standalone app. To edit an actual Framer project, supply the project link or connect its Framer MCP project. For GitHub publishing use the requested ashrathdevx account and a specified repository.
+Use the exact frozen PNG in vision mode and the same question and ordered choices in both modes. The [runbook](RUNBOOK.md) covers batch execution, recovery, and publication. Keep Codex CLI results identified as an agent-run workflow. Record the selected model, CLI version, tool policy, and inputs before making a direct comparison.
