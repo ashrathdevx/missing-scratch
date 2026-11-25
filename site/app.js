@@ -309,7 +309,7 @@ function traceOptics(source, target, mirror, plane, halfWidth, obstacles) {
   }
   const first = closest(source, reflection);
   const second = inside ? closest(reflection, target) : null;
-  return {source, target, mirror, plane, reflection, inside, obstacles, first, second,
+  return {source, target, mirror, plane, halfWidth, reflection, inside, obstacles, first, second,
     clear:inside && !first && !second};
 }
 
@@ -345,7 +345,7 @@ function bindFixtureStory() {
   function show(adjustedPosition) {
     const layout = adjustedPosition ? {...scenario.layout, ...repair} : scenario.layout;
     const trace = traceBench(layout, scenario.blocks, scenario.obstacle);
-    const plan = window.opticsBench.preview(trace, scenario.theme, 'easy', benchRay(trace));
+    const plan = window.opticsBench.preview(trace, scenario.theme, benchRay(trace));
     plan.classList.add('fixture-plan-graphic');
     by('fixture-plan').replaceChildren(plan);
     original.setAttribute('aria-pressed', String(!adjustedPosition));
@@ -772,7 +772,7 @@ function buildSimulationGallery() {
     const trace = traceBench(scenario.layout, scenario.blocks, scenario.obstacle);
     const difficulty = scenario.difficulty.toLowerCase();
     link.dataset.difficulty = difficulty;
-    link.append(window.opticsBench.preview(trace, scenario.theme, difficulty));
+    link.append(window.opticsBench.practicePreview(trace, scenario.theme, difficulty));
     const caption = document.createElement('div');
     const tag = document.createElement('span');
     tag.className = 'practice-card-meta';

@@ -475,13 +475,71 @@
     orbitFrame = requestAnimationFrame(step);
   }
 
-  const previewViews = {
-    easy: {heading:0, tilt:0, zoom:1.08},
-    medium: {heading:344, tilt:45, zoom:1.04},
-    hard: {heading:16, tilt:55, zoom:1.03},
-  };
+  function practicePreview(trace, scene, difficulty) {
+    if (difficulty === 'medium') return preview(trace, scene);
 
-  function preview(trace, scene, difficulty, ray = []) {
+    const blueprint = difficulty === 'hard';
+    const ink = blueprint ? '#e2edff' : '#253b50';
+    const paper = blueprint ? '#14253b' : '#f7fafc';
+    const rule = blueprint ? '#314963' : '#e0e8ef';
+    const accents = blueprint
+      ? {camera:'#a9cbff', target:'#e7dbab', obstacle:'#adbfdb', mirror:'#8be1e9'}
+      : {camera:'#235d8f', target:'#546428', obstacle:'#786149', mirror:'#226879'};
+    const plan = document.createElementNS(svg.namespaceURI, 'svg');
+    plan.setAttribute('viewBox','0 0 692 344');
+    plan.setAttribute('aria-hidden','true');
+    plan.setAttribute('focusable','false');
+    plan.classList.add('practice-preview', blueprint ? 'repair-blueprint' : 'visibility-plan');
+    element('rect',{width:692,height:344,fill:paper},plan);
+
+    // Use the same scale on both axes so the preview preserves the optical layout.
+    const x = value => 25 + value;
+    const y = value => value - 8;
+    const line = (x1,y1,x2,y2,stroke) => element('line',{x1,y1,x2,y2,stroke},plan);
+    const label = (text,px,py,color = ink) => {
+      element('text',{x:px,y:py,fill:color,'text-anchor':'middle',class:'practice-plan-label'},plan).textContent = text;
+    };
+
+    for (let n = 20; n <= 640; n += blueprint ? 20 : 40) line(x(n),36,x(n),321,rule);
+    for (let n = 44; n <= 329; n += blueprint ? 20 : 40) line(45,y(n),665,y(n),rule);
+    element('rect',{x:45,y:36,width:620,height:285,rx:8,fill:'none',stroke:rule,'stroke-width':2},plan);
+
+    for (const {label:objectLabel,box:[left,top,right,bottom]} of trace.obstacles) {
+      const attributes = {x:x(left),y:y(top),width:right-left,height:bottom-top,rx:blueprint ? 0 : 5,
+        fill:accents.obstacle,'fill-opacity':blueprint ? .15 : .23,stroke:accents.obstacle,'stroke-width':2};
+      element('rect',attributes,plan);
+      if (blueprint) {
+        line(x(left),y(top),x(right),y(bottom),accents.obstacle);
+        line(x(left),y(bottom),x(right),y(top),accents.obstacle);
+      }
+      label(objectLabel,x((left+right)/2),y(bottom)+24);
+    }
+
+    const [cx,cy] = trace.source;
+    element('rect',{x:x(cx)-21,y:y(cy)-15,width:42,height:29,rx:6,fill:accents.camera},plan);
+    element('circle',{cx:x(cx),cy:y(cy),r:6,fill:paper},plan);
+    label('Camera',x(cx),y(cy)-25);
+
+    const [tx,ty] = trace.target;
+    element('circle',{cx:x(tx),cy:y(ty),r:13,fill:'none',stroke:accents.target,'stroke-width':2},plan);
+    element('circle',{cx:x(tx),cy:y(ty),r:4,fill:accents.target},plan);
+    label('Target',x(tx),y(ty)-23);
+
+    const left = x(trace.mirror-trace.halfWidth);
+    const right = x(trace.mirror+trace.halfWidth);
+    const plane = y(trace.plane);
+    const mirror = line(left,plane,right,plane,accents.mirror);
+    mirror.setAttribute('stroke-width','6');
+    if (blueprint) {
+      // Mark the limits of the reflecting face to make the finite span clear.
+      line(left,plane-11,left,plane+11,accents.mirror);
+      line(right,plane-11,right,plane+11,accents.mirror);
+    }
+    label('Mirror',(left+right)/2,plane-15);
+    return plan;
+  }
+
+  function preview(trace, scene, ray = []) {
     const image = document.createElementNS(svg.namespaceURI, 'svg');
     image.setAttribute('viewBox','34 26 692 344');
     image.setAttribute('aria-hidden','true');
@@ -494,7 +552,9 @@
     };
     const previous = {...view};
     try {
-      Object.assign(view,initial,previewViews[difficulty]);
+      Object.assign(view,initial,ray.length
+        ? {heading:0,tilt:0,zoom:1.08}
+        : {heading:344,tilt:45,zoom:1.04});
       draw({...trace,ray,awaiting:ray.length === 0,locked:true,scene,decor:[]},layers);
     } finally {
       Object.assign(view,previous);
@@ -502,5 +562,5 @@
     return image;
   }
 
-  window.opticsBench = {draw, bind, framePlan, revealOrbit, preview};
+  window.opticsBench = {draw, bind, framePlan, revealOrbit, preview, practicePreview};
 })();

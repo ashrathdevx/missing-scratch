@@ -703,3 +703,17 @@ main { scroll-margin-top: 90px; }
   .fixture-intro, .fixture-purpose { grid-template-columns: minmax(0, 1fr); }
   .fixture-story { scroll-margin-top: 8.5rem; }
 }
+
+.practice-plan-label {
+  font: 650 23px system-ui, sans-serif;
+  paint-order: stroke;
+  stroke: #f7fafc;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.repair-blueprint .practice-plan-label {
+  font: 600 22px ui-monospace, monospace;
+  stroke: #14253b;
+}
+.practice-case .visibility-plan { background: #f7fafc; border-bottom: 1px solid var(--line); }
+.practice-case .repair-blueprint { background: #14253b; }
