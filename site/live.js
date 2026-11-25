@@ -2,7 +2,11 @@
   'use strict';
   const el = id => document.getElementById(id);
   const area = el('live-cases'), generate = el('live-generate');
+  const status = el('live-status');
+  const resultPanel = el('live-pair-result');
+  const revealButton = el('live-reveal');
   let cases = [], busy = false;
+  let tabletop = false;
   const node = (tag, text) => {
     const n = document.createElement(tag);
     if (text !== undefined) n.textContent = text;
@@ -25,64 +29,181 @@
     b.addEventListener('click', () => run(action));
     return b;
   }
+  const methods = {
+    virtual_image: 'Virtual target reflection',
+    stationary_path: 'Stationary optical path'
+  };
+  const reasons = {
+    clear: 'The reflection reaches the target.',
+    outside_finite_mirror: 'The reflection point falls beyond the edge of the mirror.',
+    outside_camera_fov: 'The reflection falls outside the camera’s field of view.',
+    camera_on_nonreflective_side: 'The camera is behind the mirror’s reflective face.',
+    target_on_nonreflective_side: 'The target is behind the mirror’s reflective face.',
+    no_mirror_intersection: 'The sightline has no reflection point.'
+  };
+  const sightline = check => check.reason === 'blocked'
+    ? 'Obstacle ' + check.blocker_id + ' blocks the path.'
+    : reasons[check.reason] ?? 'No clear reflected path.';
+
+  function proof(result) {
+    const details = node('details');
+    details.className = 'live-proof';
+    details.append(node('summary', 'Geometry checks'));
+    const describe = (label, trial) => {
+      const checks = trial.solver_checks;
+      if (!checks?.length) return;
+      const list = node('ul');
+      for (const check of checks) list.append(node('li',
+        methods[check.solver] + ' · ' + (check.visible ? 'Clear' : 'No clear path')));
+      details.append(node('h4', label), list, node('p', sightline(checks[0])));
+    };
+    describe('Original setup', result.evidence);
+    const verifiedChange = result.evidence.alternatives?.[result.ground_truth];
+    if (verifiedChange) describe('Verified change · ' + result.ground_truth, verifiedChange);
+    details.append(node('p', 'Case ID ' + result.task_id));
+    return details;
+  }
+
+  function cameraCheck(record) {
+    const section = node('section');
+    section.className = 'live-proof';
+    if (record?.state !== 'recorded') {
+      section.append(node('h3', record?.state === 'integrity_error'
+        ? 'Camera check unavailable' : 'Camera check pending'));
+      if (record?.state !== 'integrity_error') section.append(node('p', 'Awaiting an approved camera frame for this exact setup.'));
+      return section;
+    }
+    section.append(node('h3', record.matches ? 'Camera check · Match' : 'Camera check · Mismatch'));
+    const text = visible => visible ? 'Visible' : 'Not visible';
+    section.append(node('p', 'Geometry predicted ' + text(record.predicted_visible) +
+      '. Camera frame recorded as ' + text(record.observed_visible) + '.'));
+    const frame = node('img');
+    frame.className = 'live-diagram';
+    frame.src = record.image_url;
+    frame.alt = 'Approved physical camera frame for this scene';
+    section.append(frame);
+    return section;
+  }
+
+  function compareScenes([first, second]) {
+    const a = first.result.evidence.scene;
+    const b = second.result.evidence.scene;
+    if (!a || !b) return 'The stored setup comparison is unavailable.';
+    const same = key => JSON.stringify(a[key]) === JSON.stringify(b[key]);
+    const fixed = ['camera', 'camera_heading', 'camera_fov', 'target', 'blockers'];
+    if (fixed.every(same) && !same('mirror')) {
+      const mirror = ([[x1, y1], [x2, y2]]) => ({
+        center: [(x1 + x2) / 2, (y1 + y2) / 2],
+        width: Math.hypot(x2 - x1, y2 - y1),
+        angle: Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI
+      });
+      const firstMirror = mirror(a.mirror);
+      const secondMirror = mirror(b.mirror);
+      const rotated = firstMirror.center.every((value, index) => Math.abs(value - secondMirror.center[index]) < 1e-6) &&
+        Math.abs(firstMirror.width - secondMirror.width) < 1e-6;
+      const change = rotated
+        ? 'Mirror angle changed from ' + firstMirror.angle.toFixed(1) + '° to ' + secondMirror.angle.toFixed(1) + '°.'
+        : 'The mirror placement changed.';
+      return change + ' Camera, target and obstacles stayed fixed.';
+    }
+    const changed = [...fixed, 'mirror', 'reflective_normal'].filter(key => !same(key));
+    if (changed.length === 1 && changed[0] === 'camera_heading') {
+      const degrees = radians => (radians * 180 / Math.PI).toFixed(1) + '°';
+      return 'Camera aim changed from ' + degrees(a.camera_heading) + ' to ' + degrees(b.camera_heading) +
+        '. Camera position, mirror, target and obstacles stayed fixed.';
+    }
+    return changed.length ? 'Changed setup fields: ' + changed.map(key => key.replaceAll('_', ' ')).join(', ') + '.'
+      : 'The stored base layouts are identical.';
+  }
+
   function draw() {
-    generate.disabled = busy;
+    generate.disabled = el('live-tabletop').disabled = busy;
     area.replaceChildren();
     const locked = cases.length > 0 && cases.every(c => c.prediction);
-    for (const [i,c] of cases.entries()) {
-      const box = node('article'), heading = node('h2','Scene ' + (i+1));
+    const revealed = cases.length > 0 && cases.every(c => c.result);
+    revealButton.hidden = !locked || revealed;
+    revealButton.disabled = busy;
+    revealButton.textContent = cases.length === 2 ? 'Reveal both scenes' : 'Reveal answer';
+    resultPanel.hidden = cases.length !== 2 || !revealed;
+    if (!resultPanel.hidden) {
+      const correct = cases.filter(c => c.result.correct).length;
+      resultPanel.replaceChildren(node('h2', correct === 2 ? 'Pair correct · 2 of 2' : 'Pair incorrect · ' + correct + ' of 2'),
+        node('p', compareScenes(cases)));
+    }
+    for (const [i, c] of cases.entries()) {
+      const box = node('article');
+      const heading = node('h2', 'Scene ' + (i === 0 ? 'A' : 'B'));
       box.className = 'panel live-case';
-      const img = node('img'); img.src = c.result?.evidence.reveal_image_url || c.image_url;
-      img.alt = c.result ? 'Verified reflection diagram' : c.question;
-      img.className = 'live-diagram'; box.append(heading,node('p',c.question),img);
-      const choices = node('div'); choices.className = 'tool-row';
+      const img = node('img');
+      img.src = c.result?.evidence.reveal_image_url || c.image_url;
+      img.alt = c.result ? 'Verified reflection diagram' : 'Top-view inspection diagram for ' + heading.textContent;
+      img.className = 'live-diagram';
+      box.append(heading, node('p', c.question), img);
+      const choices = node('div');
+      choices.className = 'tool-row';
       if (!c.prediction) {
-        for (const option of c.options) choices.append(button(answerLabel(option),async () => {
-          await api('/api/tasks/'+c.task_id+'/predict',{prediction:option});
-          c.prediction=option;
-          el('live-status').textContent=cases.every(x=>x.prediction) ? 'Predictions locked. Reveal the answers below.' : 'Prediction locked. Answer the other scene.';
+        for (const option of c.options) choices.append(button(answerLabel(option), async () => {
+          await api('/api/tasks/' + c.task_id + '/predict', {prediction: option});
+          c.prediction = option;
+          status.textContent = cases.every(item => item.prediction)
+            ? 'Predictions locked. Reveal the verified sightline.'
+            : 'Prediction locked. Answer the other scene.';
         }));
       } else {
-        box.append(node('p','Your prediction: '+answerLabel(c.prediction)));
+        box.append(node('p', 'Your prediction: ' + answerLabel(c.prediction)));
         if (c.result) {
-          const verdict = node('strong', (c.result.correct ? 'Correct. ' : 'Incorrect. ') + 'Verified answer: ' + answerLabel(c.result.ground_truth));
+          const verdict = node('strong', (c.result.correct ? 'Correct. ' : 'Incorrect. ') +
+            'Verified answer: ' + answerLabel(c.result.ground_truth));
           verdict.className = c.result.correct ? 'status done' : 'status live-incorrect';
-          box.append(verdict);
+          box.append(verdict, proof(c.result));
+          if (tabletop) box.append(cameraCheck(c.result.evidence.tabletop));
         }
-        else if (locked) choices.append(button('Reveal answer',async () => {
-          c.result=await api('/api/tasks/'+c.task_id+'/reveal');
-          el('live-status').textContent='Answer revealed.';
-        }));
       }
-      box.append(choices); area.append(box);
+      box.append(choices);
+      area.append(box);
     }
   }
+
   async function run(action) {
     if (busy) return;
-    busy=true; draw();
-    try {await action();} catch(e){el('live-status').textContent=e.message;}
-    finally {busy=false;draw();}
+    busy = true;
+    draw();
+    try { await action(); }
+    catch (error) { status.textContent = error.message; }
+    finally { busy = false; draw(); }
   }
-  function generateScenes(kind, paired) {
+
+  function generateScenes(kind, paired, useTabletop = false) {
     return run(async () => {
-      el('live-status').textContent = paired ? 'Generating a scene pair…' : 'Generating a scene…';
-      const data = await api(paired ? '/api/tasks/generate-pair' : '/api/tasks/generate', {kind});
+      status.textContent = paired ? 'Loading a scene pair…' : 'Generating a scene…';
+      const path = useTabletop ? 'tabletop-pair' : paired ? 'generate-pair' : 'generate';
+      const data = await api('/api/tasks/' + path, useTabletop ? {} : {kind});
       cases = paired ? data.tasks : [data];
-      el('live-status').textContent = paired
-        ? 'Lock a prediction for both scenes to reveal the answers.'
-        : 'Choose a prediction to lock it.';
+      tabletop = useTabletop;
+      if (tabletop) {
+        for (const item of cases) item.prediction = data.predictions[item.task_id];
+      }
+      status.textContent = tabletop
+        ? 'Tabletop reference pair. Lock both predictions to compare the geometry and camera evidence.'
+        : paired ? 'Lock a prediction for both scenes to reveal the answers.' : 'Choose a prediction to lock it.';
     });
   }
 
-  function loadInitialScene() {
+  function loadInitialPair() {
     if (location.hash.slice(1).split('/')[0] === 'live' && !cases.length && !busy) {
-      return generateScenes('visibility', false);
+      return generateScenes('visibility', true);
     }
   }
 
+  revealButton.addEventListener('click', () => run(async () => {
+    const results = await Promise.all(cases.map(item => api('/api/tasks/' + item.task_id + '/reveal')));
+    cases.forEach((item, index) => { item.result = results[index]; });
+    status.textContent = results.length === 2 ? 'Both answers revealed.' : 'Answer revealed.';
+  }));
   generate.addEventListener('click', () => generateScenes(el('live-kind').value, el('live-pair').checked));
-  window.addEventListener('hashchange', loadInitialScene);
-  loadInitialScene();
+  el('live-tabletop').addEventListener('click', () => generateScenes('visibility', true, true));
+  window.addEventListener('hashchange', loadInitialPair);
+  loadInitialPair();
   el('live-reports').addEventListener('toggle',async ()=>{
     if (!el('live-reports').open) return;
     const out=el('live-summary');

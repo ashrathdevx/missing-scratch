@@ -2,20 +2,48 @@ import tempfile
 import unittest
 from dataclasses import replace
 from io import BytesIO
-from math import pi
+from math import pi, sqrt
 from pathlib import Path
 from unittest.mock import patch
 
 from PIL import Image
 
-from backend.core.factory import generate_pair
-from backend.core.geometry import Disk, Point, Scene, verify
+from backend.core.factory import RejectedLayout, checked, generate_pair, make_task
+from backend.core.geometry import Check, Disk, Point, Scene, verify
 from backend.db import store
 from backend.schemas.tasks import PublicTask, RevealResponse
 from backend.services.task_service import prepare
 
 
 class OpticalRegressions(unittest.TestCase):
+    def test_boundary_checks_and_generation_margins(self):
+        scene = Scene(Point(0, 40), Point(80, 40), Point(0, 0), Point(80, 0),
+                      Point(0, 1), -pi / 4, pi / 2)
+        for sign in (1, -1):
+            radius = 5
+            offset = (radius + sign * .0001) / sqrt(2)
+            cases = [
+                (replace(scene, mirror_end=Point(40 + sign * .0001, 0)), "outside_finite_mirror"),
+                (replace(scene, camera_heading=sign * -.0001), "outside_camera_fov"),
+                (replace(scene, blockers=(Disk("A", Point(20 + offset, 20 + offset), radius),)), "blocked"),
+            ]
+            for candidate, outside_reason in cases:
+                with self.subTest(reason=outside_reason, sign=sign):
+                    self.assertEqual([check.reason for check in verify(candidate)],
+                                     ["clear" if sign == 1 else outside_reason] * 2)
+                    with self.assertRaises(RejectedLayout):
+                        checked(candidate)
+
+        good = checked(scene)
+        with patch("backend.core.factory.verify", return_value=(
+            good.checks[0], Check(False, Point(40, 0), "blocked", "A")
+        )), self.assertRaises(RejectedLayout):
+            checked(scene)
+
+        blocked = checked(replace(scene, blockers=(Disk("A", Point(20, 20), 5),)))
+        with self.assertRaises(RejectedLayout):
+            make_task("repair", 42, blocked, {"A":good, "B":good})
+
     def test_finite_mirror_and_two_ray_legs(self):
         scene = Scene(Point(0, 4), Point(8, 4), Point(0, 0), Point(8, 0),
                       Point(0, 1), -pi/4, pi/2)

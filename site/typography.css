@@ -452,7 +452,7 @@ main { scroll-margin-top: 90px; }
 #live-status:empty { margin: 0; }
 #live-cases {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
   gap: 14px;
 }
 #live-cases:not(:empty) { margin-top: 14px; }
@@ -494,3 +494,13 @@ main { scroll-margin-top: 90px; }
   .landing .hero .actions > a { max-width: 100%; }
   .site-footer > div > span { flex-basis: 100%; }
 }
+
+#live-reveal { margin-top: 14px; }
+.live-pair-result { margin-top: 14px; padding: 14px 20px; }
+.live-pair-result h2, .live-proof h3 { margin: 0; font-size: 1.1rem; }
+.live-pair-result p { margin: .25rem 0 0; }
+.live-proof { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.live-proof summary { cursor: pointer; color: var(--blue-dark); font-weight: 600; }
+.live-proof h4 { margin: .6rem 0 .2rem; }
+.live-proof ul { margin: 0; padding-inline-start: 1.3rem; }
+.live-proof p { overflow-wrap: anywhere; }

@@ -14,6 +14,39 @@ from backend.services.common import Problem, digest, rows
 
 
 class OfflinePlatform(unittest.TestCase):
+    def test_tabletop_observation_requires_an_approved_current_frame(self):
+        from backend.api.tasks import TABLETOP_TASK_IDS, tabletop_pair
+        from fastapi import Response
+
+        with tempfile.TemporaryDirectory() as temp, patch.object(store, "RUNTIME_DIR", Path(temp)):
+            store.initialize()
+            tabletop_pair(Response(), None)
+            task_id = TABLETOP_TASK_IDS[0]
+            trial = physical.stages(task_id)["setup"]
+            expected = trial["solver_checks"][0]["visible"]
+            measurements = {"setup": physical.dimensions(trial["scene"])}
+            record = {"task_id": task_id, "observer": "test", "trial": "first",
+                      "scale_bar_mm": 50, "mirror_width_mm": 62, "lens_height_mm": 30,
+                      "target_height_mm": 30, "measurements": measurements}
+            self.assertEqual(physical.approved_tabletop_observation(task_id, expected), {"state": "pending"})
+            cal = physical.calibrate(task_id, record)["calibration_sha256"]
+            for matches in (False, True):
+                observed = expected if matches else not expected
+                frame = BytesIO()
+                Image.new("RGB", (64, 64), "white" if matches else "black").save(frame, "PNG")
+                saved = physical.capture(task_id, cal, "setup", "test", "YES" if observed else "NO", frame.getvalue())
+                self.assertEqual(physical.approved_tabletop_observation(task_id, expected), {"state": "pending"})
+                with store.database() as db:
+                    db.execute("INSERT INTO approved_media(digest) VALUES(?)", (saved["image_sha256"],))
+                proof = physical.approved_tabletop_observation(task_id, expected)
+                self.assertEqual(proof["state"], "recorded")
+                self.assertEqual(proof["predicted_visible"], expected)
+                self.assertEqual(proof["observed_visible"], observed)
+                self.assertEqual(proof["matches"], matches)
+                self.assertTrue(proof["image_url"].endswith(saved["image_sha256"]))
+                if not matches:
+                    cal = physical.calibrate(task_id, {**record, "trial": "second"})["calibration_sha256"]
+
     def test_corrected_suite_review_camera_gate_and_replay(self):
         with tempfile.TemporaryDirectory() as temp, patch.object(store, "RUNTIME_DIR", Path(temp)):
             store.initialize()

@@ -23,3 +23,25 @@ Use the same session throughout. When scripting, use a curl cookie jar with `-b`
 - Operator requests use `Authorization: Bearer <operator-token>`. Live judge model calls also require an existing prediction, `X-Judge-Code`, an allowed OpenRouter model, and positive server-side call budgets. See the [provider setup](API-SETUP.md). The ordinary prediction and reveal flow requires no provider credentials.
 
 For backend development outside Docker, use Python 3.12 and install `requirements-backend.txt`. Build the site with `python -m scratch.vercel_build`, then run `python -m uvicorn integrated_app:app --host 127.0.0.1 --port 8000`.
+
+## Tabletop reference pair
+
+The default Live Inspection pair is freshly generated. **Open tabletop pair** loads the fixed
+Visibility setup with case IDs `TABLETOP-V1-A` and `TABLETOP-V1-B`. Both cases use the same
+camera, target, and obstacles. The fixture uses two mirror angles.
+
+1. Open the tabletop pair in the intended deployment, or initialize it with
+   `POST /api/tasks/tabletop-pair`. Keep captures and predictions in the same deployment as those cases.
+2. With operator access, download each case's printable template and nominal dimensions using
+   `GET /api/v1/validation/tasks/{taskId}/fixture`. Print at actual size and check the scale bar.
+3. Follow the [physical capture protocol](../evidence/DEMO.md#physical-camera-pair)
+   for camera framing and provenance. For this V3 fixture, keep the camera, target, and obstacles
+   fixed and rotate the mirror to the second template. Submit actual measurements to
+   `POST /api/v1/validation/calibration` for each case.
+4. Submit one original camera frame and observed visibility per case for the `setup`
+   stage using `POST /api/v1/validation/tasks/{taskId}/observations`. Review the frames and
+   approve authorized sanitized images with the existing capture approval endpoint.
+
+The individual observations appear after both predictions are locked and revealed. They compare
+observed visibility with the geometric prediction for that exact setup and show mismatches.
+The fixed pair is a demonstration and does not contribute to frozen benchmark scores.

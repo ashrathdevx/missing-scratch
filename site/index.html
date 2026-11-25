@@ -60,11 +60,14 @@
 
 <section data-page="live" class="page" hidden>
 <h1 class="page-title">Live inspection</h1>
-<p class="lead">Generate a new scene or pair, lock your predictions, and reveal the verified sightline.</p>
+<p class="lead">Compare two camera setups, lock your predictions, and reveal what changed the sightline.</p>
 <div class="panel live-toolbar"><div class="tool-row"><label>Task <select id="live-kind"><option value="visibility">Visibility</option><option value="obstruction">Obstruction</option><option value="repair">Repair</option></select></label>
-<label><input id="live-pair" type="checkbox"> Paired scenes</label>
-<button type="button" class="primary" id="live-generate">Generate scene</button></div>
-<p id="live-status" class="detail" role="status"></p></div><div id="live-cases"></div>
+<label><input id="live-pair" type="checkbox" checked> Paired scenes</label>
+<button type="button" class="primary" id="live-generate">Generate scene</button><button type="button" id="live-tabletop">Open tabletop pair</button></div>
+<p id="live-status" class="detail" role="status"></p></div>
+<button type="button" class="primary" id="live-reveal" hidden>Reveal both scenes</button>
+<section class="panel live-pair-result" id="live-pair-result" aria-live="polite" hidden></section>
+<div id="live-cases"></div>
 <details id="live-reports"><summary>Live benchmark and validation results</summary><div id="live-summary" aria-live="polite"></div></details>
 </section>
 <section data-page="inspection" class="page" hidden>

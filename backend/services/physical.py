@@ -135,6 +135,25 @@ def status(cid):
     return result
 
 
+def approved_tabletop_observation(cid, predicted_visible):
+    """Return the approved setup frame from the current calibration only."""
+    records = rows("""
+        SELECT c.observed, c.digest, c.png, c.original, c.original_digest
+        FROM captures c JOIN approved_media a USING(digest)
+        WHERE c.cal=(SELECT id FROM calibrations WHERE task=? ORDER BY rowid DESC LIMIT 1)
+          AND c.stage='setup'
+    """, (cid,))
+    if not records:
+        return {"state": "pending"}
+    record = records[0]
+    if digest(record["png"]) != record["digest"] or digest(record["original"]) != record["original_digest"]:
+        return {"state": "integrity_error"}
+    observed = record["observed"] == "YES"
+    return {"state": "recorded", "predicted_visible": predicted_visible,
+            "observed_visible": observed, "matches": observed == predicted_visible,
+            "image_url": "/api/v1/validation/media/" + record["digest"]}
+
+
 def summary(dataset=None):
     query="SELECT DISTINCT task FROM calibrations"
     args=()

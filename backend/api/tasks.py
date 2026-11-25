@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from dataclasses import replace
 import os
 import secrets
 
@@ -7,14 +8,17 @@ from fastapi import APIRouter, Cookie, HTTPException, Response
 
 from backend.core.factory import GenerationExhausted, generate_pair
 from backend.db import store
-from backend.schemas.tasks import GenerateRequest, PredictRequest, PredictResponse, PublicPair, PublicTask, RevealResponse
+from backend.schemas.tasks import GenerateRequest, PredictRequest, PredictResponse, PublicPair, PublicTask, RevealResponse, TabletopPair
 from backend.services.task_service import prepare
-from backend.services import sessions
+from backend.services import physical, sessions
 import json
 
 router = APIRouter(prefix="/api/tasks", tags=["tasks"])
 SESSION_COOKIE = "ms_session"
 PRIVATE = {"Cache-Control": "private, no-store", "Vary": "Cookie"}
+TABLETOP_PAIR_ID = "TABLETOP-V1"
+TABLETOP_TASK_IDS = ("TABLETOP-V1-A", "TABLETOP-V1-B")
+TABLETOP_SEED = 42
 
 
 def ensure_session(response: Response, session_id: str | None) -> str:
@@ -56,6 +60,21 @@ def generate_task_pair(body: GenerateRequest, response: Response, ms_session: st
     tasks = new_tasks(body, pair_id)
     ensure_session(response, ms_session)
     return {"pair_id": pair_id, "tasks": tasks}
+
+
+@router.post("/tabletop-pair", response_model=TabletopPair)
+def tabletop_pair(response: Response, ms_session: str | None = Cookie(None)):
+    tasks = [store.metadata(task_id) for task_id in TABLETOP_TASK_IDS]
+    if any(task is None for task in tasks):
+        pair = generate_pair("visibility", seed=TABLETOP_SEED)
+        records = [prepare(replace(task, task_id=task_id), TABLETOP_PAIR_ID)
+                   for task_id, task in zip(TABLETOP_TASK_IDS, pair)]
+        store.save_batch(records, reuse_existing=True)
+        tasks = [store.metadata(task_id) for task_id in TABLETOP_TASK_IDS]
+    session_id = ensure_session(response, ms_session)
+    response.headers.update(PRIVATE)
+    return {"pair_id": TABLETOP_PAIR_ID, "tasks": tasks,
+            "predictions": store.pair_predictions(session_id, TABLETOP_PAIR_ID)}
 
 
 @router.get("/{task_id}", response_model=PublicTask)
@@ -101,6 +120,8 @@ def reveal(task_id: str, response: Response, ms_session: str | None = Cookie(Non
     evidence = private.get("evidence")
     if evidence is None:  # Previously generated visibility tasks.
         evidence = {"solver_checks": private["checks"], "scene": private["scene"]}
+    if task_id in TABLETOP_TASK_IDS:
+        evidence["tabletop"] = physical.approved_tabletop_observation(task_id, private["answer"] == "VISIBLE")
     with store.database() as db:
         evaluations=db.execute("SELECT model,status,raw,metadata FROM evaluations WHERE task=? AND session=?",
                                (task_id,ms_session)).fetchall()

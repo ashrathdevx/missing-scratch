@@ -25,6 +25,10 @@ class PublicPair(BaseModel):
     tasks: list[PublicTask] = Field(min_length=2, max_length=2)
 
 
+class TabletopPair(PublicPair):
+    predictions: dict[str, Answer]
+
+
 class PredictRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     prediction: Answer

@@ -125,12 +125,16 @@ def initialize() -> None:
 
 
 
-def save_batch(records):
+def save_batch(records, *, reuse_existing=False):
     with database() as db:
         for public, private, input_png, reveal_png in records:
             task_id = public["task_id"]
-            db.execute("INSERT INTO tasks(task_id,public_json,private_json,image_path) VALUES(?,?,?,'')",
-                       (task_id, json.dumps(public), json.dumps(private)))
+            insert = "INSERT INTO tasks(task_id,public_json,private_json,image_path) VALUES(?,?,?,'')"
+            if reuse_existing:
+                insert += " ON CONFLICT(task_id) DO NOTHING"
+            created = db.execute(insert, (task_id, json.dumps(public), json.dumps(private)))
+            if not created.rowcount:
+                continue
             db.execute("INSERT INTO task_images VALUES(?,?,?)", (task_id, input_png, reveal_png))
             if public["pair_id"]:
                 db.execute("INSERT INTO pair_members VALUES(?,?)", (task_id, public["pair_id"]))
@@ -164,6 +168,16 @@ def save_prediction(session_id, task_id, prediction):
         saved = db.execute("SELECT prediction FROM predictions WHERE session_id=? AND task_id=?",
                            (session_id, task_id)).fetchone()
         return saved[0] == prediction
+
+
+def pair_predictions(session_id, pair_id):
+    with database() as db:
+        records = db.execute("""
+            SELECT p.task_id, p.prediction FROM predictions p
+            JOIN pair_members m ON m.task_id=p.task_id
+            WHERE p.session_id=? AND m.pair_id=?
+        """, (session_id, pair_id)).fetchall()
+        return {row["task_id"]: row["prediction"] for row in records}
 
 
 def locked_prediction(session_id, task_id, pair_id):
