@@ -63,13 +63,26 @@
     try {await action();} catch(e){el('live-status').textContent=e.message;}
     finally {busy=false;draw();}
   }
-  generate.addEventListener('click',()=>run(async ()=>{
-    el('live-status').textContent='Generating…';
-    const paired=el('live-pair').checked;
-    const data=await api('/api/tasks/'+(paired?'generate-pair':'generate'),{kind:el('live-kind').value});
-    cases=paired?data.tasks:[data];
-    el('live-status').textContent='Choose a prediction to lock it.';
-  }));
+  function generateScenes(kind, paired) {
+    return run(async () => {
+      el('live-status').textContent = paired ? 'Generating a scene pair…' : 'Generating a scene…';
+      const data = await api(paired ? '/api/tasks/generate-pair' : '/api/tasks/generate', {kind});
+      cases = paired ? data.tasks : [data];
+      el('live-status').textContent = paired
+        ? 'Lock a prediction for both scenes to reveal the answers.'
+        : 'Choose a prediction to lock it.';
+    });
+  }
+
+  function loadInitialScene() {
+    if (location.hash.slice(1).split('/')[0] === 'live' && !cases.length && !busy) {
+      return generateScenes('visibility', false);
+    }
+  }
+
+  generate.addEventListener('click', () => generateScenes(el('live-kind').value, el('live-pair').checked));
+  window.addEventListener('hashchange', loadInitialScene);
+  loadInitialScene();
   el('live-reports').addEventListener('toggle',async ()=>{
     if (!el('live-reports').open) return;
     const out=el('live-summary');
