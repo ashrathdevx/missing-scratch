@@ -198,8 +198,37 @@ tbody th, .status, .text-link { font-weight: 600; }
 .practice-level h3 { margin: 0; color: var(--heading); font-size: 1.2rem; }
 .practice-level h3 span { margin-inline-start: .45rem; color: var(--muted); font-size: .85rem; font-weight: 500; }
 .practice-level > p { margin: .2rem 0 0; }
+#sightline-guide {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(18px, 3vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: #f7faff;
+}
+#sightline-guide h4 { margin: 0; font-size: clamp(1.2rem, 2vw, 1.55rem); }
+#sightline-guide > p { margin: .35rem 0 0; color: var(--muted); }
+.sightline-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 0;
+  margin: 1.15rem 0;
+  list-style: none;
+}
+.sightline-steps li { border-top: 2px solid #6590b5; padding-top: .55rem; }
+.sightline-steps strong, .sightline-steps span { display: block; }
+.sightline-steps span { color: var(--muted); font-size: .9rem; line-height: 1.45; margin-top: .25rem; }
+#sightline-guide .text-link { align-self: flex-start; }
 @media (min-width: 940px) {
   .practice-level .practice-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #sightline-guide { grid-column: 2 / -1; }
+}
+@media (max-width: 590px) {
+  .sightline-steps { grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+  .sightline-steps li { border-top: 0; border-inline-start: 2px solid #6590b5; padding: 0 0 0 .7rem; }
 }
 .practice-case p { margin: .3rem 0 0; line-height: 1.45; }
 #practice-repair { margin-top: .6rem; }

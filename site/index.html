@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css"><link rel="stylesheet" href="typography.css?v=ten-cases"><script src="bench.js?v=practice4" defer></script><script src="builder.js" defer></script><script src="app.js?v=ten-cases" defer></script><script src="replay.js" defer></script><script src="live.js" defer></script>
+<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css"><link rel="stylesheet" href="typography.css?v=sightline-guide"><script src="bench.js?v=practice4" defer></script><script src="builder.js" defer></script><script src="app.js?v=sightline-guide" defer></script><script src="replay.js" defer></script><script src="live.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -114,7 +114,21 @@
 <p class="practice-intro">Ten simulated workplace decisions, from checking one marker to fixing both legs of a reflected sightline.</p>
 <div id="sim-posts">
 <section class="practice-level" data-practice-level="Easy"><h3>Easy <span>3 cases</span></h3><p>Decide whether the camera can see a marker.</p><div class="practice-grid"></div></section>
-<section class="practice-level" data-practice-level="Medium"><h3>Medium <span>4 cases</span></h3><p>Trace the sightline and diagnose where it fails.</p><div class="practice-grid"></div></section>
+<section class="practice-level" data-practice-level="Medium">
+<h3>Medium <span>4 cases</span></h3><p>Trace the sightline and diagnose where it fails.</p>
+<div class="practice-grid">
+<aside id="sightline-guide" aria-labelledby="sightline-guide-title">
+<h4 id="sightline-guide-title">How to trace the sightline</h4>
+<p>Check the route in order. The first failure determines what to fix.</p>
+<ol class="sightline-steps">
+<li><strong>Camera to mirror</strong><span>Can the ray reach the mirror without hitting anything?</span></li>
+<li><strong>Mirror edge</strong><span>Does the bounce land on the reflective surface?</span></li>
+<li><strong>Mirror to target</strong><span>Is the reflected route to the marker clear?</span></li>
+</ol>
+<a class="text-link" href="#simulator/sandbox">Try it in the setup builder <span aria-hidden="true">→</span></a>
+</aside>
+</div>
+</section>
 <section class="practice-level" data-practice-level="Hard"><h3>Hard <span>3 cases</span></h3><p>Choose a repair that clears the complete sightline.</p><div class="practice-grid"></div></section>
 </div></section>
 </div>

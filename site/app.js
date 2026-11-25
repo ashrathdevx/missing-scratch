@@ -748,7 +748,8 @@ function buildSimulationGallery() {
     question.textContent = scenario.question;
     caption.append(tag, title, question);
     link.append(caption);
-    document.querySelector(`[data-practice-level="${scenario.difficulty}"] .practice-grid`).append(link);
+    const grid = document.querySelector(`[data-practice-level="${scenario.difficulty}"] .practice-grid`);
+    grid.insertBefore(link, grid.querySelector('#sightline-guide'));
     by('landing-sim-posts').append(link.cloneNode(true));
   }
 }
