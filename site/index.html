@@ -16,14 +16,13 @@
 <section data-page="overview" class="page landing">
 <div class="scroll-meter" aria-hidden="true"></div>
 <div class="hero"><div class="hero-copy">
-<p class="hero-kicker">Verify the sightline.</p>
-<h1>See the <em>blind spot.</em></h1>
-<p class="lead">Move one carton and watch the camera lose sight of its target. Then see if AI catches the change.</p>
-<div class="actions"><a class="primary" href="#simulator/benchmark/0000-0">Start the opening case</a><a class="secondary" href="#lab">Compare model answers</a></div>
+<h1>Verify the <em>sightline.</em></h1>
+<p class="lead">A loading-dock camera checks a hard-to-see target through a mirror. Slide one carton into the reflected path and the target disappears. Would AI catch the change before marking the target as inspected?</p>
+<div class="actions"><a class="primary" href="#simulator/benchmark/0000-0">Make your prediction</a><a class="secondary" href="#lab">Compare with recorded AI answers</a></div>
 </div>
 <section class="preview-stage" id="motion" aria-labelledby="motion-title">
 <div class="panel replay-panel">
-<div class="replay-bar"><div><h2 id="motion-title">Can the camera see the target?</h2><span>Loading dock · Top view · Simulation</span></div><strong id="motion-outcome" role="status">Loading scene…</strong></div>
+<div class="replay-bar"><div><h2 id="motion-title">Watch one carton change the view</h2><span>Loading dock · Top view · Simulation</span></div><strong id="motion-outcome" role="status">Loading scene…</strong></div>
 <canvas id="motion-canvas" width="800" height="340" role="img" aria-label="Simulated loading dock with a camera, mirror, target, and two cartons"></canvas>
 <div class="replay-explanation">
 <p id="motion-note">One carton moves. The camera, mirror, and target stay fixed.</p>
@@ -35,26 +34,28 @@
 <div class="replay-scrub"><label for="motion-scrub">Carton A position</label>
 <input id="motion-scrub" type="range" min="0" max="1000" value="0" disabled></div>
 </div>
-<p class="replay-caption">The beam illustrates the camera’s line of sight. The benchmark tests whether AI notices the coverage change between the two saved layouts.</p>
+<p class="replay-caption">Move the slider to test the carton’s position. The colored trace shows where the sightline reaches or stops.</p>
 </div>
 </section></div>
-<aside class="source-strip" aria-label="Project repository">
+<section id="experiment" class="story reveal" aria-labelledby="experiment-title">
+<div class="story-head"><h2 id="experiment-title">One carton moved. The answer flipped.</h2><p>These are the two diagrams the models saw. The camera, mirror, and target stay fixed. We check each answer with two geometry methods and award a point only when both predictions are right.</p></div>
+<div class="pair-grid"><figure class="sample"><img id="landing-a" alt="Synthetic scene A"><figcaption id="landing-a-caption">Scene A</figcaption></figure><figure class="sample"><img id="landing-b" alt="Synthetic scene B"><figcaption id="landing-b-caption">Scene B</figcaption></figure></div>
+<div class="panel landing-finding">
+<div><h3>Gemini called both scenes blocked.</h3><p>In the opening pilot, Gemini 3 Flash Preview missed the clear scene. In the dock, that mistake could send someone back to check a target the camera could already see.</p></div>
+<a class="text-link" href="#lab/benchmark/0000-1">Inspect the recorded answer <span aria-hidden="true">↗</span></a>
+</div>
+</section>
+<div class="landing-stats reveal"><div><strong id="landing-scenes">—</strong><span>generated scenes</span></div><div><strong id="landing-pairs">—</strong><span>matched pairs</span></div><div><strong>3</strong><span>inspection tasks</span></div><div><strong>2</strong><span>geometry methods</span></div></div>
+<section class="landing-cases" aria-labelledby="landing-cases-title">
+<h2 id="landing-cases-title">Choose an inspection case</h2>
+<p class="lead">Check what the camera can see, find what blocks the reflection, or choose a repair that restores the view.</p>
+<div id="landing-featured" class="sim-post-grid"></div><details class="practice-library"><summary>Explore all practice simulations</summary><div id="landing-sim-posts"></div></details>
+</section><aside class="source-strip" aria-label="Project repository">
 <a class="source-link" href="https://github.com/ashrathdevx/missing-scratch">
 <img src="github-repo-qr.png" alt="" width="123" height="123">
 <span class="source-copy"><strong>Explore the GitHub repo <span aria-hidden="true">↗</span></strong><span>Scan with your phone or open the source code, dataset, and setup guide.</span></span>
 </a>
 </aside>
-<section class="landing-cases" aria-labelledby="landing-cases-title">
-<h2 id="landing-cases-title">Choose an inspection case</h2>
-<p class="lead">Start with a scored pair or explore a 3D practice case.</p>
-<div id="landing-featured" class="sim-post-grid"></div><details class="practice-library"><summary>Explore all practice simulations</summary><div id="landing-sim-posts"></div></details>
-</section><div class="landing-stats reveal"><div><strong id="landing-scenes">—</strong><span>generated scenes</span></div><div><strong id="landing-pairs">—</strong><span>matched pairs</span></div><div><strong>3</strong><span>inspection tasks</span></div><div><strong>2</strong><span>geometry methods</span></div></div>
-<section id="experiment" class="story reveal"><div class="story-head"><p class="eyebrow">The experiment</p><h2>One change. Two answers.</h2><p>Moving one obstacle flips the answer. Both scenes must be correct to earn pair credit.</p></div>
-<div class="pair-grid"><figure class="sample"><img id="landing-a" alt="Synthetic scene A"><figcaption id="landing-a-caption">Scene A</figcaption></figure><figure class="sample"><img id="landing-b" alt="Synthetic scene B"><figcaption id="landing-b-caption">Scene B</figcaption></figure></div>
-<a class="text-link" href="#simulator/benchmark/0000-0">Try this pair</a></section>
-<section class="story reveal"><div class="story-head"><h2>Three inspection tasks</h2></div>
-<div class="feature-grid"><article class="panel feature"><h3>Visibility</h3><p>Can the camera see the target through the mirror?</p></article><article class="panel feature"><h3>Obstruction</h3><p>Which obstacle stops the reflected path first?</p></article><article class="panel feature"><h3>Repair</h3><p>Which placement change restores the sightline?</p></article></div>
-<a class="text-link" href="#simulator">Open the simulator</a></section>
 
 </section>
 

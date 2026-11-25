@@ -760,7 +760,9 @@ fetch('cases.json').then(response => {
   const pair = cases.filter(item => item.pair === first.pair);
   for (const [i, id] of ['a', 'b'].entries()) {
     by('landing-' + id).src = pair[i].image;
-    by('landing-' + id + '-caption').textContent = 'Scene ' + id.toUpperCase() + ' · ' + pair[i].answer;
+    by('landing-' + id + '-caption').textContent = pair[i].answer === 'Blocked'
+      ? 'Carton in the path · Target blocked'
+      : 'Carton moved clear · Target visible';
   }
   bindCases();
   for (const [type,label] of [['visibility','Check visibility'],['blocker','Find the first obstruction'],['repair','Restore coverage']]) {
