@@ -775,9 +775,17 @@ main { scroll-margin-top: 90px; }
 }
 .card-preview-hint {
   position: absolute;
-  inset: auto auto .65rem .75rem;
+  inset: .55rem auto auto .65rem;
+  max-width: 48%;
+  overflow: hidden;
+  padding: .24rem .42rem;
   color: #dbe8f4;
   font-size: .75rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background: rgb(18 32 45 / 88%);
+  border: 1px solid rgb(139 165 187 / 55%);
+  border-radius: 6px;
   pointer-events: none;
 }
 .card-preview-status:empty { display: none; }
@@ -794,7 +802,7 @@ main { scroll-margin-top: 90px; }
 }
 
 @media (max-width: 520px) {
-  .card-preview-hint { max-width: 58%; font-size: .6875rem; }
+  .card-preview-hint { max-width: 48%; font-size: .6875rem; }
   .card-preview-tools { gap: .2rem; inset: auto .4rem .4rem auto; }
   .card-preview-tools .card-preview-orbit { min-width: 90px; }
 }

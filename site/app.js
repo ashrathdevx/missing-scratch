@@ -764,6 +764,8 @@ function buildLab(pilot) {
   renderLab();
 }
 
+let activeCardOrbitStop;
+
 function addCardPreview(link, title, loadPreview) {
   const card = document.createElement('div');
   card.className = 'preview-card';
@@ -783,12 +785,15 @@ function addCardPreview(link, title, loadPreview) {
   const status = document.createElement('span');
   status.className = 'card-preview-status';
   status.setAttribute('role','status');
-  const position = {heading:344,tilt:44,zoom:.82};
+  const position = {heading:344,tilt:49,zoom:.82};
   let surface;
   let drag;
   let frame;
   let orbitFrame;
   let previousOrbitTime = 0;
+  let lastOrbitRender = 0;
+  let orbitStartHeading = 0;
+  let orbitDegrees = 0;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const orbit = document.createElement('button');
   orbit.type = 'button';
@@ -798,18 +803,30 @@ function addCardPreview(link, title, loadPreview) {
   function stopOrbit() {
     cancelAnimationFrame(orbitFrame);
     orbitFrame = 0;
+    if (activeCardOrbitStop === stopOrbit) activeCardOrbitStop = undefined;
     orbit.setAttribute('aria-pressed','false');
     orbit.textContent = 'Play orbit';
   }
   function startOrbit() {
     if (viewer.hidden || document.hidden || orbitFrame) return;
+    activeCardOrbitStop?.();
+    activeCardOrbitStop = stopOrbit;
     orbit.setAttribute('aria-pressed','true');
     orbit.textContent = 'Pause orbit';
     previousOrbitTime = 0;
+    lastOrbitRender = 0;
+    orbitStartHeading = position.heading;
+    orbitDegrees = 0;
     function tick(now) {
       if (viewer.hidden || document.hidden || !surface) { stopOrbit(); return; }
-      if (previousOrbitTime) rotate(position.heading + Math.min(48, now - previousOrbitTime) * .05);
-      previousOrbitTime = now;
+      if (!previousOrbitTime) previousOrbitTime = now;
+      if (now-lastOrbitRender >= 50) {
+        orbitDegrees += Math.min(100,now-previousOrbitTime) * .24;
+        const elevation = 49 + 15*Math.sin(orbitDegrees*Math.PI/180);
+        rotate(orbitStartHeading+orbitDegrees,elevation);
+        previousOrbitTime = now;
+        lastOrbitRender = now;
+      }
       orbitFrame = requestAnimationFrame(tick);
     }
     orbitFrame = requestAnimationFrame(tick);
@@ -838,7 +855,8 @@ function addCardPreview(link, title, loadPreview) {
   orbit.addEventListener('click', () => orbitFrame ? stopOrbit() : startOrbit());
   const hint = document.createElement('span');
   hint.className = 'card-preview-hint';
-  hint.textContent = 'Answers stay hidden';
+  hint.textContent = '360° orbit · answers hidden';
+  hint.setAttribute('aria-label','Full orbit preview. Answers stay hidden.');
   tools.prepend(orbit);
   viewer.append(stage,hint,tools);
   setOpen(false);
@@ -847,6 +865,9 @@ function addCardPreview(link, title, loadPreview) {
       setOpen(false);
       return;
     }
+    document.querySelectorAll('.card-preview-viewer').forEach(other => {
+      if (other !== viewer) other.closePreview?.();
+    });
     if (!surface) {
       toggle.disabled = true;
       toggle.textContent = 'Loading 3D…';
@@ -869,6 +890,7 @@ function addCardPreview(link, title, loadPreview) {
     if (!reducedMotion.matches) startOrbit();
     if (event.detail === 0) stage.focus({preventScroll:true});
   });
+  viewer.closePreview = () => setOpen(false);
   stage.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0) return;
     drag = {id:event.pointerId, x:event.clientX, y:event.clientY, ...position};
