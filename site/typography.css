@@ -190,6 +190,9 @@ tbody th, .status, .text-link { font-weight: 600; }
   background: radial-gradient(ellipse at 50% 15%, #344654, #111b25 80%);
 }
 .practice-preview .bench-label { display: none; }
+.practice-photo { object-fit: cover; }
+.practice-photo-credit { display: block; margin-top: .45rem; color: var(--muted); }
+#mission-brief { margin: .65rem 0 0; color: var(--muted); line-height: 1.55; }
 .practice-intro, .practice-case p { color: var(--muted); }
 .practice-case p { margin: .3rem 0 0; line-height: 1.45; }
 #practice-repair { margin-top: .6rem; }
@@ -485,14 +488,33 @@ main { scroll-margin-top: 90px; }
 .site-footer > div {
   max-width: 1236px;
   margin: auto;
-  display: flex;
-  flex-wrap: wrap;
-  gap: .45rem 1.35rem;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: .65rem 1.25rem;
   align-items: center;
 }
-.site-footer > div > span { margin-right: auto; font-weight: 650; color: var(--heading); }
-.site-footer a { padding: .2rem 0; }
+.footer-brand { font-weight: 650; color: var(--heading); }
+.footer-team, .footer-team ul, .footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .85rem;
+}
+.footer-team, .footer-team ul { justify-content: center; }
+.footer-team ul { margin: 0; padding: 0; list-style: none; }
+.footer-team a {
+  color: var(--blue-dark);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.footer-links { justify-content: flex-end; }
+.site-footer a { display: inline-block; padding: .28rem 0; }
 .site-footer a:hover { color: var(--blue-dark); text-decoration: underline; }
+
+@media (max-width: 850px) {
+  .site-footer > div { grid-template-columns: minmax(0,1fr); justify-items: center; }
+  .footer-links { justify-content: center; }
+}
 
 @media (max-width: 850px) {
   .header-inner { grid-template-columns: minmax(0, 1fr) auto; }
@@ -505,7 +527,6 @@ main { scroll-margin-top: 90px; }
   .replay-caption { margin-inline: 13px; }
   .landing .hero .actions { width: 100%; }
   .landing .hero .actions > a { max-width: 100%; }
-  .site-footer > div > span { flex-basis: 100%; }
 }
 
 #live-reveal { margin-top: 14px; }

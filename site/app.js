@@ -210,10 +210,12 @@ const practiceCases = {
     mirrorEdge:true,
   },
   'cell/hard/1': {
-    title:'Restore station coverage', difficulty:'Hard', site:'Inspection cell', theme:'cell',
+    title:'Keep the inspection line moving', difficulty:'Hard', site:'Quality-control station', theme:'cell',
+    photo:'quality-control-station.webp',
+    brief:'The station’s camera has lost its mirror view of the inspection marker. Keep the camera and test part fixed while you diagnose the layout.',
     layout:{camera:117, mirror:252, block:207, target:537}, obstacle:'Carton A',
     blocks:[{label:'Rack B', box:[170,256,224,279]}, {label:'Rack C', box:[525,171,574,211]}],
-    question:'Which single move brings the station’s inspection marker back into view?',
+    question:'Which move restores the camera’s view of the inspection marker?',
     actions:[{label:'Move carton A left to staging', block:72}, {label:'Move rack B out of the bay', remove:'Rack B'},
       {label:'Slide the mirror right along its rail', mirror:372}],
   },
@@ -236,6 +238,9 @@ function setTrial(active) {
   by('trial-submit').hidden = !active;
   by('trial-submit').disabled = true;
   by('mission-context').hidden = !active;
+  const brief = by('mission-brief');
+  brief.hidden = !active || !mission?.brief;
+  brief.textContent = active ? mission.brief ?? '' : '';
   by('trial-result').hidden = true;
   by('practice-repair').hidden = true;
   showRepair = true;
@@ -684,11 +689,21 @@ function buildLab(pilot) {
 
 function buildSimulationGallery() {
   for (const [path, scenario] of Object.entries(practiceCases)) {
-    const trace = traceBench(scenario.layout, scenario.blocks, scenario.obstacle);
     const link = document.createElement('a');
     link.className = 'sim-post practice-case';
     link.href = '#simulator/' + path;
-    link.append(window.opticsBench.preview(trace, scenario.theme));
+    if (scenario.photo) {
+      const photo = document.createElement('img');
+      photo.className = 'practice-preview practice-photo';
+      photo.src = scenario.photo;
+      photo.alt = '';
+      photo.loading = 'lazy';
+      photo.decoding = 'async';
+      link.append(photo);
+    } else {
+      const trace = traceBench(scenario.layout, scenario.blocks, scenario.obstacle);
+      link.append(window.opticsBench.preview(trace, scenario.theme));
+    }
     const caption = document.createElement('div');
     const tag = document.createElement('span');
     tag.textContent = practiceLabel(scenario);
@@ -697,6 +712,12 @@ function buildSimulationGallery() {
     const question = document.createElement('p');
     question.textContent = scenario.question;
     caption.append(tag, title, question);
+    if (scenario.photo) {
+      const credit = document.createElement('small');
+      credit.className = 'practice-photo-credit';
+      credit.textContent = 'AI-generated station illustration';
+      caption.append(credit);
+    }
     link.append(caption);
     by('sim-posts').append(link);
     by('landing-sim-posts').append(link.cloneNode(true));
