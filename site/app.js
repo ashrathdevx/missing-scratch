@@ -189,61 +189,45 @@ function segmentEntry([x, y], [u, v], [left, top, right, bottom]) {
 
 const defaults = { camera: 135, mirror: 335, block: 225, target: 555 };
 let trialActive = false;
-const missions = {
-  easy: [
-    {name:'Dock inspection', layout:{...defaults}, obstacle:'Pallet A', blocks:[],
-      question:'Can the mirror camera inspect the marked carton?', choices:['Visible','Hidden']},
-    {name:'Dock inspection', layout:{...defaults, block:92}, obstacle:'Pallet A', blocks:[],
-      question:'Can the mirror camera inspect the marked carton?', choices:['Visible','Hidden']},
-  ],
-  medium: [
-    {name:'Warehouse aisle', layout:{...defaults}, obstacle:'Pallet A', blocks:[
-      {label:'Rack B', box:[415,174,465,218]}, {label:'Rack C', box:[87,241,141,272]}],
-      question:'Which obstacle stops the reflected path first?', choices:['Pallet A','Rack B','Rack C']},
-    {name:'Warehouse aisle', layout:{...defaults, block:92}, obstacle:'Pallet A', blocks:[
-      {label:'Rack B', box:[415,174,465,218]}, {label:'Rack C', box:[87,241,141,272]}],
-      question:'Which obstacle stops the reflected path first?', choices:['Pallet A','Rack B','Rack C']},
-  ],
-  hard: [
-    {name:'Inspection cell', layout:{...defaults, mirror:270}, obstacle:'Crate A', blocks:[
-      {label:'Rack B', box:[188,256,242,279]}, {label:'Rack C', box:[543,171,592,211]}],
-      question:'Which single change restores coverage of the inspection marker?',
-      actions:[{label:'Move crate A to staging', block:90}, {label:'Move rack B to staging', remove:'Rack B'},
-        {label:'Slide the mirror right', mirror:390}]},
-    {name:'Inspection cell', layout:{...defaults, block:92, mirror:230}, obstacle:'Crate A', blocks:[
-      {label:'Rack B', box:[188,256,242,279]}, {label:'Rack C', box:[543,171,592,211]}],
-      question:'Which single change restores coverage of the inspection marker?',
-      actions:[{label:'Move crate A to staging', block:90}, {label:'Move rack B to staging', remove:'Rack B'},
-        {label:'Slide the mirror right', mirror:390}]},
-  ],
+const practiceCases = {
+  'dock/easy/1': {
+    title:'Verify a dispatch marker', difficulty:'Easy', site:'Loading dock', theme:'dock',
+    layout:defaults, obstacle:'Pallet A', blocks:[],
+    question:'Can the dock camera see the dispatch marker in the mirror?', choices:['Visible','Hidden'],
+  },
+  'warehouse/medium/2': {
+    title:'Diagnose a warehouse blockage', difficulty:'Medium', site:'Warehouse aisle', theme:'warehouse',
+    layout:{camera:153, mirror:353, block:110, target:573}, obstacle:'Pallet A',
+    blocks:[{label:'Rack B', box:[433,174,483,218]}, {label:'Rack C', box:[105,241,159,272]}],
+    question:'Starting at the camera, which obstacle stops the warehouse sightline first?',
+    choices:['Pallet A','Rack B','Rack C'],
+  },
+  'dock/mirror-alignment': {
+    title:'Check a replacement mirror', difficulty:'Medium', site:'Loading dock', theme:'dock',
+    layout:{...defaults, block:92, mirror:225}, obstacle:'Pallet A', blocks:[],
+    question:'After a mirror replacement, why can’t the camera see the dispatch marker?',
+    choices:['At an obstacle before the mirror','Past the mirror edge','At an obstacle after reflection'],
+    mirrorEdge:true,
+  },
+  'cell/hard/1': {
+    title:'Restore station coverage', difficulty:'Hard', site:'Inspection cell', theme:'cell',
+    layout:{camera:117, mirror:252, block:207, target:537}, obstacle:'Carton A',
+    blocks:[{label:'Rack B', box:[170,256,224,279]}, {label:'Rack C', box:[525,171,574,211]}],
+    question:'Which single move brings the station’s inspection marker back into view?',
+    actions:[{label:'Move carton A left to staging', block:72}, {label:'Move rack B out of the bay', remove:'Rack B'},
+      {label:'Slide the mirror right along its rail', mirror:372}],
+  },
 };
 let mission = null;
 let activeCasePath = null;
+let showRepair = true;
 const humanAnswers = new Map();
-const sites = {
-  dock: {name:'Loading dock', shift:0, target:'marked carton', decor:[[508,236,622,283]]},
-  warehouse: {name:'Warehouse aisle', shift:18, target:'end-of-aisle label', decor:[[25,110,60,284],[621,149,648,270]]},
-  cell: {name:'Inspection cell', shift:-18, target:'inspection marker', decor:[[95,233,155,284],[594,185,636,230]]},
-};
-let selectedSite = 'dock';
 
-
-function sceneFor(level, index, site = selectedSite) {
-  const location = sites[site];
-  const template = missions[level][index];
-  const shift = location.shift;
-  const offset = layout => Object.fromEntries(Object.entries(layout).map(([key,value]) => [key,value + shift]));
-  return {...template, name:location.name, layout:offset(template.layout),
-    question:template.question.replace(/marked carton|inspection marker/,location.target),
-    blocks:template.blocks.map(({label,box}) => ({label,box:box.map((value,axis) => value + (axis % 2 ? 0 : shift))})),
-    actions:template.actions?.map(({block,mirror,...action}) =>
-      ({...action,...(block === undefined ? {} : {block:block+shift}),...(mirror === undefined ? {} : {mirror:mirror+shift})})),
-  };
+function practiceLabel(scenario) {
+  return scenario.site + ' · ' + scenario.difficulty;
 }
 
 let trialPrediction = null;
-
-let practiceLayout = defaults;
 
 function setTrial(active) {
   trialActive = active;
@@ -253,6 +237,8 @@ function setTrial(active) {
   by('trial-submit').disabled = true;
   by('mission-context').hidden = !active;
   by('trial-result').hidden = true;
+  by('practice-repair').hidden = true;
+  showRepair = true;
   for (const button of document.querySelectorAll('[data-trial-answer]')) button.disabled = false;
 }
 function traceBench(layout, blocks, obstacleName) {
@@ -288,44 +274,51 @@ function validRepairs(scenario, layout) {
 function referenceAnswer(scenario, layout) {
   if (scenario.actions) return validRepairs(scenario, layout)?.[0]?.label;
   const trace = traceBench(layout, scenario.blocks, scenario.obstacle);
+  if (scenario.mirrorEdge) {
+    const [before, edge, after] = scenario.choices;
+    return trace.first ? before : !trace.inside ? edge : trace.second ? after : undefined;
+  }
   return scenario.choices.includes('Visible') ? (trace.clear ? 'Visible' : 'Hidden') : (trace.first ?? trace.second)?.label;
 }
 
 function simulate() {
   if (window.setupBuilder.active) { window.setupBuilder.render(); return; }
   const activeMission = trialActive ? mission : null;
-  const layout = practiceLayout;
+  const layout = activeMission?.layout ?? defaults;
   const planned = activeMission ? validRepairs(activeMission, layout) : null;
-  const repair = trialPrediction === null ? null : planned?.[0];
+  const verifiedRepair = trialPrediction === null ? null : planned?.[0];
+  const repair = showRepair ? verifiedRepair : null;
+  const repairControl = by('practice-repair');
+  repairControl.hidden = !verifiedRepair;
+  repairControl.textContent = showRepair ? 'Show original setup' : 'Show verified repair';
   const {source, target, mirror, plane, reflection, inside, obstacles, first, second, clear} =
     traceBench({...layout, ...repair}, (activeMission?.blocks ?? []).filter(item => item.label !== repair?.remove),
       activeMission?.obstacle ?? 'Obstacle');
   const firstHit = first?.entry ?? null;
   const secondHit = second?.entry ?? null;
-  const blocked = inside && !clear;
   const awaiting = trialActive && trialPrediction === null;
   const stopAt = (a, b, t) => a.map((value, axis) => value + (b[axis] - value) * t);
   const ray = firstHit !== null ? [source, stopAt(source, reflection, firstHit)] :
     !inside ? [source, reflection] : [source, reflection,
       secondHit === null ? target : stopAt(reflection, target, secondHit)];
   window.opticsBench.draw({source, target, mirror, plane, obstacles, ray, reflection,
-    clear: inside && !blocked, awaiting, locked: trialActive, scene:selectedSite, decor:sites[selectedSite].decor});
+    clear, awaiting, locked:trialActive, scene:activeMission?.theme ?? 'dock', decor:[]});
   by('bench-step').textContent = awaiting ? 'Step 1 of 2 · Predict' : trialActive ? 'Step 2 of 2 · Reveal' : 'Explore the setup';
   const status = awaiting ? activeMission.question :
     firstHit !== null ? 'Coverage obstructed' : !inside ? 'Mirror misses the sightline' :
-    blocked ? 'Coverage obstructed' : 'Target covered';
+    !clear ? 'Coverage obstructed' : 'Target covered';
   if (by('coverage').textContent !== status) by('coverage').textContent = status;
-  by('coverage').dataset.outcome = awaiting ? 'predict' : inside && !blocked ? 'clear' : 'blocked';
+  by('coverage').dataset.outcome = awaiting ? 'predict' : clear ? 'clear' : 'blocked';
   by('coverage-detail').textContent = awaiting ? 'Choose an answer, then select Check answer to reveal the ray.' :
     firstHit !== null ? first.label + ' stops the ray before it reaches the mirror.' :
-    !inside ? 'The reflection point lies outside the mirror span.' :
-    blocked ? second.label + ' stops the reflected ray before it reaches the target.' :
+    !inside ? 'The candidate reflection falls outside the mirror. The trace stops at the mirror plane.' :
+    !clear ? second.label + ' stops the reflected ray before it reaches the target.' :
     'The reflection point falls on the mirror and both path segments are clear.';
   if (trialPrediction !== null) {
     const expected = referenceAnswer(activeMission, layout);
     const result = by('trial-result');
     result.textContent = (trialPrediction === expected ? 'Correct. ' : 'Your prediction: ' + trialPrediction + '. ') +
-      'Verified answer: ' + expected + '.' + (repair ? ' The scene shows that repair.' : '');
+      'Verified answer: ' + expected + '.';
     by('trial-submit').hidden = true;
     result.dataset.grade = trialPrediction === expected ? 'correct' : 'wrong';
     for (const button of by('trial-actions').children) {
@@ -399,7 +392,7 @@ document.querySelector('.skip-link').addEventListener('click', event => {
 window.addEventListener('hashchange', route);
 route();
 function openSimulation(fragment = location.hash.slice(1), inLab = false) {
-  const [page, site, level, number] = fragment.split('/');
+  const [page, site] = fragment.split('/');
   if (!inLab && by('sim-viewport').parentElement !== by('sim-workspace')) {
     by('sim-workspace').prepend(by('sim-viewport'));
   }
@@ -407,31 +400,32 @@ function openSimulation(fragment = location.hash.slice(1), inLab = false) {
     window.setupBuilder.activate(false);
     return;
   }
-  const index = Number(number) - 1;
-  const isCase = Object.hasOwn(sites, site) && Object.hasOwn(missions, level) &&
-    Number.isInteger(index) && index >= 0 && index < missions[level].length;
+  const casePath = fragment.slice('simulator/'.length);
+  const scenario = Object.hasOwn(practiceCases, casePath) ? practiceCases[casePath] : null;
+  const isCase = Boolean(scenario);
   const isSandbox = site === 'sandbox';
   window.setupBuilder.activate(isSandbox);
-  activeCasePath = isCase ? [site,level,number].join('/') : null;
+  activeCasePath = isCase ? casePath : null;
   const labLink = by('case-lab-link');
   labLink.hidden = !isCase;
   if (isCase) labLink.href = '#lab/' + activeCasePath;
   by('sim-gallery').hidden = isCase || isSandbox;
   by('sim-workspace').hidden = !isCase && !isSandbox;
-  if (!isCase && !isSandbox) return;
-  selectedSite = isCase ? site : 'dock';
-  by('bench-site-name').textContent = isCase ? sites[site].name : 'Explore the setup';
-  mission = isCase ? sceneFor(level, index) : null;
+  if (!isCase && !isSandbox) {
+    if (site) location.replace('#simulator');
+    return;
+  }
+  by('bench-site-name').textContent = scenario?.site ?? 'Explore the setup';
+  mission = scenario;
   setTrial(isCase);
   by('sim-workspace').classList.toggle('builder-workspace',isSandbox);
   by('sim-workspace').querySelector('.bench-inspector').hidden = isSandbox;
   by('bench-help').textContent = isSandbox ?
     'Drag equipment to move it. Focus the scene and use arrow keys to nudge the selection. Hold Shift for larger steps.' :
     'Drag to pan. Turn on Orbit drag to rotate. Use + and − to zoom.';
-  if (isCase) practiceLayout = mission.layout;
   window.opticsBench.framePlan();
   if (!isCase) return;
-  by('mission-context').textContent = mission.name + ' · ' + level + ' · Case ' + number;
+  by('mission-context').textContent = practiceLabel(mission);
   const answers = by('trial-actions');
   answers.replaceChildren();
   for (const choice of mission.choices ?? mission.actions.map(action => action.label)) {
@@ -467,6 +461,11 @@ by('trial-submit').addEventListener('click', () => {
   simulate();
   window.opticsBench.revealOrbit();
   by('coverage').focus({preventScroll:true});
+});
+
+by('practice-repair').addEventListener('click', () => {
+  showRepair = !showRepair;
+  simulate();
 });
 
 function pilotPrediction(row, scene) {
@@ -607,13 +606,17 @@ function buildLab(pilot) {
     }
   }
   function renderLab() {
-    const [page,site,level,number] = location.hash.slice(1).split('/');
+    const fragment = location.hash.slice(1);
+    const [page, site, id] = fragment.split('/');
     if (page !== 'lab') return;
-    const index = Number(number) - 1;
-    const practice = Object.hasOwn(sites, site) && Object.hasOwn(missions, level) &&
-      Number.isInteger(index) && index >= 0 && index < missions[level].length;
-    const casePath = practice ? [site,level,number].join('/') : null;
-    const benchmarkId = site === 'benchmark' ? level : null;
+    const casePath = fragment.slice('lab/'.length);
+    const scenario = Object.hasOwn(practiceCases, casePath) ? practiceCases[casePath] : null;
+    const practice = Boolean(scenario);
+    const benchmarkId = site === 'benchmark' ? id : null;
+    if (site && !practice && !benchmarkId) {
+      location.replace('#simulator');
+      return;
+    }
     let scene = state.cases.find(item => item.id === (benchmarkId ?? by('lab-picker').value));
     const preview = by('lab-preview');
     preview.hidden = !practice;
@@ -628,13 +631,12 @@ function buildLab(pilot) {
     by('lab-scope').textContent = practice ? 'Practice case. No model results have been recorded for this scene.' :
       covered.size ? 'Recorded pilot covers ' + covered.size + ' scenes. The full benchmark run is incomplete.' : 'No verified pilot results are available.';
     if (practice) {
-      const scenario = sceneFor(level,index,site);
       scene = {id:casePath, question:scenario.question, options:scenario.choices ?? scenario.actions.map(action => action.label),
         answer:referenceAnswer(scenario,scenario.layout)};
       openSimulation('simulator/' + casePath,true);
       preview.append(by('sim-viewport'));
       by('lab-back').href = '#simulator/' + casePath;
-      by('lab-case').textContent = scenario.name + ' · ' + level + ' · Case ' + number;
+      by('lab-case').textContent = practiceLabel(scenario);
     } else if (scene) {
       if (benchmarkId) by('lab-back').href = '#simulator/benchmark/' + scene.id;
       by('lab-image').src = scene.image;
@@ -651,7 +653,7 @@ function buildLab(pilot) {
       button.type = 'button';
       button.textContent = choice;
       button.addEventListener('click', () => {
-        if (casePath) {
+        if (practice) {
           humanAnswers.set(casePath, choice);
           trialPrediction = choice;
           simulate();
@@ -672,7 +674,7 @@ function buildLab(pilot) {
       });
       options.append(button);
     }
-    const saved = casePath ? humanAnswers.get(casePath) : benchmarkId ? state.findings[state.mode].get(scene.id) : undefined;
+    const saved = practice ? humanAnswers.get(casePath) : benchmarkId ? state.findings[state.mode].get(scene.id) : undefined;
     if (saved) [...options.children].find(button => button.textContent === saved)?.click();
   }
   window.addEventListener('hashchange', renderLab);
@@ -681,60 +683,25 @@ function buildLab(pilot) {
 }
 
 function buildSimulationGallery() {
-  const titles = {easy:'Check visibility', medium:'Find the first obstruction', hard:'Restore coverage'};
-  for (const [site, location] of Object.entries(sites)) {
-    const group = document.createElement('section');
-    const heading = document.createElement('h2');
-    heading.textContent = location.name;
-    const cards = document.createElement('div');
-    cards.className = 'sim-post-grid';
-    selectedSite = site;
-    for (const [level, cases] of Object.entries(missions)) {
-      for (const index of cases.keys()) {
-        const scenario = sceneFor(level, index);
-        const trace = traceBench(scenario.layout, scenario.blocks, scenario.obstacle);
-        const link = document.createElement('a');
-        link.className = 'sim-post';
-        link.dataset.practiceLevel = level;
-        link.href = '#simulator/' + site + '/' + level + '/' + (index + 1);
-        link.append(window.opticsBench.preview(trace, site, location.decor));
-        const caption = document.createElement('div');
-        const tag = document.createElement('span');
-        tag.textContent = level + ' · Case ' + (index + 1);
-        const title = document.createElement('strong');
-        title.textContent = titles[level];
-        caption.append(tag, title);
-        link.append(caption);
-        cards.append(link);
-      }
-    }
-    group.dataset.practiceSite = site;
-    group.append(heading,cards);
-    by('sim-posts').append(group);
-    const landingGroup = group.cloneNode(true);
-    for (const [index, canvas] of [...landingGroup.querySelectorAll('canvas')].entries()) {
-      canvas.getContext('2d').drawImage(cards.children[index].firstElementChild, 0, 0);
-    }
-    by('landing-sim-posts').append(landingGroup);
+  for (const [path, scenario] of Object.entries(practiceCases)) {
+    const trace = traceBench(scenario.layout, scenario.blocks, scenario.obstacle);
+    const link = document.createElement('a');
+    link.className = 'sim-post practice-case';
+    link.href = '#simulator/' + path;
+    link.append(window.opticsBench.preview(trace, scenario.theme));
+    const caption = document.createElement('div');
+    const tag = document.createElement('span');
+    tag.textContent = practiceLabel(scenario);
+    const title = document.createElement('strong');
+    title.textContent = scenario.title;
+    const question = document.createElement('p');
+    question.textContent = scenario.question;
+    caption.append(tag, title, question);
+    link.append(caption);
+    by('sim-posts').append(link);
+    by('landing-sim-posts').append(link.cloneNode(true));
   }
-  selectedSite = 'dock';
 }
-function filterPractice() {
-  let count = 0;
-  for (const group of by('sim-posts').children) {
-    let visible = 0;
-    for (const card of group.querySelectorAll('[data-practice-level]')) {
-      card.hidden = (by('practice-site').value !== 'all' && by('practice-site').value !== group.dataset.practiceSite) ||
-        (by('practice-level').value !== 'all' && by('practice-level').value !== card.dataset.practiceLevel);
-      if (!card.hidden) visible++;
-    }
-    group.hidden = visible === 0;
-    count += visible;
-  }
-  by('practice-count').textContent = count + (count === 1 ? ' case' : ' cases');
-}
-by('practice-site').addEventListener('change',filterPractice);
-by('practice-level').addEventListener('change',filterPractice);
 window.setupBuilder.bind(traceOptics);
 window.opticsBench.bind(simulate);
 buildSimulationGallery();

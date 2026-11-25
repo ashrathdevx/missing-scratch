@@ -71,10 +71,17 @@
     }, parent);
   }
 
-  function texture(asset, a, b, d, parent) {
+  function texture(asset, a, b, d, parent, crop) {
     const [x,y] = a;
+    const transform = `matrix(${b[0]-x} ${b[1]-y} ${d[0]-x} ${d[1]-y} ${x} ${y})`;
+    if (crop) {
+      const surface = element('svg',{width:1,height:1,viewBox:crop.area,transform,
+        preserveAspectRatio:'none','pointer-events':'none'},parent);
+      element('image',{href:'dock-'+asset+'.webp',width:crop.width,height:crop.height},surface);
+      return;
+    }
     element('image',{href:'dock-'+asset+'.webp',width:1,height:1,preserveAspectRatio:'none',
-      transform:`matrix(${b[0]-x} ${b[1]-y} ${d[0]-x} ${d[1]-y} ${x} ${y})`,
+      transform,
       'pointer-events':'none'},parent);
   }
 
@@ -109,12 +116,9 @@
       texture('camera',point(a),point(b),point(d),group);
     } else {
       housing(17,-39,-10,10,39,['#263342','#435267','#617488']);
-      for (const side of [-12,12]) {
-        for (const depth of [-35,-15]) {
-          const [cx,cy] = point(world(side,depth),39);
-          element('circle',{cx,cy,r:1.65,fill:'#d9c9ad',stroke:'#35404a','stroke-width':.6},group);
-        }
-      }
+      const [a,b,,d] = vertices(16,-38,-11);
+      texture('camera',point(a,39),point(b,39),point(d,39),group,
+        {area:'64 70 255 307',width:379,height:537});
       for (const [depth,radius,fill] of [
         [-9,11,'#17232b'],[-7,11.5,'#49535d'],[-5,10.5,'#19242e'],
         [-2,10.5,'#3c4854'],[0,9,'#0a141e'],[.5,6.4,'#26465a'],[1,3.8,'#112539'],
@@ -133,8 +137,8 @@
     return point(world(0,-36),view.tilt ? 39 : 0);
   }
 
-  function solid(id, label, [x,y,u,v], height, palette, locked, kind = id, selected = false, cameraAim) {
-    const group = element('g', {'data-bench-object': id, class: locked ? 'bench-object locked' : 'bench-object'}, objects);
+  function solid(parent, id, label, [x,y,u,v], height, palette, locked, kind = id, selected = false, cameraAim) {
+    const group = element('g', {'data-bench-object': id, class: locked ? 'bench-object locked' : 'bench-object'}, parent);
     if (kind === 'camera') {
       const [tx,ty] = cameraModel(group,[(x+u)/2,(y+v)/2],cameraAim,selected);
       element('text',{x:tx,y:ty-8,'text-anchor':'middle',class:'bench-label'},group).textContent = label;
@@ -142,6 +146,7 @@
     }
     const a = [x,y], b = [u,y], c = [u,v], d = [x,v];
     if (view.tilt > 0) {
+      const cardboard = kind === 'carton' || kind === 'loaded-pallet';
       const edges = [[a,b],[b,c],[c,d],[d,a]];
       edges.sort(([p,q],[r,s]) => (point(p)[1] + point(q)[1]) - (point(r)[1] + point(s)[1]));
       for (const [i,[start,end]] of edges.slice(-2).entries()) {
@@ -149,39 +154,58 @@
           points: [point(start),point(end),point(end,height),point(start,height)].map(p => p.join(',')).join(' '),
           fill:palette[i+1]
         },group);
+        if (cardboard) {
+          texture('carton',point(start,height),point(end,height),point(start,kind === 'loaded-pallet' ? 8 : 0),
+            group,{area:'340 30 165 370',width:551,height:432});
+          element('polygon',{
+            points:[point(start),point(end),point(end,height),point(start,height)].map(p => p.join(',')).join(' '),
+            fill:i ? '#39221144' : '#39221169','pointer-events':'none',
+          },group);
+        }
       }
     }
     const topFace = polygon([a,b,c,d],palette[0],group,height);
     topFace.setAttribute('stroke','#ffffff');
     topFace.setAttribute('stroke-opacity',selected ? '1' : '.26');
     if (selected) topFace.setAttribute('stroke-width','3');
-    const [mx,my] = point([(x+u)/2,(y+v)/2],height);
-    if (view.tilt > 0 && (kind === 'rack' || kind.startsWith('block-'))) {
-      for (const fraction of [.18,.45,.72]) {
-        const [x1,y1] = point([x,v],height*fraction);
-        const [x2,y2] = point([u,v],height*fraction);
-        element('line',{x1,y1,x2,y2,stroke:'#b2c0cd','stroke-width':3},group);
+    if (view.tilt && (kind === 'rack' || kind === 'loaded-pallet')) {
+      const rack = kind === 'rack';
+      const rails = rack ? [.14,.5,.87] : [.16,.83];
+      for (const [start,end] of [[a,b],[b,c],[c,d],[d,a]]) {
+        const facing = point(start)[1] + point(end)[1] >= point(a)[1] + point(c)[1];
+        if (!facing) continue;
+        for (const fraction of rails) {
+          const [x1,y1] = point(start,height*fraction);
+          const [x2,y2] = point(end,height*fraction);
+          element('line',{x1,y1,x2,y2,stroke:rack ? '#8798a2' : '#59412b',
+            'stroke-width':rack ? 2 : 2.6},group);
+        }
+        if (rack) {
+          for (const corner of [start,end]) {
+            const [x1,y1] = point(corner,0);
+            const [x2,y2] = point(corner,height);
+            element('line',{x1,y1,x2,y2,stroke:'#9caab1','stroke-width':2},group);
+            for (const fraction of rails) {
+              const [cx,cy] = point(corner,height*fraction);
+              element('circle',{cx,cy,r:1.25,fill:'#d5a35c'},group);
+            }
+          }
+        }
       }
-    }
-    if (view.tilt > 0 && kind === 'block') {
-      const packages = [[a, b, c, d], [[x+3,y+4],[u-3,y+4],[u-3,v-4],[x+3,v-4]]];
-      polygon(packages[0], '#523922', group, height-8);
-      polygon(packages[1], palette[0], group, height);
-      for (const fraction of [.33,.66]) {
-        const stripX = x + (u-x)*fraction;
-        const [sx,sy] = point([stripX,y+4],height);
-        const [ex,ey] = point([stripX,v-4],height);
-        element('line',{x1:sx,y1:sy,x2:ex,y2:ey,stroke:'#f3dfbc','stroke-width':2,'stroke-opacity':.75},group);
+      if (rack) {
+        for (const offset of [.2,.8]) {
+          const shelfX = x + (u-x)*offset;
+          const [x1,y1] = point([shelfX,y+2],height);
+          const [x2,y2] = point([shelfX,v-2],height);
+          element('line',{x1,y1,x2,y2,stroke:'#aebabf','stroke-width':1.45},group);
+        }
       }
-    }
-    if (kind === 'target') {
-      element('circle',{cx:mx,cy:my,r:5,fill:'#101b2b',stroke:'#e1f2ff','stroke-width':1.4},group);
     }
     if (kind === 'mirror' && view.tilt > 0) {
       element('polygon',{points:[point(a),point(b),point(b,height),point(a,height)]
-        .map(p => p.join(',')).join(' '),fill:'url(#mirror-finish)','fill-opacity':'.8'},group);
+        .map(p => p.join(',')).join(' '),fill:'url(#mirror-finish) #91b6bf','fill-opacity':'.8'},group);
     }
-    const assets = {carton:'carton',pallet:'carton',target:'target',block:'carton',mirror:'mirror'};
+    const assets = {carton:'carton',pallet:'carton','loaded-pallet':'carton',target:'target',block:'carton',mirror:'mirror'};
     if (assets[kind]) {
       if (kind === 'mirror' && view.tilt > 0) {
         texture('mirror',point(a,height),point(b,height),point(a,6),group);
@@ -194,69 +218,76 @@
     element('text',{x:tx,y:ty-9,'text-anchor':'middle','class':'bench-label'},group).textContent = label;
   }
 
-  function draw({source,target,mirror,plane,obstacles,ray,reflection,clear,awaiting,locked,scene,decor,customModels}) {
-    floor.replaceChildren();
-    objects.replaceChildren();
-    path.replaceChildren();
+  function draw({source,target,mirror,plane,obstacles,ray,reflection,clear,awaiting,locked,scene,decor,customModels},
+    {floor:floorLayer,objects:objectLayer,path:pathLayer} = {floor,objects,path}) {
+    floorLayer.replaceChildren();
+    objectLayer.replaceChildren();
+    pathLayer.replaceChildren();
     const deck = [[20,55],[657,55],[657,354],[20,354]];
     const rail = [[8,43],[669,43],[669,366],[8,366]];
-    polygon(rail,'#080e16',floor,-11);
-    polygon(rail,'url(#bench-rail)',floor);
-    const rim = polygon(rail,'none',floor);
+    polygon(rail,'#080e16',floorLayer,-11);
+    polygon(rail,'url(#bench-rail) #34404a',floorLayer);
+    const rim = polygon(rail,'none',floorLayer);
     rim.setAttribute('stroke','#708598');
     rim.setAttribute('stroke-opacity','.55');
     const surfaces = {dock:'#334338',warehouse:'#293b4d',cell:'#403b46'};
-    const surface = polygon(deck,surfaces[scene],floor);
+    const surface = polygon(deck,surfaces[scene],floorLayer);
     surface.setAttribute('stroke','#75bda8');
     surface.setAttribute('stroke-opacity','.52');
     surface.setAttribute('stroke-width','2');
-    texture('floor',point(deck[0]),point(deck[1]),point(deck[3]),floor);
+    texture('floor',point(deck[0]),point(deck[1]),point(deck[3]),floorLayer);
     for (const x of [45,145,245,345,445,545,645]) {
       for (const y of [49,360]) {
         const [cx,cy] = point([x,y]);
-        element('circle',{cx,cy,r:2,fill:'#becad3','fill-opacity':.75},floor);
+        element('circle',{cx,cy,r:2,fill:'#becad3','fill-opacity':.75},floorLayer);
       }
     }
     function gridLine(a,b) {
       const [x1,y1]=point(a), [x2,y2]=point(b);
-      element('line',{x1,y1,x2,y2,stroke:'#c3f5e3','stroke-opacity':.12},floor);
+      element('line',{x1,y1,x2,y2,stroke:'#c3f5e3','stroke-opacity':.12},floorLayer);
     }
     for (let x=25;x<=650;x+=25) gridLine([x,55],[x,354]);
     for (let y=55;y<=354;y+=25) gridLine([20,y],[657,y]);
     for (const [x,y,u,v] of decor) {
-      polygon([[x,y],[u,y],[u,v],[x,v]], '#111e2a', floor);
+      polygon([[x,y],[u,y],[u,v],[x,v]], '#111e2a', floorLayer);
       for (let strip=x+5;strip<u-2;strip+=8) {
-        polygon([[strip,y],[strip+2,y],[strip+2,v],[strip,v]], '#917c59', floor);
+        polygon([[strip,y],[strip+2,y],[strip+2,v],[strip,v]], '#917c59', floorLayer);
       }
     }
     const [cx,cy] = source ?? [], [tx,ty] = target ?? [];
     const models = customModels ?? [
       ['camera','Camera',[cx-22,cy-16,cx+22,cy+16],34,['#91c8fc','#3875a6','#245881']],
-      ['target','Target',[tx-16,ty-14,tx+16,ty+14],13,['#daf099','#7d9d42','#547330']],
+      ['target','Target',[tx-19,ty-16,tx+19,ty+16],22,['#d9ed70','#596c32','#384826']],
       ...obstacles.map(({label,box},i) => [i === 0 ? 'block' : 'block-' + i, label, box, i === 0 ? 48 : 58,
-        i === 0 ? ['#dfaa72','#a67346','#784c32'] : ['#9aa9b1','#596e7b','#3c4f5c']]),
+        i === 0 ? ['#dfaa72','#a67346','#784c32'] : ['#849197','#505f68','#3c4a53'],
+        i === 0 ? (label.startsWith('Pallet') ? 'loaded-pallet' : 'carton') : 'rack']),
       ['mirror','Mirror',[mirror-89,plane,mirror+89,plane+12],54,['#c6ffff','#63aab8','#428596']]
     ];
     models.sort((a,b) => {
       const depth = ([,,[x,y,u,v]]) => point([(x+u)/2,(y+v)/2])[1];
       return depth(a) - depth(b);
     });
-    for (const [id,label,box,height,palette,kind,selected] of models) solid(id,label,box,height,palette,locked,kind,selected,awaiting ? undefined : reflection);
+    for (const [id,label,box,height,palette,kind,selected] of models) {
+      const [x,y,u,v] = box;
+      polygon([[x+2,y+4],[u+7,y+4],[u+7,v+6],[x+2,v+6]],'#0d151a66',floorLayer);
+      solid(objectLayer,id,label,box,height,palette,locked,kind,selected,
+        customModels && !awaiting ? reflection : undefined);
+    }
     if (awaiting || !ray.length) return;
     const points = ray.map(p => point(p,22));
     const outline = points.map(p=>p.join(',')).join(' ');
     element('polyline',{points:outline,fill:'none',stroke:clear?'#65ff9c':'#ff4f5f','stroke-opacity':.18,
-      'stroke-width':15,'stroke-linecap':'round','stroke-linejoin':'round'},path);
+      'stroke-width':15,'stroke-linecap':'round','stroke-linejoin':'round'},pathLayer);
     element('polyline',{points:outline,fill:'none',stroke:clear?'#65ff9c':'#ff4f5f',
-      class:'bench-laser-core','stroke-width':2.5,'stroke-linecap':'round','stroke-linejoin':'round'},path);
+      class:'bench-laser-core','stroke-width':2.5,'stroke-linecap':'round','stroke-linejoin':'round'},pathLayer);
     element('polyline',{points:outline,fill:'none',stroke:'#ffffff',pathLength:100,
-      class:'bench-laser-pulse',style:'animation-delay:-'+(performance.now()%1800)+'ms','stroke-width':2,'stroke-linecap':'round'},path);
+      class:'bench-laser-pulse',style:'animation-delay:-'+(performance.now()%1800)+'ms','stroke-width':2,'stroke-linecap':'round'},pathLayer);
     if (ray.length === 3) {
       const [cx,cy] = point(reflection,22);
-      element('circle',{cx,cy,r:6,fill:'#f2fbff',stroke:'#1b5e57','stroke-width':2},path);
+      element('circle',{cx,cy,r:6,fill:'#f2fbff',stroke:'#1b5e57','stroke-width':2},pathLayer);
     }
     const [x,y] = points.at(-1);
-    element('circle',{cx:x,cy:y,r:5,fill:clear?'#65ff9c':'#ff4f5f',stroke:'#0e1724','stroke-width':2},path);
+    element('circle',{cx:x,cy:y,r:5,fill:clear?'#65ff9c':'#ff4f5f',stroke:'#0e1724','stroke-width':2},pathLayer);
   }
 
   function bind(update) {
@@ -425,45 +456,25 @@
     orbitFrame = requestAnimationFrame(step);
   }
 
-  function preview(trace, scene, decor) {
-    const canvas = document.createElement('canvas');
-    canvas.width = 600;
-    canvas.height = 384;
-    canvas.setAttribute('aria-hidden','true');
-    const ctx = canvas.getContext('2d');
-    const backdrop = ctx.createLinearGradient(0, 0, 600, 384);
-    backdrop.addColorStop(0, '#243847');
-    backdrop.addColorStop(1, '#0c1824');
-    ctx.fillStyle = backdrop;
-    ctx.fillRect(0, 0, 600, 384);
-    const project = (x,y,z=0) => [42 + .69*x + .16*y, 64 + .53*y - .12*x - .8*z];
-    const face = (points,color) => {
-      ctx.beginPath();
-      for(const [x,y,z] of points) ctx.lineTo(...project(x,y,z));
-      ctx.closePath();
-      ctx.fillStyle = color;
-      ctx.fill();
+  function preview(trace, scene) {
+    const image = document.createElementNS(svg.namespaceURI, 'svg');
+    image.setAttribute('viewBox','34 26 692 344');
+    image.setAttribute('aria-hidden','true');
+    image.setAttribute('focusable','false');
+    image.classList.add('practice-preview');
+    const layers = {
+      floor:element('g',{},image),
+      objects:element('g',{},image),
+      path:element('g',{},image),
     };
-    const box = ([x,y,u,v],h,[top,front,side]) => {
-      face([[x,v,0],[u,v,0],[u,v,h],[x,v,h]],front);
-      face([[u,y,0],[u,v,0],[u,v,h],[u,y,h]],side);
-      face([[x,y,h],[u,y,h],[u,v,h],[x,v,h]],top);
-    };
-    const floors = {dock:'#617063',warehouse:'#516c82',cell:'#6b6578'};
-    box([12,50,670,355],4,[floors[scene],'#182932','#293c4a']);
-    for (const stripe of decor) box(stripe,3,['#9b8969','#786344','#574733']);
-    const [cx,cy] = trace.source;
-    const [tx,ty] = trace.target;
-    const parts = [
-      [[cx-20,cy-14,cx+20,cy+14],36,['#c8e5f4','#3a7898','#214e65']],
-      [[tx-18,ty-14,tx+18,ty+14],22,['#dcee9b','#72924d','#495c2e']],
-      [[trace.mirror-89,trace.plane,trace.mirror+89,trace.plane+11],45,['#d2fffb','#559e9b','#346a78']],
-      ...trace.obstacles.map(({box:bounds},index)=>[bounds,48+index*5,index ?
-        ['#9eaeb4','#556e7d','#384a5b'] : ['#dca774','#926541','#66452f']]),
-    ];
-    parts.sort((a,b)=>project(a[0][2],a[0][3])[1]-project(b[0][2],b[0][3])[1]);
-    for(const part of parts) box(...part);
-    return canvas;
+    const previous = {...view};
+    try {
+      Object.assign(view,initial,{heading:344,tilt:45,zoom:1.04});
+      draw({...trace,awaiting:true,locked:true,scene,decor:[]},layers);
+    } finally {
+      Object.assign(view,previous);
+    }
+    return image;
   }
 
   window.opticsBench = {draw, bind, framePlan, revealOrbit, preview};

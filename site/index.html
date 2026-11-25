@@ -49,7 +49,7 @@
 <section class="landing-cases" aria-labelledby="landing-cases-title">
 <h2 id="landing-cases-title">Choose an inspection case</h2>
 <p class="lead">Check what the camera can see, find what blocks the reflection, or choose a repair that restores the view.</p>
-<div id="landing-featured" class="sim-post-grid"></div><details class="practice-library"><summary>Explore all practice simulations</summary><div id="landing-sim-posts"></div></details>
+<div id="landing-featured" class="sim-post-grid"></div><details class="practice-library"><summary>Explore four practice simulations</summary><div id="landing-sim-posts" class="practice-grid"></div></details>
 </section><aside class="source-strip" aria-label="Project repository">
 <a class="source-link" href="https://github.com/ashrathdevx/missing-scratch">
 <img src="github-repo-qr.png" alt="" width="123" height="123">
@@ -103,12 +103,12 @@
 <h1 class="page-title">Inspection simulator</h1><div class="sim-case-links"><a class="primary" id="case-lab-link" href="#lab" hidden>Open Lab</a><a class="secondary" href="#overview">← Back to overview</a></div>
 </div>
 <div id="sim-gallery">
-<p class="lead">Choose a scored pair or open the practice library.</p>
+<p class="lead">Open a scored benchmark pair, practice a single decision, or build your own setup.</p>
 <div id="sim-featured" class="sim-post-grid"></div>
 <section class="builder-entry"><div><h2>Build your own setup</h2><p>Place equipment, test coverage, and compare a repair.</p></div><a class="primary" href="#simulator/sandbox">Open setup builder</a></section>
 <section class="practice-library" aria-labelledby="practice-title"><h2 id="practice-title">Practice simulations</h2>
-<div class="builder-toolbar"><label>Site <select id="practice-site"><option value="all">All sites</option><option value="dock">Loading dock</option><option value="warehouse">Warehouse aisle</option><option value="cell">Inspection cell</option></select></label>
-<label>Difficulty <select id="practice-level"><option value="all">All levels</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label><p id="practice-count" role="status">18 cases</p></div><div id="sim-posts"></div></section>
+<p class="practice-intro">Four single-scene challenges with immediate feedback. Start with visibility or jump to a repair.</p>
+<div id="sim-posts" class="practice-grid"></div></section>
 </div>
 <div class="workspace" id="sim-workspace" hidden><div class="panel viewport" id="sim-viewport"><div class="bar"><div><i></i> <span id="bench-site-name">Loading dock</span></div><button id="bench-fullscreen" type="button" aria-pressed="false"><span aria-hidden="true">⛶</span> <span id="fullscreen-label">Full screen</span></button></div>
 <div class="sim-view"><span class="bench-view-tag" id="bench-view-tag">3D view</span><svg id="layout" viewBox="0 0 760 410" role="img" tabindex="0" aria-label="Optical bench" aria-describedby="bench-help">
@@ -121,7 +121,7 @@
 <g id="bench-floor"></g>
 <g id="bench-objects"></g>
 <g id="bench-ray" pointer-events="none"></g>
-</svg></div><div class="legend bench-legend"><span>Blue: camera</span><span>Amber: obstacle</span><span>Cyan: mirror</span><span>Green: target</span></div>
+</svg></div><div class="legend bench-legend"><span>Follow the sightline from camera to mirror to target.</span></div>
 <div class="bench-nav" aria-label="Bench view controls">
 <div class="bench-buttons" role="group" aria-label="View presets and zoom">
 <button id="bench-view" type="button" aria-pressed="false">2D view</button>
@@ -141,6 +141,7 @@
 <div class="sim-case-links"><a class="secondary sim-return" href="#simulator">All cases</a></div>
 <div id="trial-actions" class="mission-answers" role="group" aria-label="Submit your inspection decision" hidden></div>
 <button id="trial-submit" class="primary" type="button" hidden disabled>Check answer</button><p id="trial-result" class="finding" role="status" hidden></p>
+<button id="practice-repair" type="button" hidden>Show original setup</button>
 <p class="detail bench-scope">This simulation uses a single mirror. Practice answers are excluded from benchmark scores.</p></aside>
 <aside id="setup-builder" class="panel inspector" hidden aria-labelledby="builder-title">
 <h2 id="builder-title">Custom setup</h2>
