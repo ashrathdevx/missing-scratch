@@ -196,7 +196,6 @@ tbody th, .status, .text-link { font-weight: 600; }
 .practice-intro, .practice-case p, .practice-level > p { color: var(--muted); }
 .practice-level { margin-top: 1.8rem; }
 .practice-level h3 { margin: 0; color: var(--heading); font-size: 1.2rem; }
-.practice-level h3 span { margin-inline-start: .45rem; color: var(--muted); font-size: .85rem; font-weight: 500; }
 .practice-level > p { margin: .2rem 0 0; }
 #sightline-guide {
   grid-column: 1 / -1;
@@ -590,3 +589,67 @@ main { scroll-margin-top: 90px; }
 .landing-finding h3 { margin: 0; font-size: 1.125rem; }
 .landing-finding p { margin: .3rem 0 0; color: var(--muted); }
 .landing-finding .text-link { margin-top: 0; }
+
+/* Difficulty cues use labels and viewpoints as well as color. */
+:is([data-difficulty="easy"], [data-practice-level="Easy"]) {
+  --tier-ink: #174778;
+  --tier-line: #79a4cf;
+  --tier-wash: #e5effa;
+  --tier-stage: #2c4a63;
+}
+:is([data-difficulty="medium"], [data-practice-level="Medium"]) {
+  --tier-ink: #534078;
+  --tier-line: #a394c8;
+  --tier-wash: #efeaf9;
+  --tier-stage: #45405c;
+}
+:is([data-difficulty="hard"], [data-practice-level="Hard"]) {
+  --tier-ink: #57433b;
+  --tier-line: #bb9c87;
+  --tier-wash: #f5ece5;
+  --tier-stage: #4c3e39;
+}
+.practice-level h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .65rem;
+  border-top: 1px solid var(--tier-line);
+  padding-top: .9rem;
+}
+.practice-level h3 .case-count {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: .85rem;
+}
+.difficulty-tag, .sim-post .difficulty-tag, .bar .difficulty-tag {
+  display: inline-block;
+  padding: .14rem .55rem;
+  border-radius: 6px;
+  background: var(--tier-wash, #eef3f9);
+  color: var(--tier-ink, var(--heading));
+  font: 650 .8125rem/1.5 system-ui, sans-serif;
+  text-transform: capitalize;
+  letter-spacing: 0;
+}
+.bar .difficulty-tag[hidden] { display: none; }
+.sim-post .practice-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: .55rem;
+  row-gap: .2rem;
+  margin-bottom: .4rem;
+}
+.practice-case .practice-preview {
+  background: radial-gradient(ellipse at 48% 20%, var(--tier-stage), #111b25 80%);
+}
+.practice-case:hover { border-color: var(--tier-line); }
+#sim-workspace[data-difficulty]:not([data-difficulty=""]) .bench-inspector,
+#lab-layout[data-difficulty]:not([data-difficulty=""]) .lab-controls {
+  border-top: 3px solid var(--tier-line);
+}
+#sim-viewport[data-difficulty] .bar > div { min-width: 0; }
+#bench-difficulty { margin-inline-start: .35rem; }
+#benchmark-difficulty { margin-inline-start: .25rem; }

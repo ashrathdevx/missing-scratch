@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css"><link rel="stylesheet" href="typography.css?v=lab-previews"><script src="bench.js?v=practice4" defer></script><script src="builder.js" defer></script><script src="app.js?v=lab-previews" defer></script><script src="replay.js" defer></script><script src="live.js" defer></script>
+<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css"><link rel="stylesheet" href="typography.css?v=case-tiers"><script src="bench.js?v=case-tiers" defer></script><script src="builder.js" defer></script><script src="app.js?v=case-tiers" defer></script><script src="replay.js" defer></script><script src="live.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -91,7 +91,7 @@
 </div>
 <aside class="panel inspector"><label for="kind" class="eyebrow">Task type</label>
 <select id="kind"><option value="all">All scenarios</option><option value="visibility">Coverage check</option><option value="blocker">Obstruction diagnosis</option><option value="repair">Placement adjustment</option></select>
-<p id="meta" class="eyebrow muted"></p><h2 id="prompt" tabindex="-1">Loading scenes…</h2>
+<p id="meta" class="eyebrow muted"><span id="benchmark-scene-label"></span> <span id="benchmark-difficulty" class="difficulty-tag"></span></p><h2 id="prompt" tabindex="-1">Loading scenes…</h2>
 
 <div id="choices" class="choices" aria-label="Inspection finding"></div><button id="record" class="primary" disabled hidden>Lock prediction</button><p id="question-guide" class="detail"></p><details class="exact-prompt"><summary>Exact benchmark question</summary><p id="exact-question"></p></details>
 <div id="answer-feedback" class="answer-feedback" hidden>
@@ -113,9 +113,9 @@
 <section class="practice-library" aria-labelledby="practice-title"><h2 id="practice-title">Practice simulations</h2>
 <p class="practice-intro">Ten simulated workplace decisions, from checking one marker to fixing both legs of a reflected sightline.</p>
 <div id="sim-posts">
-<section class="practice-level" data-practice-level="Easy"><h3>Easy <span>3 cases</span></h3><p>Decide whether the camera can see a marker.</p><div class="practice-grid"></div></section>
+<section class="practice-level" data-practice-level="Easy"><h3><span class="difficulty-tag">Easy</span> Check visibility <span class="case-count">3 cases</span></h3><p>Decide whether the camera can see the marker through the mirror.</p><div class="practice-grid"></div></section>
 <section class="practice-level" data-practice-level="Medium">
-<h3>Medium <span>4 cases</span></h3><p>Trace the sightline and diagnose where it fails.</p>
+<h3><span class="difficulty-tag">Medium</span> Diagnose the failure <span class="case-count">4 cases</span></h3><p>Find the first blocker or spot a mirror that misses the bounce point.</p>
 <div class="practice-grid">
 <aside id="sightline-guide" aria-labelledby="sightline-guide-title">
 <h4 id="sightline-guide-title">How to trace the sightline</h4>
@@ -129,10 +129,10 @@
 </aside>
 </div>
 </section>
-<section class="practice-level" data-practice-level="Hard"><h3>Hard <span>3 cases</span></h3><p>Choose a repair that clears the complete sightline.</p><div class="practice-grid"></div></section>
+<section class="practice-level" data-practice-level="Hard"><h3><span class="difficulty-tag">Hard</span> Verify a repair <span class="case-count">3 cases</span></h3><p>Choose a fix, then compare the original setup with the restored sightline.</p><div class="practice-grid"></div></section>
 </div></section>
 </div>
-<div class="workspace" id="sim-workspace" hidden><div class="panel viewport" id="sim-viewport"><div class="bar"><div><i></i> <span id="bench-site-name">Loading dock</span></div><button id="bench-fullscreen" type="button" aria-pressed="false"><span aria-hidden="true">⛶</span> <span id="fullscreen-label">Full screen</span></button></div>
+<div class="workspace" id="sim-workspace" hidden><div class="panel viewport" id="sim-viewport"><div class="bar"><div><i></i> <span id="bench-site-name">Loading dock</span> <span id="bench-difficulty" class="difficulty-tag" hidden></span></div><button id="bench-fullscreen" type="button" aria-pressed="false"><span aria-hidden="true">⛶</span> <span id="fullscreen-label">Full screen</span></button></div>
 <div class="sim-view"><span class="bench-view-tag" id="bench-view-tag">3D view</span><svg id="layout" viewBox="0 0 760 410" role="img" tabindex="0" aria-label="Optical bench" aria-describedby="bench-help">
 <defs>
 <linearGradient id="bench-rail" x2="100%" y2="100%"><stop stop-color="#566275"/><stop offset="1" stop-color="#1d2736"/></linearGradient>
@@ -188,7 +188,7 @@
 <section data-page="lab" class="page lab-page" hidden>
 <h1 class="page-title">Model comparison lab</h1>
 <p id="lab-intro" class="lead">Answer the question, then compare your result with the recorded model answers.</p>
-<div class="lab-layout">
+<div class="lab-layout" id="lab-layout">
 <figure><div id="lab-preview" hidden></div><img id="lab-image" alt="Exact benchmark diagram"><figcaption id="lab-case"></figcaption></figure>
 <div class="panel lab-controls">
 <a id="lab-back" class="secondary" href="#simulator" hidden>Return to case</a><label id="lab-picker-label" for="lab-picker">Benchmark scene</label>

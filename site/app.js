@@ -78,7 +78,9 @@ function showCase() {
   by('counter').textContent = (state.index + 1) + ' / ' + state.items.length;
   by('prev').disabled = state.index === 0;
   by('next').disabled = state.index === state.items.length - 1;
-  by('meta').textContent = 'SCENE ' + (item.id.endsWith('-0') ? 'A' : 'B') + ' · ' + item.difficulty;
+  by('benchmark-scene-label').textContent = 'Scene ' + (item.id.endsWith('-0') ? 'A' : 'B');
+  by('benchmark-difficulty').dataset.difficulty = item.difficulty;
+  by('benchmark-difficulty').textContent = item.difficulty;
   const [question,guide] = judgeQuestions[item.type] ?? [item.question,''];
   by('prompt').textContent = question;
   by('question-guide').textContent = guide;
@@ -269,10 +271,6 @@ let mission = null;
 let activeCasePath = null;
 let showRepair = true;
 const humanAnswers = new Map();
-
-function practiceLabel(scenario) {
-  return scenario.site + ' · ' + scenario.difficulty;
-}
 
 let trialPrediction = null;
 
@@ -465,7 +463,13 @@ function openSimulation(fragment = location.hash.slice(1), inLab = false) {
     if (site) location.replace('#simulator');
     return;
   }
-  by('bench-site-name').textContent = scenario?.site ?? 'Explore the setup';
+  const tier = scenario?.difficulty.toLowerCase() ?? '';
+  by('sim-workspace').dataset.difficulty = tier;
+  by('sim-viewport').dataset.difficulty = tier;
+  by('bench-site-name').textContent = scenario?.title ?? 'Explore the setup';
+  const difficulty = by('bench-difficulty');
+  difficulty.hidden = !scenario;
+  difficulty.textContent = scenario?.difficulty ?? '';
   mission = scenario;
   setTrial(isCase);
   by('sim-workspace').classList.toggle('builder-workspace',isSandbox);
@@ -475,7 +479,7 @@ function openSimulation(fragment = location.hash.slice(1), inLab = false) {
     'Drag to pan. Turn on Orbit drag to rotate. Use + and − to zoom.';
   window.opticsBench.framePlan();
   if (!isCase) return;
-  by('mission-context').textContent = practiceLabel(mission);
+  by('mission-context').textContent = mission.site;
   const answers = by('trial-actions');
   answers.replaceChildren();
   for (const choice of mission.choices ?? mission.actions.map(action => action.label)) {
@@ -669,6 +673,7 @@ function buildLab(pilot) {
     }
     let scene = state.cases.find(item => item.id === (benchmarkId ?? by('lab-picker').value));
     const preview = by('lab-preview');
+    by('lab-layout').dataset.difficulty = (scenario?.difficulty ?? scene?.difficulty ?? '').toLowerCase();
     preview.hidden = !practice;
     by('lab-image').hidden = practice;
     by('lab-picker').hidden = practice || Boolean(benchmarkId);
@@ -686,7 +691,7 @@ function buildLab(pilot) {
       openSimulation('simulator/' + casePath,true);
       preview.append(by('sim-viewport'));
       by('lab-back').href = '#simulator/' + casePath;
-      by('lab-case').textContent = practiceLabel(scenario);
+      by('lab-case').textContent = scenario.site;
     } else if (scene) {
       if (benchmarkId) by('lab-back').href = '#simulator/benchmark/' + scene.id;
       by('lab-image').src = scene.image;
@@ -738,10 +743,16 @@ function buildSimulationGallery() {
     link.className = 'sim-post practice-case';
     link.href = '#simulator/' + path;
     const trace = traceBench(scenario.layout, scenario.blocks, scenario.obstacle);
-    link.append(window.opticsBench.preview(trace, scenario.theme));
+    const difficulty = scenario.difficulty.toLowerCase();
+    link.dataset.difficulty = difficulty;
+    link.append(window.opticsBench.preview(trace, scenario.theme, difficulty));
     const caption = document.createElement('div');
     const tag = document.createElement('span');
-    tag.textContent = practiceLabel(scenario);
+    tag.className = 'practice-card-meta';
+    const badge = document.createElement('span');
+    badge.className = 'difficulty-tag';
+    badge.textContent = scenario.difficulty;
+    tag.append(badge, document.createTextNode(scenario.site));
     const title = document.createElement('strong');
     title.textContent = scenario.title;
     const question = document.createElement('p');

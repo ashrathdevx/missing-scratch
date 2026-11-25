@@ -456,7 +456,13 @@
     orbitFrame = requestAnimationFrame(step);
   }
 
-  function preview(trace, scene) {
+  const previewViews = {
+    easy: {heading:0, tilt:0, zoom:1.08},
+    medium: {heading:344, tilt:45, zoom:1.04},
+    hard: {heading:16, tilt:55, zoom:1.03},
+  };
+
+  function preview(trace, scene, difficulty) {
     const image = document.createElementNS(svg.namespaceURI, 'svg');
     image.setAttribute('viewBox','34 26 692 344');
     image.setAttribute('aria-hidden','true');
@@ -469,7 +475,7 @@
     };
     const previous = {...view};
     try {
-      Object.assign(view,initial,{heading:344,tilt:45,zoom:1.04});
+      Object.assign(view,initial,previewViews[difficulty]);
       draw({...trace,awaiting:true,locked:true,scene,decor:[]},layers);
     } finally {
       Object.assign(view,previous);
