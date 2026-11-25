@@ -103,7 +103,7 @@ tbody th, .status, .text-link { font-weight: 600; }
   max-width: 1660px; margin-inline: auto;
 }
 
-.synthetic-video video { display:block; width:100%; height:auto; background:#0d1721; border-radius:14px; }
+.tabletop-video video { display:block; width:min(100%, 52rem); height:auto; background:#0d1721; border-radius:14px; }
 
 .inspection-modes {
   display:inline-flex; flex-wrap:wrap; gap:4px; background:#edf3f3;
