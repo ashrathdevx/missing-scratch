@@ -132,7 +132,6 @@
   --blue-dark: #161616;
 }
 .header { background: #fffffff5; }
-.brand-mark { filter: grayscale(1); }
 .product-nav a[aria-current], .header-action:hover { background: #f0f0f0; }
 button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible { outline-color: #656565; }
 .landing .hero::before {
