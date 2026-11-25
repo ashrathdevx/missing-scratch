@@ -241,13 +241,13 @@ const practiceCases = {
     question:'Where does the optical path fail?', choices:failureOptions, diagnose:true,
   },
   'cell/hard/1': {
-    title:'Keep the inspection line moving', difficulty:'Hard', site:'Quality-control station', theme:'cell',
-    brief:'The station’s camera has lost its mirror view of the inspection marker. Keep the camera and test part fixed while you diagnose the layout.',
-    layout:{camera:117, mirror:252, block:207, target:537}, obstacle:'Carton A',
-    blocks:[{label:'Rack B', box:[170,256,224,279]}, {label:'Rack C', box:[525,171,574,211]}],
-    question:'Which move restores the camera’s view of the inspection marker?',
-    actions:[{label:'Move carton A left to staging', block:72}, {label:'Move rack B out of the bay', remove:'Rack B'},
-      {label:'Slide the mirror right along its rail', mirror:372}],
+    title:'Recover the bracket inspection spot', difficulty:'Hard', site:'Auto-parts inspection', theme:'cell',
+    brief:'A fixture change has interrupted a fixed camera’s mirror view of the bracket. Keep the camera, bracket, and clamp fixed while choosing a mirror adjustment.',
+    layout:{...defaults, block:470}, obstacle:'Fixture clamp', blocks:[],
+    question:'Which mirror adjustment restores the view of the marked spot?',
+    actions:[{label:'Slide the mirror sideways', mirror:400},
+      {label:'Move the mirror farther away', plane:343},
+      {label:'Move the mirror closer', plane:230}],
   },
   'dock/maintenance-recovery': {
     title:'Recover coverage after maintenance', difficulty:'Hard', site:'Dispatch station', theme:'dock',
@@ -290,9 +290,9 @@ function setTrial(active) {
   for (const button of document.querySelectorAll('[data-trial-answer]')) button.disabled = false;
 }
 function traceBench(layout, blocks, obstacleName) {
-  const {camera, mirror, block, target:targetX} = layout;
+  const {camera, mirror, block, target:targetX, plane = 314} = layout;
   const obstacles = [{label:obstacleName, box:[block,174,block+52,216]}, ...blocks];
-  return traceOptics([camera,95],[targetX,119],mirror,314,89,obstacles);
+  return traceOptics([camera,95],[targetX,119],mirror,plane,89,obstacles);
 }
 
 function traceOptics(source, target, mirror, plane, halfWidth, obstacles) {
@@ -329,6 +329,37 @@ function referenceAnswer(scenario, layout) {
   return scenario.choices.includes('Visible') ? (trace.clear ? 'Visible' : 'Hidden') : (trace.first ?? trace.second)?.label;
 }
 
+function benchRay({source,target,reflection,inside,first,second}) {
+  const hitPoint = (from, to, entry) => from.map((coordinate, axis) => coordinate + (to[axis] - coordinate) * entry);
+  if (first) return [source, hitPoint(source,reflection,first.entry)];
+  if (!inside) return [source, reflection];
+  return [source, reflection, second ? hitPoint(reflection,target,second.entry) : target];
+}
+
+function bindFixtureStory() {
+  const scenario = practiceCases['cell/hard/1'];
+  const [repair] = validRepairs(scenario, scenario.layout);
+  const original = by('fixture-original');
+  const adjusted = by('fixture-adjusted');
+  adjusted.disabled = !repair;
+  function show(adjustedPosition) {
+    const layout = adjustedPosition ? {...scenario.layout, ...repair} : scenario.layout;
+    const trace = traceBench(layout, scenario.blocks, scenario.obstacle);
+    const plan = window.opticsBench.preview(trace, scenario.theme, 'easy', benchRay(trace));
+    plan.classList.add('fixture-plan-graphic');
+    by('fixture-plan').replaceChildren(plan);
+    original.setAttribute('aria-pressed', String(!adjustedPosition));
+    adjusted.setAttribute('aria-pressed', String(adjustedPosition));
+    by('fixture-visibility').textContent = trace.clear ? 'Inspection spot visible' : 'Inspection spot hidden';
+    by('fixture-explanation').textContent = trace.clear
+      ? 'With the mirror closer, the reflected ray passes the clamp and reaches the marked spot.'
+      : 'The ray reaches the mirror, but the clamp stops it before it reaches the marked spot.';
+  }
+  original.addEventListener('click', () => show(false));
+  adjusted.addEventListener('click', () => show(true));
+  show(false);
+}
+
 function simulate() {
   if (window.setupBuilder.active) { window.setupBuilder.render(); return; }
   const activeMission = trialActive ? mission : null;
@@ -343,12 +374,8 @@ function simulate() {
     traceBench({...layout, ...repair}, (activeMission?.blocks ?? []).filter(item => item.label !== repair?.remove),
       activeMission?.obstacle ?? 'Obstacle');
   const firstHit = first?.entry ?? null;
-  const secondHit = second?.entry ?? null;
   const awaiting = trialActive && trialPrediction === null;
-  const stopAt = (a, b, t) => a.map((value, axis) => value + (b[axis] - value) * t);
-  const ray = firstHit !== null ? [source, stopAt(source, reflection, firstHit)] :
-    !inside ? [source, reflection] : [source, reflection,
-      secondHit === null ? target : stopAt(reflection, target, secondHit)];
+  const ray = benchRay({source,target,reflection,inside,first,second});
   window.opticsBench.draw({source, target, mirror, plane, obstacles, ray, reflection,
     clear, awaiting, locked:trialActive, scene:activeMission?.theme ?? 'dock', decor:[]});
   by('bench-step').textContent = awaiting ? 'Step 1 of 2 · Predict' : trialActive ? 'Step 2 of 2 · Reveal' : 'Explore the setup';
@@ -767,6 +794,7 @@ function buildSimulationGallery() {
 window.setupBuilder.bind(traceOptics);
 window.opticsBench.bind(simulate);
 buildSimulationGallery();
+bindFixtureStory();
 openSimulation();
 window.addEventListener('hashchange', () => openSimulation());
 simulate();

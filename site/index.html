@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css"><link rel="stylesheet" href="typography.css?v=case-tiers"><script src="bench.js?v=case-tiers" defer></script><script src="builder.js" defer></script><script src="app.js?v=case-tiers" defer></script><script src="replay.js" defer></script><script src="live.js" defer></script>
+<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css"><link rel="stylesheet" href="typography.css?v=fixture-story"><script src="bench.js?v=fixture-story" defer></script><script src="builder.js" defer></script><script src="app.js?v=fixture-story" defer></script><script src="replay.js" defer></script><script src="live.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -17,9 +17,41 @@
 <div class="scroll-meter" aria-hidden="true"></div>
 <div class="hero"><div class="hero-copy">
 <h1>Verify the <em>sightline.</em></h1>
-<p class="lead">A loading-dock camera checks a hard-to-see target through a mirror. Slide one carton into the reflected path and the target disappears. Would AI catch the change before marking the target as inspected?</p>
-<div class="actions"><a class="primary" href="#simulator/benchmark/0000-0">Make your prediction</a><a class="secondary" href="#lab">Compare with recorded AI answers</a></div>
+<p class="lead">A camera can show a metal bracket while missing the exact spot that needs a scratch check. Can AI tell the difference?</p>
+<div class="actions"><button type="button" class="primary" data-scroll="fixture-story">See the inspection problem</button><a class="secondary" href="#simulator/benchmark/0000-0">Try the scored benchmark</a></div>
 </div>
+</div>
+<section class="fixture-story" id="fixture-story" aria-labelledby="fixture-title">
+<div class="fixture-intro">
+<div>
+<p class="eyebrow">Illustrative auto-parts inspection</p>
+<h2 id="fixture-title">The bracket is visible. Is the inspection spot?</h2>
+<p>A tight fixture leaves no room for a camera beside the bracket, so a technician uses a mirror. After a changeover, a clamp hides the marked spot and the part could move on with that spot unchecked.</p>
+</div>
+<figure class="fixture-photo">
+<img src="fixture-inspection.webp" width="1384" height="692" alt="A machine-vision camera, mirror, and fixture clamp around a metal bracket with a yellow inspection mark" loading="lazy">
+<figcaption>AI-generated illustration of a bracket inspection station.</figcaption>
+</figure>
+</div>
+<div class="panel fixture-comparison">
+<div class="fixture-toolbar">
+<h3>Move the mirror. Keep the bracket and clamp fixed.</h3>
+<div class="fixture-toggle" role="group" aria-label="Mirror position">
+<button type="button" id="fixture-original" aria-pressed="true">After fixture change</button>
+<button type="button" id="fixture-adjusted" aria-pressed="false">Mirror moved closer</button>
+</div>
+</div>
+<div id="fixture-plan"></div>
+<div class="fixture-result" role="status">
+<strong id="fixture-visibility"></strong><p id="fixture-explanation"></p>
+</div>
+</div>
+<div class="fixture-purpose">
+<div><h3>What the benchmark measures</h3>
+<p>Can AI tell whether the spot is visible, identify the first blocker, and choose a change that restores the view? A hidden spot marked as visible counts as a model error.</p></div>
+<a class="text-link" href="#simulator/cell/hard/1">Try the fixture repair <span aria-hidden="true">→</span></a>
+</div>
+</section>
 <section class="preview-stage" id="motion" aria-labelledby="motion-title">
 <div class="panel replay-panel">
 <div class="replay-bar"><div><h2 id="motion-title">Watch one carton change the view</h2><span>Loading dock · Top view · Simulation</span></div><strong id="motion-outcome" role="status">Loading scene…</strong></div>
@@ -36,7 +68,7 @@
 </div>
 <p class="replay-caption">Move the slider to test the carton’s position. The colored trace shows where the sightline reaches or stops.</p>
 </div>
-</section></div>
+</section>
 <section id="experiment" class="story reveal" aria-labelledby="experiment-title">
 <div class="story-head"><h2 id="experiment-title">One carton moved. The answer flipped.</h2><p>The camera, mirror, and target stay fixed. Moving the carton out of the sightline lets the camera see the target again.</p></div>
 <div class="pair-grid overview-station-pair">

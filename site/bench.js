@@ -205,6 +205,21 @@
       element('polygon',{points:[point(a),point(b),point(b,height),point(a,height)]
         .map(p => p.join(',')).join(' '),fill:'url(#mirror-finish) #91b6bf','fill-opacity':'.8'},group);
     }
+    if (kind === 'bracket') {
+      for (const holeX of [x+10,u-10]) {
+        const [cx,cy] = point([holeX,(y+v)/2],height);
+        element('circle',{cx,cy,r:3.3,fill:'#253441',stroke:'#a3b0bd','stroke-width':1},group);
+      }
+      const [cx,cy] = point([(x+u)/2,(y+v)/2],height);
+      element('circle',{cx,cy,r:5,fill:'#e6f581',stroke:'#1a2531','stroke-width':1.2},group);
+    }
+    if (kind === 'clamp') {
+      polygon([[x+4,y+11],[u-4,y+11],[u-4,v-11],[x+4,v-11]],'#353f49',group,height);
+      for (const fastener of [[x+9,(y+v)/2],[u-9,(y+v)/2]]) {
+        const [cx,cy] = point(fastener,height);
+        element('circle',{cx,cy,r:2.5,fill:'#d6dce2'},group);
+      }
+    }
     const assets = {carton:'carton',pallet:'carton','loaded-pallet':'carton',target:'target',block:'carton',mirror:'mirror'};
     if (assets[kind]) {
       if (kind === 'mirror' && view.tilt > 0) {
@@ -255,12 +270,16 @@
       }
     }
     const [cx,cy] = source ?? [], [tx,ty] = target ?? [];
+    const fixture = obstacles?.some(({label}) => label === 'Fixture clamp');
     const models = customModels ?? [
       ['camera','Camera',[cx-22,cy-16,cx+22,cy+16],34,['#91c8fc','#3875a6','#245881']],
-      ['target','Target',[tx-19,ty-16,tx+19,ty+16],22,['#d9ed70','#596c32','#384826']],
+      fixture
+        ? ['target','Marked spot',[tx-28,ty-16,tx+28,ty+16],22,['#98a6b0','#637482','#445563'],'bracket']
+        : ['target','Target',[tx-19,ty-16,tx+19,ty+16],22,['#d9ed70','#596c32','#384826']],
       ...obstacles.map(({label,box},i) => [i === 0 ? 'block' : 'block-' + i, label, box, i === 0 ? 48 : 58,
-        i === 0 ? ['#dfaa72','#a67346','#784c32'] : ['#849197','#505f68','#3c4a53'],
-        i === 0 ? (label.startsWith('Pallet') ? 'loaded-pallet' : 'carton') : 'rack']),
+        label === 'Fixture clamp' ? ['#c58f59','#785637','#584637'] :
+          i === 0 ? ['#dfaa72','#a67346','#784c32'] : ['#849197','#505f68','#3c4a53'],
+        label === 'Fixture clamp' ? 'clamp' : i === 0 ? (label.startsWith('Pallet') ? 'loaded-pallet' : 'carton') : 'rack']),
       ['mirror','Mirror',[mirror-89,plane,mirror+89,plane+12],54,['#c6ffff','#63aab8','#428596']]
     ];
     models.sort((a,b) => {
@@ -462,7 +481,7 @@
     hard: {heading:16, tilt:55, zoom:1.03},
   };
 
-  function preview(trace, scene, difficulty) {
+  function preview(trace, scene, difficulty, ray = []) {
     const image = document.createElementNS(svg.namespaceURI, 'svg');
     image.setAttribute('viewBox','34 26 692 344');
     image.setAttribute('aria-hidden','true');
@@ -476,7 +495,7 @@
     const previous = {...view};
     try {
       Object.assign(view,initial,previewViews[difficulty]);
-      draw({...trace,awaiting:true,locked:true,scene,decor:[]},layers);
+      draw({...trace,ray,awaiting:ray.length === 0,locked:true,scene,decor:[]},layers);
     } finally {
       Object.assign(view,previous);
     }

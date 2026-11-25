@@ -653,3 +653,53 @@ main { scroll-margin-top: 90px; }
 #sim-viewport[data-difficulty] .bar > div { min-width: 0; }
 #bench-difficulty { margin-inline-start: .35rem; }
 #benchmark-difficulty { margin-inline-start: .25rem; }
+
+.landing .hero:has([data-scroll="fixture-story"]) { grid-template-columns: minmax(0, 1fr); }
+.fixture-story { margin: .75rem 0 clamp(2.5rem, 6vw, 4.5rem); scroll-margin-top: 8rem; }
+.fixture-intro, .fixture-purpose {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(1rem, 3.5vw, 2.5rem);
+}
+.fixture-intro h2 {
+  margin: .5rem 0 .7rem;
+  font-size: clamp(1.55rem, 3.2vw, 2.55rem);
+  line-height: 1.15;
+  letter-spacing: -.036em;
+}
+.fixture-intro p:not(.eyebrow), .fixture-purpose p { color: var(--muted); margin: 0; }
+.fixture-photo { margin: 0; }
+.fixture-photo img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.fixture-photo figcaption { margin-top: .35rem; color: var(--muted); font-size: .8125rem; }
+.fixture-comparison { margin-top: 1.15rem; overflow: hidden; }
+.fixture-toolbar, .fixture-result {
+  padding: .9rem clamp(.85rem, 2.5vw, 1.4rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .45rem 1rem;
+}
+.fixture-toolbar h3, .fixture-purpose h3 { margin: 0; font-size: 1.05rem; }
+.fixture-toggle { display: flex; flex-wrap: wrap; gap: .4rem; }
+.fixture-toggle button { padding: .45rem .65rem; }
+.fixture-toggle button[aria-pressed="true"] { background: #e4effc; border-color: #82a8cf; color: var(--blue-dark); }
+#fixture-plan { background: #111d27; }
+.fixture-plan-graphic { max-width: 760px; margin: auto; }
+.practice-preview.fixture-plan-graphic .bench-label {
+  display: block;
+  fill: #f5faff;
+  font: 650 24px system-ui, sans-serif;
+  stroke: #111d27;
+}
+.fixture-result { justify-content: flex-start; }
+.fixture-result p { margin: 0; color: var(--muted); }
+.fixture-purpose { margin-top: .9rem; grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+.fixture-purpose .text-link { justify-self: start; }
+#motion { margin-block: 1rem 2rem; }
+
+@media (max-width: 700px) {
+  .fixture-intro, .fixture-purpose { grid-template-columns: minmax(0, 1fr); }
+  .fixture-story { scroll-margin-top: 8.5rem; }
+}
