@@ -285,3 +285,45 @@ tbody th, .status, .text-link { font-weight: 600; }
 #builder-compare figcaption { margin:.3rem 0; font-size:.82rem; }
 #setup-builder .scene-setup { padding:.65rem 0; margin-top:.8rem; }
 @media(max-width:940px) { #sim-workspace.builder-workspace { grid-template-columns:minmax(0,1fr); } }
+
+.source-strip {
+  margin-block: clamp(20px, 3vw, 32px);
+}
+.source-link {
+  display: grid;
+  grid-template-columns: 123px minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(10px, 2vw, 24px);
+  padding: clamp(10px, 2vw, 20px);
+  color: var(--heading);
+  background: #f1f7f6;
+  border: 1px solid #d6e4e1;
+  border-radius: 20px;
+  text-decoration: none;
+}
+.source-link img {
+  display: block;
+  width: 123px;
+  height: 123px;
+}
+.source-copy {
+  display: grid;
+  gap: 4px;
+}
+.source-copy strong {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 620;
+}
+.source-copy > span {
+  color: var(--muted);
+  font-size: var(--small);
+  line-height: 1.45;
+}
+.source-link:hover strong {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.source-link:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
