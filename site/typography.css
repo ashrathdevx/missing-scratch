@@ -735,9 +735,22 @@ main { scroll-margin-top: 90px; }
 .card-preview-stage:focus-visible { outline: 2px solid #b9ddff; outline-offset: -3px; }
 .card-preview-stage .practice-preview { height: 100%; background: transparent; }
 .card-preview-stage .bench-label {
-  display: block;
-  fill: #f5faff;
-  font: 600 17px system-ui, sans-serif;
+  display: none;
+}
+.card-preview-legend {
+  position: absolute;
+  inset: 2.55rem auto auto .65rem;
+  max-width: 48%;
+  overflow: hidden;
+  padding: .2rem .4rem;
+  color: #e8f4fc;
+  background: rgb(18 32 45 / 88%);
+  border: 1px solid rgb(139 165 187 / 55%);
+  border-radius: 6px;
+  font-size: .6875rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
 }
 .card-preview-toggle, .card-preview-tools button {
   color: #f0f7ff;
@@ -803,6 +816,7 @@ main { scroll-margin-top: 90px; }
 
 @media (max-width: 520px) {
   .card-preview-hint { max-width: 48%; font-size: .6875rem; }
+  .card-preview-legend { max-width: 48%; }
   .card-preview-tools { gap: .2rem; inset: auto .4rem .4rem auto; }
   .card-preview-tools .card-preview-orbit { min-width: 90px; }
 }

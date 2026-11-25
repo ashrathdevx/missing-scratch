@@ -779,7 +779,7 @@ function addCardPreview(link, title, loadPreview) {
   stage.className = 'card-preview-stage';
   stage.tabIndex = 0;
   stage.setAttribute('role','group');
-  stage.setAttribute('aria-label','Rotate the 3D scene with the arrow keys');
+  stage.setAttribute('aria-label','Interactive 3D scene with camera, target, mirror, and obstacles. Answers stay hidden. Use the arrow keys to rotate.');
   const tools = document.createElement('div');
   tools.className = 'card-preview-tools';
   const status = document.createElement('span');
@@ -838,9 +838,17 @@ function addCardPreview(link, title, loadPreview) {
     toggle.setAttribute('aria-label', toggle.textContent + ' · ' + title);
     if (!open) stopOrbit();
   };
+  function fitZoom(heading,tilt) {
+    const yaw = heading*Math.PI/180;
+    const pitch = tilt*Math.PI/180;
+    const projectedWidth = Math.abs(Math.cos(yaw))*692+Math.abs(Math.sin(yaw))*344;
+    const projectedHeight = Math.cos(pitch)*(Math.abs(Math.sin(yaw))*692+Math.abs(Math.cos(yaw))*344)+Math.sin(pitch)*84;
+    return Math.min(1.08,620/(.84*projectedWidth),340/(.84*projectedHeight));
+  }
   function rotate(heading, tilt = position.tilt) {
     position.heading = (heading % 360 + 360) % 360;
     position.tilt = Math.min(68, Math.max(30, tilt));
+    position.zoom = fitZoom(position.heading,position.tilt);
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => surface.render(position));
   }
@@ -857,8 +865,12 @@ function addCardPreview(link, title, loadPreview) {
   hint.className = 'card-preview-hint';
   hint.textContent = '360° orbit · answers hidden';
   hint.setAttribute('aria-label','Full orbit preview. Answers stay hidden.');
+  const legend = document.createElement('span');
+  legend.className = 'card-preview-legend';
+  legend.textContent = 'Camera · target · mirror · obstacles';
+  legend.setAttribute('aria-hidden','true');
   tools.prepend(orbit);
-  viewer.append(stage,hint,tools);
+  viewer.append(stage,hint,legend,tools);
   setOpen(false);
   toggle.addEventListener('click', async event => {
     if (!viewer.hidden) {
@@ -875,6 +887,7 @@ function addCardPreview(link, title, loadPreview) {
         const {trace,scene} = await loadPreview();
         surface = window.opticsBench.previewSurface(trace,scene);
         surface.image.setAttribute('viewBox','0 0 760 410');
+        position.zoom = fitZoom(position.heading,position.tilt);
         surface.render(position);
         stage.append(surface.image);
         status.textContent = '';
