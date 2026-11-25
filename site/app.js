@@ -392,6 +392,10 @@ function bindCases() {
   });
 }
 
+document.querySelector('.skip-link').addEventListener('click', event => {
+  event.preventDefault();
+  by('main-content').focus();
+});
 window.addEventListener('hashchange', route);
 route();
 function openSimulation(fragment = location.hash.slice(1), inLab = false) {

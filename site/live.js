@@ -8,6 +8,7 @@
     if (text !== undefined) n.textContent = text;
     return n;
   };
+  const answerLabel = value => ({VISIBLE: 'Visible', NOT_VISIBLE: 'Not visible'})[value] ?? value;
   async function api(path, body) {
     const res = await fetch(path, {method: body === undefined ? 'GET' : 'POST', credentials:'same-origin',
       headers: body === undefined ? {} : {'Content-Type':'application/json'},
@@ -30,19 +31,24 @@
     const locked = cases.length > 0 && cases.every(c => c.prediction);
     for (const [i,c] of cases.entries()) {
       const box = node('article'), heading = node('h2','Scene ' + (i+1));
+      box.className = 'panel live-case';
       const img = node('img'); img.src = c.result?.evidence.reveal_image_url || c.image_url;
       img.alt = c.result ? 'Verified reflection diagram' : c.question;
       img.className = 'live-diagram'; box.append(heading,node('p',c.question),img);
       const choices = node('div'); choices.className = 'tool-row';
       if (!c.prediction) {
-        for (const option of c.options) choices.append(button(option,async () => {
+        for (const option of c.options) choices.append(button(answerLabel(option),async () => {
           await api('/api/tasks/'+c.task_id+'/predict',{prediction:option});
           c.prediction=option;
           el('live-status').textContent=cases.every(x=>x.prediction) ? 'Predictions locked. Reveal the answers below.' : 'Prediction locked. Answer the other scene.';
         }));
       } else {
-        box.append(node('p','Your prediction: '+c.prediction));
-        if (c.result) box.append(node('strong',(c.result.correct?'Correct. ':'Incorrect. ')+'Verified answer: '+c.result.ground_truth));
+        box.append(node('p','Your prediction: '+answerLabel(c.prediction)));
+        if (c.result) {
+          const verdict = node('strong', (c.result.correct ? 'Correct. ' : 'Incorrect. ') + 'Verified answer: ' + answerLabel(c.result.ground_truth));
+          verdict.className = c.result.correct ? 'status done' : 'status live-incorrect';
+          box.append(verdict);
+        }
         else if (locked) choices.append(button('Reveal answer',async () => {
           c.result=await api('/api/tasks/'+c.task_id+'/reveal');
           el('live-status').textContent='Answer revealed.';

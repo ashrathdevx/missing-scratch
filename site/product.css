@@ -262,8 +262,8 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .bench-inspector .finding { padding: 10px 12px; background: #eff5f4; border-radius: 10px; }
 .bench-scope { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 12px; }
 
-body:has(#simulator-page:not([hidden])) > :is(header, footer) { display: none; }
-body:has(#simulator-page:not([hidden])) main { max-width: 1660px; padding-top: clamp(12px, 2vw, 24px); }
+body:has(#simulator-page:not([hidden]) #sim-workspace:not([hidden])) > :is(header, footer) { display: none; }
+body:has(#simulator-page:not([hidden]) #sim-workspace:not([hidden])) main { max-width: 1660px; padding-top: clamp(12px, 2vw, 24px); }
 .simulator-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
 .simulator-heading .page-title { font-size: clamp(1.65rem, 3.2vw, 2.7rem); margin: 0; }
 .simulator-heading .secondary { min-height: 0; padding: 7px 11px; font-size: .84rem; }
