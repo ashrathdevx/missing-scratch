@@ -781,8 +781,12 @@ fetch('cases.json').then(response => {
     link.className = 'sim-post featured-case';
     link.href = '#simulator/benchmark/' + item.id;
     const image = document.createElement('img');
-    image.src = item.image;
+    image.src = 'featured-' + item.id + '.webp?v=' + item.image_sha256.slice(0, 12);
     image.alt = '';
+    image.width = 720;
+    image.height = 360;
+    image.loading = 'lazy';
+    image.addEventListener('error', () => { image.src = item.image; }, {once:true});
     const caption = document.createElement('div');
     const title = document.createElement('strong');
     title.textContent = label;
@@ -793,8 +797,11 @@ fetch('cases.json').then(response => {
     badge.textContent = 'Scored benchmark pair';
     caption.append(title,detail,badge);
     link.append(image,caption);
+    const landingLink = link.cloneNode(true);
+    const landingImage = landingLink.querySelector('img');
+    landingImage.addEventListener('error', () => { landingImage.src = item.image; }, {once:true});
     by('sim-featured').append(link);
-    by('landing-featured').append(link.cloneNode(true));
+    by('landing-featured').append(landingLink);
   }
   openBenchmarkCase();
   showCase();

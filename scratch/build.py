@@ -10,6 +10,7 @@ from PIL import Image, ImageDraw
 
 from .audit import audit
 from .geometry import checked, clip, edges
+from .featured import render_preview
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -46,11 +47,12 @@ def render(scene, variants, file):
     im.save(file)
 
 
-def generate(seed, pairs, out, replay=None, diagnostic=None):
+def generate(seed, pairs, out, replay=None, diagnostic=None, *, previews=False):
     rng = random.Random(seed)
     images = out/'images'
     images.mkdir(parents=True,exist_ok=True)
     rows=[]
+    featured_types = set()
     visibility_index = 0
     layout_rng = random.Random(f"{seed}:visibility-v3")
     assignment_rng = random.Random(f'{seed}:label-assignment')
@@ -147,6 +149,13 @@ def generate(seed, pairs, out, replay=None, diagnostic=None):
             case_id=f'{i:04d}-{j}'
             image=images/f'{case_id}.png'
             render(scene,variants,image)
+            if previews and kind not in featured_types:
+                staging = None
+                if variants:
+                    moved, variant = variants[0]
+                    staging = variant['blocks'][moved[-1]]
+                render_preview(scene, ROOT/'site', out/f'featured-{case_id}.webp', staging)
+                featured_types.add(kind)
             visible, blockers, x=checked(scene)
             if diagnostic is not None:
                 diagnostic[case_id] = dict(obstacles=scene['blocks'], panel_order=[name for name,_ in variants])
@@ -176,7 +185,7 @@ def main():
         shutil.copyfile(source,args.out/source.name)
     replay=[]
     diagnostic={}
-    rows=generate(args.seed,args.pairs,args.out,replay,diagnostic)
+    rows=generate(args.seed,args.pairs,args.out,replay,diagnostic,previews=True)
     payload=json.dumps(dict(seed=args.seed,cases=rows),sort_keys=True,indent=2)
     (args.out/'cases.json').write_text(payload)
     (args.out/'replay.json').write_text(json.dumps(replay, indent=2)+'\n')

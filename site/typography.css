@@ -294,7 +294,7 @@ tbody th, .status, .text-link { font-weight: 600; }
 #lab-preview .viewport .bench-nav { color:var(--heading); }
 
 #benchmark-case-lab[hidden] { display:none; }
-.featured-case img { display:block; width:100%; aspect-ratio:2.5; object-fit:cover; object-position:top; background:#101c29; }
+.featured-case img { display:block; width:100%; height:auto; aspect-ratio:2 / 1; object-fit:cover; object-position:top; background:#101c29; }
 .practice-library { margin:1.5rem 0; border-top:1px solid var(--line); padding-top:.9rem; }
 .practice-library summary { cursor:pointer; font-weight:600; color:var(--heading); }
 .lab-pair-evidence { margin-top:1rem; }
