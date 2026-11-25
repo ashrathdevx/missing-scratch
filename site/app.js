@@ -211,7 +211,6 @@ const practiceCases = {
   },
   'cell/hard/1': {
     title:'Keep the inspection line moving', difficulty:'Hard', site:'Quality-control station', theme:'cell',
-    photo:'quality-control-station.webp',
     brief:'The station’s camera has lost its mirror view of the inspection marker. Keep the camera and test part fixed while you diagnose the layout.',
     layout:{camera:117, mirror:252, block:207, target:537}, obstacle:'Carton A',
     blocks:[{label:'Rack B', box:[170,256,224,279]}, {label:'Rack C', box:[525,171,574,211]}],
@@ -692,18 +691,8 @@ function buildSimulationGallery() {
     const link = document.createElement('a');
     link.className = 'sim-post practice-case';
     link.href = '#simulator/' + path;
-    if (scenario.photo) {
-      const photo = document.createElement('img');
-      photo.className = 'practice-preview practice-photo';
-      photo.src = scenario.photo;
-      photo.alt = '';
-      photo.loading = 'lazy';
-      photo.decoding = 'async';
-      link.append(photo);
-    } else {
-      const trace = traceBench(scenario.layout, scenario.blocks, scenario.obstacle);
-      link.append(window.opticsBench.preview(trace, scenario.theme));
-    }
+    const trace = traceBench(scenario.layout, scenario.blocks, scenario.obstacle);
+    link.append(window.opticsBench.preview(trace, scenario.theme));
     const caption = document.createElement('div');
     const tag = document.createElement('span');
     tag.textContent = practiceLabel(scenario);
@@ -712,12 +701,6 @@ function buildSimulationGallery() {
     const question = document.createElement('p');
     question.textContent = scenario.question;
     caption.append(tag, title, question);
-    if (scenario.photo) {
-      const credit = document.createElement('small');
-      credit.className = 'practice-photo-credit';
-      credit.textContent = 'AI-generated station illustration';
-      caption.append(credit);
-    }
     link.append(caption);
     by('sim-posts').append(link);
     by('landing-sim-posts').append(link.cloneNode(true));
@@ -744,14 +727,6 @@ fetch('cases.json').then(response => {
   by('pair-count').textContent = new Set(cases.map(item => item.pair)).size;
   by('landing-scenes').textContent = by('scene-count').textContent;
   by('landing-pairs').textContent = by('pair-count').textContent;
-  const first = cases.find(item => item.type === 'visibility');
-  const pair = cases.filter(item => item.pair === first.pair);
-  for (const [i, id] of ['a', 'b'].entries()) {
-    by('landing-' + id).src = pair[i].image;
-    by('landing-' + id + '-caption').textContent = pair[i].answer === 'Blocked'
-      ? 'Carton in the path · Target blocked'
-      : 'Carton moved clear · Target visible';
-  }
   bindCases();
   for (const [type,label] of [['visibility','Check visibility'],['blocker','Find the first obstruction'],['repair','Restore coverage']]) {
     const item = cases.find(candidate => candidate.type === type);
