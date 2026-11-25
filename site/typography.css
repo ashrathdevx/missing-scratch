@@ -104,6 +104,9 @@ tbody th, .status, .text-link { font-weight: 600; }
 }
 
 .tabletop-video video { display:block; width:min(100%, 52rem); height:auto; background:#0d1721; border-radius:14px; }
+.tabletop-reference { flex-basis: 100%; border-top: 1px solid var(--line); padding-top: 14px; }
+.tabletop-reference h3 { margin: 0; font-size: 1rem; }
+
 
 .inspection-modes {
   display:inline-flex; flex-wrap:wrap; gap:4px; background:#edf3f3;
