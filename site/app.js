@@ -838,7 +838,7 @@ function addCardPreview(link, title, loadPreview) {
   orbit.addEventListener('click', () => orbitFrame ? stopOrbit() : startOrbit());
   const hint = document.createElement('span');
   hint.className = 'card-preview-hint';
-  hint.textContent = 'Orbit the scene · outcomes hidden';
+  hint.textContent = 'Answers stay hidden';
   tools.prepend(orbit);
   viewer.append(stage,hint,tools);
   setOpen(false);
