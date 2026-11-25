@@ -707,7 +707,7 @@ main { scroll-margin-top: 90px; }
 .practice-plan-label {
   font: 650 23px system-ui, sans-serif;
   paint-order: stroke;
-  stroke: #f7fafc;
+  stroke: #383e45;
   stroke-width: 4px;
   stroke-linejoin: round;
 }
@@ -715,5 +715,5 @@ main { scroll-margin-top: 90px; }
   font: 600 22px ui-monospace, monospace;
   stroke: #14253b;
 }
-.practice-case .visibility-plan { background: #f7fafc; border-bottom: 1px solid var(--line); }
+.practice-case .visibility-plan { background: #2d3136; border-bottom: 1px solid var(--line); }
 .practice-case .repair-blueprint { background: #14253b; }

@@ -479,12 +479,12 @@
     if (difficulty === 'medium') return preview(trace, scene);
 
     const blueprint = difficulty === 'hard';
-    const ink = blueprint ? '#e2edff' : '#253b50';
-    const paper = blueprint ? '#14253b' : '#f7fafc';
-    const rule = blueprint ? '#314963' : '#e0e8ef';
+    const ink = blueprint ? '#e2edff' : '#f1f4f6';
+    const paper = blueprint ? '#14253b' : '#2d3136';
+    const rule = blueprint ? '#314963' : '#50575f';
     const accents = blueprint
       ? {camera:'#a9cbff', target:'#e7dbab', obstacle:'#adbfdb', mirror:'#8be1e9'}
-      : {camera:'#235d8f', target:'#546428', obstacle:'#786149', mirror:'#226879'};
+      : {camera:'#9bc3ed', target:'#d2df9f', obstacle:'#d3b291', mirror:'#91ccd3'};
     const plan = document.createElementNS(svg.namespaceURI, 'svg');
     plan.setAttribute('viewBox','0 0 692 344');
     plan.setAttribute('aria-hidden','true');
@@ -500,6 +500,7 @@
       element('text',{x:px,y:py,fill:color,'text-anchor':'middle',class:'practice-plan-label'},plan).textContent = text;
     };
 
+    if (!blueprint) element('rect',{x:45,y:36,width:620,height:285,rx:8,fill:'#383e45'},plan);
     for (let n = 20; n <= 640; n += blueprint ? 20 : 40) line(x(n),36,x(n),321,rule);
     for (let n = 44; n <= 329; n += blueprint ? 20 : 40) line(45,y(n),665,y(n),rule);
     element('rect',{x:45,y:36,width:620,height:285,rx:8,fill:'none',stroke:rule,'stroke-width':2},plan);
