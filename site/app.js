@@ -821,7 +821,7 @@ function addCardPreview(link, title, loadPreview) {
       if (viewer.hidden || document.hidden || !surface) { stopOrbit(); return; }
       if (!previousOrbitTime) previousOrbitTime = now;
       if (now-lastOrbitRender >= 50) {
-        orbitDegrees += Math.min(100,now-previousOrbitTime) * .24;
+        orbitDegrees += Math.min(100,now-previousOrbitTime) * .036;
         const elevation = 49 + 15*Math.sin(orbitDegrees*Math.PI/180);
         rotate(orbitStartHeading+orbitDegrees,elevation);
         previousOrbitTime = now;
