@@ -764,6 +764,122 @@ function buildLab(pilot) {
   renderLab();
 }
 
+function addCardPreview(link, title, loadPreview) {
+  const card = document.createElement('div');
+  card.className = 'preview-card';
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'card-preview-toggle';
+  const viewer = document.createElement('div');
+  viewer.className = 'card-preview-viewer';
+  viewer.hidden = true;
+  const stage = document.createElement('div');
+  stage.className = 'card-preview-stage';
+  stage.tabIndex = 0;
+  stage.setAttribute('role','group');
+  stage.setAttribute('aria-label','Rotate the 3D scene with the arrow keys');
+  const tools = document.createElement('div');
+  tools.className = 'card-preview-tools';
+  const status = document.createElement('span');
+  status.className = 'card-preview-status';
+  status.setAttribute('role','status');
+  const position = {heading:344,tilt:44,zoom:.82};
+  let surface;
+  let drag;
+  let frame;
+  const setOpen = open => {
+    viewer.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? 'Close 3D' : '3D preview';
+    toggle.setAttribute('aria-label', toggle.textContent + ' · ' + title);
+  };
+  function rotate(heading, tilt = position.tilt) {
+    position.heading = (heading % 360 + 360) % 360;
+    position.tilt = Math.min(68, Math.max(30, tilt));
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => surface.render(position));
+  }
+  for (const [label,symbol,angle] of [['Rotate left','↶',-25],['Rotate right','↷',25]]) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = symbol;
+    button.setAttribute('aria-label',label);
+    button.addEventListener('click', () => rotate(position.heading+angle));
+    tools.append(button);
+  }
+  const hint = document.createElement('span');
+  hint.className = 'card-preview-hint';
+  hint.textContent = 'Drag to rotate';
+  viewer.append(stage,hint,tools);
+  setOpen(false);
+  toggle.addEventListener('click', async event => {
+    if (!viewer.hidden) {
+      setOpen(false);
+      return;
+    }
+    if (!surface) {
+      toggle.disabled = true;
+      toggle.textContent = 'Loading 3D…';
+      try {
+        const {trace,scene} = await loadPreview();
+        surface = window.opticsBench.previewSurface(trace,scene);
+        surface.image.setAttribute('viewBox','0 0 760 410');
+        surface.render(position);
+        stage.append(surface.image);
+        status.textContent = '';
+      } catch {
+        status.textContent = '3D preview unavailable. You can still open the case.';
+        toggle.textContent = '3D preview';
+        return;
+      } finally {
+        toggle.disabled = false;
+      }
+    }
+    setOpen(true);
+    if (event.detail === 0) stage.focus({preventScroll:true});
+  });
+  stage.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    drag = {id:event.pointerId, x:event.clientX, y:event.clientY, ...position};
+    stage.setPointerCapture(event.pointerId);
+  });
+  stage.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId) return;
+    rotate(drag.heading+(event.clientX-drag.x)*.55, drag.tilt-(event.clientY-drag.y)*.35);
+  });
+  stage.addEventListener('lostpointercapture', () => { drag = null; });
+  viewer.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      setOpen(false);
+      toggle.focus();
+      return;
+    }
+    const turn = {ArrowLeft:[-15,0],ArrowRight:[15,0],ArrowUp:[0,8],ArrowDown:[0,-8]}[event.key];
+    if (!turn) return;
+    event.preventDefault();
+    rotate(position.heading+turn[0],position.tilt+turn[1]);
+  });
+  card.append(link,toggle,viewer,status);
+  return card;
+}
+
+async function loadBenchmarkPreview(item) {
+  const response = await fetch('featured-' + item.id + '.json?v=' + item.image_sha256.slice(0,12));
+  if (!response.ok) throw new Error('Preview geometry unavailable');
+  const {scene, image_sha256} = await response.json();
+  if (image_sha256 !== item.image_sha256) throw new Error('Preview geometry does not match the benchmark');
+  const point = ([x,y]) => [40+6*x,314-6*y];
+  const obstacles = Object.entries(scene.blocks).map(([name,[x,y,u,v]]) => ({
+    label:'Obstacle ' + name, box:[...point([x,v]),...point([u,y])],kind:'carton',
+  }));
+  const [left,right] = scene.mirror;
+  const trace = {
+    source:point(scene.camera),target:point(scene.target),obstacles,
+    mirror:point([(left+right)/2,0])[0],halfWidth:3*(right-left),plane:314,
+  };
+  return {trace,scene:'cell'};
+}
+
 function buildSimulationGallery() {
   for (const [path, scenario] of Object.entries(practiceCases)) {
     const link = document.createElement('a');
@@ -787,8 +903,10 @@ function buildSimulationGallery() {
     caption.append(tag, title, question);
     link.append(caption);
     const grid = document.querySelector(`[data-practice-level="${scenario.difficulty}"] .practice-grid`);
-    grid.insertBefore(link, grid.querySelector('#sightline-guide'));
-    by('landing-sim-posts').append(link.cloneNode(true));
+    const landingLink = link.cloneNode(true);
+    const loadPreview = () => ({trace,scene:scenario.theme});
+    grid.insertBefore(addCardPreview(link,scenario.title,loadPreview), grid.querySelector('#sightline-guide'));
+    by('landing-sim-posts').append(addCardPreview(landingLink,scenario.title,loadPreview));
   }
 }
 window.setupBuilder.bind(traceOptics);
@@ -839,8 +957,9 @@ fetch('cases.json').then(response => {
     const landingLink = link.cloneNode(true);
     const landingImage = landingLink.querySelector('img');
     landingImage.addEventListener('error', () => { landingImage.src = item.image; }, {once:true});
-    by('sim-featured').append(link);
-    by('landing-featured').append(landingLink);
+    const loadPreview = () => loadBenchmarkPreview(item);
+    by('sim-featured').append(addCardPreview(link,label,loadPreview));
+    by('landing-featured').append(addCardPreview(landingLink,label,loadPreview));
   }
   openBenchmarkCase();
   showCase();

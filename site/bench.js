@@ -233,7 +233,7 @@
     element('text',{x:tx,y:ty-9,'text-anchor':'middle','class':'bench-label'},group).textContent = label;
   }
 
-  function draw({source,target,mirror,plane,obstacles,ray,reflection,clear,awaiting,locked,scene,decor,customModels},
+  function draw({source,target,mirror,plane,halfWidth=89,obstacles,ray,reflection,clear,awaiting,locked,scene,decor,customModels},
     {floor:floorLayer,objects:objectLayer,path:pathLayer} = {floor,objects,path}) {
     floorLayer.replaceChildren();
     objectLayer.replaceChildren();
@@ -276,11 +276,11 @@
       fixture
         ? ['target','Marked spot',[tx-28,ty-16,tx+28,ty+16],22,['#98a6b0','#637482','#445563'],'bracket']
         : ['target','Target',[tx-19,ty-16,tx+19,ty+16],22,['#d9ed70','#596c32','#384826']],
-      ...obstacles.map(({label,box},i) => [i === 0 ? 'block' : 'block-' + i, label, box, i === 0 ? 48 : 58,
+      ...obstacles.map(({label,box,kind},i) => [i === 0 ? 'block' : 'block-' + i, label, box, i === 0 ? 48 : 58,
         label === 'Fixture clamp' ? ['#c58f59','#785637','#584637'] :
           i === 0 ? ['#dfaa72','#a67346','#784c32'] : ['#849197','#505f68','#3c4a53'],
-        label === 'Fixture clamp' ? 'clamp' : i === 0 ? (label.startsWith('Pallet') ? 'loaded-pallet' : 'carton') : 'rack']),
-      ['mirror','Mirror',[mirror-89,plane,mirror+89,plane+12],54,['#c6ffff','#63aab8','#428596']]
+        kind ?? (label === 'Fixture clamp' ? 'clamp' : i === 0 ? (label.startsWith('Pallet') ? 'loaded-pallet' : 'carton') : 'rack')]),
+      ['mirror','Mirror',[mirror-halfWidth,plane,mirror+halfWidth,plane+12],54,['#c6ffff','#63aab8','#428596']]
     ];
     models.sort((a,b) => {
       const depth = ([,,[x,y,u,v]]) => point([(x+u)/2,(y+v)/2])[1];
@@ -540,7 +540,7 @@
     return plan;
   }
 
-  function preview(trace, scene, ray = []) {
+  function previewSurface(trace, scene, ray = []) {
     const image = document.createElementNS(svg.namespaceURI, 'svg');
     image.setAttribute('viewBox','34 26 692 344');
     image.setAttribute('aria-hidden','true');
@@ -551,17 +551,26 @@
       objects:element('g',{},image),
       path:element('g',{},image),
     };
-    const previous = {...view};
-    try {
-      Object.assign(view,initial,ray.length
-        ? {heading:0,tilt:0,zoom:1.08}
-        : {heading:344,tilt:45,zoom:1.04});
-      draw({...trace,ray,awaiting:ray.length === 0,locked:true,scene,decor:[]},layers);
-    } finally {
-      Object.assign(view,previous);
+
+    function render(position) {
+      const previous = {...view};
+      try {
+        Object.assign(view,initial,position);
+        draw({...trace,ray,awaiting:ray.length === 0,locked:true,scene,decor:[]},layers);
+      } finally {
+        Object.assign(view,previous);
+      }
     }
-    return image;
+    return {image,render};
   }
 
-  window.opticsBench = {draw, bind, framePlan, revealOrbit, preview, practicePreview};
+  function preview(trace, scene, ray = []) {
+    const surface = previewSurface(trace,scene,ray);
+    surface.render(ray.length
+      ? {heading:0,tilt:0,zoom:1.08}
+      : {heading:344,tilt:45,zoom:1.04});
+    return surface.image;
+  }
+
+  window.opticsBench = {draw, bind, framePlan, revealOrbit, preview, practicePreview, previewSurface};
 })();

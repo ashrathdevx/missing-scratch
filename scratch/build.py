@@ -149,12 +149,15 @@ def generate(seed, pairs, out, replay=None, diagnostic=None, *, previews=False):
             case_id=f'{i:04d}-{j}'
             image=images/f'{case_id}.png'
             render(scene,variants,image)
+            image_sha256 = hashlib.sha256(image.read_bytes()).hexdigest()
             if previews and kind not in featured_types:
                 staging = None
                 if variants:
                     moved, variant = variants[0]
                     staging = variant['blocks'][moved[-1]]
                 render_preview(scene, ROOT/'site', out/f'featured-{case_id}.webp', staging)
+                preview = dict(scene=scene, image_sha256=image_sha256)
+                (out/f'featured-{case_id}.json').write_text(json.dumps(preview, sort_keys=True)+'\n')
                 featured_types.add(kind)
             visible, blockers, x=checked(scene)
             if diagnostic is not None:
@@ -164,7 +167,7 @@ def generate(seed, pairs, out, replay=None, diagnostic=None, *, previews=False):
             rows.append(dict(id=case_id,pair=i,type=kind,difficulty=difficulty,
                 question=prompt, options=options, answer=correct,
                 layout_group=(f'visibility-{(visibility_index-1)//2:03d}' if kind=='visibility' else f'{kind}-{i:03d}'),
-                image=f'images/{image.name}',image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),
+                image=f'images/{image.name}',image_sha256=image_sha256,
                 trace=dict(camera=scene['camera'],target=scene['target'],bounce=[float(x),0],
                            visible=visible,blockers=blockers)))
         if rows[-1]['answer']==rows[-2]['answer']:
