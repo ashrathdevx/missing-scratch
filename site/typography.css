@@ -761,6 +761,18 @@ main { scroll-margin-top: 90px; }
   inset: auto .55rem .55rem auto;
 }
 .card-preview-tools button { min-width: 44px; min-height: 36px; padding: .1rem .35rem; }
+.card-preview-tools .card-preview-orbit {
+  min-width: 104px;
+  padding-inline: .6rem;
+  color: #dcf8ff;
+  border-color: #55c8d4;
+  background: #123542;
+}
+.card-preview-tools .card-preview-orbit[aria-pressed="true"] {
+  color: #10202b;
+  background: #9cecf0;
+  border-color: #b6faff;
+}
 .card-preview-hint {
   position: absolute;
   inset: auto auto .65rem .75rem;
@@ -779,4 +791,14 @@ main { scroll-margin-top: 90px; }
   color: #f0f7ff;
   border-radius: 6px;
   font-size: .8125rem;
+}
+
+@media (max-width: 520px) {
+  .card-preview-hint { max-width: 58%; font-size: .6875rem; }
+  .card-preview-tools { gap: .2rem; inset: auto .4rem .4rem auto; }
+  .card-preview-tools .card-preview-orbit { min-width: 90px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-preview-tools button { transition: none; }
 }

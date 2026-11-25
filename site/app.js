@@ -787,11 +787,39 @@ function addCardPreview(link, title, loadPreview) {
   let surface;
   let drag;
   let frame;
+  let orbitFrame;
+  let previousOrbitTime = 0;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const orbit = document.createElement('button');
+  orbit.type = 'button';
+  orbit.className = 'card-preview-orbit';
+  orbit.setAttribute('aria-pressed','false');
+  orbit.textContent = 'Play orbit';
+  function stopOrbit() {
+    cancelAnimationFrame(orbitFrame);
+    orbitFrame = 0;
+    orbit.setAttribute('aria-pressed','false');
+    orbit.textContent = 'Play orbit';
+  }
+  function startOrbit() {
+    if (viewer.hidden || document.hidden || orbitFrame) return;
+    orbit.setAttribute('aria-pressed','true');
+    orbit.textContent = 'Pause orbit';
+    previousOrbitTime = 0;
+    function tick(now) {
+      if (viewer.hidden || document.hidden || !surface) { stopOrbit(); return; }
+      if (previousOrbitTime) rotate(position.heading + Math.min(48, now - previousOrbitTime) * .05);
+      previousOrbitTime = now;
+      orbitFrame = requestAnimationFrame(tick);
+    }
+    orbitFrame = requestAnimationFrame(tick);
+  }
   const setOpen = open => {
     viewer.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
     toggle.textContent = open ? 'Close 3D' : '3D preview';
     toggle.setAttribute('aria-label', toggle.textContent + ' · ' + title);
+    if (!open) stopOrbit();
   };
   function rotate(heading, tilt = position.tilt) {
     position.heading = (heading % 360 + 360) % 360;
@@ -804,12 +832,14 @@ function addCardPreview(link, title, loadPreview) {
     button.type = 'button';
     button.textContent = symbol;
     button.setAttribute('aria-label',label);
-    button.addEventListener('click', () => rotate(position.heading+angle));
+    button.addEventListener('click', () => { stopOrbit(); rotate(position.heading+angle); });
     tools.append(button);
   }
+  orbit.addEventListener('click', () => orbitFrame ? stopOrbit() : startOrbit());
   const hint = document.createElement('span');
   hint.className = 'card-preview-hint';
-  hint.textContent = 'Drag to rotate';
+  hint.textContent = 'Orbit the scene · outcomes hidden';
+  tools.prepend(orbit);
   viewer.append(stage,hint,tools);
   setOpen(false);
   toggle.addEventListener('click', async event => {
@@ -836,6 +866,7 @@ function addCardPreview(link, title, loadPreview) {
       }
     }
     setOpen(true);
+    if (!reducedMotion.matches) startOrbit();
     if (event.detail === 0) stage.focus({preventScroll:true});
   });
   stage.addEventListener('pointerdown', event => {
@@ -845,6 +876,7 @@ function addCardPreview(link, title, loadPreview) {
   });
   stage.addEventListener('pointermove', event => {
     if (drag?.id !== event.pointerId) return;
+    stopOrbit();
     rotate(drag.heading+(event.clientX-drag.x)*.55, drag.tilt-(event.clientY-drag.y)*.35);
   });
   stage.addEventListener('lostpointercapture', () => { drag = null; });
@@ -857,8 +889,10 @@ function addCardPreview(link, title, loadPreview) {
     const turn = {ArrowLeft:[-15,0],ArrowRight:[15,0],ArrowUp:[0,8],ArrowDown:[0,-8]}[event.key];
     if (!turn) return;
     event.preventDefault();
+    stopOrbit();
     rotate(position.heading+turn[0],position.tilt+turn[1]);
   });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopOrbit(); });
   card.append(link,toggle,viewer,status);
   return card;
 }
