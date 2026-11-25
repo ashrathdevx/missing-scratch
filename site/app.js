@@ -189,14 +189,29 @@ function segmentEntry([x, y], [u, v], [left, top, right, bottom]) {
 
 const defaults = { camera: 135, mirror: 335, block: 225, target: 555 };
 let trialActive = false;
+const failureOptions = ['At an obstacle before the mirror', 'Past the mirror edge', 'At an obstacle after reflection'];
 const practiceCases = {
   'dock/easy/1': {
     title:'Verify a dispatch marker', difficulty:'Easy', site:'Loading dock', theme:'dock',
+    brief:'Before releasing a shipment, check whether the dock camera can verify its dispatch marker.',
     layout:defaults, obstacle:'Pallet A', blocks:[],
     question:'Can the dock camera see the dispatch marker in the mirror?', choices:['Visible','Hidden'],
   },
+  'cell/fixture-clearance': {
+    title:'Check a fixture changeover', difficulty:'Easy', site:'Assembly station', theme:'cell',
+    brief:'A tote has been moved to its parking bay after a fixture change. Check whether the camera can resume verifying part placement.',
+    layout:{...defaults, block:92}, obstacle:'Parts tote', blocks:[],
+    question:'Is the part marker visible in the mirror?', choices:['Visible','Hidden'],
+  },
+  'warehouse/staging-clearance': {
+    title:'Check an inventory label', difficulty:'Easy', site:'Inventory aisle', theme:'warehouse',
+    brief:'A pallet was staged near the shelf during replenishment. Verify whether the camera can still read the shelf’s position marker.',
+    layout:{...defaults, block:452}, obstacle:'Pallet A', blocks:[],
+    question:'Is the shelf marker visible in the mirror?', choices:['Visible','Hidden'],
+  },
   'warehouse/medium/2': {
     title:'Diagnose a warehouse blockage', difficulty:'Medium', site:'Warehouse aisle', theme:'warehouse',
+    brief:'A fixed camera lost its view after an aisle restock. Locate the first obstacle to inspect before moving equipment.',
     layout:{camera:153, mirror:353, block:110, target:573}, obstacle:'Pallet A',
     blocks:[{label:'Rack B', box:[433,174,483,218]}, {label:'Rack C', box:[105,241,159,272]}],
     question:'Starting at the camera, which obstacle stops the warehouse sightline first?',
@@ -204,10 +219,24 @@ const practiceCases = {
   },
   'dock/mirror-alignment': {
     title:'Check a replacement mirror', difficulty:'Medium', site:'Loading dock', theme:'dock',
+    brief:'A replacement mirror was mounted on an existing rail. The camera and marker cannot be moved.',
     layout:{...defaults, block:92, mirror:225}, obstacle:'Pallet A', blocks:[],
     question:'After a mirror replacement, why can’t the camera see the dispatch marker?',
-    choices:['At an obstacle before the mirror','Past the mirror edge','At an obstacle after reflection'],
-    mirrorEdge:true,
+    choices:failureOptions, diagnose:true,
+  },
+  'dock/first-of-two': {
+    title:'Prioritize a dock clearance', difficulty:'Medium', site:'Dispatch lane', theme:'dock',
+    brief:'Temporary equipment is staged around the dispatch lane. Trace from the camera to decide what to check first.',
+    layout:defaults, obstacle:'Pallet A',
+    blocks:[{label:'Rack B', box:[435,174,485,218]}, {label:'Rack C', box:[74,241,125,272]}],
+    question:'Which obstacle is the first one the ray meets?', choices:['Pallet A','Rack B','Rack C'],
+  },
+  'cell/return-path': {
+    title:'Diagnose a new parts rack', difficulty:'Medium', site:'Packaging cell', theme:'cell',
+    brief:'A new rack was installed behind the line. Identify which part of the reflected route the team should check.',
+    layout:{...defaults, block:92}, obstacle:'Carton A',
+    blocks:[{label:'Rack B', box:[435,174,485,218]}],
+    question:'Where does the optical path fail?', choices:failureOptions, diagnose:true,
   },
   'cell/hard/1': {
     title:'Keep the inspection line moving', difficulty:'Hard', site:'Quality-control station', theme:'cell',
@@ -217,6 +246,23 @@ const practiceCases = {
     question:'Which move restores the camera’s view of the inspection marker?',
     actions:[{label:'Move carton A left to staging', block:72}, {label:'Move rack B out of the bay', remove:'Rack B'},
       {label:'Slide the mirror right along its rail', mirror:372}],
+  },
+  'dock/maintenance-recovery': {
+    title:'Recover coverage after maintenance', difficulty:'Hard', site:'Dispatch station', theme:'dock',
+    brief:'The dispatch camera lost its view after maintenance. The camera and marker are fixed, but the team can move the pallet and adjust the mirror rail.',
+    layout:{...defaults, mirror:225}, obstacle:'Pallet A', blocks:[],
+    question:'Which intervention restores the complete sightline?',
+    actions:[{label:'Move pallet A to staging', block:92}, {label:'Recenter the mirror', mirror:335},
+      {label:'Move pallet A and recenter the mirror', block:92, mirror:335}],
+  },
+  'warehouse/two-segment-repair': {
+    title:'Clear a two-part obstruction', difficulty:'Hard', site:'Warehouse audit lane', theme:'warehouse',
+    brief:'A fixed audit camera needs to verify a shelf marker. Inspect both legs of the reflection before deciding which equipment to relocate.',
+    layout:defaults, obstacle:'Pallet A',
+    blocks:[{label:'Rack B', box:[435,174,485,218]}],
+    question:'Which clearance plan restores the reflected view?',
+    actions:[{label:'Move pallet A to staging', block:92}, {label:'Relocate rack B', remove:'Rack B'},
+      {label:'Move pallet A and relocate rack B', block:92, remove:'Rack B'}],
   },
 };
 let mission = null;
@@ -278,7 +324,7 @@ function validRepairs(scenario, layout) {
 function referenceAnswer(scenario, layout) {
   if (scenario.actions) return validRepairs(scenario, layout)?.[0]?.label;
   const trace = traceBench(layout, scenario.blocks, scenario.obstacle);
-  if (scenario.mirrorEdge) {
+  if (scenario.diagnose) {
     const [before, edge, after] = scenario.choices;
     return trace.first ? before : !trace.inside ? edge : trace.second ? after : undefined;
   }
@@ -702,7 +748,7 @@ function buildSimulationGallery() {
     question.textContent = scenario.question;
     caption.append(tag, title, question);
     link.append(caption);
-    by('sim-posts').append(link);
+    document.querySelector(`[data-practice-level="${scenario.difficulty}"] .practice-grid`).append(link);
     by('landing-sim-posts').append(link.cloneNode(true));
   }
 }

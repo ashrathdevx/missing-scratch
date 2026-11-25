@@ -23,7 +23,7 @@ The camera, target, and mirror stay fixed. These PNGs are the exact inputs for t
 
 1. **Predict.** [Open the frozen pair](https://missing-scratch-five.vercel.app/#simulator/benchmark/0000-0) and answer both scenes before revealing the ray.
 2. **Compare.** Review the verified answer and recorded replies for the same cases. Follow the [case study](evidence/PILOT-FINDING.md) to see the Gemini miss and its inspection consequence.
-3. **Practice.** Open the [Simulator gallery](https://missing-scratch-five.vercel.app/#simulator) for four synthetic, real-world-inspired cases covering visibility, obstruction, mirror alignment and repair.
+3. **Practice.** Open the [Simulator gallery](https://missing-scratch-five.vercel.app/#simulator) for ten simulated workplace cases (3 easy, 4 medium and 3 hard) covering visibility, obstruction, mirror alignment and repair.
 4. **Explore.** Open [Live Inspection](https://missing-scratch-five.vercel.app/#live) to generate a new task, or use the [setup builder](https://missing-scratch-five.vercel.app/#simulator/sandbox) to move equipment and compare a saved baseline with a verified repair.
 
 The public prediction flow requires no model API key. Live-generated tasks and browser layouts have their own results. The frozen benchmark uses the checked-in V4 release.

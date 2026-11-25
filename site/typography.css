@@ -193,7 +193,14 @@ tbody th, .status, .text-link { font-weight: 600; }
 .overview-station-pair .sample img { height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
 .overview-photo-note { margin: .65rem 0 1rem; color: var(--muted); }
 #mission-brief { margin: .65rem 0 0; color: var(--muted); line-height: 1.55; }
-.practice-intro, .practice-case p { color: var(--muted); }
+.practice-intro, .practice-case p, .practice-level > p { color: var(--muted); }
+.practice-level { margin-top: 1.8rem; }
+.practice-level h3 { margin: 0; color: var(--heading); font-size: 1.2rem; }
+.practice-level h3 span { margin-inline-start: .45rem; color: var(--muted); font-size: .85rem; font-weight: 500; }
+.practice-level > p { margin: .2rem 0 0; }
+@media (min-width: 940px) {
+  .practice-level .practice-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .practice-case p { margin: .3rem 0 0; line-height: 1.45; }
 #practice-repair { margin-top: .6rem; }
 @media (max-width: 590px) {
