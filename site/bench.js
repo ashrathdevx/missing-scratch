@@ -19,6 +19,7 @@
   let lastTilt = initial.tilt;
   let refreshView;
   let orbitFrame;
+  let assemblyElapsed = null;
   let autoFrame;
   const auto = document.getElementById('bench-auto');
   function stopAuto() {
@@ -142,7 +143,7 @@
     if (kind === 'camera') {
       const [tx,ty] = cameraModel(group,[(x+u)/2,(y+v)/2],cameraAim,selected);
       element('text',{x:tx,y:ty-8,'text-anchor':'middle',class:'bench-label'},group).textContent = label;
-      return;
+      return group;
     }
     const a = [x,y], b = [u,y], c = [u,v], d = [x,v];
     if (view.tilt > 0) {
@@ -231,6 +232,7 @@
     }
     const [tx,ty] = point([(x+u)/2,y], height);
     element('text',{x:tx,y:ty-9,'text-anchor':'middle','class':'bench-label'},group).textContent = label;
+    return group;
   }
 
   function draw({source,target,mirror,plane,halfWidth=89,obstacles,ray,reflection,clear,awaiting,locked,scene,decor,customModels},
@@ -238,36 +240,74 @@
     floorLayer.replaceChildren();
     objectLayer.replaceChildren();
     pathLayer.replaceChildren();
+    const practice = floorLayer === floor && svg.closest('[data-practice-view]');
+    const elapsed = practice ? assemblyElapsed : null;
+    const phase = (start, duration) => elapsed === null ? 1 : clamp((elapsed - start) / duration, 0, 1);
+    const easeOut = progress => 1 - (1 - progress) ** 3;
     const deck = [[20,55],[657,55],[657,354],[20,354]];
     const rail = [[8,43],[669,43],[669,366],[8,366]];
-    polygon(rail,'#080e16',floorLayer,-11);
-    polygon(rail,'url(#bench-rail) #34404a',floorLayer);
-    const rim = polygon(rail,'none',floorLayer);
+    const landing = easeOut(phase(0, 500));
+    const board = element('g', {'data-scene-layer':'board', opacity:landing,
+      transform:`translate(0 ${-20 * (1 - landing)})`},floorLayer);
+    const shadow = polygon(rail,'#080e16',floorLayer,-11);
+    shadow.setAttribute('opacity',landing);
+    floorLayer.insertBefore(shadow,board);
+    polygon(rail,'url(#bench-rail) #34404a',board);
+    const rim = polygon(rail,'none',board);
     rim.setAttribute('stroke','#708598');
     rim.setAttribute('stroke-opacity','.55');
     const surfaces = {dock:'#334338',warehouse:'#293b4d',cell:'#403b46'};
-    const surface = polygon(deck,surfaces[scene],floorLayer);
-    surface.setAttribute('stroke','#75bda8');
-    surface.setAttribute('stroke-opacity','.52');
-    surface.setAttribute('stroke-width','2');
-    texture('floor',point(deck[0]),point(deck[1]),point(deck[3]),floorLayer);
+    polygon(deck,surfaces[scene],board);
+    texture('floor',point(deck[0]),point(deck[1]),point(deck[3]),board);
     for (const x of [45,145,245,345,445,545,645]) {
       for (const y of [49,360]) {
         const [cx,cy] = point([x,y]);
-        element('circle',{cx,cy,r:2,fill:'#becad3','fill-opacity':.75},floorLayer);
+        element('circle',{cx,cy,r:2,fill:'#becad3','fill-opacity':.75},board);
       }
     }
-    function gridLine(a,b) {
+    const outlineProgress = phase(380, 430);
+    const deckOutline = polygon(deck,'none',board);
+    for (const [key,value] of Object.entries({stroke:'#75bda8','stroke-opacity':outlineProgress*.62,
+      'stroke-width':2,pathLength:1,'stroke-dasharray':1,'stroke-dashoffset':1-outlineProgress})) {
+      deckOutline.setAttribute(key,value);
+    }
+    const grid = element('g', {'data-scene-layer':'grid'},board);
+    function gridLine(a,b,start) {
+      const progress = easeOut(phase(start, 240));
+      if (!progress) return;
       const [x1,y1]=point(a), [x2,y2]=point(b);
-      element('line',{x1,y1,x2,y2,stroke:'#c3f5e3','stroke-opacity':.12},floorLayer);
+      element('line',{x1,y1,x2:x1+(x2-x1)*progress,y2:y1+(y2-y1)*progress,
+        stroke:'#c3f5e3','stroke-opacity':.12*progress},grid);
     }
-    for (let x=25;x<=650;x+=25) gridLine([x,55],[x,354]);
-    for (let y=55;y<=354;y+=25) gridLine([20,y],[657,y]);
+    for (let x=25;x<=650;x+=25) gridLine([x,55],[x,354],470+(x-25)*.39);
+    for (let y=55;y<=354;y+=25) gridLine([20,y],[657,y],500+(y-55)*.78);
     for (const [x,y,u,v] of decor) {
-      polygon([[x,y],[u,y],[u,v],[x,v]], '#111e2a', floorLayer);
+      polygon([[x,y],[u,y],[u,v],[x,v]], '#111e2a', board);
       for (let strip=x+5;strip<u-2;strip+=8) {
-        polygon([[strip,y],[strip+2,y],[strip+2,v],[strip,v]], '#917c59', floorLayer);
+        polygon([[strip,y],[strip+2,y],[strip+2,v],[strip,v]], '#917c59', board);
       }
+    }
+    if (practice) {
+      const marks = element('g', {'data-scene-layer':'orientation', opacity:phase(740, 250),
+        'aria-hidden':'true','pointer-events':'none'},floorLayer);
+      for (let x=45;x<=645;x+=50) {
+        const [x1,y1]=point([x,55]), [x2,y2]=point([x,60]);
+        element('line',{x1,y1,x2,y2,stroke:'#a7cec5','stroke-opacity':.64},marks);
+      }
+      for (let y=79;y<=329;y+=50) {
+        const [x1,y1]=point([20,y]), [x2,y2]=point([25,y]);
+        element('line',{x1,y1,x2,y2,stroke:'#a7cec5','stroke-opacity':.64},marks);
+      }
+      const [ox,oy] = point([340,205]);
+      for (const [label,endpoint] of [['X',[357,205]],['Y',[340,222]]]) {
+        const [x,y] = point(endpoint);
+        const angle = Math.atan2(y-oy,x-ox);
+        const x2 = 27+Math.cos(angle)*17, y2 = 378+Math.sin(angle)*17;
+        element('line',{x1:27,y1:378,x2,y2,stroke:'#97c9bd','stroke-width':1.5},marks);
+        element('text',{x:27+Math.cos(angle)*24,y:381+Math.sin(angle)*23,fill:'#daf5ec',
+          class:'bench-axis-label','text-anchor':'middle'},marks).textContent = label;
+      }
+      element('circle',{cx:27,cy:378,r:2,fill:'#daf5ec'},marks);
     }
     const [cx,cy] = source ?? [], [tx,ty] = target ?? [];
     const fixture = obstacles?.some(({label}) => label === 'Fixture clamp');
@@ -286,13 +326,27 @@
       const depth = ([,,[x,y,u,v]]) => point([(x+u)/2,(y+v)/2])[1];
       return depth(a) - depth(b);
     });
-    for (const [id,label,box,height,palette,kind,selected] of models) {
+    const blockers = models.filter(([id]) => id !== 'mirror' && id !== 'camera' && id !== 'target');
+    for (const model of models) {
+      const [id,label,box,height,palette,kind,selected] = model;
+      const blockerIndex = Number(id.split('-')[1] ?? 0);
+      const starts = {mirror:900,camera:1170,target:2170};
+      const start = starts[id] ?? 1440 + blockerIndex * 500 / Math.max(1, blockers.length - 1);
+      const arrival = phase(start, 330);
+      if (!arrival) continue;
+      const settle = easeOut(arrival);
       const [x,y,u,v] = box;
-      polygon([[x+2,y+4],[u+7,y+4],[u+7,v+6],[x+2,v+6]],'#0d151a66',floorLayer);
-      solid(objectLayer,id,label,box,height,palette,locked,kind,selected,
+      const contact = polygon([[x+2,y+4],[u+7,y+4],[u+7,v+6],[x+2,v+6]],'#0d151a66',floorLayer);
+      contact.setAttribute('opacity',.3 + .7 * settle);
+      const equipment = solid(objectLayer,id,label,box,height,palette,locked,kind,selected,
         customModels && !awaiting ? reflection : undefined);
+      if (arrival < 1) {
+        equipment.setAttribute('transform',`translate(0 ${-20 * (1 - settle)})`);
+        equipment.setAttribute('opacity',Math.min(1, arrival * 2));
+        equipment.querySelector('.bench-label')?.setAttribute('opacity',clamp((arrival-.65)*3,0,1));
+      }
     }
-    if (awaiting || !ray.length) return;
+    if (elapsed !== null || awaiting || !ray.length) return;
     const points = ray.map(p => point(p,22));
     const outline = points.map(p=>p.join(',')).join(' ');
     element('polyline',{points:outline,fill:'none',stroke:clear?'#65ff9c':'#ff4f5f','stroke-opacity':.18,
@@ -383,7 +437,7 @@
     document.getElementById('bench-home').addEventListener('click',() => {
       stopAuto();
       cancelAnimationFrame(orbitFrame);
-      Object.assign(view,initial);
+      Object.assign(view,initial,svg.closest('[data-practice-view]') ? {heading:0, tilt:0, zoom:1.16} : {});
       lastTilt = initial.tilt;
       orbitMode = false;
       orbit.setAttribute('aria-pressed','false');
@@ -449,34 +503,39 @@
   addEventListener('hashchange', () => {
     stopAuto();
     cancelAnimationFrame(orbitFrame);
+    assemblyElapsed = null;
   });
 
-  function framePlan(playIntro = false, onReady = () => {}) {
+  function framePlan(playIntro = false, onReady = () => {}, onHandoff = () => {}) {
     stopAuto();
     cancelAnimationFrame(orbitFrame);
-    Object.assign(view, initial, {heading:0, tilt:0});
+    assemblyElapsed = null;
+    const zoom = svg.closest('[data-practice-view]') ? 1.16 : 1;
+    Object.assign(view, initial, {heading:0, tilt:0, zoom});
     if (!playIntro || reducedMotion.matches) {
       refreshView();
       onReady();
       return;
     }
-    const holdMs = 1400;
-    const rotateMs = 12400;
     const start = performance.now();
-    let lastRender = start;
-    let lastProgress = -1;
+    let lastRender = -Infinity;
+    let handingOff = false;
     function step(now) {
-      const progress = clamp((now - start - holdMs) / rotateMs, 0, 1);
-      if (progress !== lastProgress && (lastProgress < 0 || progress === 1 || now - lastRender >= 30)) {
+      const elapsed = Math.min(now - start, 3500);
+      if (elapsed - lastRender >= 30 || elapsed === 3500) {
+        const progress = clamp((elapsed - 2500) / 1000, 0, 1);
         const eased = progress * progress * (3 - 2 * progress);
-        // Lift the viewpoint gently while it turns, then flatten into the plan.
-        view.heading = wrap(-30 * (1 - eased));
-        view.tilt = progress < 1 ? 42 * (1 - eased) + 10 * Math.sin(Math.PI * eased) : 0;
+        view.heading = wrap(-13 * (1 - eased));
+        view.tilt = 28 * (1 - eased);
+        assemblyElapsed = progress < 1 ? elapsed : null;
         refreshView();
-        lastRender = now;
-        lastProgress = progress;
+        lastRender = elapsed;
       }
-      if (progress < 1) orbitFrame = requestAnimationFrame(step);
+      if (!handingOff && elapsed >= 2510) {
+        handingOff = true;
+        onHandoff();
+      }
+      if (elapsed < 3500) orbitFrame = requestAnimationFrame(step);
       else onReady();
     }
     step(start);

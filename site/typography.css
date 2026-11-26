@@ -978,15 +978,15 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
     transition: opacity 240ms ease-out;
   }
 }
-body:has(#simulator-page:not([hidden]) #sim-workspace[data-opening]) > :is(.header, .site-footer, .skip-link),
-#simulator-page:has(#sim-workspace[data-opening]) > .simulator-heading,
-#sim-workspace[data-opening] .bench-inspector,
-#sim-workspace[data-opening] .viewport > :not(.sim-view),
+body:has(#simulator-page:not([hidden]) #sim-workspace[data-opening]:not([data-handoff="ready"])) > :is(.header, .site-footer, .skip-link),
+#simulator-page:has(#sim-workspace[data-opening]:not([data-handoff="ready"])) > .simulator-heading,
+#sim-workspace[data-opening]:not([data-handoff]) .bench-inspector,
+#sim-workspace[data-opening]:not([data-handoff="ready"]) .viewport > :not(.sim-view),
 #sim-workspace[data-opening] :is(.bench-view-tag, #bench-ray) {
   visibility: hidden;
   opacity: 0;
 }
-#sim-workspace[data-opening] .viewport {
+#sim-workspace[data-opening]:not([data-handoff="ready"]) .viewport {
   background: transparent;
   border-color: transparent;
   box-shadow: none;
@@ -1018,4 +1018,10 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-opening]) > :is(.head
 #sim-workspace[data-practice-view] .bench-inspector #coverage {
   font-size: clamp(1.2rem, 1.55vw, 1.65rem);
 }
-#sim-workspace[data-practice-view] #mission-context { margin: .35rem 0 .6rem; }
+#sim-workspace[data-practice-view] { margin-top: 10px; }
+body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main { padding-top: 10px; }
+#sim-workspace[data-practice-view] .bar { padding-block: 8px; }
+#sim-workspace[data-practice-view] .bench-buttons { padding-block: 5px; }
+.mission-site { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; margin: .4rem 0 .55rem; }
+.mission-site #mission-context { margin: 0; }
+.sim-view .bench-axis-label { font-size: 11px; fill: #daf5ec; }

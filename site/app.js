@@ -264,48 +264,38 @@ window.addEventListener('hashchange', route);
 route();
 const practiceInspector = by('sim-workspace').querySelector('.bench-inspector');
 const skipCaseIntro = by('skip-case-intro');
-let panelEntrance = null;
+let panelEntrance = [];
+let openingVersion = 0;
 
 function setCaseOpening(opening) {
   const workspace = by('sim-workspace');
   workspace.toggleAttribute('data-opening', opening);
   workspace.setAttribute('aria-busy', String(opening));
+  if (!opening) workspace.removeAttribute('data-handoff');
   by('layout').toggleAttribute('inert', opening);
   practiceInspector.inert = opening;
   skipCaseIntro.hidden = !opening;
 }
 
 function cancelCaseEntrance() {
-  panelEntrance?.forEach(animation => animation.cancel());
-  panelEntrance = null;
+  openingVersion += 1;
+  panelEntrance.forEach(animation => animation.cancel());
+  panelEntrance = [];
   setCaseOpening(false);
 }
 
 function revealPracticePanel() {
-  const focusAtStart = document.activeElement;
-  setCaseOpening(false);
-  skipCaseIntro.hidden = false;
-  practiceInspector.inert = true;
-  by('sim-workspace').setAttribute('aria-busy', 'true');
+  by('sim-workspace').dataset.handoff = 'panel';
   const sections = [
-    by('bench-step').parentElement, by('mission-context'), by('coverage'),
-    by('coverage-detail'), by('mission-brief'), ...by('trial-actions').children,
-    by('trial-submit'), by('trial-result'), by('practice-repair'),
-    practiceInspector.querySelector('.bench-scope')
+    by('mission-context').parentElement, by('coverage'), by('coverage-detail'),
+    by('mission-brief'), ...by('trial-actions').children, by('trial-submit'),
+    by('trial-result'), by('practice-repair'), practiceInspector.querySelector('.bench-scope')
   ].filter(element => !element.hidden);
-  const animations = sections.map((element, index) => element.animate(
+  panelEntrance = sections.map((element, index) => element.animate(
     [{opacity:0, transform:'translateY(-7px)'}, {opacity:1, transform:'translateY(0)'}],
-    {delay:index * 100, duration:240, easing:'ease-out', fill:'backwards'}
+    {delay:index * 135, duration:260, easing:'ease-out', fill:'backwards'}
   ));
-  panelEntrance = animations;
-  Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
-    if (panelEntrance !== animations) return;
-    panelEntrance = null;
-    setCaseOpening(false);
-    if (document.activeElement === document.body || document.activeElement === focusAtStart) {
-      by('coverage').focus({preventScroll:true});
-    }
-  });
+  return Promise.allSettled(panelEntrance.map(animation => animation.finished));
 }
 
 skipCaseIntro.addEventListener('click', () => {
@@ -369,6 +359,7 @@ function openSimulation(fragment = location.hash.slice(1), inLab = false) {
     return;
   }
   by('mission-context').textContent = mission.site;
+  by('mission-difficulty').textContent = mission.difficulty;
   const answers = by('trial-actions');
   answers.replaceChildren();
   for (const choice of mission.choices ?? mission.actions.map(action => action.label)) {
@@ -391,13 +382,20 @@ function openSimulation(fragment = location.hash.slice(1), inLab = false) {
     }
   }
   if (showPractice) window.scrollTo(0, 0);
+  const version = openingVersion;
+  let panelReady = Promise.resolve();
   window.opticsBench.framePlan(playIntro, () => {
-    if (!showPractice || location.hash !== '#' + fragment) return;
-    if (playIntro && !matchMedia('(prefers-reduced-motion: reduce)').matches) revealPracticePanel();
-    else {
+    if (!showPractice) return;
+    if (playIntro) workspace.dataset.handoff = 'ready';
+    panelReady.then(() => {
+      if (version !== openingVersion || location.hash !== '#' + fragment) return;
+      const moveFocus = document.activeElement === document.body || document.activeElement === skipCaseIntro;
+      panelEntrance = [];
       setCaseOpening(false);
-      by('coverage').focus({preventScroll:true});
-    }
+      if (moveFocus) by('coverage').focus({preventScroll:true});
+    });
+  }, () => {
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) panelReady = revealPracticePanel();
   });
 }
 
