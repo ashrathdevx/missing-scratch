@@ -277,11 +277,9 @@ function openSimulation(fragment = location.hash.slice(1), inLab = false) {
   const isSandbox = site === 'sandbox';
   window.setupBuilder.activate(isSandbox);
   activeCasePath = isCase ? casePath : null;
-  const currentLink = isSandbox ? 'sim-builder-link' : 'sim-gallery-link';
-  for (const id of ['sim-gallery-link', 'sim-builder-link']) {
-    if (id === currentLink) by(id).setAttribute('aria-current', isCase ? 'location' : 'page');
-    else by(id).removeAttribute('aria-current');
-  }
+  const galleryLink = by('sim-gallery-link');
+  if (isSandbox) galleryLink.removeAttribute('aria-current');
+  else galleryLink.setAttribute('aria-current', isCase ? 'location' : 'page');
   const labLink = by('case-lab-link');
   labLink.hidden = !isCase;
   if (isCase) labLink.href = '#lab/' + activeCasePath;
@@ -492,7 +490,24 @@ function buildLab(pilot) {
       picker.append(option);
     }
   }
+  const picker = by('lab-picker');
+  const questionNav = by('lab-question-nav');
+  function setQuestionNavigation(scene, practice) {
+    const listed = [...picker.options].map(option => option.value);
+    const ids = scene && !practice && !listed.includes(scene.id)
+      ? state.cases.filter(item => item.pair === scene.pair).map(item => item.id)
+      : listed;
+    const index = !practice && scene ? ids.indexOf(scene.id) : -1;
+    questionNav.hidden = index < 0 || ids.length < 2;
+    if (questionNav.hidden) return;
+    by('lab-question-position').textContent = 'Question ' + (index + 1) + ' of ' + ids.length;
+    for (const [link, id] of [[by('lab-previous'), ids[index - 1]], [by('lab-next'), ids[index + 1]]]) {
+      link.hidden = !id;
+      if (id) link.href = '#lab/benchmark/' + id;
+    }
+  }
   function renderLab() {
+    const moveFocus = questionNav.contains(document.activeElement);
     const fragment = location.hash.slice(1);
     const [page, site, id] = fragment.split('/');
     if (page !== 'lab') return;
@@ -532,8 +547,10 @@ function buildLab(pilot) {
       by('lab-image').src = scene.image;
       by('lab-case').textContent = scene.id + ' · Frozen benchmark v4';
     }
+    setQuestionNavigation(scene, practice);
     if (!scene) return;
     by('lab-question').textContent = scene.question;
+    if (moveFocus) by('lab-question').focus({preventScroll:true});
     by('lab-verdict').hidden = true;
     by('lab-models').hidden = true;
     const options = by('lab-choices');

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#eff6f4">
-<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=simulator-workspace-v3"><script src="bench.js?v=practice-only-v1" defer></script><script src="builder.js" defer></script><script src="app.js?v=simulator-workspace-v3" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
+<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=lab-question-nav-v1"><script src="bench.js?v=practice-only-v1" defer></script><script src="builder.js" defer></script><script src="app.js?v=lab-question-nav-v1" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -116,7 +116,6 @@
 <h1 class="page-title">Inspection simulator</h1>
 <nav class="sim-nav" aria-label="Simulator navigation">
 <a id="sim-gallery-link" href="#simulator" aria-current="page">Practice cases</a>
-<a id="sim-builder-link" href="#simulator/sandbox">Setup builder</a>
 <a id="case-lab-link" href="#lab" hidden>Open this case in Lab <span aria-hidden="true">↗</span></a>
 </nav>
 </div>
@@ -210,7 +209,12 @@
 <div class="panel lab-controls">
 <a id="lab-back" class="secondary" href="#simulator" hidden>Return to case</a><label id="lab-picker-label" for="lab-picker">Benchmark scene</label>
 <select id="lab-picker"><option value="0000-0">Scene A · 0000-0</option><option value="0000-1">Scene B · 0000-1</option></select>
-<h2 id="lab-question"></h2>
+<nav class="lab-question-nav" id="lab-question-nav" aria-label="Lab questions" hidden>
+<span id="lab-question-position" aria-live="polite"></span>
+<a id="lab-previous" class="secondary" hidden>← Previous question</a>
+<a id="lab-next" class="primary" hidden>Next question →</a>
+</nav>
+<h2 id="lab-question" tabindex="-1"></h2>
 <div id="lab-choices" class="mission-answers"></div>
 <p id="lab-verdict" class="finding" role="status" hidden></p>
 <div id="lab-models" hidden></div>

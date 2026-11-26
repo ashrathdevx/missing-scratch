@@ -946,3 +946,15 @@ main { scroll-margin-top: 90px; }
   .sim-nav a { padding-inline: 9px; }
   .bench-actions button, #bench-fullscreen { min-height: 44px; }
 }
+
+.lab-question-nav {
+  align-items: center;
+  flex-wrap: wrap;
+  overflow: visible;
+  gap: 6px;
+  padding-block: 4px 8px;
+}
+.lab-question-nav > span { flex-basis: 100%; color: var(--muted); font-size: var(--small); }
+.lab-question-nav a { padding: 8px 11px; font-weight: 600; }
+.lab-question-nav a.primary { color: #fff; }
+.lab-question-nav a:hover { text-decoration: underline; }
