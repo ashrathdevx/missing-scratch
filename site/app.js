@@ -11,7 +11,7 @@ function route() {
   }
   const page = pages.find(item => item.dataset.page === slug) || pages[0];
   for (const item of pages) item.hidden = item !== page;
-  for (const link of document.querySelectorAll('nav a')) {
+  for (const link of document.querySelectorAll('.product-nav a')) {
     if (link.hash === '#' + slug) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
@@ -134,7 +134,11 @@ function setTrial(active) {
   by('trial-result').hidden = true;
   by('practice-repair').hidden = true;
   showRepair = true;
-  for (const button of document.querySelectorAll('[data-trial-answer]')) button.disabled = false;
+  for (const button of by('trial-actions').children) {
+    button.disabled = false;
+    button.removeAttribute('data-grade');
+    button.setAttribute('aria-pressed', 'false');
+  }
 }
 function traceBench(layout, blocks, obstacleName) {
   const {camera, mirror, block, target:targetX, plane = 314} = layout;
@@ -273,6 +277,11 @@ function openSimulation(fragment = location.hash.slice(1), inLab = false) {
   const isSandbox = site === 'sandbox';
   window.setupBuilder.activate(isSandbox);
   activeCasePath = isCase ? casePath : null;
+  const currentLink = isSandbox ? 'sim-builder-link' : 'sim-gallery-link';
+  for (const id of ['sim-gallery-link', 'sim-builder-link']) {
+    if (id === currentLink) by(id).setAttribute('aria-current', isCase ? 'location' : 'page');
+    else by(id).removeAttribute('aria-current');
+  }
   const labLink = by('case-lab-link');
   labLink.hidden = !isCase;
   if (isCase) labLink.href = '#lab/' + activeCasePath;
@@ -297,6 +306,7 @@ function openSimulation(fragment = location.hash.slice(1), inLab = false) {
     'Drag equipment to move it. Focus the scene and use arrow keys to nudge the selection. Hold Shift for larger steps.' :
     'Drag to pan. Turn on Orbit drag to rotate. Use + and − to zoom.';
   by('practice-reset').hidden = !isCase || inLab;
+  by('builder-reset').hidden = !isSandbox;
   window.opticsBench.framePlan(isCase && !inLab);
   if (!isCase) return;
   by('mission-context').textContent = mission.site;
@@ -331,7 +341,8 @@ function openSimulation(fragment = location.hash.slice(1), inLab = false) {
 by('practice-reset').addEventListener('click', () => {
   if (!activeCasePath) return;
   humanAnswers.delete(activeCasePath);
-  openSimulation();
+  setTrial(true);
+  window.opticsBench.framePlan();
 });
 
 by('trial-submit').addEventListener('click', () => {

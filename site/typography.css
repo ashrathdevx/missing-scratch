@@ -248,18 +248,15 @@ tbody th, .status, .text-link { font-weight: 600; }
 .sim-post > div { padding:.85rem 1rem; }
 .sim-post span { display:block; color:var(--muted); font-size:.875rem; text-transform:capitalize; }
 .sim-post strong { display:block; font-size:1.05rem; margin-top:.15rem; }
-#simulator-page:has(#sim-workspace[hidden]) #sim-gallery-link { display: none; }
 @media(max-width:660px) { .sim-post-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; } }
 
 /* Inspection case and evidence lab share readable verdict states. */
 .landing-cases { padding: 2.5rem 0; border-top: 1px solid var(--line); }
 .landing-cases h2 { margin: 0 0 .4rem; font-size: clamp(1.6rem, 4vw, 2.75rem); }
 #simulator-page:has(#sim-workspace:not([hidden])) { max-width: none; }
-#sim-workspace:not([hidden]) { grid-template-columns: minmax(0, 2.25fr) minmax(270px,1fr); align-items: start; }
+#sim-workspace:not([hidden]) { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); gap: clamp(12px, 1.4vw, 22px); align-items: start; }
 #sim-workspace .sim-view { background: #090e15; }
 #sim-workspace #layout { display: block; width: 100%; max-height: 76svh; }
-.sim-case-links { display: flex; flex-wrap: wrap; gap: .45rem; margin-block: .75rem; }
-.sim-case-links .secondary { margin: 0; }
 #trial-submit { width: 100%; margin-top: .8rem; }
 .mission-answers [aria-pressed="true"] { outline: 2px solid #24716d; background: #e7f4f0; }
 [data-grade="correct"] { background: #deefe4 !important; color: #145133 !important; border-color: #4b8968 !important; }
@@ -274,8 +271,11 @@ tbody th, .status, .text-link { font-weight: 600; }
 .lab-controls select { display:block; margin:.35rem 0 1rem; }
 .lab-controls h2 { font-size:clamp(1.35rem,2.5vw,2rem); line-height:1.22; }
 #lab-models p { border:1px solid; padding:.55rem .75rem; border-radius:8px; margin:.55rem 0; }
-@media(max-width:860px) {
-  #sim-workspace:not([hidden]), .lab-layout { grid-template-columns:minmax(0,1fr); }
+@media (max-width: 1020px) {
+  #sim-workspace:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .lab-layout { grid-template-columns: minmax(0, 1fr); }
 }
 
 #case-lab-link[hidden], #lab-back[hidden], #lab-image[hidden], #lab-picker[hidden] { display:none; }
@@ -335,7 +335,6 @@ tbody th, .status, .text-link { font-weight: 600; }
 .builder-toolbar label { font-size:.875rem; font-weight:600; }
 .builder-toolbar select,.builder-toolbar input { max-width:100%; }
 #sim-posts [hidden],#setup-builder[hidden],.builder-workspace .bench-inspector[hidden],#builder-compare[hidden],#builder-repair[hidden] { display:none; }
-#sim-workspace.builder-workspace { grid-template-columns:minmax(0,1.8fr) minmax(340px,1fr); }
 #setup-builder { min-width:0; }
 #setup-builder h2 { font-size:1.5rem; margin-top:0; }
 #setup-builder fieldset { border:1px solid var(--line); border-radius:9px; flex-wrap:wrap; margin:.8rem 0; padding:.65rem; min-width:0; }
@@ -349,7 +348,6 @@ tbody th, .status, .text-link { font-weight: 600; }
 #builder-compare canvas { display:block; width:100%; height:auto; border-radius:6px; }
 #builder-compare figcaption { margin:.3rem 0; font-size:.82rem; }
 #setup-builder .scene-setup { padding:.65rem 0; margin-top:.8rem; }
-@media(max-width:940px) { #sim-workspace.builder-workspace { grid-template-columns:minmax(0,1fr); } }
 
 .source-strip {
   width: min(100%, 68rem);
@@ -918,4 +916,33 @@ main { scroll-margin-top: 90px; }
     overflow: visible;
     gap: 2px;
   }
+}
+
+.sim-nav {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  overflow: visible;
+}
+.sim-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 42px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.sim-nav a:is(:hover, [aria-current]) { background: #ffffff90; color: var(--blue-dark); }
+.sim-nav a[aria-current] { box-shadow: inset 0 -2px #258775; }
+.bench-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.bench-actions button { min-height: 38px; padding: 6px 11px; font-size: .875rem; }
+#practice-reset, #builder-reset { background: #eaf6f1; color: #12493e; border-color: #a2c9bb; }
+#practice-reset:hover, #builder-reset:hover { background: #fff; }
+#sim-workspace #layout { aspect-ratio: 760 / 410; }
+#sim-workspace .viewport:is(:fullscreen, .bench-fallback-full) #layout { aspect-ratio: auto; }
+@media (max-width: 600px) {
+  .sim-nav { width: 100%; }
+  .sim-nav a { padding-inline: 9px; }
+  .bench-actions button, #bench-fullscreen { min-height: 44px; }
 }
