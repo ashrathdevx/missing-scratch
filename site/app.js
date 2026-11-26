@@ -16,6 +16,7 @@ function route() {
     else link.removeAttribute('aria-current');
   }
   if (currentPage && currentPage !== page) window.scrollTo(0, 0);
+  if (page !== currentPage && slug === 'inspection') state.displayedCase = null;
   currentPage = page;
   if (nestedBenchmark) openBenchmarkCase();
 }
@@ -60,6 +61,9 @@ function showCase() {
   }
   if (state.displayedCase !== item.id) {
     state.displayedCase = item.id;
+    const stage = by('scene').parentElement;
+    stage.querySelector('.benchmark-intro')?.remove();
+    if (currentPage?.dataset.page === 'inspection') void playBenchmarkIntro(item, stage);
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       for (const panel of [by('scene').parentElement, by('prompt').parentElement]) {
         panel.getAnimations().forEach(animation => animation.cancel());
@@ -423,6 +427,12 @@ function bindCases() {
     state.index = 0;
     showCase();
   });
+  by('benchmark-reset').addEventListener('click', () => {
+    const item = state.items[state.index];
+    if (!item) return;
+    state.findings[state.mode].delete(item.id);
+    showCase();
+  });
   by('prev').addEventListener('click', () => move(-1));
   by('next').addEventListener('click', () => move(1));
   by('continue-inspection').addEventListener('click', () => {
@@ -504,7 +514,8 @@ function openSimulation(fragment = location.hash.slice(1), inLab = false) {
   by('bench-help').textContent = isSandbox ?
     'Drag equipment to move it. Focus the scene and use arrow keys to nudge the selection. Hold Shift for larger steps.' :
     'Drag to pan. Turn on Orbit drag to rotate. Use + and − to zoom.';
-  window.opticsBench.framePlan();
+  by('practice-reset').hidden = !isCase || inLab;
+  window.opticsBench.framePlan(isCase && !inLab);
   if (!isCase) return;
   by('mission-context').textContent = mission.site;
   const answers = by('trial-actions');
@@ -534,6 +545,12 @@ function openSimulation(fragment = location.hash.slice(1), inLab = false) {
     by('coverage').focus({preventScroll:true});
   }
 }
+
+by('practice-reset').addEventListener('click', () => {
+  if (!activeCasePath) return;
+  humanAnswers.delete(activeCasePath);
+  openSimulation();
+});
 
 by('trial-submit').addEventListener('click', () => {
   trialPrediction = by('trial-actions').querySelector('[aria-pressed="true"]')?.dataset.trialAnswer;
@@ -928,6 +945,31 @@ function addCardPreview(link, title, loadPreview) {
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopOrbit(); });
   card.append(link,toggle,viewer,status);
   return card;
+}
+
+async function playBenchmarkIntro(item, stage) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      state.cases.find(candidate => candidate.type === item.type) !== item) return;
+  try {
+    const {trace, scene} = await loadBenchmarkPreview(item);
+    await by('scene').decode().catch(() => {});
+    if (state.displayedCase !== item.id || currentPage?.dataset.page !== 'inspection' ||
+        state.findings[state.mode].has(item.id) || stage.querySelector('.benchmark-intro')) return;
+    const surface = window.opticsBench.previewSurface(trace, scene);
+    const clip = document.createElement('div');
+    clip.className = 'benchmark-intro';
+    clip.setAttribute('aria-hidden','true');
+    clip.append(surface.image);
+    stage.append(clip);
+    window.opticsBench.animateToPlan(position => {
+      if (clip.isConnected && !currentPage.hidden) surface.render({...position, zoom:1.04});
+    }, () => {
+      const fade = clip.animate([{opacity:1},{opacity:0}], {duration:180});
+      fade.onfinish = () => clip.remove();
+    });
+  } catch {
+    // The exact benchmark diagram remains available if its preview fails.
+  }
 }
 
 async function loadBenchmarkPreview(item) {

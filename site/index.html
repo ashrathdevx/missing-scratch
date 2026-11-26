@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#eff6f4">
-<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css"><link rel="stylesheet" href="typography.css?v=teal-workspace-v1"><script src="bench.js?v=card-orbit" defer></script><script src="builder.js" defer></script><script src="app.js?v=multi-orbit-normal" defer></script><script src="replay.js" defer></script><script src="live.js?v=teal-workspace-v1" defer></script>
+<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css"><link rel="stylesheet" href="typography.css?v=simulator-focus-v1"><script src="bench.js?v=simulator-focus-v1" defer></script><script src="builder.js" defer></script><script src="app.js?v=simulator-focus-v1" defer></script><script src="replay.js" defer></script><script src="live.js?v=teal-workspace-v1" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -121,7 +121,7 @@
 <p id="feedback-instructions" class="detail">Lock an answer for each scene to see the rays and compare scores.</p>
 <div class="inspection-progress"><span id="inspection-progress-text">Loading cases…</span><progress id="inspection-progress" value="0" max="1" aria-label="Questions answered"></progress></div>
 <div class="workspace">
-<div class="panel viewport"><div class="bar"><div><i></i> Synthetic scene</div><span id="caseId">Loading…</span></div>
+<div class="panel viewport" id="benchmark-viewport"><div class="bar"><div><i></i> Synthetic scene · <span id="caseId">Loading…</span></div><div class="viewport-actions"><button id="benchmark-reset" type="button">Reset answer</button><button id="benchmark-fullscreen" type="button" aria-pressed="false">Full screen</button></div></div>
 <div class="diagram"><img id="scene" alt="Top-down inspection diagram with labelled camera, target, mirror and obstacles"><svg id="ray" aria-hidden="true" hidden><polyline fill="none" stroke="#eaffff" stroke-width="2" stroke-dasharray="5 4"/></svg></div>
 <div class="case-nav"><button id="prev" disabled>← Previous question</button><span id="counter" aria-live="polite"></span><button id="next" disabled>Next question →</button></div>
 </div>
@@ -169,6 +169,14 @@
 </div></section>
 </div>
 <div class="workspace" id="sim-workspace" hidden><div class="panel viewport" id="sim-viewport"><div class="bar"><div><i></i> <span id="bench-site-name">Loading dock</span> <span id="bench-difficulty" class="difficulty-tag" hidden></span></div><button id="bench-fullscreen" type="button" aria-pressed="false"><span aria-hidden="true">⛶</span> <span id="fullscreen-label">Full screen</span></button></div>
+<div class="bench-buttons" role="group" aria-label="View presets and zoom">
+<button id="bench-view" type="button" aria-pressed="false">2D view</button>
+<button id="bench-auto" type="button" aria-pressed="false">Auto-rotate</button><button id="bench-orbit" type="button" aria-pressed="false">Orbit drag</button>
+<button id="bench-out" type="button" aria-label="Zoom out">−</button>
+<button id="bench-in" type="button" aria-label="Zoom in">+</button>
+<button id="bench-home" type="button">Reset view</button>
+<button id="practice-reset" type="button" hidden>Reset answer</button>
+</div>
 <div class="sim-view"><span class="bench-view-tag" id="bench-view-tag">3D view</span><svg id="layout" viewBox="0 0 760 410" role="img" tabindex="0" aria-label="Optical bench" aria-describedby="bench-help">
 <defs>
 <linearGradient id="bench-rail" x2="100%" y2="100%"><stop stop-color="#566275"/><stop offset="1" stop-color="#1d2736"/></linearGradient>
@@ -181,13 +189,7 @@
 <g id="bench-ray" pointer-events="none"></g>
 </svg></div><div class="legend bench-legend"><span>Follow the sightline from camera to mirror to target.</span></div>
 <div class="bench-nav" aria-label="Bench view controls">
-<div class="bench-buttons" role="group" aria-label="View presets and zoom">
-<button id="bench-view" type="button" aria-pressed="false">2D view</button>
-<button id="bench-auto" type="button" aria-pressed="false">Auto-rotate</button><button id="bench-orbit" type="button" aria-pressed="false">Orbit drag</button>
-<button id="bench-out" type="button" aria-label="Zoom out">−</button>
-<button id="bench-in" type="button" aria-label="Zoom in">+</button>
-<button id="bench-home" type="button">Reset view</button>
-</div>
+
 <label>Heading <output id="bench-heading-value"></output><input id="bench-heading" type="range" min="0" max="359" value="330"></label>
 <label>Tilt <output id="bench-tilt-value"></output><input id="bench-tilt" type="range" min="0" max="75" value="42"></label>
 <p class="detail" id="bench-help">Drag empty space to pan. Use Orbit drag to rotate. In free exploration, you can also drag equipment.</p>

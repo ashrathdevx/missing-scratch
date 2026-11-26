@@ -82,26 +82,62 @@ tbody th, .status, .text-link { font-weight: 600; }
 .exact-prompt { margin: 10px 0 14px; font-size: .875rem; color: var(--muted); }
 .exact-prompt summary { cursor: pointer; font-weight: 580; }
 .exact-prompt p { margin: 5px 0 0; }
-#bench-fullscreen {
+:is(#bench-fullscreen, #benchmark-fullscreen) {
   display: inline-flex; gap: 7px; align-items: center; min-height: 38px;
   padding: 6px 11px; border-color: #566c83; background: #24374c; color: white;
 }
-#bench-fullscreen:not(:disabled):hover { background: #354d65; color: white; }
+:is(#bench-fullscreen, #benchmark-fullscreen):not(:disabled):hover { background: #354d65; color: white; }
 #bench-fullscreen span { color: inherit; }
 .bench-view-tag {
   position: absolute; left: 14px; top: 14px; z-index: 1; pointer-events:none;
   border: 1px solid #65788f; border-radius: 99px; background: #19293c;
   padding: 3px 9px; color:#e6eff7; font-size: .8125rem;
 }
-#simulator-page:fullscreen, #simulator-page.bench-fallback-full {
-  overflow: auto; overscroll-behavior: contain; background: #eef3f6;
-  padding: clamp(12px, 3vw, 40px);
+/* Expand the scene viewport itself so page chrome cannot constrain the diagram. */
+.viewport:is(:fullscreen, .bench-fallback-full) {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  background: var(--paper);
+  overflow: auto;
+  overscroll-behavior: contain;
 }
-#simulator-page.bench-fallback-full { position: fixed; inset: 0; z-index: 12; }
+.viewport.bench-fallback-full { position: fixed; inset: 0; z-index: 12; height: 100dvh; }
 .bench-fullscreen-scroll-lock { overflow: hidden; }
-#simulator-page:fullscreen .workspace, #simulator-page.bench-fallback-full .workspace {
-  max-width: 1660px; margin-inline: auto;
+.viewport:is(:fullscreen, .bench-fallback-full) > :not(.sim-view, .diagram) { flex: none; }
+.viewport:is(:fullscreen, .bench-fallback-full) > :is(.sim-view, .diagram) {
+  flex: 1 0 240px;
+  min-height: 0;
 }
+#sim-workspace .viewport:is(:fullscreen, .bench-fallback-full) #layout,
+.viewport:is(:fullscreen, .bench-fallback-full) .diagram img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+}
+.viewport-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.viewport .bar { flex-wrap: wrap; }
+.viewport > .bench-buttons {
+  padding: 8px 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.benchmark-intro {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #101d28;
+  pointer-events: none;
+}
+.benchmark-intro svg { display: block; width: 100%; height: 100%; }
+#benchmark-viewport .diagram:has(.benchmark-intro) > #ray { visibility: hidden; }
 
 .tabletop-video video { display:block; width:min(100%, 52rem); height:auto; background:#0d1721; border-radius:14px; }
 .tabletop-reference { flex-basis: 100%; border-top: 1px solid var(--line); padding-top: 14px; }
@@ -396,28 +432,27 @@ body {
     radial-gradient(ellipse at 88% 9%, #e4f0e0 0, transparent 32rem), var(--paper);
 }
 .header {
-  background: #f8fcfaed;
-  border-bottom: 1px solid #b5d5cbba;
-  box-shadow: 0 4px 24px #144b3b10;
+  background: #f2faf6;
+  border-bottom: 1px solid #b5d5cb66;
+  box-shadow: 0 8px 30px #144b3b0e;
 }
 @supports (backdrop-filter: blur(16px)) {
-  .header { background: #f2faf6d9; backdrop-filter: blur(16px) saturate(150%); }
+  .header { background: linear-gradient(120deg, #f7fefaad, #e6f7ef9c); backdrop-filter: blur(24px) saturate(155%); }
 }
 .header-inner { max-width: 1340px; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
 .product-nav {
   align-items: center;
   padding: 3px;
-  border: 1px solid #c5ded6;
-  border-radius: 14px;
-  background: #e7f4efb0;
+  border: 0;
+  background: transparent;
   scrollbar-width: thin;
 }
-.product-nav a { flex: none; padding: 7px 10px; }
+.product-nav a { flex: none; padding: 7px 10px; border-radius: 999px; }
 .product-nav a:hover { background: #ffffffd6; color: var(--blue-dark); }
 .product-nav a[aria-current] {
   color: var(--blue-dark);
-  background: #fff;
-  box-shadow: 0 1px 4px #075b5324;
+  background: #ffffff65;
+  box-shadow: inset 0 -2px #258775;
 }
 .product-nav a:focus-visible { outline-offset: -2px; }
 .header-action { min-height: 40px; }

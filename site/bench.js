@@ -410,48 +410,70 @@
     refresh();
   }
 
-  const page = document.getElementById('simulator-page');
-  const fullscreen = document.getElementById('bench-fullscreen');
-  const label = document.getElementById('fullscreen-label');
-  const open = () => document.fullscreenElement === page || page.classList.contains('bench-fallback-full');
-  function refreshFullscreen() {
-    fullscreen.setAttribute('aria-pressed',String(open()));
-    label.textContent = open() ? 'Exit full screen' : 'Full screen';
-  }
-  async function closeFullscreen() {
-    page.classList.remove('bench-fallback-full');
-    document.body.classList.remove('bench-fullscreen-scroll-lock');
-    if (document.fullscreenElement === page) await document.exitFullscreen();
-    refreshFullscreen();
-  }
-  fullscreen.addEventListener('click',async () => {
-    if (open()) { await closeFullscreen(); return; }
-    try {
-      if (!page.requestFullscreen) throw Error('Fullscreen unavailable');
-      await page.requestFullscreen();
-    } catch {
-      if (page.hidden) return;
-      page.classList.add('bench-fallback-full');
-      document.body.classList.add('bench-fullscreen-scroll-lock');
-      page.scrollTop = 0;
+  function bindFullscreen(viewportId, buttonId, labelId = buttonId) {
+    const viewport = document.getElementById(viewportId);
+    const button = document.getElementById(buttonId);
+    const label = document.getElementById(labelId);
+    const open = () => document.fullscreenElement === viewport || viewport.classList.contains('bench-fallback-full');
+    function refresh() {
+      button.setAttribute('aria-pressed', String(open()));
+      label.textContent = open() ? 'Exit full screen' : 'Full screen';
     }
-    refreshFullscreen();
-  });
-  document.addEventListener('fullscreenchange',refreshFullscreen);
-  document.addEventListener('keydown',event => {
-    if (event.key === 'Escape' && page.classList.contains('bench-fallback-full')) void closeFullscreen();
-  });
-  addEventListener('hashchange',() => {
+    async function close() {
+      viewport.classList.remove('bench-fallback-full');
+      document.body.classList.remove('bench-fullscreen-scroll-lock');
+      if (document.fullscreenElement === viewport) await document.exitFullscreen();
+      refresh();
+    }
+    button.addEventListener('click', async () => {
+      if (open()) { await close(); return; }
+      try {
+        if (!viewport.requestFullscreen) throw Error('Fullscreen unavailable');
+        await viewport.requestFullscreen();
+      } catch {
+        if (!viewport.getClientRects().length) return;
+        viewport.classList.add('bench-fallback-full');
+        document.body.classList.add('bench-fullscreen-scroll-lock');
+        viewport.scrollTop = 0;
+      }
+      refresh();
+    });
+    document.addEventListener('fullscreenchange', refresh);
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && viewport.classList.contains('bench-fallback-full')) void close();
+    });
+    addEventListener('hashchange', () => { if (open()) void close(); });
+  }
+
+  bindFullscreen('sim-viewport', 'bench-fullscreen', 'fullscreen-label');
+  bindFullscreen('benchmark-viewport', 'benchmark-fullscreen');
+  addEventListener('hashchange', () => {
     stopAuto();
     cancelAnimationFrame(orbitFrame);
-    if (open()) void closeFullscreen();
   });
 
-  function framePlan() {
+  function animateToPlan(render, complete = () => {}, schedule = requestAnimationFrame) {
+    const start = performance.now();
+    function step(now) {
+      const progress = clamp((now - start) / 700, 0, 1);
+      const remaining = (1 - progress) ** 2;
+      render({heading:-30 * remaining, tilt:42 * remaining});
+      if (progress < 1) return schedule(step);
+      complete();
+    }
+    step(start);
+  }
+
+  function framePlan(intro = false) {
     stopAuto();
     cancelAnimationFrame(orbitFrame);
     Object.assign(view, initial, {heading:0, tilt:0});
-    refreshView();
+    if (!intro || reducedMotion.matches) { refreshView(); return; }
+    animateToPlan(position => {
+      view.heading = wrap(position.heading);
+      view.tilt = position.tilt;
+      refreshView();
+    }, undefined, step => { orbitFrame = requestAnimationFrame(step); });
   }
 
   function revealOrbit() {
@@ -572,5 +594,5 @@
     return surface.image;
   }
 
-  window.opticsBench = {draw, bind, framePlan, revealOrbit, preview, practicePreview, previewSurface};
+  window.opticsBench = {draw, bind, framePlan, animateToPlan, revealOrbit, preview, practicePreview, previewSurface};
 })();
