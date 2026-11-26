@@ -451,28 +451,26 @@
     cancelAnimationFrame(orbitFrame);
   });
 
-  function animateToPlan(render, complete = () => {}, schedule = requestAnimationFrame) {
-    const start = performance.now();
-    function step(now) {
-      const progress = clamp((now - start) / 700, 0, 1);
-      const remaining = (1 - progress) ** 2;
-      render({heading:-30 * remaining, tilt:42 * remaining});
-      if (progress < 1) return schedule(step);
-      complete();
-    }
-    step(start);
-  }
-
-  function framePlan(intro = false) {
+  function framePlan(playIntro = false, onReady = () => {}) {
     stopAuto();
     cancelAnimationFrame(orbitFrame);
     Object.assign(view, initial, {heading:0, tilt:0});
-    if (!intro || reducedMotion.matches) { refreshView(); return; }
-    animateToPlan(position => {
-      view.heading = wrap(position.heading);
-      view.tilt = position.tilt;
+    if (!playIntro || reducedMotion.matches) {
       refreshView();
-    }, undefined, step => { orbitFrame = requestAnimationFrame(step); });
+      onReady();
+      return;
+    }
+    const start = performance.now();
+    function step(now) {
+      const progress = clamp((now - start) / 800, 0, 1);
+      const remaining = (1 - progress) ** 2;
+      view.heading = wrap(-30 * remaining);
+      view.tilt = 42 * remaining;
+      refreshView();
+      if (progress < 1) orbitFrame = requestAnimationFrame(step);
+      else onReady();
+    }
+    step(start);
   }
 
   function revealOrbit() {

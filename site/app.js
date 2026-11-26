@@ -262,8 +262,18 @@ document.querySelector('.skip-link').addEventListener('click', event => {
 });
 window.addEventListener('hashchange', route);
 route();
+function setCaseOpening(opening) {
+  const workspace = by('sim-workspace');
+  workspace.toggleAttribute('data-opening', opening);
+  workspace.setAttribute('aria-busy', String(opening));
+  by('layout').toggleAttribute('inert', opening);
+}
+
 function openSimulation(fragment = location.hash.slice(1), inLab = false) {
   const [page, site] = fragment.split('/');
+  const workspace = by('sim-workspace');
+  setCaseOpening(false);
+  workspace.removeAttribute('data-practice-view');
   if (!inLab && by('sim-viewport').parentElement !== by('sim-workspace')) {
     by('sim-workspace').prepend(by('sim-viewport'));
   }
@@ -275,6 +285,10 @@ function openSimulation(fragment = location.hash.slice(1), inLab = false) {
   const scenario = Object.hasOwn(practiceCases, casePath) ? practiceCases[casePath] : null;
   const isCase = Boolean(scenario);
   const isSandbox = site === 'sandbox';
+  const showPractice = isCase && !inLab;
+  const playIntro = showPractice && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  workspace.toggleAttribute('data-practice-view', showPractice);
+  setCaseOpening(playIntro);
   window.setupBuilder.activate(isSandbox);
   activeCasePath = isCase ? casePath : null;
   const galleryLink = by('sim-gallery-link');
@@ -305,8 +319,10 @@ function openSimulation(fragment = location.hash.slice(1), inLab = false) {
     'Drag to pan. Turn on Orbit drag to rotate. Use + and − to zoom.';
   by('practice-reset').hidden = !isCase || inLab;
   by('builder-reset').hidden = !isSandbox;
-  window.opticsBench.framePlan(isCase && !inLab);
-  if (!isCase) return;
+  if (!isCase) {
+    window.opticsBench.framePlan();
+    return;
+  }
   by('mission-context').textContent = mission.site;
   const answers = by('trial-actions');
   answers.replaceChildren();
@@ -329,11 +345,13 @@ function openSimulation(fragment = location.hash.slice(1), inLab = false) {
       option.setAttribute('aria-pressed', String(option.dataset.trialAnswer === savedChoice));
     }
   }
-  simulate();
-  if (!inLab) {
-    window.scrollTo(0, 0);
-    by('coverage').focus({preventScroll:true});
-  }
+  if (showPractice) window.scrollTo(0, 0);
+  window.opticsBench.framePlan(playIntro, () => {
+    setCaseOpening(false);
+    if (showPractice && location.hash === '#' + fragment) {
+      by('coverage').focus({preventScroll:true});
+    }
+  });
 }
 
 by('practice-reset').addEventListener('click', () => {

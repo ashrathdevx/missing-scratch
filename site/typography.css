@@ -958,3 +958,37 @@ main { scroll-margin-top: 90px; }
 .lab-question-nav a { padding: 8px 11px; font-weight: 600; }
 .lab-question-nav a.primary { color: #fff; }
 .lab-question-nav a:hover { text-decoration: underline; }
+
+/* Keep the scene in place while the practice controls enter around it. */
+body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main {
+  max-width: none;
+  padding-inline: clamp(12px, 2vw, 32px);
+}
+#sim-workspace[data-practice-view] .sim-view { position: relative; overflow: hidden; }
+#sim-workspace[data-practice-view] .bench-inspector {
+  padding: clamp(14px, 1.5vw, 24px);
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) > :is(.header, .site-footer),
+  #simulator-page:has(#sim-workspace[data-practice-view]) > .simulator-heading,
+  #sim-workspace[data-practice-view] .bench-inspector,
+  #sim-workspace[data-practice-view] .viewport > :not(.sim-view),
+  #sim-workspace[data-practice-view] .bench-view-tag {
+    transition: opacity 240ms ease-out;
+  }
+}
+body:has(#simulator-page:not([hidden]) #sim-workspace[data-opening]) > :is(.header, .site-footer, .skip-link),
+#simulator-page:has(#sim-workspace[data-opening]) > .simulator-heading,
+#sim-workspace[data-opening] .bench-inspector,
+#sim-workspace[data-opening] .viewport > :not(.sim-view),
+#sim-workspace[data-opening] :is(.bench-view-tag, #bench-ray) {
+  visibility: hidden;
+  opacity: 0;
+}
+#sim-workspace[data-opening] .viewport {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+#sim-workspace[data-opening] .sim-view { pointer-events: none; border-radius: var(--radius); }
