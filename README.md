@@ -6,7 +6,7 @@ A camera can see a mirror and still miss the target. Predict what the camera can
 
 **200 frozen scenes · 100 matched pairs · 3 inspection tasks · 2 geometry methods**
 
-[Start the opening case](https://missing-scratch-five.vercel.app/#simulator/benchmark/0000-0) · [Live Inspection](https://missing-scratch-five.vercel.app/#live) · [Benchmark](https://missing-scratch-five.vercel.app/#benchmark) · [Evidence](https://missing-scratch-five.vercel.app/#evidence) · [API](https://missing-scratch-five.vercel.app/docs)
+[Browse practice cases](https://missing-scratch-five.vercel.app/#simulator) · [Live Inspection](https://missing-scratch-five.vercel.app/#live) · [Benchmark](https://missing-scratch-five.vercel.app/#benchmark) · [Evidence](https://missing-scratch-five.vercel.app/#evidence) · [API](https://missing-scratch-five.vercel.app/docs)
 
 ## Problem statement
 
@@ -21,8 +21,8 @@ The camera, target, and mirror stay fixed. These PNGs are the exact inputs for t
 
 ## Judge walkthrough
 
-1. **Predict.** [Open the frozen pair](https://missing-scratch-five.vercel.app/#simulator/benchmark/0000-0) and answer both scenes before revealing the ray.
-2. **Compare.** Review the verified answer and recorded replies for the same cases. Follow the [case study](evidence/PILOT-FINDING.md) to see the Gemini miss and its inspection consequence.
+1. **Predict.** [Open Live Inspection](https://missing-scratch-five.vercel.app/#live) and answer both generated scenes to reveal the sightlines.
+2. **Compare.** Open the [Lab](https://missing-scratch-five.vercel.app/#lab/benchmark/0000-0) to compare the verified answers and recorded replies on the frozen diagrams. Follow the [case study](evidence/PILOT-FINDING.md) to see the Gemini miss and its inspection consequence.
 3. **Practice.** Open the [Simulator gallery](https://missing-scratch-five.vercel.app/#simulator) for ten simulated workplace cases (3 easy, 4 medium and 3 hard) covering visibility, obstruction, mirror alignment and repair.
 4. **Explore.** Open [Live Inspection](https://missing-scratch-five.vercel.app/#live) to generate a new task, or use the [setup builder](https://missing-scratch-five.vercel.app/#simulator/sandbox) to move equipment and compare a saved baseline with a verified repair.
 

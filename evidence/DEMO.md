@@ -1,8 +1,8 @@
 # 90-second judge walkthrough
 
-1. **0–15 seconds.** Open [the frozen visibility pair](https://missing-scratch-five.vercel.app/#simulator/benchmark/0000-0). Ask whether shifting the carton changes what the camera sees through the mirror.
+1. **0–15 seconds.** Open [Live Inspection](https://missing-scratch-five.vercel.app/#live). Ask what the camera sees through the mirror in each generated scene.
 2. **15–45 seconds.** Let the judge answer both scenes. Reveal the reflection and follow the ray to the first obstruction or the target.
-3. **45–70 seconds.** Compare the recorded replies on those two diagrams. Gemini 3 Flash Preview marked both scenes Blocked. The clear scene is the miss. Show the [case record](PILOT-FINDING.md) and explain how the error could prompt an extra inspection.
+3. **45–70 seconds.** Open the [frozen visibility example in Lab](https://missing-scratch-five.vercel.app/#lab/benchmark/0000-0) and compare model replies on its two diagrams. Gemini 3 Flash Preview marked both scenes Blocked. The clear scene is the miss. Show the [case record](PILOT-FINDING.md) and explain how the error could prompt an extra inspection.
 4. **70–90 seconds.** Open [Evidence](https://missing-scratch-five.vercel.app/#evidence) to show where to verify the dataset, pilot, and reproduction. If physical frames are available and reviewed, show them beside their corresponding synthetic scenes and state the actual number of checks.
 
 ## Physical camera pair

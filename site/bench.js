@@ -446,7 +446,6 @@
   }
 
   bindFullscreen('sim-viewport', 'bench-fullscreen', 'fullscreen-label');
-  bindFullscreen('benchmark-viewport', 'benchmark-fullscreen');
   addEventListener('hashchange', () => {
     stopAuto();
     cancelAnimationFrame(orbitFrame);
@@ -594,5 +593,5 @@
     return surface.image;
   }
 
-  window.opticsBench = {draw, bind, framePlan, animateToPlan, revealOrbit, preview, practicePreview, previewSurface};
+  window.opticsBench = {draw, bind, framePlan, revealOrbit, preview, practicePreview, previewSurface};
 })();

@@ -1,179 +1,22 @@
 const by = id => document.getElementById(id);
-const state = { cases: [], items: [], index: 0, selection: null, mode: 'paired', findings: {instant: new Map(), paired: new Map()}, showRay: true };
+const state = {cases: []};
 const pages = [...document.querySelectorAll('[data-page]')];
 let currentPage;
-let recordedPilot;
 
 function route() {
-  const [base,section] = location.hash.slice(1).split('/');
-  const nestedBenchmark = base === 'simulator' && section === 'benchmark';
-  const slug = nestedBenchmark ? 'inspection' : base;
-  const navPage = slug === 'inspection' ? 'simulator' : slug;
+  const [slug, section, id] = location.hash.slice(1).split('/');
+  if (slug === 'simulator' && section === 'benchmark') {
+    location.replace(/^\d{4}-[01]$/.test(id) ? '#lab/benchmark/' + id : '#benchmark');
+    return;
+  }
   const page = pages.find(item => item.dataset.page === slug) || pages[0];
   for (const item of pages) item.hidden = item !== page;
   for (const link of document.querySelectorAll('nav a')) {
-    if (link.hash === '#' + navPage) link.setAttribute('aria-current', 'page');
+    if (link.hash === '#' + slug) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
   if (currentPage && currentPage !== page) window.scrollTo(0, 0);
-  if (page !== currentPage && slug === 'inspection') state.displayedCase = null;
   currentPage = page;
-  if (nestedBenchmark) openBenchmarkCase();
-}
-
-const judgeQuestions = {
-  visibility: ['Can the camera see the target in the mirror?',
-    'Look for a clear route from the camera to the mirror and from the mirror to the target.'],
-  blocker: ['Which obstacle does the reflected path meet first?',
-    'Follow the route from the camera toward the mirror first, then toward the target. Choose the first obstacle along that route.'],
-  repair: ['Which move makes the target visible again?',
-    'Compare the two alternative panels below the base scene. Choose the move that leaves both parts of the reflected path clear.'],
-};
-
-function openBenchmarkCase() {
-  const id = location.hash.slice(1).split('/')[2];
-  if (!id) return;
-  const index = state.cases.findIndex(item => item.id === id);
-  if (index < 0) return;
-  by('kind').value = 'all';
-  state.items = state.cases;
-  state.index = index;
-  showCase();
-}
-
-function showCase() {
-  const item = state.items[state.index];
-  if (!item) return;
-  const history = state.findings[state.mode];
-  const recorded = history.get(item.id);
-  const paired = state.items.find(other => other.pair === item.pair && other.id !== item.id);
-  const pairedFinding = paired ? history.get(paired.id) : undefined;
-  const revealed = recorded !== undefined && (state.mode === 'instant' || pairedFinding !== undefined);
-  const answered = state.items.filter(candidate => history.has(candidate.id)).length;
-  by('inspection-progress').max = state.items.length;
-  by('inspection-progress').value = answered;
-  by('inspection-progress-text').textContent = answered + ' of ' + state.items.length + ' answered';
-  const onward = by('continue-inspection');
-  onward.hidden = recorded === undefined;
-  if (recorded !== undefined) {
-    onward.textContent = !revealed ? 'Answer the paired scene →' :
-      state.items.some(candidate => !history.has(candidate.id)) ? 'Next unanswered →' : 'See validation evidence →';
-  }
-  if (state.displayedCase !== item.id) {
-    state.displayedCase = item.id;
-    const stage = by('scene').parentElement;
-    stage.querySelector('.benchmark-intro')?.remove();
-    if (currentPage?.dataset.page === 'inspection') void playBenchmarkIntro(item, stage);
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      for (const panel of [by('scene').parentElement, by('prompt').parentElement]) {
-        panel.getAnimations().forEach(animation => animation.cancel());
-        panel.animate([{opacity:.55,transform:'translateY(4px)'},{opacity:1,transform:'none'}],
-          {duration:190,easing:'ease-out'});
-      }
-    }
-  }
-  state.selection = recorded ?? null;
-  state.showRay = true;
-  by('scene').src = item.image;
-  const labLink = by('benchmark-case-lab');
-  labLink.href = '#lab/benchmark/' + item.id;
-  labLink.hidden = !revealed;
-  by('caseId').textContent = 'CASE ' + item.id;
-  by('counter').textContent = (state.index + 1) + ' / ' + state.items.length;
-  by('prev').disabled = state.index === 0;
-  by('next').disabled = state.index === state.items.length - 1;
-  by('benchmark-scene-label').textContent = 'Scene ' + (item.id.endsWith('-0') ? 'A' : 'B');
-  by('benchmark-difficulty').dataset.difficulty = item.difficulty;
-  by('benchmark-difficulty').textContent = item.difficulty;
-  const [question,guide] = judgeQuestions[item.type] ?? [item.question,''];
-  by('prompt').textContent = question;
-  by('question-guide').textContent = guide;
-  by('exact-question').textContent = item.question;
-  by('choices').replaceChildren();
-
-  for (const option of item.options) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    const label = document.createElement('span');
-    label.textContent = option;
-    button.append(label);
-    if (revealed && (option === item.answer || option === recorded)) {
-      const correct = option === item.answer;
-      button.classList.add(correct ? 'answer-correct' : 'answer-wrong');
-      const badge = document.createElement('span');
-      badge.className = 'answer-badge';
-      badge.textContent = correct ? (option === recorded ? '✓ Your answer · Correct' : '✓ Correct answer') : '× Your answer · Incorrect';
-      button.append(badge);
-    }
-    button.setAttribute('aria-pressed', String(state.selection === option));
-    button.disabled = recorded !== undefined;
-    button.addEventListener('click', () => {
-      if (state.mode === 'instant') {
-        history.set(item.id, option);
-        showCase();
-        by('result').focus({preventScroll:true});
-        return;
-      }
-      state.selection = option;
-      for (const choice of by('choices').children) choice.setAttribute('aria-pressed', String(choice === button));
-      by('record').disabled = false;
-    });
-    by('choices').append(button);
-  }
-
-  by('record').hidden = state.mode === 'instant';
-  by('record').disabled = true;
-  by('record').textContent = recorded === undefined ? 'Lock prediction' : 'Prediction locked';
-  by('pair').disabled = false;
-  by('pair').textContent = item.id.endsWith('-0') ? 'Open Scene B ↗' : 'Open Scene A ↗';
-  by('toggle-ray').disabled = true;
-  by('toggle-ray').textContent = 'Hide ray path';
-  by('result').textContent = '';
-  by('answer-feedback').hidden = recorded === undefined;
-  by('case-scorecard').hidden = true;
-  by('answer-feedback').dataset.outcome = revealed ? (recorded === item.answer ? 'correct' : 'incorrect') : 'pending';
-  by('trace').hidden = true;
-  by('ray').setAttribute('hidden', '');
-
-  if (recorded === undefined) return;
-  if (!revealed) {
-    by('result').textContent = 'Prediction locked. Answer the paired scene to reveal both results.';
-    return;
-  }
-  by('toggle-ray').disabled = false;
-  const pairSummary = pairedFinding === undefined ? '' :
-    recorded === item.answer && pairedFinding === paired.answer ? ' Both predictions in the pair are correct.' :
-    ' At least one prediction in the pair is incorrect.';
-  by('result').textContent = (recorded === item.answer ? 'Correct. ' : 'Incorrect. Correct answer: ') + item.answer + '.' + pairSummary;
-  const trace = item.trace;
-  if (item.type === 'repair') {
-    by('trace').textContent = item.answer + ' restores the sightline. The dashed ray marks the original path in the base scene.';
-  } else if (item.type === 'blocker') {
-    by('trace').textContent = 'Obstacle ' + item.answer + ' is the first intersection along the camera → mirror → target path.';
-  } else {
-    by('trace').textContent = trace.visible ? 'The ray reaches the mirror and continues to the target without hitting an obstacle.' :
-      'Obstacle ' + trace.blockers.join(', ') + ' interrupts the sightline. The dashed ray shows where it would travel if clear.';
-  }
-  by('trace').hidden = false;
-  by('ray').setAttribute('viewBox', '0 0 680 ' + (item.type === 'repair' ? 744 : 248));
-  by('ray').firstElementChild.setAttribute('points',
-    [trace.camera, trace.bounce, trace.target].map(([x, y]) => (40 + x * 6) + ',' + (212 - y * 6)).join(' '));
-  by('ray').removeAttribute('hidden');
-  const inline = by('case-scorecard');
-  if (recordedPilot?.models.some(model => model.rows.some(row => row.case === item.id))) {
-    renderScorecard(recordedPilot, item, recorded, false, inline, pairedFinding);
-    inline.hidden = false;
-  } else if (recordedPilot) {
-    inline.textContent = 'No recorded model answers for this case.';
-    inline.hidden = false;
-  }
-}
-
-function move(step) {
-  const next = state.index + step;
-  if (next < 0 || next >= state.items.length) return;
-  state.index = next;
-  showCase();
 }
 
 // Clip a segment against the obstacle rectangle in the planner coordinate space.
@@ -409,67 +252,6 @@ function simulate() {
   }
 }
 
-function bindCases() {
-  for (const button of document.querySelectorAll('[data-feedback-mode]')) {
-    button.addEventListener('click', () => {
-      state.mode = button.dataset.feedbackMode;
-      for (const mode of document.querySelectorAll('[data-feedback-mode]')) {
-        mode.setAttribute('aria-pressed',String(mode === button));
-      }
-      by('feedback-instructions').textContent = state.mode === 'instant' ?
-        'Choose one answer. The correct option and ray path appear immediately.' :
-        'Lock a prediction for each scene. Feedback appears after both are recorded.';
-      showCase();
-    });
-  }
-  by('kind').addEventListener('change', () => {
-    state.items = state.cases.filter(item => by('kind').value === 'all' || by('kind').value === item.type);
-    state.index = 0;
-    showCase();
-  });
-  by('benchmark-reset').addEventListener('click', () => {
-    const item = state.items[state.index];
-    if (!item) return;
-    state.findings[state.mode].delete(item.id);
-    showCase();
-  });
-  by('prev').addEventListener('click', () => move(-1));
-  by('next').addEventListener('click', () => move(1));
-  by('continue-inspection').addEventListener('click', () => {
-    const history = state.findings[state.mode];
-    const current = state.items[state.index];
-    const other = state.items.findIndex(caseItem => caseItem.pair === current.pair && caseItem.id !== current.id);
-    if (state.mode === 'paired' && other >= 0 && !history.has(state.items[other].id)) {
-      state.index = other;
-    } else {
-      const remaining = state.items.findIndex((item,index) => index > state.index && !history.has(item.id));
-      const next = remaining >= 0 ? remaining : state.items.findIndex(item => !history.has(item.id));
-      if (next < 0) { location.hash = '#evidence'; return; }
-      state.index = next;
-    }
-    showCase();
-    by('prompt').focus({preventScroll:true});
-  });
-  by('record').addEventListener('click', () => {
-    if (state.selection === null) return;
-    state.findings[state.mode].set(state.items[state.index].id, state.selection);
-    showCase();
-  });
-  by('pair').addEventListener('click', () => {
-    const active = state.items[state.index];
-    const index = state.items.findIndex(item => item.pair === active.pair && item.id !== active.id);
-    if (index >= 0) {
-      state.index = index;
-      showCase();
-    }
-  });
-  by('toggle-ray').addEventListener('click', () => {
-    state.showRay = !state.showRay;
-    by('ray').toggleAttribute('hidden', !state.showRay);
-    by('toggle-ray').textContent = state.showRay ? 'Hide ray path' : 'Show ray path';
-  });
-}
-
 document.querySelector('.skip-link').addEventListener('click', event => {
   event.preventDefault();
   by('main-content').focus();
@@ -577,7 +359,7 @@ function pilotModelName(model) {
   return model.name;
 }
 
-function renderScorecard(pilot, scene, choice, practice, card = by('lab-models'), pairedChoice) {
+function renderScorecard(pilot, scene, choice, practice, card = by('lab-models')) {
   card.replaceChildren();
   const title = document.createElement('h3');
   title.textContent = 'Case scorecard';
@@ -603,10 +385,6 @@ function renderScorecard(pilot, scene, choice, practice, card = by('lab-models')
   addRow(card,'Verified answer',scene.answer);
   addRow(card,'Your answer',choice,choice === scene.answer);
   const pairedScene = !practice && state.cases.find(item => item.pair === scene.pair && item.id !== scene.id);
-  if (pairedScene && pairedChoice !== undefined) {
-    const correct = choice === scene.answer && pairedChoice === pairedScene.answer;
-    addRow(card,'Your pair score',correct ? 'Both scenes correct' : 'At least one scene incorrect',correct);
-  }
   const models = pilot?.models ?? [{name:'OpenAI model',provider:'openai',rows:[]},
     {name:'Gemini 3 Flash Preview',provider:'gemini',rows:[]}];
   for (const [index,model] of models.entries()) {
@@ -639,7 +417,7 @@ function renderScorecard(pilot, scene, choice, practice, card = by('lab-models')
     }
     card.append(group);
   }
-  if (practice || !pilot || card.id === 'case-scorecard') return;
+  if (practice || !pilot) return;
 
   const totals = document.createElement('div');
   totals.className = 'lab-pilot-totals';
@@ -716,6 +494,7 @@ function buildLab(pilot) {
       return;
     }
     let scene = state.cases.find(item => item.id === (benchmarkId ?? by('lab-picker').value));
+    if (benchmarkId && !scene) { location.replace('#lab'); return; }
     const preview = by('lab-preview');
     by('lab-layout').dataset.difficulty = (scenario?.difficulty ?? scene?.difficulty ?? '').toLowerCase();
     preview.hidden = !practice;
@@ -723,6 +502,7 @@ function buildLab(pilot) {
     by('lab-picker').hidden = practice || Boolean(benchmarkId);
     by('lab-picker-label').hidden = practice || Boolean(benchmarkId);
     by('lab-back').hidden = !practice && !benchmarkId;
+    by('lab-back').textContent = practice ? 'Return to case' : 'All Lab scenes';
     by('lab-benchmark-link').hidden = !practice;
     by('lab-intro').textContent = practice ?
       'Check your answer against the simulated sightline.' :
@@ -737,7 +517,7 @@ function buildLab(pilot) {
       by('lab-back').href = '#simulator/' + casePath;
       by('lab-case').textContent = scenario.site;
     } else if (scene) {
-      if (benchmarkId) by('lab-back').href = '#simulator/benchmark/' + scene.id;
+      if (benchmarkId) by('lab-back').href = '#lab';
       by('lab-image').src = scene.image;
       by('lab-case').textContent = scene.id + ' · Frozen benchmark v4';
     }
@@ -766,14 +546,12 @@ function buildLab(pilot) {
           option.disabled = true;
           option.dataset.grade = option.textContent === scene.answer ? 'correct' : option === button ? 'wrong' : '';
         }
-        const other = state.cases.find(item => item.pair === scene.pair && item.id !== scene.id);
-        renderScorecard(pilot,scene,choice,practice,by('lab-models'),
-          benchmarkId && other ? state.findings[state.mode].get(other.id) : undefined);
+        renderScorecard(pilot,scene,choice,practice);
         by('lab-models').hidden = false;
       });
       options.append(button);
     }
-    const saved = practice ? humanAnswers.get(casePath) : benchmarkId ? state.findings[state.mode].get(scene.id) : undefined;
+    const saved = practice ? humanAnswers.get(casePath) : undefined;
     if (saved) [...options.children].find(button => button.textContent === saved)?.click();
   }
   window.addEventListener('hashchange', renderLab);
@@ -947,48 +725,6 @@ function addCardPreview(link, title, loadPreview) {
   return card;
 }
 
-async function playBenchmarkIntro(item, stage) {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      state.cases.find(candidate => candidate.type === item.type) !== item) return;
-  try {
-    const {trace, scene} = await loadBenchmarkPreview(item);
-    await by('scene').decode().catch(() => {});
-    if (state.displayedCase !== item.id || currentPage?.dataset.page !== 'inspection' ||
-        state.findings[state.mode].has(item.id) || stage.querySelector('.benchmark-intro')) return;
-    const surface = window.opticsBench.previewSurface(trace, scene);
-    const clip = document.createElement('div');
-    clip.className = 'benchmark-intro';
-    clip.setAttribute('aria-hidden','true');
-    clip.append(surface.image);
-    stage.append(clip);
-    window.opticsBench.animateToPlan(position => {
-      if (clip.isConnected && !currentPage.hidden) surface.render({...position, zoom:1.04});
-    }, () => {
-      const fade = clip.animate([{opacity:1},{opacity:0}], {duration:180});
-      fade.onfinish = () => clip.remove();
-    });
-  } catch {
-    // The exact benchmark diagram remains available if its preview fails.
-  }
-}
-
-async function loadBenchmarkPreview(item) {
-  const response = await fetch('featured-' + item.id + '.json?v=' + item.image_sha256.slice(0,12));
-  if (!response.ok) throw new Error('Preview geometry unavailable');
-  const {scene, image_sha256} = await response.json();
-  if (image_sha256 !== item.image_sha256) throw new Error('Preview geometry does not match the benchmark');
-  const point = ([x,y]) => [40+6*x,314-6*y];
-  const obstacles = Object.entries(scene.blocks).map(([name,[x,y,u,v]]) => ({
-    label:'Obstacle ' + name, box:[...point([x,v]),...point([u,y])],kind:'carton',
-  }));
-  const [left,right] = scene.mirror;
-  const trace = {
-    source:point(scene.camera),target:point(scene.target),obstacles,
-    mirror:point([(left+right)/2,0])[0],halfWidth:3*(right-left),plane:314,
-  };
-  return {trace,scene:'cell'};
-}
-
 function buildSimulationGallery() {
   for (const [path, scenario] of Object.entries(practiceCases)) {
     const link = document.createElement('a');
@@ -1031,7 +767,7 @@ fetch('cases.json').then(response => {
   return response.text();
 }).then(raw => {
   const { cases } = JSON.parse(raw);
-  state.cases = state.items = cases;
+  state.cases = cases;
   by('scene-count').textContent = cases.length;
   by('evidence-count').textContent = cases.length;
   const digest = manifestDigest(raw);
@@ -1040,50 +776,17 @@ fetch('cases.json').then(response => {
   by('pair-count').textContent = new Set(cases.map(item => item.pair)).size;
   by('landing-scenes').textContent = by('scene-count').textContent;
   by('landing-pairs').textContent = by('pair-count').textContent;
-  bindCases();
-  for (const [type,label] of [['visibility','Check visibility'],['blocker','Find the first obstruction'],['repair','Restore coverage']]) {
-    const item = cases.find(candidate => candidate.type === type);
-    const link = document.createElement('a');
-    link.className = 'sim-post featured-case';
-    link.href = '#simulator/benchmark/' + item.id;
-    const image = document.createElement('img');
-    image.src = 'featured-' + item.id + '.webp?v=' + item.image_sha256.slice(0, 12);
-    image.alt = '';
-    image.width = 720;
-    image.height = 360;
-    image.loading = 'lazy';
-    image.addEventListener('error', () => { image.src = item.image; }, {once:true});
-    const caption = document.createElement('div');
-    const title = document.createElement('strong');
-    title.textContent = label;
-    const detail = document.createElement('p');
-    detail.textContent = judgeQuestions[type][0];
-    const badge = document.createElement('span');
-    badge.className = 'featured-results';
-    badge.textContent = 'Scored benchmark pair';
-    caption.append(title,detail,badge);
-    link.append(image,caption);
-    const loadPreview = () => loadBenchmarkPreview(item);
-    by('landing-featured').append(addCardPreview(link,label,loadPreview));
-  }
-  openBenchmarkCase();
-  showCase();
   void loadReports(digest);
   void Promise.all([digest, fetch('lab-pilot.json').then(response => response.json())])
     .then(([hash, pilot]) => {
-      recordedPilot = hash && hash === pilot.dataset ? pilot : null;
+      const recordedPilot = hash && hash === pilot.dataset ? pilot : null;
       buildLab(recordedPilot);
-      showCase();
-      const coverage = recordedPilot ? new Set(recordedPilot.models.flatMap(model => model.rows.map(row => row.case))) : new Set();
-      for (const link of document.querySelectorAll('.featured-case')) {
-        const badge = link.querySelector('.featured-results');
-        badge.textContent = coverage.has(link.hash.split('/').at(-1)) ? 'Model results available' : 'No recorded model answers';
-      }
+      const coverage = new Set(recordedPilot?.models.flatMap(model => model.rows.map(row => row.case)) ?? []);
       if (coverage.size) by('benchmark-pilot-count').textContent = coverage.size + ' scenes with recorded pilot answers';
     })
     .catch(() => buildLab(null));
 }).catch(() => {
-  by('prompt').textContent = 'The synthetic dataset could not be loaded.';
+  by('lab-question').textContent = 'The synthetic dataset could not be loaded.';
 });
 
 for (const button of document.querySelectorAll('[data-scroll]')) {
