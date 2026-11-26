@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#eff6f4">
-<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=simulator-nav-v2"><script src="bench.js?v=simulator-focus-v1" defer></script><script src="builder.js" defer></script><script src="app.js?v=practice-gallery-v1" defer></script><script src="replay.js" defer></script><script src="live.js?v=teal-workspace-v1" defer></script>
+<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=simulator-nav-v2"><script src="bench.js?v=simulator-focus-v1" defer></script><script src="builder.js" defer></script><script src="app.js?v=practice-gallery-v1" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -97,12 +97,12 @@
 
 <section data-page="live" class="page" hidden>
 <h1 class="page-title">Live inspection</h1>
-<p class="lead">Compare two camera setups, lock your predictions, and reveal what changed the sightline.</p>
+<p class="lead">Compare two camera setups. Make a prediction for each to see both verified answers.</p>
 <div class="panel live-toolbar"><div class="tool-row"><label>Task <select id="live-kind"><option value="visibility">Visibility</option><option value="obstruction">Obstruction</option><option value="repair">Repair</option></select></label>
 <label><input id="live-pair" type="checkbox" checked> Paired scenes</label>
-<button type="button" class="primary" id="live-generate">Generate scene</button><button type="button" id="live-tabletop">Open tabletop pair</button></div>
+<button type="button" class="primary" id="live-generate">Generate scene</button></div>
 <p id="live-status" class="detail" role="status" aria-atomic="true"></p></div>
-<button type="button" class="primary" id="live-reveal" hidden>Reveal both scenes</button>
+<button type="button" class="primary" id="live-reveal" hidden>Retry loading results</button>
 <section class="panel live-pair-result" id="live-pair-result" aria-live="polite" hidden></section>
 <section id="live-loader" class="live-loader" aria-hidden="true" hidden>
 <div class="live-loader-scan"><span></span></div>
