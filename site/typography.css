@@ -406,6 +406,7 @@ body {
 @supports (backdrop-filter: blur(16px)) {
   .header { background: linear-gradient(120deg, #f7fefaad, #e6f7ef9c); backdrop-filter: blur(24px) saturate(155%); }
 }
+body:has([data-page="overview"]:not([hidden])) > .header { position: relative; }
 .header-inner { max-width: 1340px; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
 .product-nav {
   align-items: center;
@@ -423,7 +424,6 @@ body {
 }
 .product-nav a:focus-visible { outline-offset: -2px; }
 .header-action { min-height: 40px; }
-.scroll-meter { background: linear-gradient(90deg, #51ba9e, #0b7b69); height: 2px; }
 
 .skip-link {
   position: fixed;

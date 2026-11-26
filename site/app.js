@@ -853,15 +853,6 @@ if ('IntersectionObserver' in window) {
     reveal.observe(section);
   }
 }
-function progress() {
-  const range = document.documentElement.scrollHeight - innerHeight;
-  document.documentElement.style.setProperty('--scroll', (range > 0 ? Math.min(100, scrollY * 100 / range) : 0) + '%');
-}
-addEventListener('scroll', progress, { passive: true });
-addEventListener('resize', progress);
-addEventListener('hashchange', progress);
-progress();
-
 const logos = { gemini: 'gemini', openai: 'openai', openrouter: 'openrouter', anthropic: 'claude', groq: 'groq' };
 function brandFor(run) {
   const id = run.model.toLowerCase();
