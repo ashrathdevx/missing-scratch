@@ -764,8 +764,6 @@ function buildLab(pilot) {
   renderLab();
 }
 
-let activeCardOrbitStop;
-
 function addCardPreview(link, title, loadPreview) {
   const card = document.createElement('div');
   card.className = 'preview-card';
@@ -799,20 +797,18 @@ function addCardPreview(link, title, loadPreview) {
   orbit.type = 'button';
   orbit.className = 'card-preview-orbit';
   orbit.setAttribute('aria-pressed','false');
-  orbit.textContent = 'Play orbit';
+  orbit.textContent = 'Resume orbit';
+  const normalView = {heading:344,tilt:49};
   function stopOrbit() {
     cancelAnimationFrame(orbitFrame);
     orbitFrame = 0;
-    if (activeCardOrbitStop === stopOrbit) activeCardOrbitStop = undefined;
     orbit.setAttribute('aria-pressed','false');
-    orbit.textContent = 'Play orbit';
+    orbit.textContent = 'Resume orbit';
   }
   function startOrbit() {
     if (viewer.hidden || document.hidden || orbitFrame) return;
-    activeCardOrbitStop?.();
-    activeCardOrbitStop = stopOrbit;
     orbit.setAttribute('aria-pressed','true');
-    orbit.textContent = 'Pause orbit';
+    orbit.textContent = 'Normal view';
     previousOrbitTime = 0;
     lastOrbitRender = 0;
     orbitStartHeading = position.heading;
@@ -860,7 +856,12 @@ function addCardPreview(link, title, loadPreview) {
     button.addEventListener('click', () => { stopOrbit(); rotate(position.heading+angle); });
     tools.append(button);
   }
-  orbit.addEventListener('click', () => orbitFrame ? stopOrbit() : startOrbit());
+  orbit.addEventListener('click', () => {
+    if (orbitFrame) {
+      stopOrbit();
+      rotate(normalView.heading,normalView.tilt);
+    } else startOrbit();
+  });
   const hint = document.createElement('span');
   hint.className = 'card-preview-hint';
   hint.textContent = '360° orbit · answers hidden';
@@ -877,9 +878,6 @@ function addCardPreview(link, title, loadPreview) {
       setOpen(false);
       return;
     }
-    document.querySelectorAll('.card-preview-viewer').forEach(other => {
-      if (other !== viewer) other.closePreview?.();
-    });
     if (!surface) {
       toggle.disabled = true;
       toggle.textContent = 'Loading 3D…';

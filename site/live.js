@@ -132,13 +132,25 @@
     }
     for (const [i, c] of cases.entries()) {
       const box = node('article');
-      const heading = node('h2', 'Scene ' + (i === 0 ? 'A' : 'B'));
-      box.className = 'panel live-case';
+      const sceneName = 'Scene ' + (i === 0 ? 'A' : 'B');
+      box.className = 'panel live-case' + (c.result ? ' is-revealed' : '');
+      const topLine = node('div');
+      topLine.className = 'live-case-topline';
+      topLine.append(node('span', sceneName));
+      const state = node('span', c.result ? 'Verified result' : c.prediction ? 'Prediction locked' : 'Answer hidden');
+      state.className = 'live-case-state' + (c.result ? (c.result.correct ? ' is-correct' : ' is-incorrect') : '');
+      topLine.append(state);
+      const heading = node('h2', c.question);
       const img = node('img');
       img.src = c.result?.evidence.reveal_image_url || c.image_url;
-      img.alt = c.result ? 'Verified reflection diagram' : 'Top-view inspection diagram for ' + heading.textContent;
+      img.alt = c.result ? 'Verified synthetic plan view for ' + sceneName : 'Synthetic plan view for ' + sceneName + '; answer hidden';
       img.className = 'live-diagram';
-      box.append(heading, node('p', c.question), img);
+      const figure = node('figure');
+      figure.className = 'live-diagram-figure';
+      figure.append(img, node('figcaption', c.result
+        ? 'Verified plan view · ray shown only after predictions were locked.'
+        : 'Synthetic plan view · the sightline stays hidden until reveal.'));
+      box.append(topLine, heading, figure);
       const choices = node('div');
       choices.className = 'tool-row';
       if (!c.prediction) {

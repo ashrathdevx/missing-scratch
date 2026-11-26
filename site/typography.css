@@ -507,11 +507,19 @@ main { scroll-margin-top: 90px; }
   gap: 14px;
 }
 #live-cases:not(:empty) { margin-top: 14px; }
-.live-case { min-width: 0; }
-.live-case h2 { margin: 0 0 .4rem; font-size: 1.2rem; }
+.live-case { min-width: 0; overflow: hidden; padding: clamp(16px,2.2vw,24px); border-color: #c5d4e3; box-shadow: 0 12px 32px #203f6010; }
+.live-case-topline { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom: .8rem; }
+.live-case-topline > span:first-child { color:var(--blue-dark); font-size:.75rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; }
+.live-case-state { padding:.22rem .55rem; border:1px solid #cad8e5; border-radius:999px; color:#53677b; background:#f5f8fb; font-size:.75rem; font-weight:650; white-space:nowrap; }
+.live-case-state.is-correct { color:#175b4e; border-color:#b7d8cd; background:#edf7f2; }
+.live-case-state.is-incorrect { color:#843b2f; border-color:#ebc4ba; background:#fff2ef; }
+.live-case h2 { margin: 0 0 .4rem; font-size: clamp(1.15rem,1.6vw,1.38rem); line-height:1.35; }
 .live-case p { margin: .5rem 0; }
 .live-case .tool-row:not(:empty) { margin-top: .8rem; }
-.live-diagram { overflow: hidden; border-radius: 10px; background: #111e2b; }
+.live-diagram-figure { margin:1rem 0 .7rem; overflow:hidden; border:1px solid #2b4256; border-radius:14px; background:#0a1420; box-shadow:0 8px 20px #0b1c2b18; }
+.live-diagram { display:block; width:100%; max-width:none; height:auto; overflow:hidden; background:#0a1420; }
+.live-diagram-figure figcaption { padding:.55rem .8rem; border-top:1px solid #30485b; color:#586d80; background:#f8fbfe; font-size:.78rem; line-height:1.45; }
+.live-case .status { display:inline-flex; margin-top:.8rem; padding:.45rem .7rem; border-radius:8px; }
 .live-incorrect { background: #fbe7e4; color: #822c25; }
 #live-reports { margin-top: 15px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 #live-reports summary { cursor: pointer; color: var(--blue-dark); font-weight: 600; }
