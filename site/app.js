@@ -1063,12 +1063,8 @@ fetch('cases.json').then(response => {
     badge.textContent = 'Scored benchmark pair';
     caption.append(title,detail,badge);
     link.append(image,caption);
-    const landingLink = link.cloneNode(true);
-    const landingImage = landingLink.querySelector('img');
-    landingImage.addEventListener('error', () => { landingImage.src = item.image; }, {once:true});
     const loadPreview = () => loadBenchmarkPreview(item);
-    by('sim-featured').append(addCardPreview(link,label,loadPreview));
-    by('landing-featured').append(addCardPreview(landingLink,label,loadPreview));
+    by('landing-featured').append(addCardPreview(link,label,loadPreview));
   }
   openBenchmarkCase();
   showCase();
