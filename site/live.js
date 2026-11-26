@@ -5,7 +5,29 @@
   const status = el('live-status');
   const resultPanel = el('live-pair-result');
   const revealButton = el('live-reveal');
+  const loader = el('live-loader');
+  const pairControl = el('live-pair');
+  const diagrams = new WeakMap();
   let cases = [], busy = false;
+
+  function sceneProgress(title, detail) {
+    el('live-loader-title').textContent = title;
+    el('live-loader-detail').textContent = detail;
+    status.textContent = title + '. ' + detail;
+  }
+
+  async function loadDiagram(scene) {
+    const image = new Image();
+    image.src = scene.image_url;
+    await image.decode();
+    diagrams.set(scene, image);
+  }
+
+  function syncGenerateLabel() {
+    generate.textContent = pairControl.checked ? 'Generate pair' : 'Generate scene';
+  }
+  pairControl.addEventListener('change', syncGenerateLabel);
+  syncGenerateLabel();
   let tabletop = false;
   const node = (tag, text) => {
     const n = document.createElement(tag);
@@ -141,8 +163,8 @@
       state.className = 'live-case-state' + (c.result ? (c.result.correct ? ' is-correct' : ' is-incorrect') : '');
       topLine.append(state);
       const heading = node('h2', c.question);
-      const img = node('img');
-      img.src = c.result?.evidence.reveal_image_url || c.image_url;
+      const img = c.result?.evidence.reveal_image_url ? node('img') : diagrams.get(c);
+      if (c.result?.evidence.reveal_image_url) img.src = c.result.evidence.reveal_image_url;
       img.alt = c.result ? 'Verified synthetic plan view for ' + sceneName : 'Synthetic plan view for ' + sceneName + '; answer hidden';
       img.className = 'live-diagram';
       const figure = node('figure');
@@ -187,17 +209,39 @@
 
   function generateScenes(kind, paired, useTabletop = false) {
     return run(async () => {
-      status.textContent = paired ? 'Loading a scene pair…' : 'Generating a scene…';
+      loader.hidden = false;
+      area.hidden = true;
+      area.setAttribute('aria-busy', 'true');
+      resultPanel.hidden = true;
+      revealButton.hidden = true;
+      status.classList.add('live-status-compact');
+      sceneProgress(useTabletop ? 'Opening the tabletop pair' : paired ? 'Generating a matched pair' : 'Generating an inspection scene',
+        useTabletop ? 'Retrieving the saved reference setups.' : 'The geometry engine is preparing a verified layout.');
       const path = useTabletop ? 'tabletop-pair' : paired ? 'generate-pair' : 'generate';
-      const data = await api('/api/tasks/' + path, useTabletop ? {} : {kind});
-      cases = paired ? data.tasks : [data];
-      tabletop = useTabletop;
-      if (tabletop) {
-        for (const item of cases) item.prediction = data.predictions[item.task_id];
+      try {
+        const data = await api('/api/tasks/' + path, useTabletop ? {} : {kind});
+        const nextCases = paired ? data.tasks : [data];
+        sceneProgress(paired ? 'Loading both diagrams' : 'Loading the diagram', 'Getting the plan views ready for your predictions.');
+        try {
+          await Promise.all(nextCases.map(loadDiagram));
+        } catch {
+          throw new Error('The diagrams could not load. Try generating again.');
+        }
+        if (useTabletop) {
+          for (const item of nextCases) item.prediction = data.predictions[item.task_id];
+        }
+        cases = nextCases;
+        tabletop = useTabletop;
+        const instruction = cases.every(item => item.prediction)
+          ? 'Predictions locked. Reveal the verified sightline.'
+          : paired ? 'Lock both predictions to reveal the answers.' : 'Choose a prediction to lock it.';
+        status.textContent = (tabletop ? 'Tabletop reference pair. ' : '') + instruction;
+      } finally {
+        loader.hidden = true;
+        area.hidden = false;
+        area.setAttribute('aria-busy', 'false');
+        status.classList.remove('live-status-compact');
       }
-      status.textContent = tabletop
-        ? 'Tabletop reference pair. Lock both predictions to compare the geometry and camera evidence.'
-        : paired ? 'Lock a prediction for both scenes to reveal the answers.' : 'Choose a prediction to lock it.';
     });
   }
 
@@ -208,6 +252,7 @@
   }
 
   revealButton.addEventListener('click', () => run(async () => {
+    status.textContent = 'Loading the verified sightline…';
     const results = await Promise.all(cases.map(item => api('/api/tasks/' + item.task_id + '/reveal')));
     cases.forEach((item, index) => { item.result = results[index]; });
     status.textContent = results.length === 2 ? 'Both answers revealed.' : 'Answer revealed.';

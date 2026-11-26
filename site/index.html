@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css"><link rel="stylesheet" href="typography.css?v=inspection-diagrams-v2"><script src="bench.js?v=card-orbit" defer></script><script src="builder.js" defer></script><script src="app.js?v=multi-orbit-normal" defer></script><script src="replay.js" defer></script><script src="live.js?v=inspection-diagrams-v2" defer></script>
+<meta name="theme-color" content="#eff6f4">
+<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css"><link rel="stylesheet" href="typography.css?v=teal-workspace-v1"><script src="bench.js?v=card-orbit" defer></script><script src="builder.js" defer></script><script src="app.js?v=multi-orbit-normal" defer></script><script src="replay.js" defer></script><script src="live.js?v=teal-workspace-v1" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -101,10 +101,14 @@
 <div class="panel live-toolbar"><div class="tool-row"><label>Task <select id="live-kind"><option value="visibility">Visibility</option><option value="obstruction">Obstruction</option><option value="repair">Repair</option></select></label>
 <label><input id="live-pair" type="checkbox" checked> Paired scenes</label>
 <button type="button" class="primary" id="live-generate">Generate scene</button><button type="button" id="live-tabletop">Open tabletop pair</button></div>
-<p id="live-status" class="detail" role="status"></p></div>
+<p id="live-status" class="detail" role="status" aria-atomic="true"></p></div>
 <button type="button" class="primary" id="live-reveal" hidden>Reveal both scenes</button>
 <section class="panel live-pair-result" id="live-pair-result" aria-live="polite" hidden></section>
-<div id="live-cases"></div>
+<section id="live-loader" class="live-loader" aria-hidden="true" hidden>
+<div class="live-loader-scan"><span></span></div>
+<div class="live-loader-copy"><h2 id="live-loader-title"></h2><p id="live-loader-detail"></p><div class="live-loader-track"></div></div>
+</section>
+<div id="live-cases" aria-busy="false"></div>
 <details id="live-reports"><summary>Live benchmark and validation results</summary><div id="live-summary" aria-live="polite"></div></details>
 </section>
 <section data-page="inspection" class="page" hidden>
