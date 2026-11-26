@@ -274,7 +274,7 @@ tbody th, .status, .text-link { font-weight: 600; }
 .sim-post > div { padding:.85rem 1rem; }
 .sim-post span { display:block; color:var(--muted); font-size:.875rem; text-transform:capitalize; }
 .sim-post strong { display:block; font-size:1.05rem; margin-top:.15rem; }
-.sim-return { margin: .6rem 0; }
+#simulator-page:has(#sim-workspace[hidden]) #sim-gallery-link { display: none; }
 @media(max-width:660px) { .sim-post-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; } }
 
 /* Inspection case and evidence lab share readable verdict states. */
@@ -942,4 +942,12 @@ main { scroll-margin-top: 90px; }
 .skeleton span { background-image: linear-gradient(100deg, #dcece6 20%, #fbfffd 45%, #dcece6 70%); }
 @media (max-width: 590px) {
   .live-loader { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+  body:has([data-page="simulator"]:not([hidden]), [data-page="inspection"]:not([hidden])) .product-nav {
+    flex-wrap: wrap;
+    overflow: visible;
+    gap: 2px;
+  }
 }
