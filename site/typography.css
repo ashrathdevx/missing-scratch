@@ -991,4 +991,31 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-opening]) > :is(.head
   border-color: transparent;
   box-shadow: none;
 }
-#sim-workspace[data-opening] .sim-view { pointer-events: none; border-radius: var(--radius); }
+#sim-workspace[data-opening] .sim-view { border-radius: var(--radius); }
+#sim-workspace[data-opening] #layout { pointer-events: none; }
+#skip-case-intro {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  right: 12px;
+  min-height: 44px;
+  padding: 6px 12px;
+  background: #152832e8;
+  border-color: #77958f;
+  color: #f0fcf8;
+  font-size: .875rem;
+}
+#skip-case-intro:hover { background: #264a45; color: #fff; }
+#skip-case-intro:focus-visible { outline-color: #b8f4dc; }
+@media (min-width: 1180px) {
+  #sim-workspace[data-practice-view]:not([hidden]) {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 1fr);
+  }
+}
+@media (min-width: 1021px) and (max-width: 1179px) {
+  #sim-workspace[data-practice-view]:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+}
+#sim-workspace[data-practice-view] .bench-inspector #coverage {
+  font-size: clamp(1.2rem, 1.55vw, 1.65rem);
+}
+#sim-workspace[data-practice-view] #mission-context { margin: .35rem 0 .6rem; }

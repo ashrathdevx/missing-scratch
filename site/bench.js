@@ -460,13 +460,22 @@
       onReady();
       return;
     }
+    const holdMs = 1400;
+    const rotateMs = 12400;
     const start = performance.now();
+    let lastRender = start;
+    let lastProgress = -1;
     function step(now) {
-      const progress = clamp((now - start) / 800, 0, 1);
-      const remaining = (1 - progress) ** 2;
-      view.heading = wrap(-30 * remaining);
-      view.tilt = 42 * remaining;
-      refreshView();
+      const progress = clamp((now - start - holdMs) / rotateMs, 0, 1);
+      if (progress !== lastProgress && (lastProgress < 0 || progress === 1 || now - lastRender >= 30)) {
+        const eased = progress * progress * (3 - 2 * progress);
+        // Lift the viewpoint gently while it turns, then flatten into the plan.
+        view.heading = wrap(-30 * (1 - eased));
+        view.tilt = progress < 1 ? 42 * (1 - eased) + 10 * Math.sin(Math.PI * eased) : 0;
+        refreshView();
+        lastRender = now;
+        lastProgress = progress;
+      }
       if (progress < 1) orbitFrame = requestAnimationFrame(step);
       else onReady();
     }
