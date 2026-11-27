@@ -3,9 +3,19 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#eff6f4">
-<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=review-evidence-v1"><script src="bench.js?v=assembly-practice-v1" defer></script><script src="builder.js" defer></script><script src="app.js?v=evidence-intake-v1" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
+<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=camera-opening-v1"><script src="bench.js?v=assembly-practice-v1" defer></script><script src="builder.js" defer></script><script src="app.js?v=practice-navigation-v1" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
 </head>
 <body>
+<div class="site-opening" aria-hidden="true">
+  <svg viewBox="0 0 300 160" focusable="false">
+    <rect class="opening-camera" x="20" y="29" width="54" height="35" rx="6"/>
+    <circle class="opening-camera" cx="64" cy="47" r="12"/>
+    <circle class="opening-shutter" cx="64" cy="47" r="8"/>
+    <path class="opening-ray" pathLength="1" d="M64 47 157 124 262 48"/>
+    <path class="opening-mirror" d="M121 124h72"/>
+    <circle class="opening-target" cx="262" cy="48" r="6"/>
+  </svg>
+</div>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="header"><div class="header-inner">
 <a class="brand" href="#overview"><img class="brand-mark" src="missing-scratch-mark.png?v=2" alt="" width="48" height="48"><span class="brand-copy"><strong>Missing Scratch</strong><span class="brand-tagline">Camera Coverage Lab</span></span></a>
@@ -161,7 +171,6 @@
 </div>
 <div class="workspace" id="sim-workspace" hidden><div class="panel viewport" id="sim-viewport"><div class="bar"><div><i></i> <span id="bench-site-name">Loading dock</span> <span id="bench-difficulty" class="difficulty-tag" hidden></span></div><div class="bench-actions" role="group" aria-label="Scene actions">
 <button id="bench-home" type="button">Reset view</button>
-<button id="practice-reset" type="button" hidden>Reset answer</button>
 <button id="builder-reset" type="button" hidden>Reset layout</button>
 <button id="bench-fullscreen" type="button" aria-pressed="false"><span aria-hidden="true">⛶</span> <span id="fullscreen-label">Full screen</span></button>
 </div></div>
@@ -193,6 +202,10 @@
 <h2 id="coverage" aria-live="polite" tabindex="-1">Calculating coverage</h2>
 <div id="trial-actions" class="mission-answers" role="group" aria-label="Submit your inspection decision" hidden></div>
 <button id="trial-submit" class="primary" type="button" hidden disabled>Check answer</button><p id="trial-result" class="finding" role="status" hidden></p>
+<div id="practice-question-nav" class="practice-question-nav" role="group" aria-label="Practice question controls" hidden>
+  <button id="practice-reset" type="button">Reset question</button>
+  <a id="practice-next" class="secondary" href="#simulator">Next question <span aria-hidden="true">→</span></a>
+</div>
 <button id="practice-repair" type="button" hidden>Show original setup</button>
 <details id="practice-notes" class="practice-notes">
 <summary>Case notes</summary>

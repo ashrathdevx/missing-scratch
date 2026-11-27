@@ -1179,3 +1179,42 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
 .judge-result { font-size: .9rem; font-weight: 600; }
 .pair-rule summary { cursor: pointer; color: var(--blue-dark); font-weight: 650; }
 @media(max-width:640px) { .judge-scenes { grid-template-columns: minmax(0,1fr); } }
+
+.practice-question-nav:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 8px;
+  margin-block: 12px;
+}
+.practice-question-nav > * { justify-content: center; min-height: 44px; text-align: center; }
+
+.site-opening { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .site-opening {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    background: #0b141e;
+    animation: site-opening-away 180ms 540ms ease-in both;
+  }
+  .site-opening svg { width: min(340px, 82vw); }
+  .opening-camera { fill: #183344; stroke: #b7e9e2; stroke-width: 2; }
+  .opening-shutter { fill: #e9fffa; animation: opening-click 150ms 90ms ease-out both; }
+  .opening-mirror { stroke: #a9cae5; stroke-width: 5; stroke-linecap: round; }
+  .opening-ray {
+    fill: none;
+    stroke: #78eed4;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    animation: opening-trace 330ms 160ms ease-out both;
+  }
+  .opening-target { fill: #f5d374; animation: opening-click 120ms 420ms ease-out both; }
+}
+@keyframes opening-click { from { opacity: 0; } 30% { opacity: 1; } to { opacity: .65; } }
+@keyframes opening-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes site-opening-away { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
