@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#eff6f4">
-<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=pilot-brands-v1"><script src="bench.js?v=assembly-practice-v1" defer></script><script src="builder.js" defer></script><script src="app.js?v=pilot-brands-v1" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
+<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=practice-score-layout-v1"><script src="bench.js?v=assembly-practice-v1" defer></script><script src="builder.js" defer></script><script src="app.js?v=practice-score-layout-v1" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -189,15 +189,17 @@
 <p class="detail" id="bench-help">Drag empty space to pan. Use Orbit drag to rotate. In free exploration, you can also drag equipment.</p>
 </div></div>
 <aside class="panel inspector bench-inspector">
-<div id="practice-pilot-scores" class="pilot-summary" hidden></div>
-<div class="control-heading"><p id="bench-step" class="eyebrow">Free exploration</p></div>
 <div class="mission-site"><p id="mission-context" class="detail" hidden></p><span id="mission-difficulty" class="difficulty-tag"></span></div>
-<h2 id="coverage" aria-live="polite" tabindex="-1">Calculating coverage</h2><p id="coverage-detail" class="detail"></p>
-<p id="mission-brief" hidden></p>
+<h2 id="coverage" aria-live="polite" tabindex="-1">Calculating coverage</h2>
 <div id="trial-actions" class="mission-answers" role="group" aria-label="Submit your inspection decision" hidden></div>
 <button id="trial-submit" class="primary" type="button" hidden disabled>Check answer</button><p id="trial-result" class="finding" role="status" hidden></p>
 <button id="practice-repair" type="button" hidden>Show original setup</button>
-<p class="detail bench-scope">This simulation uses a single mirror. Practice answers are excluded from benchmark scores.</p></aside>
+<details id="practice-notes" class="practice-notes">
+<summary>Case notes</summary>
+<p id="bench-step" class="eyebrow">Free exploration</p>
+<p id="coverage-detail" class="detail"></p>
+<p id="mission-brief" hidden></p>
+</details></aside>
 <aside id="setup-builder" class="panel inspector" hidden aria-labelledby="builder-title">
 <h2 id="builder-title">Custom setup</h2>
 <div id="builder-outcome" class="finding" role="status"></div>
@@ -215,7 +217,17 @@
 </details>
 <p id="builder-message" class="detail" role="status"></p>
 <p class="detail">Single horizontal mirror in plan view. Custom setups are separate from benchmark scores.</p>
-</aside></div></section>
+</aside>
+<section id="practice-pilot-panel" class="panel practice-pilot-panel" aria-labelledby="practice-pilot-title">
+<div class="practice-pilot-header">
+<div><h3 id="practice-pilot-title">Model Pilot Scores</h3>
+<p>Frozen benchmark results. This practice case has no recorded model answers.</p></div>
+<nav aria-label="Model score references"><a href="#benchmark">Pair scores</a><a href="#lab">Recorded answers</a></nav>
+</div>
+<div id="practice-pilot-scores" aria-busy="true">
+<p class="practice-pilot-loading" role="status">Loading recorded scores…</p>
+</div>
+</section></div></section>
 
 <section data-page="lab" class="page lab-page" hidden>
 <h1 class="page-title">Model comparison lab</h1>

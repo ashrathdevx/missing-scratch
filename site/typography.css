@@ -1097,7 +1097,6 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
 .pilot-summary p span, .pilot-summary p strong { display: block; }
 .pilot-summary .pilot-summary-scope { margin-top: 0; color: var(--muted); }
 .pilot-summary p span { font-variant-numeric: tabular-nums; }
-#practice-pilot-scores { margin-top: 0; }
 
 .pilot-model-identity { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; }
 .pilot-provider-mark {
@@ -1117,3 +1116,54 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
 .benchmark-pilot h2 { margin: 0; }
 .pilot-table-group { color: var(--muted); background: #edf7f3; text-align: start; }
 .benchmark-pilot tbody small { display: block; color: var(--muted); font-weight: 500; margin-top: 3px; }
+
+/* Practice has its own entrance. Keep the page box stationary throughout it. */
+#simulator-page:has(#sim-workspace[data-practice-view]) { animation: none; }
+/* The question follows the scene in DOM order, then the score frame. */
+.practice-pilot-panel { display: none; }
+#sim-workspace[data-practice-view] > .practice-pilot-panel {
+  display: block;
+  grid-column: 1;
+  min-width: 0;
+  padding: clamp(12px, 2vw, 22px);
+}
+#sim-workspace[data-opening] > .practice-pilot-panel { visibility: hidden; }
+#sim-workspace[data-pilot-enter] > .practice-pilot-panel {
+  animation: practice-pilot-in 240ms ease-out both;
+}
+@keyframes practice-pilot-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #sim-workspace[data-pilot-enter] > .practice-pilot-panel { animation: none; }
+}
+.practice-pilot-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px 14px;
+}
+.practice-pilot-header h3 { margin: 0; font-size: 1.12rem; }
+.practice-pilot-header p { margin: .25rem 0 .55rem; color: var(--muted); font-size: .9rem; }
+.practice-pilot-header nav { flex-wrap: wrap; overflow: visible; }
+.practice-pilot-header nav a { color: var(--blue-dark); text-decoration: underline; text-underline-offset: .18em; }
+#practice-pilot-scores { min-block-size: 15rem; }
+#practice-pilot-scores table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+#practice-pilot-scores caption { text-align: start; font-weight: 650; font-size: .88rem; padding: .7rem 0 .2rem; color: var(--muted); }
+#practice-pilot-scores th, #practice-pilot-scores td {
+  padding: 6px 5px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: .875rem;
+  line-height: 1.3;
+}
+#practice-pilot-scores th:first-child { width: 48%; }
+#practice-pilot-scores :is(th,td):not(:first-child) { text-align: center; }
+#practice-pilot-scores td { font-variant-numeric: tabular-nums; }
+#practice-pilot-scores small { display: block; color: var(--muted); font-weight: 500; margin-top: 2px; }
+.practice-pilot-loading { color: var(--muted); padding: .6rem 0; }
+.practice-notes { margin-top: .9rem; padding-top: .6rem; border-top: 1px solid var(--line); }
+.practice-notes summary { cursor: pointer; font-size: .875rem; font-weight: 600; color: var(--blue-dark); }
+#sim-workspace[data-practice-view] :is(#trial-actions button,#trial-submit) { white-space: normal; }

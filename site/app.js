@@ -287,9 +287,8 @@ function cancelCaseEntrance() {
 function revealPracticePanel() {
   by('sim-workspace').dataset.handoff = 'panel';
   const sections = [
-    by('practice-pilot-scores'), by('mission-context').parentElement, by('coverage'), by('coverage-detail'),
-    by('mission-brief'), ...by('trial-actions').children, by('trial-submit'),
-    by('trial-result'), by('practice-repair'), practiceInspector.querySelector('.bench-scope')
+    by('mission-context').parentElement, by('coverage'), ...by('trial-actions').children,
+    by('trial-submit'), by('trial-result'), by('practice-repair'), by('practice-notes')
   ].filter(element => !element.hidden);
   panelEntrance = sections.map((element, index) => element.animate(
     [{opacity:0, transform:'translateY(-7px)'}, {opacity:1, transform:'translateY(0)'}],
@@ -309,6 +308,7 @@ function openSimulation(fragment = location.hash.slice(1), inLab = false) {
   const workspace = by('sim-workspace');
   cancelCaseEntrance();
   workspace.removeAttribute('data-practice-view');
+  workspace.removeAttribute('data-pilot-enter');
   if (!inLab && by('sim-viewport').parentElement !== by('sim-workspace')) {
     by('sim-workspace').prepend(by('sim-viewport'));
   }
@@ -358,6 +358,7 @@ function openSimulation(fragment = location.hash.slice(1), inLab = false) {
     window.opticsBench.framePlan();
     return;
   }
+  by('practice-notes').open = Boolean(humanAnswers.get(activeCasePath));
   by('mission-context').textContent = mission.site;
   by('mission-difficulty').textContent = mission.difficulty;
   const answers = by('trial-actions');
@@ -391,6 +392,7 @@ function openSimulation(fragment = location.hash.slice(1), inLab = false) {
       if (version !== openingVersion || location.hash !== '#' + fragment) return;
       const moveFocus = document.activeElement === document.body || document.activeElement === skipCaseIntro;
       panelEntrance = [];
+      if (playIntro) workspace.setAttribute('data-pilot-enter', '');
       setCaseOpening(false);
       if (moveFocus) by('coverage').focus({preventScroll:true});
     });
@@ -402,6 +404,7 @@ function openSimulation(fragment = location.hash.slice(1), inLab = false) {
 by('practice-reset').addEventListener('click', () => {
   if (!activeCasePath) return;
   humanAnswers.delete(activeCasePath);
+  by('practice-notes').open = false;
   setTrial(true);
   window.opticsBench.framePlan();
 });
@@ -410,6 +413,7 @@ by('trial-submit').addEventListener('click', () => {
   trialPrediction = by('trial-actions').querySelector('[aria-pressed="true"]')?.dataset.trialAnswer;
   if (!trialPrediction) return;
   if (activeCasePath) humanAnswers.set(activeCasePath, trialPrediction);
+  by('practice-notes').open = true;
   simulate();
   window.opticsBench.revealOrbit();
   by('coverage').focus({preventScroll:true});
@@ -509,6 +513,50 @@ function renderPilotSummary(pilot, target, practice = false) {
     }
   }
   target.hidden = false;
+}
+
+function renderPracticePilot(pilot) {
+  const target = by('practice-pilot-scores');
+  target.replaceChildren();
+  target.setAttribute('aria-busy','false');
+  if (!pilot?.models?.length) {
+    const message = document.createElement('p');
+    message.className = 'detail';
+    message.textContent = 'Recorded scores are unavailable. You can still answer this case.';
+    target.append(message);
+    return;
+  }
+  for (const group of pilotScoreGroups(pilot)) {
+    if (!group.models.length) continue;
+    const table = document.createElement('table');
+    const caption = table.createCaption();
+    caption.textContent = group.title === 'Matched API pilot'
+      ? group.title + ' · ' + group.detail : group.title + ' · Coverage varies';
+    const headers = table.createTHead().insertRow();
+    for (const title of ['Model','With image','Question only']) {
+      const cell = document.createElement('th');
+      cell.scope = 'col';
+      cell.textContent = title;
+      headers.append(cell);
+    }
+    const body = table.createTBody();
+    for (const model of group.models) {
+      const row = body.insertRow();
+      const name = document.createElement('th');
+      name.scope = 'row';
+      name.append(modelIdentity(model));
+      if (model.runner && model.runner !== 'API') {
+        const runner = document.createElement('small');
+        runner.textContent = model.runner;
+        name.append(runner);
+      }
+      row.append(name);
+      for (const mode of ['vision','question-only']) {
+        row.insertCell().textContent = pilotModeScore(model,group.scenes,mode).scenes;
+      }
+    }
+    target.append(table);
+  }
 }
 
 function renderBenchmarkPilot(pilot) {
@@ -986,7 +1034,7 @@ fetch('cases.json').then(response => {
     .then(([hash, pilot]) => {
       const recordedPilot = hash && hash === pilot.dataset ? pilot : null;
       buildLab(recordedPilot);
-      renderPilotSummary(recordedPilot, by('practice-pilot-scores'), true);
+      renderPracticePilot(recordedPilot);
       renderBenchmarkPilot(recordedPilot);
       const coverage = new Set(recordedPilot?.models.flatMap(model => model.rows.map(row => row.case)) ?? []);
       by('benchmark-pilot-count').textContent = coverage.size
@@ -995,9 +1043,11 @@ fetch('cases.json').then(response => {
     .catch(() => {
       by('benchmark-pilot-count').textContent = 'No verified pilot results are available.';
       buildLab(null);
+      renderPracticePilot(null);
     });
 }).catch(() => {
   by('lab-question').textContent = 'The synthetic dataset could not be loaded.';
+  renderPracticePilot(null);
 });
 
 for (const button of document.querySelectorAll('[data-scroll]')) {
