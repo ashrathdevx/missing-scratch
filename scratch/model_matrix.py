@@ -2,6 +2,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
+from fcntl import LOCK_EX, LOCK_NB, flock
 import hashlib
 import json
 import os
@@ -60,8 +61,19 @@ def send(provider, model, case, folder, mode):
 
 
 def run_provider(provider, model, args, digest, cases):
+    lock_path = args.out / f'{provider}.lock'
+    with lock_path.open('a') as lock:
+        try:
+            flock(lock, LOCK_EX | LOCK_NB)
+        except BlockingIOError:
+            raise SystemExit(f'{provider}: another writer holds this checkpoint') from None
+        return run_batches(provider, model, args, digest, cases)
+
+
+def run_batches(provider, model, args, digest, cases):
     failures = []
-    for mode in ('vision', 'question-only'):
+    modes = (args.mode,) if getattr(args, 'mode', None) else ('vision', 'question-only')
+    for mode in modes:
         path = args.out / f'{provider}-{mode}.jsonl'
         identity = dict(dataset=digest, provider=provider, model=model, mode=mode)
         meta, rows = read_checkpoint(path, identity, cases)
@@ -94,7 +106,7 @@ def run_provider(provider, model, args, digest, cases):
                     print(f'{provider}/{mode}: {index}/{len(cases)}', flush=True)
         if failures and any(code in failures[-1] for code in ('credit_balance_exhausted', 'insufficient_quota', 'HTTP 401', 'HTTP 403')):
             break
-        if provider == 'groq' and mode == 'vision':
+        if provider == 'groq' and mode == 'vision' and len(modes) > 1:
             sleep(25)
     return failures
 
@@ -111,7 +123,11 @@ def main():
     parser.add_argument('--execute', action='store_true', help='Run all six batches, consuming provider quota')
     parser.add_argument('--only', choices=('gemini', 'groq', 'openai', 'anthropic'),
                         help='Run one stopped provider while other providers continue')
+    parser.add_argument('--mode', choices=('vision', 'question-only'),
+                        help='Resume a specific mode of one provider')
     args = parser.parse_args()
+    if args.mode and not args.only:
+        parser.error('--mode requires --only')
     systems = [('gemini', args.gemini), ('groq', args.groq),
                ('openai', args.openai) if args.openai else ('anthropic', args.claude)]
     data = args.dataset.read_bytes()
@@ -139,7 +155,7 @@ def main():
     if failures:
         parser.exit(2, 'Comparison incomplete; successful responses remain in the checkpoints.\n')
     if args.only:
-        print('Selected provider complete. Run the full matrix to assemble the final aggregate.', flush=True)
+        print('Selected batches complete. Run scratch.snapshot to publish the available results.', flush=True)
         return
     logs = [args.out / f'{provider}-{mode}.jsonl' for provider, _ in systems
             for mode in ('vision', 'question-only')]

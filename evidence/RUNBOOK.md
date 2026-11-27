@@ -108,3 +108,12 @@ Use `python -m scratch.validation --packet PATH_TO_PACKET --key PATH_TO_COORDINA
 Generate the diagnostics with `python -m scratch.difficulty`. See the [V4 rubric](../site/difficulty-rubric.md) for the predefined measurements and the differences the generator actually creates. The within-task report resamples complete layout groups using 2,000 draws. Some visibility layout groups span tier boundaries, so contrasts reuse the same group draws. Treat the 95% percentile intervals as exploratory, especially with 11–12 pairs per cell. A reported interval is not adjusted for multiple comparisons.
 
 The recovery fixture runs with `python -m unittest discover -s tests -p test_model_matrix.py`. It interrupts a run after the first reply, verifies that the prefix survives byte for byte, rejects changes to the manifest, model, mode, and case order, and scores the resumed outputs. It uses synthetic replies and makes no provider requests.
+
+To publish the official matrix progress and any complete modes together, run
+`python -m scratch.snapshot` from the repository root. It checks each checkpoint
+against the manifest, model and mode. It excludes partial modes from the score
+report and preserves their counts in the progress snapshot. Review both changed
+site JSON files before publishing. To resume one mode after its provider runner
+has exited, pass `--only PROVIDER --mode vision` or `--only PROVIDER --mode question-only`.
+The runner holds a per-provider lock so duplicate processes cannot append to the
+same provider's logs.

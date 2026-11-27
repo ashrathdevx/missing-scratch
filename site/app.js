@@ -1258,6 +1258,7 @@ async function loadReports(digest) {
       completeModes + ' of 6 runs published. The full comparison is pending.' : 'No complete benchmark runs yet.';
     by('report-status').textContent = status;
     by('score-table').hidden = !report.reports.length;
+    by('full-report-download').hidden = !report.reports.length;
     for (const run of report.reports) {
       const vision = run.modes.vision?.scores;
       const baseline = run.modes['question-only']?.scores;
@@ -1336,12 +1337,18 @@ async function loadMatrixProgress(digest) {
     if (received >= target) return;
     const row = by('matrix-progress');
     row.textContent = 'Checkpoint snapshot · ' + received + '/' + target +
-      ' replies recorded as of ' + progress.recorded_at.slice(0, 10) + '. ';
-    const link = document.createElement('a');
-    link.href = 'model-progress.json';
-    link.className = 'text-link';
-    link.textContent = 'See counts by model and mode';
-    row.append(link);
+      ' replies recorded as of ' + progress.recorded_at.slice(0, 10) + '. These counts track progress.';
+    const items = [];
+    for (const provider of new Set(progress.runs.map(run => run.provider))) {
+      const runs = progress.runs.filter(run => run.provider === provider);
+      const item = document.createElement('li');
+      item.textContent = runs[0].model + ' · ' + runs.map(run =>
+        (run.mode === 'vision' ? 'With image' : 'Question only') + ' ' + run.received + '/' + run.target
+      ).join(' · ');
+      items.push(item);
+    }
+    by('matrix-counts').replaceChildren(...items);
+    by('matrix-breakdown').hidden = false;
     row.hidden = false;
   } catch {
     // The score table is sourced independently of the progress snapshot.

@@ -168,6 +168,7 @@ def task_examples(cases, rows):
             difficulty=case['difficulty'], expected=case['answer'], predicted=predicted, reply=row['response']))
     return dict(examples)
 
+
 def report(dataset, logs):
     data = dataset.read_bytes()
     digest = hashlib.sha256(data).hexdigest()
@@ -176,7 +177,8 @@ def report(dataset, logs):
     models = defaultdict(dict)
     replies = defaultdict(dict)
     for path in logs:
-        meta, *rows = map(json.loads, path.read_text().splitlines())
+        source = path.read_bytes()
+        meta, *rows = map(json.loads, source.splitlines())
         provider, name, mode = (meta.get(key) for key in ('provider', 'model', 'mode'))
         if (meta.get('dataset') != digest or provider not in PROVIDER_KEYS
                 or not isinstance(name, str) or not name or mode not in {'vision', 'question-only'}
@@ -189,6 +191,7 @@ def report(dataset, logs):
         replies[key][mode] = rows
         models[key][mode] = dict(scores=metrics(cases, rows), failures=failure_breakdown(cases, rows),
                                  pairs=paired_findings(cases, rows), examples=task_examples(cases, rows),
+                                 source_sha256=hashlib.sha256(source).hexdigest(),
                                  recorded_at=meta.get('recorded_at'))
     reports = []
     for key, modes in sorted(models.items()):

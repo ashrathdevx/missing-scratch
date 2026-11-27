@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#eff6f4">
-<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=review-evidence-v1"><script src="bench.js?v=assembly-practice-v1" defer></script><script src="builder.js" defer></script><script src="app.js?v=calibration-v4" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
+<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=review-evidence-v1"><script src="bench.js?v=assembly-practice-v1" defer></script><script src="builder.js" defer></script><script src="app.js?v=matrix-progress-v1" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -274,6 +274,12 @@
 <div class="scroll" id="score-table" hidden><table><thead><tr><th>Model</th><th>Vision</th><th>Question only</th><th>Vision · both correct</th><th>Question only · both correct</th></tr></thead><tbody id="model-rows"></tbody></table></div>
 <div id="report-details" class="report-details"></div>
 <p id="matrix-progress" class="detail" hidden></p>
+<details id="matrix-breakdown" class="pair-rule" hidden>
+<summary>Checkpoint counts by model and mode</summary>
+<ul id="matrix-counts" class="detail"></ul>
+<a class="text-link" href="model-progress.json" download>Download checkpoint counts</a>
+</details>
+<a id="full-report-download" class="text-link" href="model-reports.json" download hidden>Download complete-mode scores and uncertainty</a>
 <p class="detail">A pair counts as correct when both answers are correct. Scores use complete logs from this exact dataset. Codex CLI is tracked separately as an agent evaluation.</p></div></section>
 
 <section data-page="evidence" class="page" hidden>
