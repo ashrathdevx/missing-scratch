@@ -1020,7 +1020,11 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-opening]:not([data-ha
 #skip-case-intro:focus-visible { outline-color: #b8f4dc; }
 @media (min-width: 1180px) {
   #sim-workspace[data-practice-view]:not([hidden]) {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) clamp(250px, 18vw, 320px);
+  }
+  #sim-workspace[data-practice-view] .viewport:not(:fullscreen, .bench-fallback-full) #layout {
+    height: max(420px, calc(100svh - 10rem));
+    max-height: none;
   }
 }
 @media (min-width: 1021px) and (max-width: 1179px) {
