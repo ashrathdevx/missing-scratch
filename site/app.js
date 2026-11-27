@@ -1415,3 +1415,11 @@ async function loadAudit(digest) {
     display.textContent = 'No shortcut diagnostic could be verified for this dataset.';
   }
 }
+
+const siteHeader = document.querySelector('.header');
+function updateHeaderOnScroll() {
+  siteHeader.classList.toggle('header-scrolled', window.scrollY > 24);
+}
+window.addEventListener('scroll', updateHeaderOnScroll, {passive: true});
+window.addEventListener('pageshow', updateHeaderOnScroll);
+updateHeaderOnScroll();
