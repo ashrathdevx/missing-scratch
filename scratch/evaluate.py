@@ -5,9 +5,11 @@ import base64
 from collections import defaultdict
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import random
+from time import monotonic, sleep
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
@@ -69,6 +71,7 @@ def request_model(provider, model, case, folder, mode):
             content.append({'type':'image_url','image_url':{'url':'data:image/png;base64,'+encoded}})
         body = {'model':model,'messages':[{'role':'user','content':content}]}
     headers['Content-Type'] = 'application/json'
+    headers['User-Agent'] = 'MissingScratch-Benchmark/1.0'
     with urlopen(Request(endpoint,data=json.dumps(body).encode(),headers=headers),timeout=90) as response:
         data = json.load(response)
     if provider == 'gemini':
@@ -105,6 +108,8 @@ def main():
     parser.add_argument('--model')
     parser.add_argument('--mode',choices=['vision','question-only'],default='vision')
     parser.add_argument('--max-requests',type=int,help='Maximum new provider requests')
+    parser.add_argument('--request-interval',type=float,default=0,
+                        help='Minimum seconds between new requests in this run')
     parser.add_argument('--resume-from',type=Path,help='Copy the successful prefix from a previous run into a new log')
     operation=parser.add_mutually_exclusive_group(required=True)
     operation.add_argument('--record',type=Path)
@@ -114,6 +119,10 @@ def main():
     data=args.dataset.read_bytes()
     digest=hashlib.sha256(data).hexdigest()
     cases=json.loads(data)['cases']
+    if not math.isfinite(args.request_interval) or args.request_interval < 0:
+        parser.error('--request-interval must be finite and nonnegative')
+    if args.request_interval and not args.record:
+        parser.error('--request-interval requires --record')
     if args.resume_from and not args.record:
         parser.error('--resume-from requires --record with a fresh output path')
     if args.record:
@@ -146,7 +155,13 @@ def main():
             for row in output:
                 log.write(json.dumps(row)+'\n')
             log.flush()
+            next_request = monotonic()
             for case in remaining:
+                if args.request_interval:
+                    wait = next_request - monotonic()
+                    if wait > 0:
+                        sleep(wait)
+                    next_request = monotonic() + args.request_interval
                 result={'id':case['id']}
                 try:
                     result['response']=request_model(args.provider,args.model,case,args.dataset.parent,args.mode)

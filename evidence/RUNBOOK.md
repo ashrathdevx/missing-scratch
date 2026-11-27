@@ -63,6 +63,18 @@ The default run uses up to 1,200 provider requests. Start after the review and a
   --out runs/official-v4 --execute
 ```
 
+### Run Groq within the project quota
+
+For `qwen/qwen3.8-27b`, start with one image request every 22 seconds if your project has a 7,000 input tokens/minute limit. Run the two modes separately so their requests do not compete for the same quota. Check the provider's current limits before adjusting the interval.
+
+```sh
+.venv/bin/python -m scratch.evaluate --dataset datasets/v4/cases.json \
+  --provider groq --model qwen/qwen3.8-27b --mode vision \
+  --max-requests 200 --request-interval 22 --record runs/groq-vision.jsonl
+```
+
+If a run stops at a rate limit, wait for the quota to recover and use `--resume-from` with the interrupted log and a fresh `--record` path. Set `--max-requests` to the remaining case count. Keep the model, dataset and mode identical.
+
 ### Prepare the first physical session
 
 The capture card and a CSV with six expected labels can be regenerated with:
