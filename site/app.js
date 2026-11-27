@@ -431,41 +431,117 @@ function pilotModelName(model) {
   return model.name;
 }
 
+function modelIdentity(model) {
+  const label = document.createElement('span');
+  label.className = 'pilot-model-identity';
+  const brand = model.provider;
+  if (brand === 'openai' || brand === 'gemini') {
+    const mark = document.createElement('img');
+    mark.src = 'logo-' + brand + '.svg';
+    mark.alt = '';
+    mark.width = mark.height = 16;
+    mark.className = 'pilot-provider-mark lab-brand-' + brand;
+    label.append(mark);
+  }
+  const name = brand === 'groq' ? 'Groq · ' + model.name
+    : brand === 'openai' ? 'OpenAI · ' + pilotModelName(model) : pilotModelName(model);
+  if (brand === 'groq') label.classList.add('pilot-model-groq');
+  label.append(name);
+  return label;
+}
+
+function pilotModeScore(model, scenes, mode) {
+  const answers = new Map(model.rows.filter(row => row.mode === mode).map(row => [row.case,row]));
+  const pairs = new Map();
+  let correct = 0;
+  let total = 0;
+  for (const scene of scenes) {
+    const row = answers.get(scene.id);
+    if (!row) continue;
+    const hit = pilotPrediction(row, scene) === scene.answer;
+    correct += Number(hit);
+    total += 1;
+    if (!pairs.has(scene.pair)) pairs.set(scene.pair,[]);
+    pairs.get(scene.pair).push(hit);
+  }
+  const complete = [...pairs.values()].filter(pair => pair.length === 2);
+  return {scenes:correct + '/' + total, pairs:complete.filter(pair => pair.every(Boolean)).length + '/' + complete.length};
+}
+
+function pilotScoreGroups(pilot) {
+  const matched = new Set(pilot.comparison?.cases ?? []);
+  return [
+    {title:'Matched API pilot', detail:matched.size + ' frozen visibility scenes',
+      models:pilot.models.filter(model => model.runner === 'API'),
+      scenes:state.cases.filter(scene => matched.has(scene.id))},
+    {title:'Earlier pilots', detail:'Coverage varies by model.',
+      models:pilot.models.filter(model => model.runner !== 'API'), scenes:state.cases}
+  ];
+}
+
 function renderPilotSummary(pilot, target, practice = false) {
   target.replaceChildren();
   target.hidden = true;
-  const ids = pilot?.comparison?.cases;
-  if (!ids?.length) return;
-  const scenes = ids.map(id => state.cases.find(scene => scene.id === id));
-  if (scenes.some(scene => !scene || scene.type !== pilot.comparison.task)) return;
-  const rows = [];
-  for (const model of pilot.models.filter(model => model.runner === 'API')) {
-    const scores = [];
-    for (const [mode,label] of [['vision','Image'],['question-only','Text only']]) {
-      const matched = scenes.map(scene => model.rows.find(row => row.case === scene.id && row.mode === mode));
-      if (matched.some(row => !row)) break;
-      const correct = matched.filter((row,index) => pilotPrediction(row,scenes[index]) === scenes[index].answer).length;
-      scores.push(label + ' ' + correct + '/' + scenes.length);
-    }
-    if (scores.length !== 2) continue;
-    const line = document.createElement('p');
-    const name = document.createElement('strong');
-    name.textContent = model.provider === 'groq' ? 'Groq · ' + model.name : model.name;
-    const totals = document.createElement('span');
-    totals.textContent = scores.join(' · ');
-    line.append(name, totals);
-    rows.push(line);
-  }
-  if (!rows.length) return;
+  if (!pilot?.models?.length) return;
   const heading = document.createElement('h3');
   heading.textContent = 'Model pilot scores';
-  const scope = document.createElement('p');
-  scope.className = 'pilot-summary-scope';
-  scope.textContent = practice
-    ? scenes.length + ' frozen visibility scenes. No scores for this practice case.'
-    : scenes.length + ' matched visibility scenes from the frozen benchmark.';
-  target.append(heading, scope, ...rows);
+  target.append(heading);
+  if (practice) {
+    const scope = document.createElement('p');
+    scope.className = 'pilot-summary-scope';
+    scope.textContent = 'Frozen benchmark results. No scores for this practice case.';
+    target.append(scope);
+  }
+  for (const group of pilotScoreGroups(pilot)) {
+    if (!group.models.length) continue;
+    const subtitle = document.createElement('h4');
+    subtitle.textContent = group.title + (group.title === 'Matched API pilot' ? ' · ' + group.scenes.length + ' scenes' : '');
+    target.append(subtitle);
+    for (const model of group.models) {
+      const line = document.createElement('p');
+      const name = modelIdentity(model);
+      if (model.runner && model.runner !== 'API') name.append(' · ' + model.runner);
+      const totals = document.createElement('span');
+      totals.textContent = ['vision','question-only'].map((mode,index) =>
+        (index ? 'Text only ' : 'Image ') + pilotModeScore(model,group.scenes,mode).scenes).join(' · ');
+      line.append(name, totals);
+      target.append(line);
+    }
+  }
   target.hidden = false;
+}
+
+function renderBenchmarkPilot(pilot) {
+  const body = by('benchmark-pilot-rows');
+  body.replaceChildren();
+  if (!pilot?.models?.length) return;
+  for (const group of pilotScoreGroups(pilot)) {
+    if (!group.models.length) continue;
+    const divider = body.insertRow();
+    const label = document.createElement('th');
+    label.colSpan = 5;
+    label.className = 'pilot-table-group';
+    label.textContent = group.title + ' · ' + group.detail;
+    divider.append(label);
+    for (const model of group.models) {
+      const row = body.insertRow();
+      const name = document.createElement('th');
+      name.scope = 'row';
+      name.append(modelIdentity(model));
+      if (model.runner && model.runner !== 'API') {
+        const runner = document.createElement('small');
+        runner.textContent = model.runner;
+        name.append(runner);
+      }
+      row.append(name);
+      const image = pilotModeScore(model,group.scenes,'vision');
+      const text = pilotModeScore(model,group.scenes,'question-only');
+      for (const result of [image.scenes,text.scenes,image.pairs,text.pairs]) {
+        row.insertCell().textContent = result === '0/0' ? '—' : result;
+      }
+    }
+  }
+  by('benchmark-pilot-table').hidden = false;
 }
 
 function renderScorecard(pilot, scene, choice, practice, card = by('lab-models')) {
@@ -495,20 +571,15 @@ function renderScorecard(pilot, scene, choice, practice, card = by('lab-models')
   addRow(card,'Your answer',choice,choice === scene.answer);
   const pairedScene = !practice && state.cases.find(item => item.pair === scene.pair && item.id !== scene.id);
   const models = pilot?.models ?? [];
-  for (const [index,model] of models.entries()) {
+  for (const model of models) {
     const rows = practice ? [] : model.rows.filter(row => row.case === scene.id);
     if (!rows.length) continue;
-    const brand = model.provider ?? (index === 0 ? 'openai' : 'gemini');
     const group = document.createElement('section');
     group.className = 'case-model';
     const heading = document.createElement('h4');
     heading.className = 'lab-score-name';
-    const mark = document.createElement('img');
-    mark.src = 'logo-' + brand + '.svg';
-    mark.alt = '';
-    mark.width = mark.height = 16;
-    mark.className = 'lab-brand lab-brand-' + brand;
-    heading.append(mark, pilotModelName(model));
+    heading.append(modelIdentity(model));
+    if (model.runner && model.runner !== 'API') heading.append(' · ' + model.runner);
     group.append(heading);
     for (const row of rows) {
       const answer = pilotPrediction(row,scene);
@@ -916,10 +987,15 @@ fetch('cases.json').then(response => {
       const recordedPilot = hash && hash === pilot.dataset ? pilot : null;
       buildLab(recordedPilot);
       renderPilotSummary(recordedPilot, by('practice-pilot-scores'), true);
+      renderBenchmarkPilot(recordedPilot);
       const coverage = new Set(recordedPilot?.models.flatMap(model => model.rows.map(row => row.case)) ?? []);
-      if (coverage.size) by('benchmark-pilot-count').textContent = coverage.size + ' scenes with recorded pilot answers';
+      by('benchmark-pilot-count').textContent = coverage.size
+        ? coverage.size + ' scenes with recorded pilot answers' : 'No verified pilot results are available.';
     })
-    .catch(() => buildLab(null));
+    .catch(() => {
+      by('benchmark-pilot-count').textContent = 'No verified pilot results are available.';
+      buildLab(null);
+    });
 }).catch(() => {
   by('lab-question').textContent = 'The synthetic dataset could not be loaded.';
 });

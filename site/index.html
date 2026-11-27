@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#eff6f4">
-<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=matched-pilot-v1"><script src="bench.js?v=assembly-practice-v1" defer></script><script src="builder.js" defer></script><script src="app.js?v=matched-pilot-v1" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
+<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=pilot-brands-v1"><script src="bench.js?v=assembly-practice-v1" defer></script><script src="builder.js" defer></script><script src="app.js?v=pilot-brands-v1" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -243,7 +243,16 @@
 <p class="eyebrow">Model evaluation</p><h1 class="page-title">Benchmark</h1>
 <p class="lead">Compare model accuracy with the scene image and with the question alone.</p>
 <div class="stats"><div class="panel"><strong id="scene-count">—</strong><span>Synthetic scenes</span></div><div class="panel"><strong id="pair-count">—</strong><span>Matched pairs</span></div><div class="panel"><strong>3</strong><span>Inspection tasks</span></div></div>
-<section class="panel evidence-proof"><div><h2>Recorded model pilot</h2><p id="benchmark-pilot-count">Recorded answers from the opening pair</p><p>These pilot responses cover a subset of the 200 scenes.</p></div><a class="secondary" href="#lab">Compare pilot answers</a></section>
+<section class="panel table-panel benchmark-pilot">
+<div class="control-heading"><h2>Recorded model pilot</h2><a class="secondary" href="#lab">Compare pilot answers</a></div>
+<p id="benchmark-pilot-count" class="detail" role="status">Loading recorded pilot answers…</p>
+<div class="scroll" id="benchmark-pilot-table" hidden>
+<table aria-label="Recorded model pilot scores"><thead><tr>
+<th scope="col">Model</th><th scope="col">With image</th><th scope="col">Question only</th><th scope="col">Image pairs</th><th scope="col">Question-only pairs</th>
+</tr></thead><tbody id="benchmark-pilot-rows"></tbody></table>
+</div>
+<p class="detail">Pilot scores use subsets of the 200 scenes. A pair counts only when both answers are correct.</p>
+</section>
 <div class="panel table-panel"><h2>Full benchmark results</h2>
 <p id="report-status" class="detail" role="status">Checking for reports…</p><div id="report-loading" class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
 <div class="scroll" id="score-table" hidden><table><thead><tr><th>Model</th><th>Vision</th><th>Question only</th><th>Vision · both correct</th><th>Question only · both correct</th></tr></thead><tbody id="model-rows"></tbody></table></div>

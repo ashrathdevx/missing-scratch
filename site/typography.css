@@ -1098,3 +1098,22 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
 .pilot-summary .pilot-summary-scope { margin-top: 0; color: var(--muted); }
 .pilot-summary p span { font-variant-numeric: tabular-nums; }
 #practice-pilot-scores { margin-top: 0; }
+
+.pilot-model-identity { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; }
+.pilot-provider-mark {
+  display: block;
+  box-sizing: content-box;
+  flex: 0 0 16px;
+  object-fit: contain;
+  padding: 3px;
+  border-radius: 5px;
+}
+.pilot-model-groq { color: #9a341c; }
+.pilot-summary .pilot-model-identity { display: inline-flex; }
+.pilot-summary h4 { margin: .65rem 0 .15rem; color: var(--muted); font-size: .78rem; }
+.pilot-summary p > span:last-child { margin-inline-start: 0; }
+.benchmark-pilot { margin-bottom: 16px; }
+.benchmark-pilot .control-heading { gap: .65rem; }
+.benchmark-pilot h2 { margin: 0; }
+.pilot-table-group { color: var(--muted); background: #edf7f3; text-align: start; }
+.benchmark-pilot tbody small { display: block; color: var(--muted); font-weight: 500; margin-top: 3px; }
