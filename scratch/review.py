@@ -35,31 +35,50 @@ def main():
     if args.reviewers[0].resolve() == args.reviewers[1].resolve():
         p.error('Provide distinct reviewer files')
     left,right=[read_review(file,cases) for file in args.reviewers]
-    report=dict(cases=len(cases),both_answered=0,reviewer_agreement=0,
-                reviewer_a_matches=0,reviewer_b_matches=0,issues=[])
-    by_task = defaultdict(lambda: dict(cases=0, both_answered=0, reviewer_agreement=0,
-                                        reviewer_a_matches=0, reviewer_b_matches=0, issues=0))
-    for case_id,case in cases.items():
+    def counts():
+        return dict(cases=0, both_answered=0, reviewer_agreement=0, disagreements=0,
+                    reviewer_a_matches=0, reviewer_b_matches=0, reviewer_a_answered=0,
+                    reviewer_b_answered=0, reviewer_a_missing=0, reviewer_b_missing=0,
+                    reviewer_a_invalid=0, reviewer_b_invalid=0, ambiguous=0, issues=0)
+
+    report = counts()
+    by_task = defaultdict(counts)
+    issues = []
+    for case_id, case in cases.items():
         task = by_task[case['type']]
-        task['cases'] += 1
-        a,note_a=left.get(case_id,('',''))
-        b,note_b=right.get(case_id,('',''))
-        letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ'[:len(case['options'])]
-        expected=letters[case['options'].index(case['answer'])]
-        if len(a) == len(b) == 1 and a in letters and b in letters:
-            for scores in (report, task):
-                scores['both_answered'] += 1
-                scores['reviewer_agreement'] += int(a == b)
-                scores['reviewer_a_matches'] += int(a == expected)
-                scores['reviewer_b_matches'] += int(b == expected)
+        a, note_a = left.get(case_id, ('', ''))
+        b, note_b = right.get(case_id, ('', ''))
+        letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[:len(case['options'])]
+        expected = letters[case['options'].index(case['answer'])]
+        valid_a = len(a) == 1 and a in letters
+        valid_b = len(b) == 1 and b in letters
+        for scores in (report, task):
+            scores['cases'] += 1
+            scores['reviewer_a_answered'] += valid_a
+            scores['reviewer_b_answered'] += valid_b
+            scores['reviewer_a_missing'] += not a
+            scores['reviewer_b_missing'] += not b
+            scores['reviewer_a_invalid'] += bool(a) and not valid_a
+            scores['reviewer_b_invalid'] += bool(b) and not valid_b
+            scores['both_answered'] += valid_a and valid_b
+            scores['reviewer_agreement'] += valid_a and valid_b and a == b
+            scores['disagreements'] += valid_a and valid_b and a != b
+            scores['reviewer_a_matches'] += a == expected
+            scores['reviewer_b_matches'] += b == expected
+            scores['ambiguous'] += bool(note_a or note_b)
         if a != expected or b != expected or note_a or note_b:
-            task['issues'] += 1
-            report['issues'].append(dict(case=case_id, benchmark_case=case['id'], first=a,
-                                         second=b, reference=expected, notes=[note_a,note_b]))
+            by_task[task]['issues'] += 1
+            issues.append(dict(case=case_id, benchmark_case=case['id'], first=a, second=b,
+                               reference=expected, notes=[note_a, note_b]))
+    report['issues'] = issues
     n=report['both_answered']
     for scores in (report, *by_task.values()):
         answered = scores['both_answered']
         scores['agreement_rate'] = scores['reviewer_agreement'] / answered if answered else None
+        for reviewer in ('a', 'b'):
+            prefix = f'reviewer_{reviewer}'
+            valid = scores[f'{prefix}_answered']
+            scores[f'{prefix}_accuracy'] = scores[f'{prefix}_matches'] / valid if valid else None
     report['by_task'] = dict(by_task)
     report['dataset']=hashlib.sha256(data).hexdigest()
     print(json.dumps(report,indent=2))
