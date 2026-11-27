@@ -13,14 +13,17 @@ from scratch import model_matrix
 class ModelMatrixTests(unittest.TestCase):
     def test_retries_transient_provider_error(self):
         busy = HTTPError('https://example.org',503,'Busy',{'Retry-After':'2'},BytesIO(b'{}'))
+        retry = unittest.mock.Mock()
         with patch.object(model_matrix,'request_model',side_effect=[busy,'A']) as request, \
                 patch.object(model_matrix,'sleep') as delay:
-            self.assertEqual(model_matrix.send('gemini','test',{},Path('.'),'vision'),'A')
+            self.assertEqual(model_matrix.send('gemini','test',{},Path('.'),'vision',on_retry=retry),'A')
         self.assertEqual(request.call_count,2)
         delay.assert_called_once_with(25)
+        retry.assert_called_once_with(1, 'HTTP 503', 25)
 
     def test_resumes_from_verified_prefix(self):
-        cases = [{'id':'first'},{'id':'second'}]
+        case = dict(question='Can it be seen?', options=['Visible', 'Blocked'], image_sha256='image')
+        cases = [dict(case, id='first'), dict(case, id='second')]
         identity = dict(dataset='hash',provider='gemini',model='test',mode='vision')
         with TemporaryDirectory() as directory:
             args = argparse.Namespace(out=Path(directory),dataset=Path(directory)/'cases.json')
@@ -37,7 +40,7 @@ class ModelMatrixTests(unittest.TestCase):
         from scratch.publish_reports import report
 
         case = dict(type='visibility', difficulty='easy', layout_group='layout', pair=0,
-                    options=['Visible', 'Blocked'])
+                    options=['Visible', 'Blocked'], question='Can it be seen?', image_sha256='image')
         cases = [dict(case, id='first', image='images/first.png', answer='Visible'),
                  dict(case, id='second', image='images/second.png', answer='Blocked')]
         with TemporaryDirectory() as directory:
@@ -64,6 +67,10 @@ class ModelMatrixTests(unittest.TestCase):
             self.assertTrue(log.read_bytes().startswith(prefix))
             _, rows = model_matrix.read_checkpoint(log,identity,cases)
             self.assertEqual([row['id'] for row in rows],['first','second'])
+            self.assertEqual(rows[1]['image_sha256'], 'image')
+            self.assertEqual(rows[1]['prompt_sha256'], sha256(
+                ('Can it be seen?\nA. Visible\nB. Blocked\nReply with only the option letter.').encode()
+            ).hexdigest())
             results = report(dataset,[log,root/'gemini-question-only.jsonl'])['reports'][0]['modes']
             self.assertEqual(results['vision']['scores']['pairs/visibility/easy']['correct'],1)
             self.assertEqual(results['question-only']['scores']['overall']['correct'],1)

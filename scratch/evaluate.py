@@ -28,12 +28,27 @@ PROVIDER_KEYS = {
 }
 
 
-def request_model(provider, model, case, folder, mode):
+def lettered_prompt(case):
     from string import ascii_uppercase
     choices = case['options']
-    prompt = case['question'] + '\n' + '\n'.join(
+    return case['question'] + '\n' + '\n'.join(
         f'{letter}. {choice}' for letter, choice in zip(ascii_uppercase, choices)
     ) + '\nReply with only the option letter.'
+
+
+def input_hashes(case, mode):
+    return dict(prompt_sha256=hashlib.sha256(lettered_prompt(case).encode()).hexdigest(),
+                image_sha256=case['image_sha256'] if mode == 'vision' else None)
+
+
+def input_hashes_match(case, mode, row):
+    if 'prompt_sha256' not in row and 'image_sha256' not in row:
+        return True  # Older checkpoints are bound by the manifest hash and ordered case IDs.
+    return all(key in row and row[key] == digest for key, digest in input_hashes(case, mode).items())
+
+
+def request_model(provider, model, case, folder, mode):
+    prompt = lettered_prompt(case)
     encoded = None
     if mode == 'vision':
         image = (folder/case['image']).read_bytes()

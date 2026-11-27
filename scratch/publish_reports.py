@@ -6,7 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from .evaluate import PROVIDER_KEYS, metrics, selected_option
+from .evaluate import PROVIDER_KEYS, input_hashes_match, metrics, selected_option
 
 
 FAILURES = {
@@ -42,7 +42,8 @@ def paired_findings(cases, rows):
     groups = defaultdict(list)
     for case, row in zip(cases, rows, strict=True):
         groups[case['pair']].append(dict(case=case['id'], task=case['type'],
-                                        expected=case['answer'], predicted=selected_option(case, row)))
+                                        expected=case['answer'], predicted=selected_option(case, row),
+                                        reply=row['response']))
     total = exactly_one_correct = repeated_answer = 0
     example = None
     best_rank = 0
@@ -183,7 +184,9 @@ def report(dataset, logs):
         if (meta.get('dataset') != digest or provider not in PROVIDER_KEYS
                 or not isinstance(name, str) or not name or mode not in {'vision', 'question-only'}
                 or [row.get('id') for row in rows] != expected
-                or any('error' in row or not isinstance(row.get('response'), str) for row in rows)):
+                or any('error' in row or not isinstance(row.get('response'), str)
+                       or not input_hashes_match(case, mode, row)
+                       for case, row in zip(cases, rows))):
             raise ValueError(f'{path}: expected a complete, error-free model log for this dataset')
         key = (provider, name)
         if mode in models[key]:

@@ -10,7 +10,7 @@ from pathlib import Path
 from time import sleep
 from urllib.error import HTTPError, URLError
 
-from .evaluate import PROVIDER_KEYS, request_model
+from .evaluate import PROVIDER_KEYS, input_hashes, input_hashes_match, request_model
 from .publish_reports import report
 
 
@@ -21,7 +21,8 @@ def read_checkpoint(path, identity, cases):
     if (any(meta.get(key) != value for key, value in identity.items())
             or len(rows) > len(cases)
             or any(row.get('id') != case['id'] or not isinstance(row.get('response'), str)
-                   or 'error' in row for row, case in zip(rows, cases))):
+                   or 'error' in row or not input_hashes_match(case, identity['mode'], row)
+                   for row, case in zip(rows, cases))):
         raise ValueError(f'{path}: invalid successful prefix for this dataset, model, or mode')
     return meta, rows
 
@@ -38,7 +39,7 @@ def failure_code(error):
     return None
 
 
-def send(provider, model, case, folder, mode):
+def send(provider, model, case, folder, mode, *, on_retry=None):
     for attempt in range(3):
         try:
             return request_model(provider, model, case, folder, mode)
@@ -53,11 +54,17 @@ def send(provider, model, case, folder, mode):
                 delay = 65
             if not 0 <= delay <= 120:
                 raise RuntimeError(f'HTTP {error.code} (provider requests a longer cooldown)') from None
-            sleep(max(25, delay + 1))
+            interval = max(25, delay + 1)
+            if on_retry:
+                on_retry(attempt + 1, f'HTTP {error.code}', interval)
+            sleep(interval)
         except (URLError, TimeoutError, KeyError, IndexError) as error:
             if attempt == 2:
                 raise RuntimeError(type(error).__name__) from None
-            sleep(10 * (attempt + 1))
+            interval = 10 * (attempt + 1)
+            if on_retry:
+                on_retry(attempt + 1, type(error).__name__, interval)
+            sleep(interval)
 
 
 def run_provider(provider, model, args, digest, cases):
@@ -91,8 +98,13 @@ def run_batches(provider, model, args, digest, cases):
             for index, case in enumerate(cases[len(rows):], start=len(rows) + 1):
                 if index > len(rows) + 1:
                     sleep(interval)
+                def on_retry(attempt, reason, delay):
+                    with (args.out / f'{provider}-retries.jsonl').open('a') as retries:
+                        retries.write(json.dumps(dict(identity, id=case['id'], attempt=attempt, reason=reason,
+                                                      delay_seconds=delay, at=datetime.now(timezone.utc).isoformat())) + '\n')
+
                 try:
-                    answer = send(provider, model, case, args.dataset.parent, mode)
+                    answer = send(provider, model, case, args.dataset.parent, mode, on_retry=on_retry)
                 except RuntimeError as error:
                     with (args.out / f'{provider}-errors.jsonl').open('a') as errors:
                         errors.write(json.dumps(dict(identity, id=case['id'], error=str(error),
@@ -100,7 +112,9 @@ def run_batches(provider, model, args, digest, cases):
                     print(f'{provider}/{mode}: stopped at {index - 1}/{len(cases)}: {error}', flush=True)
                     failures.append(str(error))
                     break
-                log.write(json.dumps(dict(id=case['id'], response=answer, at=datetime.now(timezone.utc).isoformat())) + '\n')
+                row = dict(id=case['id'], response=answer, at=datetime.now(timezone.utc).isoformat(),
+                           **input_hashes(case, mode))
+                log.write(json.dumps(row) + '\n')
                 log.flush()
                 if index % 10 == 0 or index == len(cases):
                     print(f'{provider}/{mode}: {index}/{len(cases)}', flush=True)

@@ -49,3 +49,12 @@ Stage example: synthetic cases 0000-0 and 0000-1. Physical captures 01 and 02 re
 - Reflective mirror span on x: 21.5, 31.5
 - Obstacle A footprint (x min, y min, x max, y max): 16.5, 4.5, 19.5, 6.5
 - Obstacle B footprint (x min, y min, x max, y max): 43, 5.5, 45, 7.5
+
+## Opening pair files to return
+
+| Frozen case | Overhead setup photo | Camera frame showing the mirror |
+| --- | --- | --- |
+| `0000-0` | `01-pair-blocked-setup.jpg` | `01-pair-blocked-frame.jpg` |
+| `0000-1` | `02-pair-clear-setup.jpg` | `02-pair-clear-frame.jpg` |
+
+Return the four original images and a completed two-row copy of the capture CSV. Include the observed result and any placement differences. A discrepancy between the prediction and observation is a result to preserve.

@@ -1091,7 +1091,8 @@ function buildJudgePair(replay, pilot) {
     cards.forEach((view,index) => {
       view.ray.removeAttribute('hidden');
       view.result.hidden = false;
-      view.result.textContent = 'Verified: ' + pair[index].answer + ' · Gemini with image: ' + pilotPrediction(log[index],pair[index]);
+      view.result.textContent = 'Verified: ' + pair[index].answer + ' · Gemini with image: ' + pilotPrediction(log[index],pair[index]) +
+        ' · Recorded option ' + log[index].predicted;
       for (const button of view.choices.children) button.disabled = true;
     });
     by('judge-pair-finding').hidden = false;
@@ -1231,7 +1232,14 @@ function appendPairEvidence(details, pairs) {
     link.append(image);
     const caption = document.createElement('figcaption');
     caption.textContent = scene.id + ' · Model: ' + member.predicted + ' · Expected: ' + member.expected;
-    figure.append(link, caption);
+    if (typeof member.reply === 'string') {
+      const raw = document.createElement('p');
+      raw.className = 'detail';
+      raw.textContent = 'Recorded reply ' + JSON.stringify(member.reply);
+      figure.append(link, caption, raw);
+    } else {
+      figure.append(link, caption);
+    }
     scenes.append(figure);
   }
   evidence.append(scenes);
