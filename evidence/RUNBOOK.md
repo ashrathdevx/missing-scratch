@@ -55,13 +55,15 @@ Play the synthetic transition. Ask judges to commit both predictions, then revea
 
 ### Run all six batches
 
-The default run uses up to 1,200 provider requests. Start after the review and adjudication. Omit `--execute` to check credentials and see the request count without sending anything.
+The target is 1,200 scored responses. Retries can add provider calls. Use the same frozen manifest and exact model IDs for every resume. Omit `--execute` to check the required environment variable names and see the target count without sending calls.
 
 ```sh
 .venv/bin/python -m scratch.model_matrix --dataset datasets/v4/cases.json \
-  --gemini YOUR_GEMINI_ID --claude YOUR_CLAUDE_ID --groq YOUR_GROQ_VISION_ID \
+  --gemini gemini-3.1-flash-lite --openai gpt-5-mini --groq qwen/qwen3.8-27b \
   --out runs/official-v4 --execute
 ```
+
+Load credentials locally before running. Pass `--claude` instead of `--openai` for a separate Claude comparison and use a different output folder. Run only one matrix process per output folder. To resume, rerun the original command after that process has stopped. The runner verifies each saved response against the manifest order, writes new responses as they arrive, and generates `aggregate.json` after all six logs are complete. It pauses between requests and stops a provider on a persistent quota or access error while the others continue.
 
 ### Run Groq within the project quota
 
@@ -96,3 +98,7 @@ For just the two opening captures, put rows `01-pair-blocked` and
 `02-pair-clear` in the observation CSV with their actual image files and
 observations. Add `--opening-pair` to the physical-report command. Report the
 result as one physically checked pair.
+
+If one provider has stopped and another is still running, use the same matrix command with `--only gemini`, `--only groq`, or `--only openai` to resume only the stopped provider. Never start a second writer for the same provider and output folder. Run the full matrix once all six checkpoints are complete to assemble its aggregate.
+
+Use `python -m scratch.validation --packet PATH_TO_PACKET --key PATH_TO_COORDINATOR_KEY` to check the reviewer inputs and regenerate the public validation record. Keep the coordinator key and completed private submissions outside the site directory.

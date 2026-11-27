@@ -35,3 +35,17 @@ In both tasks the two cases share the labeled obstacles and answer option order.
 ## Reference project comparison
 
 [Visual Task Factory](https://github.com/alex-epstein/innodata-hack/) makes its playable task, reported subset, and recorded model results easy to find. It grounds its topographic tasks in USGS elevation data and publishes the model selection protocol and run artifacts. Missing Scratch uses synthetic inspection geometry, frozen counterfactual pairs, and matching question-only controls. Its artifact table makes clear which parts of that evaluation are measured and which still need data. The strongest remaining comparison gap is full matched model runs with raw, traceable evaluation records.
+
+## Reproduce the current evidence
+
+From a clean checkout on a machine with Docker, run:
+
+```sh
+python3 -m scratch.reproduce datasets/v4 --revision HEAD --platform linux/arm64 | tee rebuild-record.json
+```
+
+Share the resulting JSON with the team. It records the actual commit, build platform, manifest hash, and number of byte-identical images. The existing record identifies the earlier operator's build. A second operator has yet to submit a result.
+
+The [V4 validation record](../site/validation-v4.json) records 200 independently cross-checked geometry labels, the 72 exact blank reviewer inputs, and held-out wording and camera-side checks. The smallest base-scene reflection margin to a mirror edge was 5.5 plan units. Expanding or shrinking obstacle footprints by half a plan unit changed the contact set in one obstruction case and one repair case (including alternatives). This checks geometry sensitivity. It does not assess whether readers can see the relevant details clearly. Record any diagram ambiguity in the blind review before deciding whether to revise the dataset.
+
+The [tabletop capture plan](CAPTURE.md) and [recording sheet](physical.csv) contain predicted outcomes and filenames. Observations are blank. Send two original setup photos and two camera frames for cases 01 and 02, plus the filled observations and any discrepancies. Leave the camera, mirror, and target fixed between those two cases.

@@ -1,0 +1,65 @@
+{
+  "dataset": "b1bb924611d7c0ef40a68d961309fa939f67535edd72f7a795e2c50859378423",
+  "labels_verified": {
+    "visibility": 68,
+    "blocker": 66,
+    "repair": 66
+  },
+  "obstacle_contact_sensitive_at_half_unit": {
+    "blocker": 1,
+    "repair": 1
+  },
+  "minimum_mirror_edge_margin": "11/2",
+  "held_out_wording": {
+    "blocker": {
+      "correct": 33,
+      "total": 66
+    },
+    "repair": {
+      "correct": 33,
+      "total": 66
+    },
+    "visibility": {
+      "correct": 34,
+      "total": 68
+    }
+  },
+  "held_out_wording_and_choices": {
+    "blocker": {
+      "correct": 33,
+      "total": 66
+    },
+    "repair": {
+      "correct": 33,
+      "total": 66
+    },
+    "visibility": {
+      "correct": 34,
+      "total": 68
+    }
+  },
+  "held_out_camera_side": {
+    "blocker": {
+      "correct": 38,
+      "total": 66
+    },
+    "repair": {
+      "correct": 36,
+      "total": 66
+    },
+    "visibility": {
+      "correct": 34,
+      "total": 68
+    }
+  },
+  "blind_packet": {
+    "cases": 72,
+    "by_task": {
+      "visibility": 24,
+      "repair": 24,
+      "blocker": 24
+    },
+    "responses": "blank",
+    "coordinator_key": "separate"
+  }
+}

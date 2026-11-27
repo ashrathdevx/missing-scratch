@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#eff6f4">
-<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=practice-score-layout-v1"><script src="bench.js?v=assembly-practice-v1" defer></script><script src="builder.js" defer></script><script src="app.js?v=practice-score-layout-v1" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
+<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=review-evidence-v1"><script src="bench.js?v=assembly-practice-v1" defer></script><script src="builder.js" defer></script><script src="app.js?v=review-evidence-v1" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -263,7 +263,10 @@
 <th scope="col">Model</th><th scope="col">With image</th><th scope="col">Question only</th><th scope="col">Image pairs</th><th scope="col">Question-only pairs</th>
 </tr></thead><tbody id="benchmark-pilot-rows"></tbody></table>
 </div>
-<p class="detail">Pilot scores use subsets of the 200 scenes. A pair counts only when both answers are correct.</p>
+<p class="detail">Pilot scores use subsets of the 200 scenes. A pair earns one point only when both answers are correct.</p>
+<details class="pair-rule"><summary>How can 1/2 scenes earn 0/1 pairs?</summary>
+<p>Gemini 3 Flash Preview called both opening scenes blocked. It got the blocked scene right and missed the visible scene. The pair therefore earned zero points.</p>
+<a class="text-link" href="#evidence">Try that pair and inspect the recorded replies</a></details>
 </section>
 <div class="panel table-panel"><h2>Full benchmark results</h2>
 <p id="report-status" class="detail" role="status">Checking for reports…</p><div id="report-loading" class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -274,6 +277,14 @@
 <section data-page="evidence" class="page" hidden>
 <p class="eyebrow">Track 2 · Validation</p><h1 class="page-title">Evidence</h1>
 <p class="lead">Review the dataset checks, rebuild record, and validation status.</p>
+<section class="panel table-panel judge-pair" aria-labelledby="judge-pair-title" id="judge-pair">
+<h2 id="judge-pair-title">Try the opening visibility pair</h2>
+<p class="detail">Can the camera see the marked target through the mirror? Choose an answer for each diagram, then check both together.</p>
+<div id="judge-scenes" class="judge-scenes"></div>
+<div class="tool-row judge-actions"><button id="judge-check" class="primary" type="button" disabled>Check both answers</button><button id="judge-reset" type="button" disabled>Reset</button></div>
+<p id="judge-pair-status" class="detail" role="status">Loading the frozen diagrams…</p>
+<div id="judge-pair-finding" hidden><p>Gemini 3 Flash Preview answered “Blocked” on both images. It missed the clear scene. An inspector acting on that reply could repeat a check the camera can already perform.</p><p class="detail">One missed clear scene in one tested pair for this model. OpenAI’s earlier CLI run answered both images correctly.</p><a class="text-link" href="#lab/benchmark/0000-1">Compare the recorded answers in Lab</a></div>
+</section>
 <div class="panel evidence-proof">
 <div><span class="status done">Synthetic geometry checked</span><h2><span id="evidence-count">—</span> cases with reference answers</h2>
 <p>Two geometry methods check each generated case. The manifest ties each answer to the exact image evaluated.</p></div>
@@ -282,7 +293,7 @@
 <div class="panel evidence-proof"><div><h2>Shortcut checks</h2>
 <p id="shortcut-audit" role="status">Loading the shortcut audit…</p>
 <p class="detail">Each obstacle position now appears with both outcomes across different camera layouts. This diagnostic rules out position alone on these visibility cases. It does not rule out other shortcuts.</p></div>
-<a class="text-link" href="validity-audit.json" download>Download diagnostic</a></div>
+<div class="actions"><a class="text-link" href="validity-audit.json" download>Download layout audit</a><a class="text-link" href="validation-v4.json" download>Download geometry and packet audit</a></div></div>
 <article id="reproduction-proof" class="panel evidence-proof" hidden>
 <div><span class="status done">Clean Docker rebuild</span><h2><span id="reproduction-images"></span> images matched byte for byte</h2>
 <p>The frozen manifest and images matched a rebuild from the committed source on Linux ARM64. A second operator’s run is pending.</p></div>
@@ -302,14 +313,10 @@
 <a class="text-link" href="https://www.youtube.com/watch?v=Tx-JofebHWE">Watch Amitesh’s mirror demonstration on YouTube <span aria-hidden="true">↗</span></a>
 </div>
 </article>
-<article class="panel evidence-proof">
-<div><h2>Gemini missed the opening visibility change</h2><p>Gemini 3 Flash Preview answered “Blocked” on both images. The clear scene was missed, giving 1/2 scenes and 0/1 pairs with images.</p><p class="detail">One recorded pair. A false blockage could trigger an unnecessary repeat inspection.</p></div>
-<a class="secondary" href="#lab/benchmark/0000-1">Inspect the clear case</a>
-</article>
 <div class="evidence-rows">
-<article class="panel evidence-row"><div><h2>Blind human review</h2><p>72 cases ready for independent review. No reviewer agreement has been recorded.</p><a class="text-link" href="https://github.com/ashrathdevx/missing-scratch/blob/main/evidence/RUNBOOK.md#collect-the-evidence">Review protocol</a></div><span class="status pending">Agreement pending</span></article>
+<article class="panel evidence-row"><div><h2>Blind human review</h2><p>72 exact inputs verified: 24 per task. Independent reviewer agreement is pending.</p><a class="text-link" href="https://github.com/ashrathdevx/missing-scratch/blob/main/evidence/RUNBOOK.md#collect-the-evidence">Review protocol</a></div><span class="status pending">Agreement pending</span></article>
 <article class="panel evidence-row"><div><h2>Model comparison</h2><p>The Lab shows recorded pilot answers and a matched six-scene visibility comparison. Full-dataset scores are pending.</p><a class="text-link" href="#lab">Open the pilot comparison</a></div><span class="status pending">Pilot recorded</span></article>
-<article class="panel evidence-row"><div><h2>Physical spot checks</h2><p>Two tabletop layouts are ready to photograph. No physical camera frames have been recorded.</p><a class="text-link" href="https://github.com/ashrathdevx/missing-scratch/blob/main/evidence/DEMO.md">Capture protocol</a></div><span class="status pending">Capture pending</span></article>
+<article class="panel evidence-row"><div><h2>Physical spot checks</h2><p>Two tabletop layouts are ready to photograph. No physical camera frames have been recorded.</p><a class="text-link" href="https://github.com/ashrathdevx/missing-scratch/blob/main/evidence/CAPTURE.md">Capture protocol</a></div><span class="status pending">Capture pending</span></article>
 </div>
 </section>
 </main>

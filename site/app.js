@@ -1015,6 +1015,108 @@ openSimulation();
 window.addEventListener('hashchange', () => openSimulation());
 simulate();
 
+function buildJudgePair(replay, pilot) {
+  const status = by('judge-pair-status');
+  const pair = ['0000-0', '0000-1'].map(id => state.cases.find(scene => scene.id === id));
+  const model = pilot?.models.find(item => item.name === 'Gemini 3 Flash Preview');
+  const log = pair.map(scene => model?.rows.find(row => row.case === scene?.id && row.mode === 'vision'));
+  if (pair.some(scene => !scene) || !Array.isArray(replay) ||
+      pair.some((scene,index) => replay[index]?.id !== scene.id ||
+        replay[index].visible !== (scene.answer === 'Visible')) || log.some(row => !row)) {
+    status.textContent = 'The opening pair evidence could not be verified.';
+    return;
+  }
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const cards = pair.map((scene,index) => {
+    const card = document.createElement('article');
+    const title = document.createElement('h3');
+    title.textContent = 'Scene ' + (index ? 'B' : 'A') + ' · ' + scene.id;
+    const diagram = document.createElement('div');
+    diagram.className = 'diagram judge-diagram';
+    const image = document.createElement('img');
+    image.src = scene.image;
+    image.alt = 'Frozen top-down camera, mirror and obstacle diagram for ' + scene.id;
+    image.width = 680;
+    image.height = 248;
+    const ray = document.createElementNS(svgNS,'svg');
+    ray.setAttribute('hidden','');
+    ray.setAttribute('aria-hidden','true');
+    ray.setAttribute('viewBox','0 0 680 248');
+    const line = document.createElementNS(svgNS,'polyline');
+    const {camera, target, blocks} = replay[index].scene;
+    const bounce = scene.trace.bounce;
+    const path = [camera];
+    for (const [from,to] of [[camera,bounce],[bounce,target]]) {
+      const entries = Object.values(blocks).map(box => segmentEntry(from,to,box)).filter(value => value !== null);
+      const stop = entries.length ? Math.min(...entries) : 1;
+      path.push(from.map((value,k) => value+(to[k]-value)*stop));
+      if (entries.length) break;
+    }
+    line.setAttribute('points',path.map(([x,y]) => [40+6*x,212-6*y].join(',')).join(' '));
+    line.setAttribute('fill','none');
+    line.setAttribute('stroke',scene.trace.visible ? '#6ff3cc' : '#ff9294');
+    line.setAttribute('stroke-width','4');
+    line.setAttribute('stroke-linecap','round');
+    ray.append(line);
+    diagram.append(image,ray);
+    const choices = document.createElement('div');
+    choices.className = 'choices judge-choices';
+    choices.setAttribute('role','group');
+    choices.setAttribute('aria-label',title.textContent);
+    const result = document.createElement('p');
+    result.className = 'judge-result';
+    result.hidden = true;
+    const view = {card,choices,ray,result,selected:null};
+    for (const option of scene.options) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = option;
+      button.setAttribute('aria-pressed','false');
+      button.addEventListener('click', () => {
+        view.selected = option;
+        for (const other of choices.children) other.setAttribute('aria-pressed',String(other === button));
+        by('judge-check').disabled = cards.some(item => item.selected === null);
+        by('judge-reset').disabled = false;
+      });
+      choices.append(button);
+    }
+    card.append(title,diagram,choices,result);
+    return view;
+  });
+  by('judge-scenes').replaceChildren(...cards.map(view => view.card));
+  status.textContent = 'Select one answer for each scene.';
+  by('judge-check').addEventListener('click', () => {
+    if (cards.some(view => view.selected === null)) return;
+    const correct = cards.filter((view,index) => view.selected === pair[index].answer).length;
+    cards.forEach((view,index) => {
+      view.ray.removeAttribute('hidden');
+      view.result.hidden = false;
+      view.result.textContent = 'Verified: ' + pair[index].answer + ' · Gemini with image: ' + pilotPrediction(log[index],pair[index]);
+      for (const button of view.choices.children) button.disabled = true;
+    });
+    by('judge-pair-finding').hidden = false;
+    by('judge-check').disabled = true;
+    status.textContent = correct + '/2 scenes correct · ' + Number(correct === 2) + '/1 strict pairs correct.';
+    by('judge-reset').focus();
+  });
+  by('judge-reset').addEventListener('click', () => {
+    for (const view of cards) {
+      view.selected = null;
+      view.ray.setAttribute('hidden','');
+      view.result.hidden = true;
+      for (const button of view.choices.children) {
+        button.disabled = false;
+        button.setAttribute('aria-pressed','false');
+      }
+    }
+    by('judge-pair-finding').hidden = true;
+    by('judge-check').disabled = true;
+    by('judge-reset').disabled = true;
+    status.textContent = 'Select one answer for each scene.';
+    cards[0].choices.firstElementChild.focus();
+  });
+}
+
 fetch('cases.json').then(response => {
   if (!response.ok) throw new Error('Dataset unavailable');
   return response.text();
@@ -1036,6 +1138,8 @@ fetch('cases.json').then(response => {
       buildLab(recordedPilot);
       renderPracticePilot(recordedPilot);
       renderBenchmarkPilot(recordedPilot);
+      void fetch('replay.json').then(response => response.json()).then(replay => buildJudgePair(replay, recordedPilot))
+        .catch(() => { by('judge-pair-status').textContent = 'The opening pair evidence is unavailable.'; });
       const coverage = new Set(recordedPilot?.models.flatMap(model => model.rows.map(row => row.case)) ?? []);
       by('benchmark-pilot-count').textContent = coverage.size
         ? coverage.size + ' scenes with recorded pilot answers' : 'No verified pilot results are available.';
@@ -1043,10 +1147,12 @@ fetch('cases.json').then(response => {
     .catch(() => {
       by('benchmark-pilot-count').textContent = 'No verified pilot results are available.';
       buildLab(null);
+      by('judge-pair-status').textContent = 'The opening pair evidence is unavailable.';
       renderPracticePilot(null);
     });
 }).catch(() => {
   by('lab-question').textContent = 'The synthetic dataset could not be loaded.';
+  by('judge-pair-status').textContent = 'The frozen diagrams are unavailable.';
   renderPracticePilot(null);
 });
 
@@ -1156,6 +1262,16 @@ async function loadReports(digest) {
       const summary = document.createElement('summary');
       summary.textContent = run.model + ' · ' + run.provider + ' · Score breakdown and examples';
       details.append(summary);
+      if (run.matched_comparison) {
+        const comparison = run.matched_comparison;
+        const paragraph = document.createElement('p');
+        paragraph.className = 'detail';
+        const pp = value => (value * 100).toFixed(1) + ' pp';
+        const interval = score => pp(score.difference) + ' (95% interval ' + pp(score.low) + ' to ' + pp(score.high) + ')';
+        paragraph.textContent = 'Image minus question only across ' + comparison.groups + ' layout groups. Scenes: ' +
+          interval(comparison.scenes) + '. Strict pairs: ' + interval(comparison.strict_pairs) + '.';
+        details.append(paragraph);
+      }
       for (const mode of ['vision','question-only']) {
         const scores = run.modes[mode]?.scores;
         if (!scores) continue;

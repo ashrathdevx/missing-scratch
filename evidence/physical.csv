@@ -1,0 +1,7 @@
+case_id,capture_date,setup_photo,camera_frame,target,expected_visibility,observed_visibility,match,mismatch_notes
+01-pair-blocked,,01-pair-blocked-setup.jpg,01-pair-blocked-frame.jpg,marked target,blocked,,,
+02-pair-clear,,02-pair-clear-setup.jpg,02-pair-clear-frame.jpg,marked target,visible,,,
+03-mirror-miss,,03-mirror-miss-setup.jpg,03-mirror-miss-frame.jpg,marked target,blocked,,,
+04-mirror-restored,,04-mirror-restored-setup.jpg,04-mirror-restored-frame.jpg,marked target,visible,,,
+05-camera-shift,,05-camera-shift-setup.jpg,05-camera-shift-frame.jpg,marked target,visible,,,
+06-shifted-with-blocker,,06-shifted-with-blocker-setup.jpg,06-shifted-with-blocker-frame.jpg,marked target,blocked,,,

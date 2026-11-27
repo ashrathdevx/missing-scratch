@@ -1,48 +1,152 @@
-"""Run three selected vision systems in both conditions on one reviewed manifest."""
+"""Run three systems in both conditions with one checkpoint per model and mode."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+import hashlib
 import json
 import os
 from pathlib import Path
-import subprocess
-import sys
+from time import sleep
+from urllib.error import HTTPError, URLError
 
-from .evaluate import PROVIDER_KEYS
+from .evaluate import PROVIDER_KEYS, request_model
 from .publish_reports import report
 
 
+def read_checkpoint(path, identity, cases):
+    if not path.exists():
+        return None, []
+    meta, *rows = map(json.loads, path.read_text().splitlines())
+    if (any(meta.get(key) != value for key, value in identity.items())
+            or len(rows) > len(cases)
+            or any(row.get('id') != case['id'] or not isinstance(row.get('response'), str)
+                   or 'error' in row for row, case in zip(rows, cases))):
+        raise ValueError(f'{path}: invalid successful prefix for this dataset, model, or mode')
+    return meta, rows
+
+
+def failure_code(error):
+    """Use the machine code and leave provider payloads out of local status output."""
+    try:
+        problem = json.load(error).get('error', {})
+        code = problem.get('code')
+        if isinstance(code, str) and code.replace('_', '').isalnum() and len(code) < 80:
+            return code
+    except (ValueError, AttributeError, OSError):
+        pass
+    return None
+
+
+def send(provider, model, case, folder, mode):
+    for attempt in range(3):
+        try:
+            return request_model(provider, model, case, folder, mode)
+        except HTTPError as error:
+            code = failure_code(error)
+            error.close()
+            if error.code not in {429, 500, 502, 503, 504} or code in {'credit_balance_exhausted', 'insufficient_quota'} or attempt == 2:
+                raise RuntimeError(f'HTTP {error.code}' + (f' ({code})' if code else '')) from None
+            try:
+                delay = float(error.headers.get('Retry-After', '65' if error.code == 429 else str(10 * (attempt + 1))))
+            except ValueError:
+                delay = 65
+            if not 0 <= delay <= 120:
+                raise RuntimeError(f'HTTP {error.code} (provider requests a longer cooldown)') from None
+            sleep(max(25, delay + 1))
+        except (URLError, TimeoutError, KeyError, IndexError) as error:
+            if attempt == 2:
+                raise RuntimeError(type(error).__name__) from None
+            sleep(10 * (attempt + 1))
+
+
+def run_provider(provider, model, args, digest, cases):
+    failures = []
+    for mode in ('vision', 'question-only'):
+        path = args.out / f'{provider}-{mode}.jsonl'
+        identity = dict(dataset=digest, provider=provider, model=model, mode=mode)
+        meta, rows = read_checkpoint(path, identity, cases)
+        interval = {('groq', 'vision'): 22, ('groq', 'question-only'): 3}.get((provider, mode), 7)
+        if provider == 'openai':
+            interval = 1
+        print(f'{provider}/{mode}: resuming at {len(rows)}/{len(cases)}', flush=True)
+        with path.open('a' if meta else 'x') as log:
+            if not meta:
+                log.write(json.dumps(dict(identity, recorded_at=datetime.now(timezone.utc).isoformat(),
+                                          settings={'prompt': 'frozen question and ordered lettered choices',
+                                                    'image': 'exact frozen PNG' if mode == 'vision' else None,
+                                                    'sampling': 'provider defaults'})) + '\n')
+                log.flush()
+            for index, case in enumerate(cases[len(rows):], start=len(rows) + 1):
+                if index > len(rows) + 1:
+                    sleep(interval)
+                try:
+                    answer = send(provider, model, case, args.dataset.parent, mode)
+                except RuntimeError as error:
+                    with (args.out / f'{provider}-errors.jsonl').open('a') as errors:
+                        errors.write(json.dumps(dict(identity, id=case['id'], error=str(error),
+                                                     at=datetime.now(timezone.utc).isoformat())) + '\n')
+                    print(f'{provider}/{mode}: stopped at {index - 1}/{len(cases)}: {error}', flush=True)
+                    failures.append(str(error))
+                    break
+                log.write(json.dumps(dict(id=case['id'], response=answer, at=datetime.now(timezone.utc).isoformat())) + '\n')
+                log.flush()
+                if index % 10 == 0 or index == len(cases):
+                    print(f'{provider}/{mode}: {index}/{len(cases)}', flush=True)
+        if failures and any(code in failures[-1] for code in ('credit_balance_exhausted', 'insufficient_quota', 'HTTP 401', 'HTTP 403')):
+            break
+        if provider == 'groq' and mode == 'vision':
+            sleep(25)
+    return failures
+
+
 def main():
-    p = argparse.ArgumentParser()
-    p.add_argument('--dataset', type=Path, required=True)
-    p.add_argument('--gemini', required=True, help='Exact Gemini vision model ID')
-    p.add_argument('--claude', required=True, help='Exact Claude vision model ID')
-    p.add_argument('--groq', required=True, help='Exact vision model ID on Groq')
-    p.add_argument('--out', type=Path, required=True)
-    p.add_argument('--execute', action='store_true', help='Run all six batches, consuming provider quota')
-    args = p.parse_args()
-    systems = [('gemini',args.gemini), ('anthropic',args.claude), ('groq',args.groq)]
-    missing = [PROVIDER_KEYS[provider] for provider,_ in systems if not os.environ.get(PROVIDER_KEYS[provider])]
-    cases = len(json.loads(args.dataset.read_bytes())['cases'])
-    calls = cases*len(systems)*2
-    print(f'Plan: {cases} cases × 3 systems × 2 modes = up to {calls} requests.', flush=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--dataset', type=Path, required=True)
+    parser.add_argument('--gemini', required=True)
+    third = parser.add_mutually_exclusive_group(required=True)
+    third.add_argument('--openai')
+    third.add_argument('--claude')
+    parser.add_argument('--groq', required=True)
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--execute', action='store_true', help='Run all six batches, consuming provider quota')
+    parser.add_argument('--only', choices=('gemini', 'groq', 'openai', 'anthropic'),
+                        help='Run one stopped provider while other providers continue')
+    args = parser.parse_args()
+    systems = [('gemini', args.gemini), ('groq', args.groq),
+               ('openai', args.openai) if args.openai else ('anthropic', args.claude)]
+    data = args.dataset.read_bytes()
+    cases = json.loads(data)['cases']
+    digest = hashlib.sha256(data).hexdigest()
+    print(f'Target: {len(cases)} scenes × 3 models × 2 modes = {len(cases) * 6} scored responses.', flush=True)
+    selected = [(provider, model) for provider, model in systems if not args.only or provider == args.only]
+    if not selected:
+        parser.error('--only must name a configured provider')
+    missing = [PROVIDER_KEYS[provider] for provider, _ in selected if not os.environ.get(PROVIDER_KEYS[provider])]
     if missing:
-        p.exit(2, 'Set the missing environment variables: ' + ', '.join(missing) + '\n')
+        parser.exit(2, 'Set the missing environment variables: ' + ', '.join(missing) + '\n')
     if not args.execute:
         return
 
-    args.out.mkdir(parents=True,exist_ok=False)
-    logs = []
-    for provider,model in systems:
-        for mode in ('vision','question-only'):
-            path = args.out/f'{provider}-{mode}.jsonl'
-            subprocess.run([sys.executable,'-m','scratch.evaluate','--dataset',str(args.dataset),
-                            '--provider',provider,'--model',model,'--mode',mode,
-                            '--record',str(path),'--max-requests',str(cases)],check=True)
-            try:
-                report(args.dataset,[path])
-            except ValueError as exc:
-                p.exit(2,f'Stopped at {path}: {exc}\n')
-            logs.append(path)
-    (args.out/'aggregate.json').write_text(json.dumps(report(args.dataset,logs),indent=2)+'\n')
+    args.out.mkdir(parents=True, exist_ok=True)
+    # Validate the selected checkpoints before sending any request.
+    for provider, model in selected:
+        for mode in ('vision', 'question-only'):
+            read_checkpoint(args.out / f'{provider}-{mode}.jsonl',
+                            dict(dataset=digest, provider=provider, model=model, mode=mode), cases)
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        jobs = [pool.submit(run_provider, provider, model, args, digest, cases) for provider, model in selected]
+        failures = [failure for job in jobs for failure in job.result()]
+    if failures:
+        parser.exit(2, 'Comparison incomplete; successful responses remain in the checkpoints.\n')
+    if args.only:
+        print('Selected provider complete. Run the full matrix to assemble the final aggregate.', flush=True)
+        return
+    logs = [args.out / f'{provider}-{mode}.jsonl' for provider, _ in systems
+            for mode in ('vision', 'question-only')]
+    aggregate = args.out / 'aggregate.json'
+    temporary = aggregate.with_suffix('.tmp')
+    temporary.write_text(json.dumps(report(args.dataset, logs), indent=2) + '\n')
+    temporary.replace(aggregate)
 
 
 if __name__ == '__main__':

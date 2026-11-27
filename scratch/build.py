@@ -47,7 +47,7 @@ def render(scene, variants, file):
     im.save(file)
 
 
-def generate(seed, pairs, out, replay=None, diagnostic=None, *, previews=False):
+def generate(seed, pairs, out, replay=None, diagnostic=None, *, previews=False, geometry=None):
     rng = random.Random(seed)
     images = out/'images'
     images.mkdir(parents=True,exist_ok=True)
@@ -147,6 +147,8 @@ def generate(seed, pairs, out, replay=None, diagnostic=None, *, previews=False):
             if reverse_choices:
                 options.reverse()
             case_id=f'{i:04d}-{j}'
+            if geometry is not None:
+                geometry[case_id] = (scene, variants)
             image=images/f'{case_id}.png'
             render(scene,variants,image)
             image_sha256 = hashlib.sha256(image.read_bytes()).hexdigest()

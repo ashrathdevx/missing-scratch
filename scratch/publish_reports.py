@@ -1,6 +1,7 @@
 """Publish aggregate scores for complete runs on exactly the served manifest."""
 import argparse
 from collections import defaultdict
+from random import Random
 import hashlib
 import json
 from pathlib import Path
@@ -67,12 +68,44 @@ def paired_findings(cases, rows):
                 repeated_answer=repeated_answer, example=example)
 
 
+def matched_uncertainty(cases, vision, baseline):
+    """Bootstrap whole layout groups. Report image minus text, using paired inputs."""
+    groups = defaultdict(list)
+    for case, image, text in zip(cases, vision, baseline, strict=True):
+        groups[case.get('layout_group', case['pair'])].append((
+            case['pair'], selected_option(case,image) == case['answer'],
+            selected_option(case,text) == case['answer']))
+    units = []
+    for rows in groups.values():
+        pairs = defaultdict(list)
+        for pair, image, text in rows:
+            pairs[pair].append((image,text))
+        complete = [members for members in pairs.values() if len(members) == 2]
+        units.append((sum(image - text for _, image, text in rows), len(rows),
+                      sum(all(image for image, _ in members) - all(text for _, text in members)
+                          for members in complete), len(complete)))
+
+    def difference(sample):
+        scenes, scene_count, pairs, pair_count = map(sum, zip(*sample))
+        return scenes / scene_count, pairs / pair_count
+
+    observed = difference(units)
+    rng = Random(42)
+    draws = [difference(rng.choices(units,k=len(units))) for _ in range(2000)]
+    def interval(index):
+        ordered = sorted(draw[index] for draw in draws)
+        return dict(difference=observed[index], low=ordered[49], high=ordered[1949])
+    return dict(unit='layout group', groups=len(units), samples=len(draws),
+                scenes=interval(0), strict_pairs=interval(1))
+
+
 def report(dataset, logs):
     data = dataset.read_bytes()
     digest = hashlib.sha256(data).hexdigest()
     cases = json.loads(data)['cases']
     expected = [case['id'] for case in cases]
     models = defaultdict(dict)
+    replies = defaultdict(dict)
     for path in logs:
         meta, *rows = map(json.loads, path.read_text().splitlines())
         provider, name, mode = (meta.get(key) for key in ('provider', 'model', 'mode'))
@@ -84,13 +117,19 @@ def report(dataset, logs):
         key = (provider, name)
         if mode in models[key]:
             raise ValueError(f'{path}: duplicate mode for {name}')
+        replies[key][mode] = rows
         models[key][mode] = dict(scores=metrics(cases, rows), failures=failure_breakdown(cases, rows),
                                  pairs=paired_findings(cases, rows),
                                  recorded_at=meta.get('recorded_at'))
-    return dict(dataset=digest, reports=[
-        dict(provider=provider, model=model, modes=modes)
-        for (provider, model), modes in sorted(models.items())
-    ])
+    reports = []
+    for key, modes in sorted(models.items()):
+        provider, model = key
+        item = dict(provider=provider, model=model, modes=modes)
+        if {'vision','question-only'} <= modes.keys():
+            item['matched_comparison'] = matched_uncertainty(
+                cases, replies[key]['vision'], replies[key]['question-only'])
+        reports.append(item)
+    return dict(dataset=digest, reports=reports)
 
 
 def main():

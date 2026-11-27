@@ -1167,3 +1167,15 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
 .practice-notes { margin-top: .9rem; padding-top: .6rem; border-top: 1px solid var(--line); }
 .practice-notes summary { cursor: pointer; font-size: .875rem; font-weight: 600; color: var(--blue-dark); }
 #sim-workspace[data-practice-view] :is(#trial-actions button,#trial-submit) { white-space: normal; }
+
+.judge-pair { margin-bottom: 16px; }
+.judge-scenes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.judge-scenes article { min-width: 0; }
+.judge-scenes h3 { margin: .45rem 0; font-size: 1rem; }
+.judge-diagram { border-radius: 10px; overflow: hidden; }
+.judge-diagram img { width: 100%; height: auto; }
+.judge-choices { margin-top: .6rem; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.judge-actions { margin-top: 14px; }
+.judge-result { font-size: .9rem; font-weight: 600; }
+.pair-rule summary { cursor: pointer; color: var(--blue-dark); font-weight: 650; }
+@media(max-width:640px) { .judge-scenes { grid-template-columns: minmax(0,1fr); } }
