@@ -67,7 +67,7 @@ def main():
             scores['reviewer_b_matches'] += b == expected
             scores['ambiguous'] += bool(note_a or note_b)
         if a != expected or b != expected or note_a or note_b:
-            by_task[task]['issues'] += 1
+            task['issues'] += 1
             issues.append(dict(case=case_id, benchmark_case=case['id'], first=a, second=b,
                                reference=expected, notes=[note_a, note_b]))
     report['issues'] = issues
