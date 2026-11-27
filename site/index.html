@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#eff6f4">
-<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=brand-lockup-v1"><script src="bench.js?v=assembly-practice-v1" defer></script><script src="builder.js" defer></script><script src="app.js?v=assembly-practice-v1" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
+<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=matched-pilot-v1"><script src="bench.js?v=assembly-practice-v1" defer></script><script src="builder.js" defer></script><script src="app.js?v=matched-pilot-v1" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -189,6 +189,7 @@
 <p class="detail" id="bench-help">Drag empty space to pan. Use Orbit drag to rotate. In free exploration, you can also drag equipment.</p>
 </div></div>
 <aside class="panel inspector bench-inspector">
+<div id="practice-pilot-scores" class="pilot-summary" hidden></div>
 <div class="control-heading"><p id="bench-step" class="eyebrow">Free exploration</p></div>
 <div class="mission-site"><p id="mission-context" class="detail" hidden></p><span id="mission-difficulty" class="difficulty-tag"></span></div>
 <h2 id="coverage" aria-live="polite" tabindex="-1">Calculating coverage</h2><p id="coverage-detail" class="detail"></p>
@@ -229,6 +230,7 @@
 <a id="lab-previous" class="secondary" hidden>← Previous question</a>
 <a id="lab-next" class="primary" hidden>Next question →</a>
 </nav>
+<div id="lab-pilot-scores" class="pilot-summary" hidden></div>
 <h2 id="lab-question" tabindex="-1"></h2>
 <div id="lab-choices" class="mission-answers"></div>
 <p id="lab-verdict" class="finding" role="status" hidden></p>
@@ -285,7 +287,7 @@
 </article>
 <div class="evidence-rows">
 <article class="panel evidence-row"><div><h2>Blind human review</h2><p>72 cases ready for independent review. No reviewer agreement has been recorded.</p><a class="text-link" href="https://github.com/ashrathdevx/missing-scratch/blob/main/evidence/RUNBOOK.md#collect-the-evidence">Review protocol</a></div><span class="status pending">Agreement pending</span></article>
-<article class="panel evidence-row"><div><h2>Model comparison</h2><p>The Lab contains answers from one pilot pair. Full-dataset scores are pending.</p><a class="text-link" href="#lab">Open the pilot comparison</a></div><span class="status pending">Pilot recorded</span></article>
+<article class="panel evidence-row"><div><h2>Model comparison</h2><p>The Lab shows recorded pilot answers and a matched six-scene visibility comparison. Full-dataset scores are pending.</p><a class="text-link" href="#lab">Open the pilot comparison</a></div><span class="status pending">Pilot recorded</span></article>
 <article class="panel evidence-row"><div><h2>Physical spot checks</h2><p>Two tabletop layouts are ready to photograph. No physical camera frames have been recorded.</p><a class="text-link" href="https://github.com/ashrathdevx/missing-scratch/blob/main/evidence/DEMO.md">Capture protocol</a></div><span class="status pending">Capture pending</span></article>
 </div>
 </section>

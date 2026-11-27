@@ -1083,3 +1083,18 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
     to { opacity: 1; transform: translateY(0); }
   }
 }
+
+.pilot-summary {
+  padding: 10px 12px;
+  margin: .65rem 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #edf7f3;
+  color: var(--ink);
+}
+.pilot-summary h3 { margin: 0 0 .25rem; font-size: .98rem; }
+.pilot-summary p { margin: .45rem 0 0; font-size: .84rem; }
+.pilot-summary p span, .pilot-summary p strong { display: block; }
+.pilot-summary .pilot-summary-scope { margin-top: 0; color: var(--muted); }
+.pilot-summary p span { font-variant-numeric: tabular-nums; }
+#practice-pilot-scores { margin-top: 0; }

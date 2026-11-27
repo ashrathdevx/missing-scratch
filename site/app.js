@@ -287,7 +287,7 @@ function cancelCaseEntrance() {
 function revealPracticePanel() {
   by('sim-workspace').dataset.handoff = 'panel';
   const sections = [
-    by('mission-context').parentElement, by('coverage'), by('coverage-detail'),
+    by('practice-pilot-scores'), by('mission-context').parentElement, by('coverage'), by('coverage-detail'),
     by('mission-brief'), ...by('trial-actions').children, by('trial-submit'),
     by('trial-result'), by('practice-repair'), practiceInspector.querySelector('.bench-scope')
   ].filter(element => !element.hidden);
@@ -431,6 +431,43 @@ function pilotModelName(model) {
   return model.name;
 }
 
+function renderPilotSummary(pilot, target, practice = false) {
+  target.replaceChildren();
+  target.hidden = true;
+  const ids = pilot?.comparison?.cases;
+  if (!ids?.length) return;
+  const scenes = ids.map(id => state.cases.find(scene => scene.id === id));
+  if (scenes.some(scene => !scene || scene.type !== pilot.comparison.task)) return;
+  const rows = [];
+  for (const model of pilot.models.filter(model => model.runner === 'API')) {
+    const scores = [];
+    for (const [mode,label] of [['vision','Image'],['question-only','Text only']]) {
+      const matched = scenes.map(scene => model.rows.find(row => row.case === scene.id && row.mode === mode));
+      if (matched.some(row => !row)) break;
+      const correct = matched.filter((row,index) => pilotPrediction(row,scenes[index]) === scenes[index].answer).length;
+      scores.push(label + ' ' + correct + '/' + scenes.length);
+    }
+    if (scores.length !== 2) continue;
+    const line = document.createElement('p');
+    const name = document.createElement('strong');
+    name.textContent = model.provider === 'groq' ? 'Groq · ' + model.name : model.name;
+    const totals = document.createElement('span');
+    totals.textContent = scores.join(' · ');
+    line.append(name, totals);
+    rows.push(line);
+  }
+  if (!rows.length) return;
+  const heading = document.createElement('h3');
+  heading.textContent = 'Model pilot scores';
+  const scope = document.createElement('p');
+  scope.className = 'pilot-summary-scope';
+  scope.textContent = practice
+    ? scenes.length + ' frozen visibility scenes. No scores for this practice case.'
+    : scenes.length + ' matched visibility scenes from the frozen benchmark.';
+  target.append(heading, scope, ...rows);
+  target.hidden = false;
+}
+
 function renderScorecard(pilot, scene, choice, practice, card = by('lab-models')) {
   card.replaceChildren();
   const title = document.createElement('h3');
@@ -457,9 +494,10 @@ function renderScorecard(pilot, scene, choice, practice, card = by('lab-models')
   addRow(card,'Verified answer',scene.answer);
   addRow(card,'Your answer',choice,choice === scene.answer);
   const pairedScene = !practice && state.cases.find(item => item.pair === scene.pair && item.id !== scene.id);
-  const models = pilot?.models ?? [{name:'OpenAI model',provider:'openai',rows:[]},
-    {name:'Gemini 3 Flash Preview',provider:'gemini',rows:[]}];
+  const models = pilot?.models ?? [];
   for (const [index,model] of models.entries()) {
+    const rows = practice ? [] : model.rows.filter(row => row.case === scene.id);
+    if (!rows.length) continue;
     const brand = model.provider ?? (index === 0 ? 'openai' : 'gemini');
     const group = document.createElement('section');
     group.className = 'case-model';
@@ -472,8 +510,6 @@ function renderScorecard(pilot, scene, choice, practice, card = by('lab-models')
     mark.className = 'lab-brand lab-brand-' + brand;
     heading.append(mark, pilotModelName(model));
     group.append(heading);
-    const rows = practice ? [] : model.rows.filter(row => row.case === scene.id);
-    if (!rows.length) addRow(group,'Result','No recorded answer');
     for (const row of rows) {
       const answer = pilotPrediction(row,scene);
       const label = row.mode === 'vision' ? 'With image' : 'Question only';
@@ -488,6 +524,12 @@ function renderScorecard(pilot, scene, choice, practice, card = by('lab-models')
       }
     }
     card.append(group);
+  }
+  if (card.children.length === 3) {
+    const note = document.createElement('p');
+    note.className = 'detail';
+    note.textContent = 'No recorded model answers for this case.';
+    card.append(note);
   }
   if (practice || !pilot) return;
 
@@ -611,6 +653,7 @@ function buildLab(pilot) {
       by('lab-case').textContent = scene.id + ' · Frozen benchmark v4';
     }
     setQuestionNavigation(scene, practice);
+    renderPilotSummary(pilot, by('lab-pilot-scores'), practice);
     if (!scene) return;
     by('lab-question').textContent = scene.question;
     if (moveFocus) by('lab-question').focus({preventScroll:true});
@@ -868,10 +911,11 @@ fetch('cases.json').then(response => {
   by('landing-scenes').textContent = by('scene-count').textContent;
   by('landing-pairs').textContent = by('pair-count').textContent;
   void loadReports(digest);
-  void Promise.all([digest, fetch('lab-pilot.json').then(response => response.json())])
+  void Promise.all([digest, fetch('lab-pilot.json?v=matched-pilot-v1').then(response => response.json())])
     .then(([hash, pilot]) => {
       const recordedPilot = hash && hash === pilot.dataset ? pilot : null;
       buildLab(recordedPilot);
+      renderPilotSummary(recordedPilot, by('practice-pilot-scores'), true);
       const coverage = new Set(recordedPilot?.models.flatMap(model => model.rows.map(row => row.case)) ?? []);
       if (coverage.size) by('benchmark-pilot-count').textContent = coverage.size + ' scenes with recorded pilot answers';
     })

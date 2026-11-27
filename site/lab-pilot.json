@@ -73,6 +73,171 @@
         }
       ],
       "provider": "gemini"
+    },
+    {
+      "name": "Qwen 3.8 27B",
+      "provider": "groq",
+      "runner": "API",
+      "runs": {
+        "vision": {
+          "recorded_at": "2026-11-27T03:59:36.949798+00:00",
+          "model": "qwen/qwen3.8-27b"
+        },
+        "question-only": {
+          "recorded_at": "2026-11-27T03:59:36.949778+00:00",
+          "model": "qwen/qwen3.8-27b"
+        }
+      },
+      "rows": [
+        {
+          "case": "0000-0",
+          "mode": "vision",
+          "predicted": "B"
+        },
+        {
+          "case": "0000-1",
+          "mode": "vision",
+          "predicted": "A"
+        },
+        {
+          "case": "0001-0",
+          "mode": "vision",
+          "predicted": "B"
+        },
+        {
+          "case": "0001-1",
+          "mode": "vision",
+          "predicted": ""
+        },
+        {
+          "case": "0002-0",
+          "mode": "vision",
+          "predicted": "A"
+        },
+        {
+          "case": "0002-1",
+          "mode": "vision",
+          "predicted": "A"
+        },
+        {
+          "case": "0000-0",
+          "mode": "question-only",
+          "predicted": "B"
+        },
+        {
+          "case": "0000-1",
+          "mode": "question-only",
+          "predicted": "B"
+        },
+        {
+          "case": "0001-0",
+          "mode": "question-only",
+          "predicted": "B"
+        },
+        {
+          "case": "0001-1",
+          "mode": "question-only",
+          "predicted": "A"
+        },
+        {
+          "case": "0002-0",
+          "mode": "question-only",
+          "predicted": "A"
+        },
+        {
+          "case": "0002-1",
+          "mode": "question-only",
+          "predicted": "A"
+        }
+      ]
+    },
+    {
+      "name": "Gemini 3.1 Flash-Lite",
+      "provider": "gemini",
+      "runner": "API",
+      "runs": {
+        "vision": {
+          "recorded_at": "2026-11-27T03:57:43.146407+00:00",
+          "model": "gemini-3.1-flash-lite"
+        },
+        "question-only": {
+          "recorded_at": "2026-11-27T03:57:43.146473+00:00",
+          "model": "gemini-3.1-flash-lite"
+        }
+      },
+      "rows": [
+        {
+          "case": "0000-0",
+          "mode": "vision",
+          "predicted": "B"
+        },
+        {
+          "case": "0000-1",
+          "mode": "vision",
+          "predicted": "B"
+        },
+        {
+          "case": "0001-0",
+          "mode": "vision",
+          "predicted": "A"
+        },
+        {
+          "case": "0001-1",
+          "mode": "vision",
+          "predicted": "A"
+        },
+        {
+          "case": "0002-0",
+          "mode": "vision",
+          "predicted": "B"
+        },
+        {
+          "case": "0002-1",
+          "mode": "vision",
+          "predicted": "A"
+        },
+        {
+          "case": "0000-0",
+          "mode": "question-only",
+          "predicted": "B"
+        },
+        {
+          "case": "0000-1",
+          "mode": "question-only",
+          "predicted": "B"
+        },
+        {
+          "case": "0001-0",
+          "mode": "question-only",
+          "predicted": "B"
+        },
+        {
+          "case": "0001-1",
+          "mode": "question-only",
+          "predicted": "B"
+        },
+        {
+          "case": "0002-0",
+          "mode": "question-only",
+          "predicted": "A"
+        },
+        {
+          "case": "0002-1",
+          "mode": "question-only",
+          "predicted": "B"
+        }
+      ]
     }
-  ]
+  ],
+  "comparison": {
+    "task": "visibility",
+    "cases": [
+      "0000-0",
+      "0000-1",
+      "0001-0",
+      "0001-1",
+      "0002-0",
+      "0002-1"
+    ]
+  }
 }
