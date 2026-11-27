@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#eff6f4">
-<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=assembly-practice-v1"><script src="bench.js?v=assembly-practice-v1" defer></script><script src="builder.js" defer></script><script src="app.js?v=assembly-practice-v1" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
+<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=inspection-workflow-v1"><script src="bench.js?v=assembly-practice-v1" defer></script><script src="builder.js" defer></script><script src="app.js?v=assembly-practice-v1" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -49,6 +49,22 @@
 <div><h3>What the benchmark measures</h3>
 <p>Can AI tell whether the spot is visible, identify the first blocker, and choose a change that restores the view? A hidden spot marked as visible counts as a model error.</p></div>
 <a class="text-link" href="#simulator/cell/hard/1">Try the fixture repair <span aria-hidden="true">→</span></a>
+</div>
+</section>
+<section class="inspection-workflow reveal" aria-labelledby="workflow-title">
+<div class="inspection-workflow-head">
+<h2 id="workflow-title">How a technician checks the blind spot</h2>
+<p>Illustrated factory workflow</p>
+</div>
+<div class="inspection-workflow-grid">
+<figure class="panel inspection-workflow-card">
+<img src="workflow-check-point.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Technician beside an inspection bench with a mounted camera, mirror, and a clamped steel bracket">
+<figcaption><h3>Check the marked point</h3><p>After a fixture change, confirm that the camera can still see the exact spot that needs inspection.</p></figcaption>
+</figure>
+<figure class="panel inspection-workflow-card">
+<img src="workflow-adjust-mirror.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Technician’s hand adjusting a mirror bracket while the camera and inspection part remain mounted">
+<figcaption><h3>Adjust the mirror and recheck</h3><p>Keep the camera and part fixed. Move the mirror, then confirm the marked point is visible before releasing the part.</p></figcaption>
+</figure>
 </div>
 </section>
 <section class="preview-stage" id="motion" aria-labelledby="motion-title">

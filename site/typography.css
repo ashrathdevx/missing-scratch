@@ -1025,3 +1025,50 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
 .mission-site { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; margin: .4rem 0 .55rem; }
 .mission-site #mission-context { margin: 0; }
 .sim-view .bench-axis-label { font-size: 11px; fill: #daf5ec; }
+
+.inspection-workflow { margin-block: clamp(28px, 5vw, 64px); }
+.inspection-workflow-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .35rem 1.25rem;
+  margin-bottom: 14px;
+}
+.inspection-workflow-head h2 {
+  font-size: clamp(1.45rem, 3vw, 2.35rem);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  margin: 0;
+}
+.inspection-workflow-head p { color: var(--muted); font-size: var(--small); margin: 0; }
+.inspection-workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 22px);
+}
+.inspection-workflow-card { overflow: hidden; margin: 0; }
+.inspection-workflow-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: #dceae5;
+}
+.inspection-workflow-card figcaption { padding: clamp(14px, 2vw, 24px); }
+.inspection-workflow-card h3 { font-size: clamp(1.05rem, 1.6vw, 1.3rem); margin: 0 0 .35rem; }
+.inspection-workflow-card p { color: var(--muted); margin: 0; }
+@media (max-width: 640px) {
+  .inspection-workflow-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .inspection-workflow.reveal-ready.seen .inspection-workflow-card {
+    animation: workflow-card-in 540ms cubic-bezier(.2,.65,.2,1) both;
+  }
+  .inspection-workflow.reveal-ready.seen .inspection-workflow-card:nth-child(2) { animation-delay: 120ms; }
+  @keyframes workflow-card-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
