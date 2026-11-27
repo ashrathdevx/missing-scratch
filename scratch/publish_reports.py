@@ -99,6 +99,75 @@ def matched_uncertainty(cases, vision, baseline):
                 scenes=interval(0), strict_pairs=interval(1))
 
 
+def tier_comparison(cases, vision, baseline):
+    """Compare tiers within a task using common cluster draws for both modes."""
+    tasks = defaultdict(lambda: defaultdict(list))
+    for case, image, text in zip(cases, vision, baseline, strict=True):
+        tasks[case['type']][case['layout_group']].append((case, image, text))
+    result = {}
+    levels = ('easy', 'medium', 'hard')
+    for task, groups in tasks.items():
+        units = []
+        for rows in groups.values():
+            unit = []
+            for tier in levels:
+                selected = [(c, i, t) for c, i, t in rows if c['difficulty'] == tier]
+                tier_cases = [c for c, _, _ in selected]
+                mode_counts = []
+                for index in (1, 2):
+                    scores = metrics(tier_cases, [row[index] for row in selected])
+                    mode_counts.append((scores.get('overall', {}).get('correct', 0), scores['both_pair_members']['correct']))
+                unit.extend((len(selected), scores['both_pair_members']['total'], *mode_counts[0], *mode_counts[1]))
+            units.append(unit)
+
+        def contrasts(sample):
+            totals = list(map(sum, zip(*sample)))
+            rates = {}
+            for index, tier in enumerate(levels):
+                n, p, iv, ip, tv, tp = totals[index*6:index*6+6]
+                if n and p:
+                    rates[tier] = (iv/n, ip/p, tv/n, tp/p)
+            output = {}
+            for tier, (iv, ip, tv, tp) in rates.items():
+                output[f'{tier}/image-minus-text'] = (iv-tv, ip-tp)
+            for low, high in zip(levels, levels[1:]):
+                if low in rates and high in rates:
+                    differences = [a-b for a, b in zip(rates[high], rates[low])]
+                    output[f'{high}-minus-{low}/vision'] = differences[:2]
+                    output[f'{high}-minus-{low}/question-only'] = differences[2:]
+            if 'easy' in rates and 'hard' in rates:
+                iv, ip, tv, tp = [a-b for a, b in zip(rates['hard'], rates['easy'])]
+                output['hard-minus-easy/image-advantage'] = (iv-tv, ip-tp)
+            return output
+
+        rng = Random(42)
+        observed = contrasts(units)
+        draws = defaultdict(list)
+        for _ in range(2000):
+            for name, value in contrasts(rng.choices(units, k=len(units))).items():
+                draws[name].append(value)
+
+        def interval(name, index):
+            values = sorted(draw[index] for draw in draws[name])
+            return dict(difference=observed[name][index], low=values[int(len(values)*.025)],
+                        high=values[int(len(values)*.975)])
+
+        result[task] = dict(groups=len(units), contrasts={
+            name: dict(draws=len(draws[name]), scenes=interval(name, 0), strict_pairs=interval(name, 1))
+            for name in observed if len(units) >= 2 and len(draws[name]) >= 1900
+        })
+    return result
+
+
+def task_examples(cases, rows):
+    examples = defaultdict(dict)
+    for case, row in zip(cases, rows, strict=True):
+        predicted = selected_option(case, row)
+        outcome = 'correct' if predicted == case['answer'] else 'incorrect'
+        examples[case['type']].setdefault(outcome, dict(case=case['id'], image=case['image'],
+            difficulty=case['difficulty'], expected=case['answer'], predicted=predicted, reply=row['response']))
+    return dict(examples)
+
 def report(dataset, logs):
     data = dataset.read_bytes()
     digest = hashlib.sha256(data).hexdigest()
@@ -119,7 +188,7 @@ def report(dataset, logs):
             raise ValueError(f'{path}: duplicate mode for {name}')
         replies[key][mode] = rows
         models[key][mode] = dict(scores=metrics(cases, rows), failures=failure_breakdown(cases, rows),
-                                 pairs=paired_findings(cases, rows),
+                                 pairs=paired_findings(cases, rows), examples=task_examples(cases, rows),
                                  recorded_at=meta.get('recorded_at'))
     reports = []
     for key, modes in sorted(models.items()):
@@ -127,6 +196,8 @@ def report(dataset, logs):
         item = dict(provider=provider, model=model, modes=modes)
         if {'vision','question-only'} <= modes.keys():
             item['matched_comparison'] = matched_uncertainty(
+                cases, replies[key]['vision'], replies[key]['question-only'])
+            item['tier_comparison'] = tier_comparison(
                 cases, replies[key]['vision'], replies[key]['question-only'])
         reports.append(item)
     return dict(dataset=digest, reports=reports)

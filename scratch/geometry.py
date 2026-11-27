@@ -2,16 +2,20 @@
 from fractions import Fraction as F
 
 
-def clip(a, b, box):
+def clip_interval(a, b, box):
     low, high = F(0), F(1)
     for p, q, mn, mx in zip(a, b, box[:2], box[2:]):
         if p == q:
             if not mn <= p <= mx:
-                return False
+                return None
             continue
         ends = sorted((F(mn-p, q-p), F(mx-p, q-p)))
         low, high = max(low, ends[0]), min(high, ends[1])
-    return low <= high
+    return (low, high) if low <= high else None
+
+
+def clip(a, b, box):
+    return clip_interval(a, b, box) is not None
 
 
 def edges(a, b, box):

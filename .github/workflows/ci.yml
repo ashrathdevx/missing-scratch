@@ -14,6 +14,10 @@ jobs:
       - run: python -m pip_audit -r requirements.txt
       - run: python -m scratch.verify_release
       - run: python -m unittest discover -s tests
+      - name: Regenerate the V4 difficulty diagnostics
+        run: |
+          python -m scratch.difficulty > /tmp/difficulty-v4.json
+          diff site/difficulty-v4.json /tmp/difficulty-v4.json
       - run: |
           python -m scratch.build
           python -m scratch.build --out /tmp/missing-scratch-replay

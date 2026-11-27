@@ -88,17 +88,28 @@ def selected_option(case, reply):
 
 
 def metrics(cases, output):
-    counts=defaultdict(lambda: [0,0])
-    pairs=defaultdict(list)
-    for case,reply in zip(cases,output):
-        correct = selected_option(case, reply) == case['answer']
-        for label in ('overall',case['type'],case['difficulty'],case['type']+'/'+case['difficulty']):
-            counts[label][0] += int(correct)
+    counts = defaultdict(lambda: [0, 0, 0])
+    pairs = defaultdict(list)
+    for case, reply in zip(cases, output):
+        prediction = selected_option(case, reply)
+        correct = prediction == case['answer']
+        task, tier = case['type'], case['difficulty']
+        for label in ('overall', task, tier, f'{task}/{tier}'):
+            counts[label][0] += correct
             counts[label][1] += 1
-        pairs[case['pair']].append(correct)
-    both = [all(group) for group in pairs.values() if len(group)==2]
-    counts['both_pair_members'] = [sum(both),len(both)]
-    return {name:dict(correct=c,total=n,accuracy=c/n if n else None) for name,(c,n) in counts.items()}
+            counts[label][2] += prediction is None
+        pairs[case['pair']].append((task, tier, correct, prediction is None))
+    counts['both_pair_members']
+    for group in pairs.values():
+        task, tier, _, _ = group[0]
+        for label in ('both_pair_members', f'pairs/{task}', f'pairs/{tier}', f'pairs/{task}/{tier}'):
+            score = counts[label]
+            if len(group) == 2:
+                score[0] += all(row[2] for row in group)
+                score[1] += 1
+                score[2] += any(row[3] for row in group)
+    return {label: dict(correct=c, total=n, invalid=i, accuracy=c/n if n else None)
+            for label, (c, n, i) in counts.items()}
 
 
 def main():

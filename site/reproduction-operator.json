@@ -1,0 +1,23 @@
+{
+  "recorded_at": "2026-11-27T04:53:00.578820+00:00",
+  "platform": "linux/arm64",
+  "host": {
+    "system": "Darwin",
+    "release": "27.2.0",
+    "machine": "arm64"
+  },
+  "build_cache": false,
+  "command": "python3.14 -m scratch.reproduce datasets/v4 --revision ab5b79ddd6345f803efb6636110e6a5c93bdc0e0 --platform linux/arm64 --record /tmp/ms-rebuild-v4.json",
+  "tools": {
+    "python": "3.14.8",
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "docker_client": "29.8.1",
+    "docker_server": "29.8.1",
+    "buildx": "github.com/docker/buildx v0.37.1 0b265a9f62db554fa9aba6dd19e1bd5704bc7d8a"
+  },
+  "revision": "ab5b79ddd6345f803efb6636110e6a5c93bdc0e0",
+  "reference_manifest_sha256": "b1bb924611d7c0ef40a68d961309fa939f67535edd72f7a795e2c50859378423",
+  "manifest_sha256": "b1bb924611d7c0ef40a68d961309fa939f67535edd72f7a795e2c50859378423",
+  "images_byte_identical": 200,
+  "status": "pass"
+}

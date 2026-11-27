@@ -1132,6 +1132,7 @@ fetch('cases.json').then(response => {
   by('landing-scenes').textContent = by('scene-count').textContent;
   by('landing-pairs').textContent = by('pair-count').textContent;
   void loadReports(digest);
+  void loadMatrixProgress(digest);
   void Promise.all([digest, fetch('lab-pilot.json?v=matched-pilot-v1').then(response => response.json())])
     .then(([hash, pilot]) => {
       const recordedPilot = hash && hash === pilot.dataset ? pilot : null;
@@ -1250,7 +1251,11 @@ async function loadReports(digest) {
       const hex = await digest;
       if (!hex || hex !== report.dataset) throw new Error('Reports belong to another dataset');
     }
-    const status = report.reports.length ? report.reports.length + ' recorded model configurations on this dataset.' : 'No complete benchmark runs yet.';
+    const completeModes = report.reports.reduce((total, run) => total + Object.keys(run.modes).length, 0);
+    const completeMatrix = completeModes === 6 && report.reports.length === 3 &&
+      report.reports.every(run => run.modes.vision && run.modes['question-only']);
+    const status = completeMatrix ? 'Three models completed both modes.' : completeModes ?
+      completeModes + ' of 6 runs published. The full comparison is pending.' : 'No complete benchmark runs yet.';
     by('report-status').textContent = status;
     by('score-table').hidden = !report.reports.length;
     for (const run of report.reports) {
@@ -1277,15 +1282,26 @@ async function loadReports(digest) {
         if (!scores) continue;
         const p = document.createElement('p');
         p.className = 'detail';
-        p.textContent = mode + ' · ' + ['visibility','blocker','repair','both_pair_members'].map(key =>
-          (key === 'both_pair_members' ? 'Pairs' : key) + ' ' + scoreText(scores[key])).join(' · ');
+        const scoreLine = (scene, pair) => 'Scenes ' + scoreText(scene) + ' · strict pairs ' +
+          scoreText(pair) + ' · invalid replies ' + (scene?.invalid ?? '—');
+        p.textContent = (mode === 'vision' ? 'With image' : 'Question only') + ' · ' +
+          scoreLine(scores.overall, scores.both_pair_members);
         details.append(p);
         const difficulty = document.createElement('ul');
         difficulty.className = 'detail report-difficulty';
         for (const task of ['visibility', 'blocker', 'repair']) {
           const item = document.createElement('li');
-          item.textContent = (task === 'blocker' ? 'obstruction' : task) + ' · ' +
-            ['easy', 'medium', 'hard'].map(level => level + ' ' + scoreText(scores[task + '/' + level])).join(' · ');
+          const name = task === 'blocker' ? 'First obstruction' : task[0].toUpperCase() + task.slice(1);
+          item.textContent = name + ' · ' + scoreLine(scores[task], scores['pairs/' + task]);
+          const levels = document.createElement('ul');
+          for (const level of ['easy', 'medium', 'hard']) {
+            const row = document.createElement('li');
+            const key = task + '/' + level;
+            row.textContent = level[0].toUpperCase() + level.slice(1) + ' · ' +
+              scoreLine(scores[key], scores['pairs/' + key]);
+            levels.append(row);
+          }
+          item.append(levels);
           difficulty.append(item);
         }
         details.append(difficulty);
@@ -1305,6 +1321,30 @@ async function loadReports(digest) {
     by('report-status').textContent = 'No reports could be verified for this dataset.';
   } finally {
     by('report-loading').hidden = true;
+  }
+}
+
+async function loadMatrixProgress(digest) {
+  try {
+    const response = await fetch('model-progress.json');
+    if (!response.ok) return;
+    const progress = await response.json();
+    const hex = await digest;
+    if (!hex || progress.dataset !== hex) return;
+    const received = progress.runs.reduce((sum, run) => sum + run.received, 0);
+    const target = progress.runs.reduce((sum, run) => sum + run.target, 0);
+    if (received >= target) return;
+    const row = by('matrix-progress');
+    row.textContent = 'Checkpoint snapshot · ' + received + '/' + target +
+      ' replies recorded as of ' + progress.recorded_at.slice(0, 10) + '. ';
+    const link = document.createElement('a');
+    link.href = 'model-progress.json';
+    link.className = 'text-link';
+    link.textContent = 'See counts by model and mode';
+    row.append(link);
+    row.hidden = false;
+  } catch {
+    // The score table is sourced independently of the progress snapshot.
   }
 }
 

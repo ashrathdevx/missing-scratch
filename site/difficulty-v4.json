@@ -1,0 +1,6332 @@
+{
+  "dataset": "b1bb924611d7c0ef40a68d961309fa939f67535edd72f7a795e2c50859378423",
+  "units": "generator scene units",
+  "calibration": "generator settings; behavioral calibration pending",
+  "inventory": {
+    "blocker/easy": {
+      "scenes": 22,
+      "pairs": 11,
+      "layout_groups": {
+        "blocker-003": 2,
+        "blocker-012": 2,
+        "blocker-021": 2,
+        "blocker-030": 2,
+        "blocker-039": 2,
+        "blocker-048": 2,
+        "blocker-057": 2,
+        "blocker-066": 2,
+        "blocker-075": 2,
+        "blocker-084": 2,
+        "blocker-093": 2
+      },
+      "answers": {
+        "A": 11,
+        "B": 11
+      },
+      "answer_positions": {
+        "2": 11,
+        "1": 11
+      },
+      "metrics": {
+        "mirror_margin": {
+          "n": 22,
+          "min": 5.5,
+          "median": 8.25,
+          "max": 10.0
+        },
+        "longest_blocker_chord": {
+          "n": 22,
+          "min": 5.2263,
+          "median": 6.2844,
+          "max": 7.1465
+        },
+        "incoming_contacts": {
+          "n": 22,
+          "min": 1,
+          "median": 1.0,
+          "max": 1
+        },
+        "outgoing_contacts": {
+          "n": 22,
+          "min": 0,
+          "median": 0.0,
+          "max": 0
+        },
+        "offered_obstacles": {
+          "n": 22,
+          "min": 2,
+          "median": 2.0,
+          "max": 2
+        }
+      }
+    },
+    "blocker/hard": {
+      "scenes": 22,
+      "pairs": 11,
+      "layout_groups": {
+        "blocker-005": 2,
+        "blocker-014": 2,
+        "blocker-023": 2,
+        "blocker-032": 2,
+        "blocker-041": 2,
+        "blocker-050": 2,
+        "blocker-059": 2,
+        "blocker-068": 2,
+        "blocker-077": 2,
+        "blocker-086": 2,
+        "blocker-095": 2
+      },
+      "answers": {
+        "A": 11,
+        "B": 11
+      },
+      "answer_positions": {
+        "1": 7,
+        "2": 7,
+        "4": 4,
+        "3": 4
+      },
+      "metrics": {
+        "mirror_margin": {
+          "n": 22,
+          "min": 5.5,
+          "median": 8.0,
+          "max": 9.5
+        },
+        "longest_blocker_chord": {
+          "n": 22,
+          "min": 7.1465,
+          "median": 7.8948,
+          "max": 9.1796
+        },
+        "incoming_contacts": {
+          "n": 22,
+          "min": 1,
+          "median": 1.0,
+          "max": 1
+        },
+        "outgoing_contacts": {
+          "n": 22,
+          "min": 1,
+          "median": 1.0,
+          "max": 1
+        },
+        "first_two_blocker_gap": {
+          "n": 22,
+          "min": 25.3448,
+          "median": 37.1797,
+          "max": 47.946
+        },
+        "offered_obstacles": {
+          "n": 22,
+          "min": 4,
+          "median": 4.0,
+          "max": 4
+        }
+      }
+    },
+    "blocker/medium": {
+      "scenes": 22,
+      "pairs": 11,
+      "layout_groups": {
+        "blocker-004": 2,
+        "blocker-013": 2,
+        "blocker-022": 2,
+        "blocker-031": 2,
+        "blocker-040": 2,
+        "blocker-049": 2,
+        "blocker-058": 2,
+        "blocker-067": 2,
+        "blocker-076": 2,
+        "blocker-085": 2,
+        "blocker-094": 2
+      },
+      "answers": {
+        "A": 11,
+        "B": 11
+      },
+      "answer_positions": {
+        "1": 8,
+        "2": 11,
+        "3": 3
+      },
+      "metrics": {
+        "mirror_margin": {
+          "n": 22,
+          "min": 6.0,
+          "median": 7.5,
+          "max": 9.5
+        },
+        "longest_blocker_chord": {
+          "n": 22,
+          "min": 7.1782,
+          "median": 8.0041,
+          "max": 9.0456
+        },
+        "incoming_contacts": {
+          "n": 22,
+          "min": 1,
+          "median": 1.0,
+          "max": 1
+        },
+        "outgoing_contacts": {
+          "n": 22,
+          "min": 1,
+          "median": 1.0,
+          "max": 1
+        },
+        "first_two_blocker_gap": {
+          "n": 22,
+          "min": 25.2723,
+          "median": 37.5832,
+          "max": 49.6444
+        },
+        "offered_obstacles": {
+          "n": 22,
+          "min": 3,
+          "median": 3.0,
+          "max": 3
+        }
+      }
+    },
+    "repair/easy": {
+      "scenes": 22,
+      "pairs": 11,
+      "layout_groups": {
+        "repair-006": 2,
+        "repair-015": 2,
+        "repair-024": 2,
+        "repair-033": 2,
+        "repair-042": 2,
+        "repair-051": 2,
+        "repair-060": 2,
+        "repair-069": 2,
+        "repair-078": 2,
+        "repair-087": 2,
+        "repair-096": 2
+      },
+      "answers": {
+        "Move obstacle A": 11,
+        "Move obstacle B": 11
+      },
+      "answer_positions": {
+        "1": 11,
+        "2": 11
+      },
+      "metrics": {
+        "mirror_margin": {
+          "n": 22,
+          "min": 6.0,
+          "median": 8.0,
+          "max": 10.5
+        },
+        "longest_blocker_chord": {
+          "n": 22,
+          "min": 5.3451,
+          "median": 6.0571,
+          "max": 7.2111
+        },
+        "incoming_contacts": {
+          "n": 22,
+          "min": 1,
+          "median": 1.0,
+          "max": 1
+        },
+        "outgoing_contacts": {
+          "n": 22,
+          "min": 0,
+          "median": 0.0,
+          "max": 0
+        },
+        "valid_repair_clearance": {
+          "n": 22,
+          "min": 2.3691,
+          "median": 6.4193,
+          "max": 10.5815
+        },
+        "invalid_repair_chord": {
+          "n": 22,
+          "min": 5.3451,
+          "median": 6.0571,
+          "max": 7.2111
+        }
+      }
+    },
+    "repair/hard": {
+      "scenes": 22,
+      "pairs": 11,
+      "layout_groups": {
+        "repair-008": 2,
+        "repair-017": 2,
+        "repair-026": 2,
+        "repair-035": 2,
+        "repair-044": 2,
+        "repair-053": 2,
+        "repair-062": 2,
+        "repair-071": 2,
+        "repair-080": 2,
+        "repair-089": 2,
+        "repair-098": 2
+      },
+      "answers": {
+        "Move obstacle A": 11,
+        "Move obstacle B": 11
+      },
+      "answer_positions": {
+        "2": 11,
+        "1": 11
+      },
+      "metrics": {
+        "mirror_margin": {
+          "n": 22,
+          "min": 6.0,
+          "median": 8.0,
+          "max": 10.5
+        },
+        "longest_blocker_chord": {
+          "n": 22,
+          "min": 5.2263,
+          "median": 6.1016,
+          "max": 7.2111
+        },
+        "incoming_contacts": {
+          "n": 22,
+          "min": 1,
+          "median": 1.0,
+          "max": 1
+        },
+        "outgoing_contacts": {
+          "n": 22,
+          "min": 0,
+          "median": 0.0,
+          "max": 0
+        },
+        "valid_repair_clearance": {
+          "n": 22,
+          "min": 1.0786,
+          "median": 6.6997,
+          "max": 10.5252
+        },
+        "invalid_repair_chord": {
+          "n": 22,
+          "min": 5.2263,
+          "median": 6.1016,
+          "max": 7.2111
+        }
+      }
+    },
+    "repair/medium": {
+      "scenes": 22,
+      "pairs": 11,
+      "layout_groups": {
+        "repair-007": 2,
+        "repair-016": 2,
+        "repair-025": 2,
+        "repair-034": 2,
+        "repair-043": 2,
+        "repair-052": 2,
+        "repair-061": 2,
+        "repair-070": 2,
+        "repair-079": 2,
+        "repair-088": 2,
+        "repair-097": 2
+      },
+      "answers": {
+        "Move obstacle B": 11,
+        "Move obstacle A": 11
+      },
+      "answer_positions": {
+        "2": 11,
+        "1": 11
+      },
+      "metrics": {
+        "mirror_margin": {
+          "n": 22,
+          "min": 5.5,
+          "median": 7.5,
+          "max": 10.0
+        },
+        "longest_blocker_chord": {
+          "n": 22,
+          "min": 5.2263,
+          "median": 6.1016,
+          "max": 7.1465
+        },
+        "incoming_contacts": {
+          "n": 22,
+          "min": 1,
+          "median": 1.0,
+          "max": 1
+        },
+        "outgoing_contacts": {
+          "n": 22,
+          "min": 0,
+          "median": 0.0,
+          "max": 0
+        },
+        "valid_repair_clearance": {
+          "n": 22,
+          "min": 0.6695,
+          "median": 6.1041,
+          "max": 11.2082
+        },
+        "invalid_repair_chord": {
+          "n": 22,
+          "min": 5.2263,
+          "median": 6.1016,
+          "max": 7.1465
+        }
+      }
+    },
+    "visibility/easy": {
+      "scenes": 24,
+      "pairs": 12,
+      "layout_groups": {
+        "visibility-000": 2,
+        "visibility-001": 2,
+        "visibility-003": 2,
+        "visibility-004": 2,
+        "visibility-006": 2,
+        "visibility-007": 2,
+        "visibility-009": 2,
+        "visibility-010": 2,
+        "visibility-012": 2,
+        "visibility-013": 2,
+        "visibility-015": 2,
+        "visibility-016": 2
+      },
+      "answers": {
+        "Blocked": 12,
+        "Visible": 12
+      },
+      "answer_positions": {
+        "2": 12,
+        "1": 12
+      },
+      "metrics": {
+        "mirror_margin": {
+          "n": 24,
+          "min": 6.0,
+          "median": 7.5,
+          "max": 11.0
+        },
+        "longest_blocker_chord": {
+          "n": 12,
+          "min": 4.1667,
+          "median": 5.4593,
+          "max": 7.1465
+        },
+        "incoming_contacts": {
+          "n": 24,
+          "min": 0,
+          "median": 0.5,
+          "max": 1
+        },
+        "outgoing_contacts": {
+          "n": 24,
+          "min": 0,
+          "median": 0.0,
+          "max": 0
+        },
+        "clear_path_clearance": {
+          "n": 12,
+          "min": 1.2499,
+          "median": 3.4362,
+          "max": 8.4549
+        }
+      }
+    },
+    "visibility/hard": {
+      "scenes": 22,
+      "pairs": 11,
+      "layout_groups": {
+        "visibility-001": 2,
+        "visibility-002": 2,
+        "visibility-004": 2,
+        "visibility-005": 2,
+        "visibility-007": 2,
+        "visibility-008": 2,
+        "visibility-010": 2,
+        "visibility-011": 2,
+        "visibility-013": 2,
+        "visibility-014": 2,
+        "visibility-016": 2
+      },
+      "answers": {
+        "Blocked": 11,
+        "Visible": 11
+      },
+      "answer_positions": {
+        "1": 11,
+        "2": 11
+      },
+      "metrics": {
+        "mirror_margin": {
+          "n": 22,
+          "min": 6.0,
+          "median": 7.0,
+          "max": 11.0
+        },
+        "longest_blocker_chord": {
+          "n": 11,
+          "min": 4.2164,
+          "median": 6.6102,
+          "max": 6.9752
+        },
+        "incoming_contacts": {
+          "n": 22,
+          "min": 0,
+          "median": 0.5,
+          "max": 1
+        },
+        "outgoing_contacts": {
+          "n": 22,
+          "min": 0,
+          "median": 0.0,
+          "max": 0
+        },
+        "clear_path_clearance": {
+          "n": 11,
+          "min": 1.1469,
+          "median": 3.8348,
+          "max": 9.4868
+        }
+      }
+    },
+    "visibility/medium": {
+      "scenes": 22,
+      "pairs": 11,
+      "layout_groups": {
+        "visibility-000": 2,
+        "visibility-002": 2,
+        "visibility-003": 2,
+        "visibility-005": 2,
+        "visibility-006": 2,
+        "visibility-008": 2,
+        "visibility-009": 2,
+        "visibility-011": 2,
+        "visibility-012": 2,
+        "visibility-014": 2,
+        "visibility-015": 2
+      },
+      "answers": {
+        "Blocked": 11,
+        "Visible": 11
+      },
+      "answer_positions": {
+        "2": 11,
+        "1": 11
+      },
+      "metrics": {
+        "mirror_margin": {
+          "n": 22,
+          "min": 6.0,
+          "median": 7.0,
+          "max": 11.0
+        },
+        "longest_blocker_chord": {
+          "n": 11,
+          "min": 4.2563,
+          "median": 4.5155,
+          "max": 6.9971
+        },
+        "incoming_contacts": {
+          "n": 22,
+          "min": 0,
+          "median": 0.5,
+          "max": 1
+        },
+        "outgoing_contacts": {
+          "n": 22,
+          "min": 0,
+          "median": 0.0,
+          "max": 0
+        },
+        "clear_path_clearance": {
+          "n": 11,
+          "min": 1.4814,
+          "median": 3.5984,
+          "max": 6.8349
+        }
+      }
+    }
+  },
+  "cases": {
+    "0000-0": {
+      "visible": false,
+      "mirror_margin": 10.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.9425272367093145,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0000-1": {
+      "visible": true,
+      "mirror_margin": 10.0,
+      "clear_path_clearance": 2.7610739598505343,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0001-0": {
+      "visible": false,
+      "mirror_margin": 10.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 4.515531272811313,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0001-1": {
+      "visible": true,
+      "mirror_margin": 10.0,
+      "clear_path_clearance": 6.369550563204927,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0002-0": {
+      "visible": false,
+      "mirror_margin": 7.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.9425272367093145,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0002-1": {
+      "visible": true,
+      "mirror_margin": 7.0,
+      "clear_path_clearance": 3.834824944236854,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0003-0": {
+      "visible": false,
+      "mirror_margin": 8.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.146514140464678,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "offered_obstacles": 2,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0003-1": {
+      "visible": false,
+      "mirror_margin": 8.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.721497810021659,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "offered_obstacles": 2,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0004-0": {
+      "visible": false,
+      "mirror_margin": 6.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.211102550927978,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 46.271241368454525,
+      "offered_obstacles": 3,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0004-1": {
+      "visible": false,
+      "mirror_margin": 9.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 8.801195094880914,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 28.970600520649676,
+      "offered_obstacles": 3,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0005-0": {
+      "visible": false,
+      "mirror_margin": 8.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.146514140464678,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 45.26125622294296,
+      "offered_obstacles": 4,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0005-1": {
+      "visible": false,
+      "mirror_margin": 7.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 8.689660757568886,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 26.727289905855812,
+      "offered_obstacles": 4,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0006-0": {
+      "visible": false,
+      "mirror_margin": 8.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.060541032344582,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 8.0,
+          "clear_path_clearance": 5.1502620262460495,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 8.0,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 7.060541032344582,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 5.1502620262460495,
+      "invalid_repair_chord": 7.060541032344582,
+      "repair_panel_order": [
+        "Move obstacle A",
+        "Move obstacle B"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0006-1": {
+      "visible": false,
+      "mirror_margin": 8.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.467409074092689,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 8.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.467409074092689,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 8.5,
+          "clear_path_clearance": 9.061962233670355,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 9.061962233670355,
+      "invalid_repair_chord": 5.467409074092689,
+      "repair_panel_order": [
+        "Move obstacle A",
+        "Move obstacle B"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0007-0": {
+      "visible": false,
+      "mirror_margin": 5.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.943526421898144,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 5.5,
+          "clear_path_clearance": 1.0319518037386295,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 5.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 6.943526421898144,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 1.0319518037386295,
+      "invalid_repair_chord": 6.943526421898144,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0007-1": {
+      "visible": false,
+      "mirror_margin": 9.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.285251583181322,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 9.0,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.285251583181322,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 9.0,
+          "clear_path_clearance": 10.973933612652814,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 10.973933612652814,
+      "invalid_repair_chord": 5.285251583181322,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0008-0": {
+      "visible": false,
+      "mirror_margin": 7.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.744269545039688,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 7.0,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 6.744269545039688,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 7.0,
+          "clear_path_clearance": 1.0785739656175466,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 1.0785739656175466,
+      "invalid_repair_chord": 6.744269545039688,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0008-1": {
+      "visible": false,
+      "mirror_margin": 8.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.226284491565385,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 8.5,
+          "clear_path_clearance": 10.141047638247752,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 8.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.226284491565385,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 10.141047638247752,
+      "invalid_repair_chord": 5.226284491565385,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0009-0": {
+      "visible": false,
+      "mirror_margin": 7.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 4.280420010332234,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0009-1": {
+      "visible": true,
+      "mirror_margin": 7.0,
+      "clear_path_clearance": 8.454889030309712,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0010-0": {
+      "visible": false,
+      "mirror_margin": 11.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.99714227381436,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0010-1": {
+      "visible": true,
+      "mirror_margin": 11.0,
+      "clear_path_clearance": 3.7729688731351927,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0011-0": {
+      "visible": false,
+      "mirror_margin": 11.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 4.2163702135578385,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0011-1": {
+      "visible": true,
+      "mirror_margin": 11.0,
+      "clear_path_clearance": 9.486832980505138,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0012-0": {
+      "visible": false,
+      "mirror_margin": 6.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.060541032344582,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "offered_obstacles": 2,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0012-1": {
+      "visible": false,
+      "mirror_margin": 9.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.345114398577855,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "offered_obstacles": 2,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0013-0": {
+      "visible": false,
+      "mirror_margin": 7.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.318475982262143,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 45.96224688860089,
+      "offered_obstacles": 3,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0013-1": {
+      "visible": false,
+      "mirror_margin": 9.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 8.919641248391104,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 29.596991415115937,
+      "offered_obstacles": 3,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0014-0": {
+      "visible": false,
+      "mirror_margin": 8.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.178158003827491,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 46.65802702487869,
+      "offered_obstacles": 4,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0014-1": {
+      "visible": false,
+      "mirror_margin": 8.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 8.3915301213651,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 30.482868887837615,
+      "offered_obstacles": 4,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0015-0": {
+      "visible": false,
+      "mirror_margin": 9.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.211102550927978,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 9.0,
+          "clear_path_clearance": 3.882901373576604,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 9.0,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 7.211102550927978,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 3.882901373576604,
+      "invalid_repair_chord": 7.211102550927978,
+      "repair_panel_order": [
+        "Move obstacle A",
+        "Move obstacle B"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0015-1": {
+      "visible": false,
+      "mirror_margin": 7.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.5929412419171,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 7.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.5929412419171,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 7.5,
+          "clear_path_clearance": 8.419703882812057,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 8.419703882812057,
+      "invalid_repair_chord": 5.5929412419171,
+      "repair_panel_order": [
+        "Move obstacle A",
+        "Move obstacle B"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0016-0": {
+      "visible": false,
+      "mirror_margin": 7.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.146514140464678,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 7.0,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 7.146514140464678,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 7.0,
+          "clear_path_clearance": 2.074232152964137,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 2.074232152964137,
+      "invalid_repair_chord": 7.146514140464678,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0016-1": {
+      "visible": false,
+      "mirror_margin": 8.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.529784118452928,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 8.0,
+          "clear_path_clearance": 9.765299845938223,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 8.0,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.529784118452928,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 9.765299845938223,
+      "invalid_repair_chord": 5.529784118452928,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0017-0": {
+      "visible": false,
+      "mirror_margin": 8.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.610177338350646,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 8.0,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 6.610177338350646,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 8.0,
+          "clear_path_clearance": 5.269651864139675,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 5.269651864139675,
+      "invalid_repair_chord": 6.610177338350646,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0017-1": {
+      "visible": false,
+      "mirror_margin": 8.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.5929412419171,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 8.5,
+          "clear_path_clearance": 9.151145339813105,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 8.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.5929412419171,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 9.151145339813105,
+      "invalid_repair_chord": 5.5929412419171,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0018-0": {
+      "visible": false,
+      "mirror_margin": 11.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.534098594637553,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0018-1": {
+      "visible": true,
+      "mirror_margin": 11.0,
+      "clear_path_clearance": 1.2498536023574744,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0019-0": {
+      "visible": false,
+      "mirror_margin": 11.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 4.4001262608146945,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0019-1": {
+      "visible": true,
+      "mirror_margin": 11.0,
+      "clear_path_clearance": 3.5983815906232106,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0020-0": {
+      "visible": false,
+      "mirror_margin": 6.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.936217348894937,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0020-1": {
+      "visible": true,
+      "mirror_margin": 6.0,
+      "clear_path_clearance": 2.498960522927508,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0021-0": {
+      "visible": false,
+      "mirror_margin": 8.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.847210483404354,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "offered_obstacles": 2,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0021-1": {
+      "visible": false,
+      "mirror_margin": 7.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.345114398577855,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "offered_obstacles": 2,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0022-0": {
+      "visible": false,
+      "mirror_margin": 7.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.178158003827491,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 44.26530769026952,
+      "offered_obstacles": 3,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0022-1": {
+      "visible": false,
+      "mirror_margin": 7.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 8.919641248391104,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 25.272316870441458,
+      "offered_obstacles": 3,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0023-0": {
+      "visible": false,
+      "mirror_margin": 8.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.146514140464678,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 44.07017053286551,
+      "offered_obstacles": 4,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0023-1": {
+      "visible": false,
+      "mirror_margin": 7.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 8.689660757568886,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 25.344843876242578,
+      "offered_obstacles": 4,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0024-0": {
+      "visible": false,
+      "mirror_margin": 8.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.060541032344582,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 8.0,
+          "clear_path_clearance": 4.017204380471917,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 8.0,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 7.060541032344582,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 4.017204380471917,
+      "invalid_repair_chord": 7.060541032344582,
+      "repair_panel_order": [
+        "Move obstacle A",
+        "Move obstacle B"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0024-1": {
+      "visible": false,
+      "mirror_margin": 7.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.345114398577855,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 7.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.345114398577855,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 7.5,
+          "clear_path_clearance": 10.459849264211508,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 10.459849264211508,
+      "invalid_repair_chord": 5.345114398577855,
+      "repair_panel_order": [
+        "Move obstacle A",
+        "Move obstacle B"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0025-0": {
+      "visible": false,
+      "mirror_margin": 7.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.861192116500142,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 7.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 6.861192116500142,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 7.5,
+          "clear_path_clearance": 4.102326923504179,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 4.102326923504179,
+      "invalid_repair_chord": 6.861192116500142,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0025-1": {
+      "visible": false,
+      "mirror_margin": 9.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.5929412419171,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 9.5,
+          "clear_path_clearance": 7.7045166804110305,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 9.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.5929412419171,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 7.7045166804110305,
+      "invalid_repair_chord": 5.5929412419171,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0026-0": {
+      "visible": false,
+      "mirror_margin": 7.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.060541032344582,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 7.0,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 7.060541032344582,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 7.0,
+          "clear_path_clearance": 1.2360628862990528,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 1.2360628862990528,
+      "invalid_repair_chord": 7.060541032344582,
+      "repair_panel_order": [
+        "Move obstacle A",
+        "Move obstacle B"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0026-1": {
+      "visible": false,
+      "mirror_margin": 8.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.285251583181322,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 8.0,
+          "clear_path_clearance": 10.217110604883652,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 8.0,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.285251583181322,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 10.217110604883652,
+      "invalid_repair_chord": 5.285251583181322,
+      "repair_panel_order": [
+        "Move obstacle A",
+        "Move obstacle B"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0027-0": {
+      "visible": false,
+      "mirror_margin": 6.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 4.333333333333333,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0027-1": {
+      "visible": true,
+      "mirror_margin": 6.0,
+      "clear_path_clearance": 5.5384615384615365,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0028-0": {
+      "visible": false,
+      "mirror_margin": 6.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.666666666666666,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0028-1": {
+      "visible": true,
+      "mirror_margin": 6.0,
+      "clear_path_clearance": 2.3999999999999986,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0029-0": {
+      "visible": false,
+      "mirror_margin": 6.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 4.4001262608146945,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0029-1": {
+      "visible": true,
+      "mirror_margin": 6.0,
+      "clear_path_clearance": 5.4922666383196335,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0030-0": {
+      "visible": false,
+      "mirror_margin": 9.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.888636884966143,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "offered_obstacles": 2,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0030-1": {
+      "visible": false,
+      "mirror_margin": 8.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.721497810021659,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "offered_obstacles": 2,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0031-0": {
+      "visible": false,
+      "mirror_margin": 7.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.281182939605349,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 44.90062812756632,
+      "offered_obstacles": 3,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0031-1": {
+      "visible": false,
+      "mirror_margin": 9.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 8.919641248391104,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 28.24553061990516,
+      "offered_obstacles": 3,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0032-0": {
+      "visible": false,
+      "mirror_margin": 9.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.211102550927978,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 42.66569009299053,
+      "offered_obstacles": 4,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0032-1": {
+      "visible": false,
+      "mirror_margin": 8.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 8.3915301213651,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 27.62211998282679,
+      "offered_obstacles": 4,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0033-0": {
+      "visible": false,
+      "mirror_margin": 8.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.146514140464678,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 8.0,
+          "clear_path_clearance": 4.839875023582991,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 8.0,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 7.146514140464678,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 4.839875023582991,
+      "invalid_repair_chord": 7.146514140464678,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0033-1": {
+      "visible": false,
+      "mirror_margin": 7.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.5929412419171,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 7.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.5929412419171,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 7.5,
+          "clear_path_clearance": 9.850078287614103,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 9.850078287614103,
+      "invalid_repair_chord": 5.5929412419171,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0034-0": {
+      "visible": false,
+      "mirror_margin": 7.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.933448071878827,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 7.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 6.933448071878827,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 7.5,
+          "clear_path_clearance": 4.503712260404033,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 4.503712260404033,
+      "invalid_repair_chord": 6.933448071878827,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0034-1": {
+      "visible": false,
+      "mirror_margin": 8.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.529784118452928,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 8.0,
+          "clear_path_clearance": 9.79817964339929,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 8.0,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.529784118452928,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 9.79817964339929,
+      "invalid_repair_chord": 5.529784118452928,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0035-0": {
+      "visible": false,
+      "mirror_margin": 6.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.211102550927978,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 6.0,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 7.211102550927978,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 6.0,
+          "clear_path_clearance": 3.328201177351375,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 3.328201177351375,
+      "invalid_repair_chord": 7.211102550927978,
+      "repair_panel_order": [
+        "Move obstacle A",
+        "Move obstacle B"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0035-1": {
+      "visible": false,
+      "mirror_margin": 9.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.467409074092689,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 9.5,
+          "clear_path_clearance": 9.7436878329006,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 9.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.467409074092689,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 9.7436878329006,
+      "invalid_repair_chord": 5.467409074092689,
+      "repair_panel_order": [
+        "Move obstacle A",
+        "Move obstacle B"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0036-0": {
+      "visible": false,
+      "mirror_margin": 6.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.764027359177555,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0036-1": {
+      "visible": true,
+      "mirror_margin": 6.0,
+      "clear_path_clearance": 1.5052893255973152,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0037-0": {
+      "visible": false,
+      "mirror_margin": 6.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 4.47213595499958,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0037-1": {
+      "visible": true,
+      "mirror_margin": 6.0,
+      "clear_path_clearance": 3.1304951684997033,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0038-0": {
+      "visible": false,
+      "mirror_margin": 8.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.610177338350646,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0038-1": {
+      "visible": true,
+      "mirror_margin": 8.0,
+      "clear_path_clearance": 1.9414506867883035,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0039-0": {
+      "visible": false,
+      "mirror_margin": 5.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.943526421898144,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "offered_obstacles": 2,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0039-1": {
+      "visible": false,
+      "mirror_margin": 10.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.405843180843093,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "offered_obstacles": 2,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0040-0": {
+      "visible": false,
+      "mirror_margin": 7.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.178158003827491,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 47.85438669218327,
+      "offered_obstacles": 3,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0040-1": {
+      "visible": false,
+      "mirror_margin": 8.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 8.689660757568886,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 29.558012728397195,
+      "offered_obstacles": 3,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0041-0": {
+      "visible": false,
+      "mirror_margin": 7.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.318475982262143,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 43.91085589357286,
+      "offered_obstacles": 4,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0041-1": {
+      "visible": false,
+      "mirror_margin": 8.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 9.045578212977908,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 27.513633731141134,
+      "offered_obstacles": 4,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0042-0": {
+      "visible": false,
+      "mirror_margin": 8.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.861192116500142,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 8.5,
+          "clear_path_clearance": 3.541760511596774,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 8.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 6.861192116500142,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 3.541760511596774,
+      "invalid_repair_chord": 6.861192116500142,
+      "repair_panel_order": [
+        "Move obstacle A",
+        "Move obstacle B"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0042-1": {
+      "visible": false,
+      "mirror_margin": 7.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.467409074092689,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 7.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.467409074092689,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 7.5,
+          "clear_path_clearance": 9.012079872751068,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 9.012079872751068,
+      "invalid_repair_chord": 5.467409074092689,
+      "repair_panel_order": [
+        "Move obstacle A",
+        "Move obstacle B"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0043-0": {
+      "visible": false,
+      "mirror_margin": 7.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.619257217823045,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 7.0,
+          "clear_path_clearance": 4.3262201020466815,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 7.0,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 6.619257217823045,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 4.3262201020466815,
+      "invalid_repair_chord": 6.619257217823045,
+      "repair_panel_order": [
+        "Move obstacle A",
+        "Move obstacle B"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0043-1": {
+      "visible": false,
+      "mirror_margin": 10.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.529784118452928,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 10.0,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.529784118452928,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 10.0,
+          "clear_path_clearance": 8.35146855511215,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 8.35146855511215,
+      "invalid_repair_chord": 5.529784118452928,
+      "repair_panel_order": [
+        "Move obstacle A",
+        "Move obstacle B"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0044-0": {
+      "visible": false,
+      "mirror_margin": 6.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.861192116500142,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 6.5,
+          "clear_path_clearance": 2.4206276877819692,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 6.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 6.861192116500142,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 2.4206276877819692,
+      "invalid_repair_chord": 6.861192116500142,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0044-1": {
+      "visible": false,
+      "mirror_margin": 8.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.345114398577855,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 8.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.345114398577855,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 8.5,
+          "clear_path_clearance": 10.374809839299223,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 10.374809839299223,
+      "invalid_repair_chord": 5.345114398577855,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0045-0": {
+      "visible": false,
+      "mirror_margin": 8.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 4.393834899488936,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0045-1": {
+      "visible": true,
+      "mirror_margin": 8.0,
+      "clear_path_clearance": 5.462198864775629,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0046-0": {
+      "visible": false,
+      "mirror_margin": 7.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.744269545039688,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0046-1": {
+      "visible": true,
+      "mirror_margin": 7.0,
+      "clear_path_clearance": 1.6573209715586668,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0047-0": {
+      "visible": false,
+      "mirror_margin": 7.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 4.393834899488936,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0047-1": {
+      "visible": true,
+      "mirror_margin": 7.0,
+      "clear_path_clearance": 4.551832387313026,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0048-0": {
+      "visible": false,
+      "mirror_margin": 5.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.943526421898144,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "offered_obstacles": 2,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0048-1": {
+      "visible": false,
+      "mirror_margin": 8.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.226284491565385,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "offered_obstacles": 2,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0049-0": {
+      "visible": false,
+      "mirror_margin": 7.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.318475982262143,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 45.96224688860089,
+      "offered_obstacles": 3,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0049-1": {
+      "visible": false,
+      "mirror_margin": 8.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 9.045578212977908,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 28.8499123307856,
+      "offered_obstacles": 3,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0050-0": {
+      "visible": false,
+      "mirror_margin": 6.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.178158003827491,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 47.58248676779588,
+      "offered_obstacles": 4,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0050-1": {
+      "visible": false,
+      "mirror_margin": 8.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 8.919641248391104,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 28.110384540384082,
+      "offered_obstacles": 4,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0051-0": {
+      "visible": false,
+      "mirror_margin": 8.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.521318485699532,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 8.0,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 6.521318485699532,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 8.0,
+          "clear_path_clearance": 4.4458292729113476,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 4.4458292729113476,
+      "invalid_repair_chord": 6.521318485699532,
+      "repair_panel_order": [
+        "Move obstacle A",
+        "Move obstacle B"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0051-1": {
+      "visible": false,
+      "mirror_margin": 8.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.345114398577855,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 8.5,
+          "clear_path_clearance": 9.71150232498337,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 8.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.345114398577855,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 9.71150232498337,
+      "invalid_repair_chord": 5.345114398577855,
+      "repair_panel_order": [
+        "Move obstacle A",
+        "Move obstacle B"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0052-0": {
+      "visible": false,
+      "mirror_margin": 7.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.837548253263188,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 7.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 6.837548253263188,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 7.5,
+          "clear_path_clearance": 1.2896701407516038,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 1.2896701407516038,
+      "invalid_repair_chord": 6.837548253263188,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0052-1": {
+      "visible": false,
+      "mirror_margin": 8.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.226284491565385,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 8.5,
+          "clear_path_clearance": 9.375685552342263,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 8.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.226284491565385,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 9.375685552342263,
+      "invalid_repair_chord": 5.226284491565385,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0053-0": {
+      "visible": false,
+      "mirror_margin": 9.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.610177338350646,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 9.0,
+          "clear_path_clearance": 4.7149516679144465,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 9.0,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 6.610177338350646,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 4.7149516679144465,
+      "invalid_repair_chord": 6.610177338350646,
+      "repair_panel_order": [
+        "Move obstacle A",
+        "Move obstacle B"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0053-1": {
+      "visible": false,
+      "mirror_margin": 6.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.467409074092689,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 6.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.467409074092689,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 6.5,
+          "clear_path_clearance": 10.52517815396942,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 10.52517815396942,
+      "invalid_repair_chord": 5.467409074092689,
+      "repair_panel_order": [
+        "Move obstacle A",
+        "Move obstacle B"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0054-0": {
+      "visible": false,
+      "mirror_margin": 6.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.764027359177555,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0054-1": {
+      "visible": true,
+      "mirror_margin": 6.0,
+      "clear_path_clearance": 3.1180993173087272,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0055-0": {
+      "visible": false,
+      "mirror_margin": 6.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 4.256254512988955,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0055-1": {
+      "visible": true,
+      "mirror_margin": 6.0,
+      "clear_path_clearance": 6.834861261734089,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0056-0": {
+      "visible": false,
+      "mirror_margin": 11.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.975174637562116,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0056-1": {
+      "visible": true,
+      "mirror_margin": 11.0,
+      "clear_path_clearance": 1.1469246887266573,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0057-0": {
+      "visible": false,
+      "mirror_margin": 6.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.060541032344582,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "offered_obstacles": 2,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0057-1": {
+      "visible": false,
+      "mirror_margin": 9.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.285251583181322,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "offered_obstacles": 2,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0058-0": {
+      "visible": false,
+      "mirror_margin": 9.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.24541887502415,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 43.4725132501449,
+      "offered_obstacles": 3,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0058-1": {
+      "visible": false,
+      "mirror_margin": 6.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 8.801195094880914,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 25.93685524173239,
+      "offered_obstacles": 3,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0059-0": {
+      "visible": false,
+      "mirror_margin": 7.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.24541887502415,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 47.946010510102994,
+      "offered_obstacles": 4,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0059-1": {
+      "visible": false,
+      "mirror_margin": 9.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 8.689660757568886,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 31.006289521325336,
+      "offered_obstacles": 4,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0060-0": {
+      "visible": false,
+      "mirror_margin": 6.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.930374983202788,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 6.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 6.930374983202788,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 6.5,
+          "clear_path_clearance": 3.9820937055052115,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 3.9820937055052115,
+      "invalid_repair_chord": 6.930374983202788,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0060-1": {
+      "visible": false,
+      "mirror_margin": 10.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.467409074092689,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 10.5,
+          "clear_path_clearance": 8.280471912601534,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 10.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.467409074092689,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 8.280471912601534,
+      "invalid_repair_chord": 5.467409074092689,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0061-0": {
+      "visible": false,
+      "mirror_margin": 7.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.610177338350646,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 7.0,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 6.610177338350646,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 7.0,
+          "clear_path_clearance": 3.605551275463989,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 3.605551275463989,
+      "invalid_repair_chord": 6.610177338350646,
+      "repair_panel_order": [
+        "Move obstacle A",
+        "Move obstacle B"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0061-1": {
+      "visible": false,
+      "mirror_margin": 7.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.345114398577855,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 7.5,
+          "clear_path_clearance": 11.208196203439648,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 7.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.345114398577855,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 11.208196203439648,
+      "invalid_repair_chord": 5.345114398577855,
+      "repair_panel_order": [
+        "Move obstacle A",
+        "Move obstacle B"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0062-0": {
+      "visible": false,
+      "mirror_margin": 7.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.060541032344582,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 7.0,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 7.060541032344582,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 7.0,
+          "clear_path_clearance": 1.8025917091861154,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 1.8025917091861154,
+      "invalid_repair_chord": 7.060541032344582,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0062-1": {
+      "visible": false,
+      "mirror_margin": 9.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.405843180843093,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 9.0,
+          "clear_path_clearance": 8.879280880751324,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 9.0,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.405843180843093,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 8.879280880751324,
+      "invalid_repair_chord": 5.405843180843093,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0063-0": {
+      "visible": false,
+      "mirror_margin": 11.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 4.515531272811313,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0063-1": {
+      "visible": true,
+      "mirror_margin": 11.0,
+      "clear_path_clearance": 3.7542384114254186,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0064-0": {
+      "visible": false,
+      "mirror_margin": 6.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.651293569857929,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0064-1": {
+      "visible": true,
+      "mirror_margin": 6.0,
+      "clear_path_clearance": 1.7203306578255044,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0065-0": {
+      "visible": false,
+      "mirror_margin": 6.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 4.47213595499958,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0065-1": {
+      "visible": true,
+      "mirror_margin": 6.0,
+      "clear_path_clearance": 4.47213595499958,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0066-0": {
+      "visible": false,
+      "mirror_margin": 7.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.062194487999959,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "offered_obstacles": 2,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0066-1": {
+      "visible": false,
+      "mirror_margin": 8.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.721497810021659,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "offered_obstacles": 2,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0067-0": {
+      "visible": false,
+      "mirror_margin": 6.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.24541887502415,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 49.15358032260701,
+      "offered_obstacles": 3,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0067-1": {
+      "visible": false,
+      "mirror_margin": 9.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 8.919641248391104,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 30.948452210326707,
+      "offered_obstacles": 3,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0068-0": {
+      "visible": false,
+      "mirror_margin": 6.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.178158003827491,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 45.461667357574115,
+      "offered_obstacles": 4,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0068-1": {
+      "visible": false,
+      "mirror_margin": 8.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 8.919641248391104,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 26.758923745173306,
+      "offered_obstacles": 4,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0069-0": {
+      "visible": false,
+      "mirror_margin": 8.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.610177338350646,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 8.0,
+          "clear_path_clearance": 2.496150883013532,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 8.0,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 6.610177338350646,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 2.496150883013532,
+      "invalid_repair_chord": 6.610177338350646,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0069-1": {
+      "visible": false,
+      "mirror_margin": 8.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.5929412419171,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 8.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.5929412419171,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 8.5,
+          "clear_path_clearance": 7.688262425811008,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 7.688262425811008,
+      "invalid_repair_chord": 5.5929412419171,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0070-0": {
+      "visible": false,
+      "mirror_margin": 6.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.060541032344582,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 6.0,
+          "clear_path_clearance": 0.6695340634119868,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 6.0,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 7.060541032344582,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 0.6695340634119868,
+      "invalid_repair_chord": 7.060541032344582,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0070-1": {
+      "visible": false,
+      "mirror_margin": 8.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.226284491565385,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 8.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.226284491565385,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 8.5,
+          "clear_path_clearance": 10.906409724153242,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 10.906409724153242,
+      "invalid_repair_chord": 5.226284491565385,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0071-0": {
+      "visible": false,
+      "mirror_margin": 6.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.9878280567563085,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 6.5,
+          "clear_path_clearance": 1.7341163551140177,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 6.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 6.9878280567563085,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 1.7341163551140177,
+      "invalid_repair_chord": 6.9878280567563085,
+      "repair_panel_order": [
+        "Move obstacle A",
+        "Move obstacle B"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0071-1": {
+      "visible": false,
+      "mirror_margin": 8.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.467409074092689,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 8.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.467409074092689,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 8.5,
+          "clear_path_clearance": 9.693805471981314,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 9.693805471981314,
+      "invalid_repair_chord": 5.467409074092689,
+      "repair_panel_order": [
+        "Move obstacle A",
+        "Move obstacle B"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0072-0": {
+      "visible": false,
+      "mirror_margin": 11.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.4031242374328485,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0072-1": {
+      "visible": true,
+      "mirror_margin": 11.0,
+      "clear_path_clearance": 1.8740851426632739,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0073-0": {
+      "visible": false,
+      "mirror_margin": 11.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 4.333333333333333,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0073-1": {
+      "visible": true,
+      "mirror_margin": 11.0,
+      "clear_path_clearance": 3.692307692307695,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0074-0": {
+      "visible": false,
+      "mirror_margin": 7.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.8007952716230635,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0074-1": {
+      "visible": true,
+      "mirror_margin": 7.0,
+      "clear_path_clearance": 1.966156609245699,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0075-0": {
+      "visible": false,
+      "mirror_margin": 7.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.847210483404354,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "offered_obstacles": 2,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0075-1": {
+      "visible": false,
+      "mirror_margin": 8.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.285251583181322,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "offered_obstacles": 2,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0076-0": {
+      "visible": false,
+      "mirror_margin": 6.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.178158003827491,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 47.58248676779588,
+      "offered_obstacles": 3,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0076-1": {
+      "visible": false,
+      "mirror_margin": 9.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 8.689660757568886,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 29.62384349171211,
+      "offered_obstacles": 3,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0077-0": {
+      "visible": false,
+      "mirror_margin": 5.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.24541887502415,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 46.79333023453097,
+      "offered_obstacles": 4,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0077-1": {
+      "visible": false,
+      "mirror_margin": 9.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 9.179647486578084,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 28.30391308361576,
+      "offered_obstacles": 4,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0078-0": {
+      "visible": false,
+      "mirror_margin": 7.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.619257217823045,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 7.0,
+          "clear_path_clearance": 3.1931624562725487,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 7.0,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 6.619257217823045,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 3.1931624562725487,
+      "invalid_repair_chord": 6.619257217823045,
+      "repair_panel_order": [
+        "Move obstacle A",
+        "Move obstacle B"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0078-1": {
+      "visible": false,
+      "mirror_margin": 9.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.405843180843093,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 9.0,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.405843180843093,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 9.0,
+          "clear_path_clearance": 9.686488233546903,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 9.686488233546903,
+      "invalid_repair_chord": 5.405843180843093,
+      "repair_panel_order": [
+        "Move obstacle A",
+        "Move obstacle B"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0079-0": {
+      "visible": false,
+      "mirror_margin": 6.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.930374983202788,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 6.5,
+          "clear_path_clearance": 2.8369164307193984,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 6.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 6.930374983202788,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 2.8369164307193984,
+      "invalid_repair_chord": 6.930374983202788,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0079-1": {
+      "visible": false,
+      "mirror_margin": 9.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.345114398577855,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 9.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.345114398577855,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 9.5,
+          "clear_path_clearance": 9.626462900071079,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 9.626462900071079,
+      "invalid_repair_chord": 5.345114398577855,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0080-0": {
+      "visible": false,
+      "mirror_margin": 7.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.669411820805897,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 7.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 6.669411820805897,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 7.5,
+          "clear_path_clearance": 3.2707098414937574,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 3.2707098414937574,
+      "invalid_repair_chord": 6.669411820805897,
+      "repair_panel_order": [
+        "Move obstacle A",
+        "Move obstacle B"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0080-1": {
+      "visible": false,
+      "mirror_margin": 9.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.345114398577855,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 9.5,
+          "clear_path_clearance": 8.129769021614798,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 9.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.345114398577855,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 8.129769021614798,
+      "invalid_repair_chord": 5.345114398577855,
+      "repair_panel_order": [
+        "Move obstacle A",
+        "Move obstacle B"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0081-0": {
+      "visible": false,
+      "mirror_margin": 7.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 4.430363180804955,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0081-1": {
+      "visible": true,
+      "mirror_margin": 7.0,
+      "clear_path_clearance": 4.772262742355058,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0082-0": {
+      "visible": false,
+      "mirror_margin": 8.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.574281103108104,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0082-1": {
+      "visible": true,
+      "mirror_margin": 8.0,
+      "clear_path_clearance": 1.4813985410782424,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0083-0": {
+      "visible": false,
+      "mirror_margin": 8.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 4.433930011819813,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0083-1": {
+      "visible": true,
+      "mirror_margin": 8.0,
+      "clear_path_clearance": 3.8438762487084097,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0084-0": {
+      "visible": false,
+      "mirror_margin": 8.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.060541032344582,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "offered_obstacles": 2,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0084-1": {
+      "visible": false,
+      "mirror_margin": 8.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.467409074092689,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "offered_obstacles": 2,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0085-0": {
+      "visible": false,
+      "mirror_margin": 6.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.281182939605349,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 49.644429133672844,
+      "offered_obstacles": 3,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0085-1": {
+      "visible": false,
+      "mirror_margin": 9.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 9.045578212977908,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 31.693787299259714,
+      "offered_obstacles": 3,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0086-0": {
+      "visible": false,
+      "mirror_margin": 7.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.178158003827491,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 47.85438669218327,
+      "offered_obstacles": 4,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0086-1": {
+      "visible": false,
+      "mirror_margin": 8.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 8.689660757568886,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 29.558012728397195,
+      "offered_obstacles": 4,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0087-0": {
+      "visible": false,
+      "mirror_margin": 7.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.981329665618279,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 7.5,
+          "clear_path_clearance": 4.631258906204001,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 7.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 6.981329665618279,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 4.631258906204001,
+      "invalid_repair_chord": 6.981329665618279,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0087-1": {
+      "visible": false,
+      "mirror_margin": 7.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.5929412419171,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 7.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.5929412419171,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 7.5,
+          "clear_path_clearance": 10.581519744615154,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 10.581519744615154,
+      "invalid_repair_chord": 5.5929412419171,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0088-0": {
+      "visible": false,
+      "mirror_margin": 7.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.619257217823045,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 7.0,
+          "clear_path_clearance": 2.6266336333854827,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 7.0,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 6.619257217823045,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 2.6266336333854827,
+      "invalid_repair_chord": 6.619257217823045,
+      "repair_panel_order": [
+        "Move obstacle A",
+        "Move obstacle B"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0088-1": {
+      "visible": false,
+      "mirror_margin": 8.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.285251583181322,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 8.0,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.285251583181322,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 8.0,
+          "clear_path_clearance": 11.077136750075878,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 11.077136750075878,
+      "invalid_repair_chord": 5.285251583181322,
+      "repair_panel_order": [
+        "Move obstacle A",
+        "Move obstacle B"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0089-0": {
+      "visible": false,
+      "mirror_margin": 8.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.146514140464678,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 8.0,
+          "clear_path_clearance": 4.296623745425716,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 8.0,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 7.146514140464678,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 4.296623745425716,
+      "invalid_repair_chord": 7.146514140464678,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0089-1": {
+      "visible": false,
+      "mirror_margin": 6.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.467409074092689,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 6.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.467409074092689,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 6.5,
+          "clear_path_clearance": 10.475295793050131,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 10.475295793050131,
+      "invalid_repair_chord": 5.467409074092689,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0090-0": {
+      "visible": false,
+      "mirror_margin": 6.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.146514140464678,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0090-1": {
+      "visible": true,
+      "mirror_margin": 6.0,
+      "clear_path_clearance": 2.6668699109538903,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0091-0": {
+      "visible": false,
+      "mirror_margin": 6.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 4.47213595499958,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0091-1": {
+      "visible": true,
+      "mirror_margin": 6.0,
+      "clear_path_clearance": 6.708203932499369,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0092-0": {
+      "visible": false,
+      "mirror_margin": 10.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.834214152587659,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0092-1": {
+      "visible": true,
+      "mirror_margin": 10.0,
+      "clear_path_clearance": 2.258675857261398,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0093-0": {
+      "visible": false,
+      "mirror_margin": 8.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.930374983202788,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "offered_obstacles": 2,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0093-1": {
+      "visible": false,
+      "mirror_margin": 7.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.345114398577855,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "offered_obstacles": 2,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0094-0": {
+      "visible": false,
+      "mirror_margin": 7.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.178158003827491,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 47.85438669218327,
+      "offered_obstacles": 3,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0094-1": {
+      "visible": false,
+      "mirror_margin": 7.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 8.919641248391104,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 27.975238460863004,
+      "offered_obstacles": 3,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0095-0": {
+      "visible": false,
+      "mirror_margin": 7.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.398003028120827,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 47.49854216918485,
+      "offered_obstacles": 4,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0095-1": {
+      "visible": false,
+      "mirror_margin": 9.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 9.045578212977908,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 1,
+      "first_two_blocker_gap": 31.693787299259714,
+      "offered_obstacles": 4,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0096-0": {
+      "visible": false,
+      "mirror_margin": 6.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.060541032344582,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 6.0,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 7.060541032344582,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 6.0,
+          "clear_path_clearance": 2.3691205320731816,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 2.3691205320731816,
+      "invalid_repair_chord": 7.060541032344582,
+      "repair_panel_order": [
+        "Move obstacle A",
+        "Move obstacle B"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0096-1": {
+      "visible": false,
+      "mirror_margin": 10.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.467409074092689,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 10.5,
+          "clear_path_clearance": 8.23058955168225,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 10.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.467409074092689,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 8.23058955168225,
+      "invalid_repair_chord": 5.467409074092689,
+      "repair_panel_order": [
+        "Move obstacle A",
+        "Move obstacle B"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0097-0": {
+      "visible": false,
+      "mirror_margin": 7.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 6.930374983202788,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 7.5,
+          "clear_path_clearance": 2.8369164307193984,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 7.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 6.930374983202788,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 2.8369164307193984,
+      "invalid_repair_chord": 6.930374983202788,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0097-1": {
+      "visible": false,
+      "mirror_margin": 8.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.285251583181322,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 8.0,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.285251583181322,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 8.0,
+          "clear_path_clearance": 10.320313742306721,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 10.320313742306721,
+      "invalid_repair_chord": 5.285251583181322,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0098-0": {
+      "visible": false,
+      "mirror_margin": 6.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 7.060541032344582,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": true,
+          "mirror_margin": 6.0,
+          "clear_path_clearance": 2.3691205320731816,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": false,
+          "mirror_margin": 6.0,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 7.060541032344582,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 2.3691205320731816,
+      "invalid_repair_chord": 7.060541032344582,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0098-1": {
+      "visible": false,
+      "mirror_margin": 10.5,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 5.467409074092689,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_options": {
+        "Move obstacle B": {
+          "visible": false,
+          "mirror_margin": 10.5,
+          "clear_path_clearance": null,
+          "longest_blocker_chord": 5.467409074092689,
+          "incoming_contacts": 1,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        },
+        "Move obstacle A": {
+          "visible": true,
+          "mirror_margin": 10.5,
+          "clear_path_clearance": 8.23058955168225,
+          "longest_blocker_chord": null,
+          "incoming_contacts": 0,
+          "outgoing_contacts": 0,
+          "first_two_blocker_gap": null
+        }
+      },
+      "valid_repair_clearance": 8.23058955168225,
+      "invalid_repair_chord": 5.467409074092689,
+      "repair_panel_order": [
+        "Move obstacle B",
+        "Move obstacle A"
+      ],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        },
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0099-0": {
+      "visible": false,
+      "mirror_margin": 10.0,
+      "clear_path_clearance": null,
+      "longest_blocker_chord": 4.166666666666666,
+      "incoming_contacts": 1,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    },
+    "0099-1": {
+      "visible": true,
+      "mirror_margin": 10.0,
+      "clear_path_clearance": 6.52,
+      "longest_blocker_chord": null,
+      "incoming_contacts": 0,
+      "outgoing_contacts": 0,
+      "first_two_blocker_gap": null,
+      "repair_panel_order": [],
+      "readability": [
+        {
+          "outside_panel": [],
+          "label_overlap": [],
+          "footprint_overlap": []
+        }
+      ]
+    }
+  }
+}

@@ -7,7 +7,7 @@ Use the frozen Docker v4 manifest throughout. Each report must bind to its SHA-2
 From a clean checkout with Git history and Docker available, run the command below from the repository root. The rebuild uses a committed Git snapshot without local working files or Docker layer-cache reuse. It builds only the generator stage so a bundled copy of the frozen data cannot satisfy the check. The manifest and every image must match byte for byte. Keep the JSON and record who ran it, on what host and when. The original freeze used Linux ARM64.
 
 ```sh
-python3 -m scratch.reproduce datasets/v4 --revision ab5b79d --platform linux/arm64
+python3.14 -m scratch.reproduce datasets/v4 --revision ab5b79ddd6345f803efb6636110e6a5c93bdc0e0 --platform linux/arm64 --record rebuild-v4.json
 ```
 
 ## Collect the evidence
@@ -102,3 +102,9 @@ result as one physically checked pair.
 If one provider has stopped and another is still running, use the same matrix command with `--only gemini`, `--only groq`, or `--only openai` to resume only the stopped provider. Never start a second writer for the same provider and output folder. Run the full matrix once all six checkpoints are complete to assemble its aggregate.
 
 Use `python -m scratch.validation --packet PATH_TO_PACKET --key PATH_TO_COORDINATOR_KEY` to check the reviewer inputs and regenerate the public validation record. Keep the coordinator key and completed private submissions outside the site directory.
+
+### Interpret difficulty results
+
+Generate the diagnostics with `python -m scratch.difficulty`. See the [V4 rubric](../site/difficulty-rubric.md) for the predefined measurements and the differences the generator actually creates. The within-task report resamples complete layout groups using 2,000 draws. Some visibility layout groups span tier boundaries, so contrasts reuse the same group draws. Treat the 95% percentile intervals as exploratory, especially with 11–12 pairs per cell. A reported interval is not adjusted for multiple comparisons.
+
+The recovery fixture runs with `python -m unittest discover -s tests -p test_model_matrix.py`. It interrupts a run after the first reply, verifies that the prefix survives byte for byte, rejects changes to the manifest, model, mode, and case order, and scores the resumed outputs. It uses synthetic replies and makes no provider requests.

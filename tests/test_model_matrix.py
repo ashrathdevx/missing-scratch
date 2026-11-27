@@ -31,3 +31,40 @@ class ModelMatrixTests(unittest.TestCase):
             self.assertEqual(send.call_args_list[0].args[2]['id'],'second')
             _, rows = model_matrix.read_checkpoint(log,identity,cases)
             self.assertEqual([(row['id'],row['response']) for row in rows],[('first','B'),('second','A')])
+
+    def test_interrupt_resume_and_reject_incompatible_checkpoints(self):
+        from hashlib import sha256
+        from scratch.publish_reports import report
+
+        case = dict(type='visibility', difficulty='easy', layout_group='layout', pair=0,
+                    options=['Visible', 'Blocked'])
+        cases = [dict(case, id='first', image='images/first.png', answer='Visible'),
+                 dict(case, id='second', image='images/second.png', answer='Blocked')]
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            dataset = root/'cases.json'
+            dataset.write_text(json.dumps({'cases': cases}))
+            digest = sha256(dataset.read_bytes()).hexdigest()
+            args = argparse.Namespace(out=root, dataset=dataset)
+            log = root/'gemini-vision.jsonl'
+            identity = dict(provider='gemini', model='test', dataset=digest, mode='vision')
+            with patch.object(model_matrix,'send',side_effect=['A', KeyboardInterrupt]), \
+                    patch.object(model_matrix,'sleep'), self.assertRaises(KeyboardInterrupt):
+                model_matrix.run_provider('gemini','test',args,digest,cases)
+            prefix = log.read_bytes()
+            for key in ('dataset', 'model', 'mode'):
+                with self.subTest(key=key), self.assertRaises(ValueError):
+                    model_matrix.read_checkpoint(log,dict(identity, **{key:'wrong'}),cases)
+            with self.assertRaises(ValueError):
+                model_matrix.read_checkpoint(log,identity,cases[::-1])
+            with patch.object(model_matrix,'send',side_effect=['B','A','A']) as send, \
+                    patch.object(model_matrix,'sleep'):
+                self.assertEqual(model_matrix.run_provider('gemini','test',args,digest,cases),[])
+            self.assertEqual(send.call_args_list[0].args[2]['id'],'second')
+            self.assertTrue(log.read_bytes().startswith(prefix))
+            _, rows = model_matrix.read_checkpoint(log,identity,cases)
+            self.assertEqual([row['id'] for row in rows],['first','second'])
+            results = report(dataset,[log,root/'gemini-question-only.jsonl'])['reports'][0]['modes']
+            self.assertEqual(results['vision']['scores']['pairs/visibility/easy']['correct'],1)
+            self.assertEqual(results['question-only']['scores']['overall']['correct'],1)
+            self.assertEqual(results['question-only']['scores']['both_pair_members']['correct'],0)
