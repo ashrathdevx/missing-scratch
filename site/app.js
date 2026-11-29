@@ -1,5 +1,5 @@
 const by = id => document.getElementById(id);
-const state = {cases: []};
+const state = {cases: [], practicePilot:undefined};
 const pages = [...document.querySelectorAll('[data-page]')];
 let currentPage;
 
@@ -131,6 +131,7 @@ function setTrial(active) {
   const brief = by('mission-brief');
   brief.hidden = !active || !mission?.brief;
   brief.textContent = active ? mission.brief ?? '' : '';
+  by('practice-exact-input').replaceChildren();
   by('trial-result').hidden = true;
   by('trial-result').replaceChildren();
   by('practice-tally').hidden = true;
@@ -244,9 +245,10 @@ function simulate() {
     const result = by('trial-result');
     by('trial-actions').hidden = true;
     if (result.hidden) {
-      renderComparison(result, {scene:{answer:expected}, choice:trialPrediction,
-        proof:practiceProof(activeMission)});
-      renderSceneReadout(by('practice-scene-readout'), {answer:expected});
+      const {scene, pilot} = practiceComparison(activeCasePath, activeMission);
+      renderComparison(result, {scene, pilot, choice:trialPrediction, proof:practiceProof(activeMission),
+        explain:answer => practiceReplyProof(activeMission, answer, expected)});
+      renderSceneReadout(by('practice-scene-readout'), scene, pilot);
       result.hidden = false;
       const answers = [...humanAnswers].map(([path, answer]) => answer === referenceAnswer(practiceCases[path], practiceCases[path].layout));
       const tally = by('practice-tally');
@@ -367,6 +369,8 @@ function openSimulation(fragment = location.hash.slice(1), inLab = false, animat
   by('practice-notes').open = Boolean(humanAnswers.get(activeCasePath));
   by('mission-context').textContent = mission.site;
   by('mission-difficulty').textContent = mission.difficulty;
+  const {scene, pilot} = practiceComparison(casePath, mission);
+  if (pilot) by('practice-exact-input').append(exactBenchmarkInput(scene, {practice:true}));
   const answers = by('trial-actions');
   renderAnswerOptions(answers, mission.choices ?? mission.actions.map(action => action.label), choice => {
     if (trialPrediction !== null) return;
@@ -406,6 +410,8 @@ by('practice-reset').addEventListener('click', () => {
   humanAnswers.delete(activeCasePath);
   by('practice-notes').open = false;
   setTrial(true);
+  const {scene, pilot} = practiceComparison(activeCasePath, mission);
+  if (pilot) by('practice-exact-input').append(exactBenchmarkInput(scene, {practice:true}));
   window.opticsBench.framePlan();
 });
 
@@ -546,11 +552,31 @@ function practiceProof(scenario) {
     describeTrace(original);
 }
 
+function practiceReplyProof(scenario, answer, expected) {
+  if (!scenario.actions) return practiceProof(scenario);
+  if (answer === expected) return 'This change puts the bounce on the mirror and clears both segments.';
+  const action = scenario.actions.find(item => item.label === answer);
+  if (!action) return practiceProof(scenario);
+  return describeTrace(traceBench({...scenario.layout, ...action},
+    scenario.blocks.filter(item => item.label !== action.remove), scenario.obstacle));
+}
+
+function practiceComparison(path, scenario) {
+  const record = state.practicePilot?.cases.find(item => item.id === path &&
+    item.signature === JSON.stringify(scenario));
+  const scene = {id:path, question:scenario.question, options:scenario.choices ?? scenario.actions.map(action => action.label),
+    answer:referenceAnswer(scenario, scenario.layout), image:record?.image};
+  const pilot = record ? {scope:'Practice pilot', models:state.practicePilot.models.map(model => ({
+    ...model, rows:model.rows.filter(row => row.case === path && row.image_sha256 === record.image_sha256)
+  }))} : state.practicePilot === undefined ? undefined : null;
+  return {scene, pilot};
+}
+
 function exactBenchmarkInput(scene, options = {}) {
   const details = document.createElement('details');
   details.className = 'exact-benchmark-input';
   const title = document.createElement('summary');
-  title.textContent = 'Exact benchmark input';
+  title.textContent = options.practice ? 'Exact model input' : 'Exact benchmark input';
   const question = document.createElement('p');
   question.textContent = scene.question;
   const choices = document.createElement('ol');
@@ -566,7 +592,8 @@ function exactBenchmarkInput(scene, options = {}) {
   source.textContent = 'Open unchanged source diagram';
   const note = document.createElement('p');
   note.textContent = options.pair ? 'Models received one scene per question. The displayed diagram is the original PNG before reveal.' :
-    'With image uses the original PNG. Question only uses the same question and ordered choices.';
+    options.practice ? 'Models received the same question and choices with a capture of the Simulator’s 2D view before reveal.' :
+      'With image uses the original PNG. Question only uses the same question and ordered choices.';
   const instruction = document.createElement('p');
   instruction.textContent = 'Reply with only the option letter.';
   details.append(title, question, choices, instruction, note, source);
@@ -621,7 +648,7 @@ function renderSceneReadout(readout, scene, pilot) {
   readout.hidden = false;
 }
 
-function renderComparison(card, {scene, choice, proof, pilot}) {
+function renderComparison(card, {scene, choice, proof, pilot, explain}) {
   card.replaceChildren();
   const heading = document.createElement('h3');
   const rows = recordedSceneReplies(scene, pilot);
@@ -668,7 +695,7 @@ function renderComparison(card, {scene, choice, proof, pilot}) {
   if (!rows.length) {
     const note = document.createElement('p');
     note.className = 'comparison-empty';
-    note.textContent = 'No recorded model answer for this case.';
+    note.textContent = pilot === undefined ? 'Loading recorded replies…' : 'No recorded model answer for this case.';
     card.append(note);
     return;
   }
@@ -678,7 +705,7 @@ function renderComparison(card, {scene, choice, proof, pilot}) {
     const group = document.createElement(mode === 'vision' ? 'section' : 'details');
     group.className = 'comparison-models';
     const title = document.createElement(mode === 'vision' ? 'h4' : 'summary');
-    title.textContent = label + ' · Recorded pilot';
+    title.textContent = label + ' · ' + (pilot?.scope ?? 'Recorded pilot');
     group.append(title);
     for (const {model, row} of entries) {
       const answer = pilotPrediction(row, scene);
@@ -690,7 +717,7 @@ function renderComparison(card, {scene, choice, proof, pilot}) {
       if (!invalid) name.append(' · Option ' + raw);
       addResult(group, 'model', name, invalid ? (raw ? 'Invalid response' : 'Blank reply') : answer,
         invalid ? (raw ? 'Recorded reply “' + raw + '” does not match an offered option.' : 'No option was recorded in the reply.') :
-          (correct ? 'Why this answer matches. ' : 'Why this answer misses. ') + proof,
+          (correct ? 'Why this answer matches. ' : 'Why this answer misses. ') + (explain?.(answer) ?? proof),
         invalid ? 'No point' : correct ? 'Correct' : 'Incorrect');
     }
     card.append(group);
@@ -882,11 +909,11 @@ function buildLab(pilot, geometry = {}) {
     by('lab-intro').textContent = inRound ? 'Inspect the original diagram. Pick an answer to see the proof and the recorded model replies.' : practice ?
       'Check your answer against the simulated sightline.' :
       'Answer the question, then compare your result with the recorded model answers.';
-    by('lab-scope').textContent = inRound ? 'Six frozen V4 pilot scenes. The recorded comparison uses the image for each scene.' : practice ? 'Practice case. No model results have been recorded for this scene.' :
+    const practiceCase = practice ? practiceComparison(casePath, scenario) : null;
+    by('lab-scope').textContent = inRound ? 'Six frozen V4 pilot scenes. The recorded comparison uses the image for each scene.' : practice ? 'Simulator practice pilot. These replies are separate from the frozen benchmark.' :
       covered.size ? 'Recorded pilot covers ' + covered.size + ' scenes. The full benchmark run is incomplete.' : 'No verified pilot results are available.';
     if (practice) {
-      scene = {id:casePath, question:scenario.question, options:scenario.choices ?? scenario.actions.map(action => action.label),
-        answer:referenceAnswer(scenario,scenario.layout)};
+      scene = practiceCase.scene;
       openSimulation('simulator/' + casePath,true);
       preview.append(by('sim-viewport'));
       by('lab-back').href = '#simulator/' + casePath;
@@ -914,7 +941,8 @@ function buildLab(pilot, geometry = {}) {
     const reset = by('lab-reset');
     const exact = by('lab-exact-input');
     exact.replaceChildren();
-    if (!practice && covered.has(scene.id)) exact.append(exactBenchmarkInput(scene));
+    if (practiceCase?.pilot) exact.append(exactBenchmarkInput(scene, {practice:true}));
+    else if (!practice && covered.has(scene.id)) exact.append(exactBenchmarkInput(scene));
     result.hidden = true;
     result.replaceChildren();
     controls.hidden = false;
@@ -938,10 +966,11 @@ function buildLab(pilot, geometry = {}) {
         optics.replaceChildren(sightline.ray);
         optics.hidden = false;
       }
-      const records = inRound ? {models:round.models} : pilot;
+      const records = practice ? practiceCase.pilot : inRound ? {models:round.models} : pilot;
       if (!practice) renderSceneReadout(by('lab-scene-readout'), scene, records);
       renderComparison(result, {scene, choice, pilot:records,
-        proof:practice ? practiceProof(scenario) : sightline?.proof ?? frozenProof(scene)});
+        proof:practice ? practiceProof(scenario) : sightline?.proof ?? frozenProof(scene),
+        explain:practice ? answer => practiceReplyProof(scenario, answer, scene.answer) : undefined});
       controls.hidden = true;
       result.hidden = false;
       reset.hidden = inRound;
@@ -1303,6 +1332,21 @@ function buildJudgePair(replay, pilot) {
   });
 }
 
+const practicePilotReady = fetch('practice-pilot.json')
+  .then(response => response.ok ? response.json() : null)
+  .catch(() => null)
+  .then(pilot => {
+    state.practicePilot = pilot;
+    if (activeCasePath && currentPage?.dataset.page === 'simulator') {
+      const {scene, pilot:matched} = practiceComparison(activeCasePath, mission);
+      if (matched) by('practice-exact-input').replaceChildren(exactBenchmarkInput(scene, {practice:true}));
+      if (trialPrediction !== null) {
+        by('trial-result').hidden = true;
+        simulate();
+      }
+    }
+  });
+
 fetch('cases.json').then(response => {
   if (!response.ok) throw new Error('Dataset unavailable');
   return response.text();
@@ -1322,7 +1366,8 @@ fetch('cases.json').then(response => {
   void Promise.all([
     digest,
     fetch('lab-pilot.json?v=matched-pilot-v1').then(response => response.json()).catch(() => null),
-    fetch('inspection-round.json').then(response => response.json()).catch(() => null)
+    fetch('inspection-round.json').then(response => response.json()).catch(() => null),
+    practicePilotReady
   ])
     .then(([hash, pilot, roundGeometry]) => {
       const recordedPilot = hash && hash === pilot?.dataset ? pilot : null;

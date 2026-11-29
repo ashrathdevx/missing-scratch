@@ -117,3 +117,9 @@ site JSON files before publishing. To resume one mode after its provider runner
 has exited, pass `--only PROVIDER --mode vision` or `--only PROVIDER --mode question-only`.
 The runner holds a per-provider lock so duplicate processes cannot append to the
 same provider's logs.
+
+### Simulator practice pilot
+
+The Simulator replies come from the answer-free 2D view of each practice scene and the same ordered choices shown to players. Mode is with image. Answers are checked by the Simulator geometry. Replies belong to these ten practice cases and are excluded from the frozen V4 Benchmark scores and the six-scene Inspection Round.
+
+The published practice record links each reply to a case and diagram SHA-256. To publish from the capture manifest and checkpoint logs, run `python -m scratch.practice_pilot --dataset PATH_TO_CAPTURE_MANIFEST GEMINI_LOG GROQ_LOG`. The publisher checks the checkpoint identity, order, input hashes and PNG bytes before copying the exact model inputs into the site.

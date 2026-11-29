@@ -1,0 +1,300 @@
+{
+  "dataset": "f16552c192b21d90a5f35c5fad059f896e2f46fa84c1ba8b52979698bed2f76d",
+  "cases": [
+    {
+      "id": "dock/easy/1",
+      "image": "practice-input-dock-easy-1.png",
+      "signature": "{\"title\":\"Verify a dispatch marker\",\"difficulty\":\"Easy\",\"site\":\"Loading dock\",\"theme\":\"dock\",\"brief\":\"Before releasing a shipment, check whether the dock camera can verify its dispatch marker.\",\"layout\":{\"camera\":135,\"mirror\":335,\"block\":225,\"target\":555},\"obstacle\":\"Pallet A\",\"blocks\":[],\"question\":\"Can the dock camera see the dispatch marker in the mirror?\",\"choices\":[\"Visible\",\"Hidden\"]}",
+      "question": "Can the dock camera see the dispatch marker in the mirror?",
+      "options": [
+        "Visible",
+        "Hidden"
+      ],
+      "image_sha256": "457213cf85c95ea8ccaaa5f01153dfee6719b85a60dddb0133394f73fa55ce8b"
+    },
+    {
+      "id": "cell/fixture-clearance",
+      "image": "practice-input-cell-fixture-clearance.png",
+      "signature": "{\"title\":\"Check a fixture changeover\",\"difficulty\":\"Easy\",\"site\":\"Assembly station\",\"theme\":\"cell\",\"brief\":\"A tote has been moved to its parking bay after a fixture change. Check whether the camera can resume verifying part placement.\",\"layout\":{\"camera\":135,\"mirror\":335,\"block\":92,\"target\":555},\"obstacle\":\"Parts tote\",\"blocks\":[],\"question\":\"Is the part marker visible in the mirror?\",\"choices\":[\"Visible\",\"Hidden\"]}",
+      "question": "Is the part marker visible in the mirror?",
+      "options": [
+        "Visible",
+        "Hidden"
+      ],
+      "image_sha256": "6df8e88af88a18a684a1407e63818fd57bd57eee5361cfd7b63b873c602225e0"
+    },
+    {
+      "id": "warehouse/staging-clearance",
+      "image": "practice-input-warehouse-staging-clearance.png",
+      "signature": "{\"title\":\"Check an inventory label\",\"difficulty\":\"Easy\",\"site\":\"Inventory aisle\",\"theme\":\"warehouse\",\"brief\":\"A pallet was staged near the shelf during replenishment. Verify whether the camera can still read the shelf\u2019s position marker.\",\"layout\":{\"camera\":135,\"mirror\":335,\"block\":452,\"target\":555},\"obstacle\":\"Pallet A\",\"blocks\":[],\"question\":\"Is the shelf marker visible in the mirror?\",\"choices\":[\"Visible\",\"Hidden\"]}",
+      "question": "Is the shelf marker visible in the mirror?",
+      "options": [
+        "Visible",
+        "Hidden"
+      ],
+      "image_sha256": "ccf6c9e772e3f5e8adb854d5c69293b5db5ba0fd11195d6a010411438a10dba7"
+    },
+    {
+      "id": "warehouse/medium/2",
+      "image": "practice-input-warehouse-medium-2.png",
+      "signature": "{\"title\":\"Diagnose a warehouse blockage\",\"difficulty\":\"Medium\",\"site\":\"Warehouse aisle\",\"theme\":\"warehouse\",\"brief\":\"A fixed camera lost its view after an aisle restock. Locate the first obstacle to inspect before moving equipment.\",\"layout\":{\"camera\":153,\"mirror\":353,\"block\":110,\"target\":573},\"obstacle\":\"Pallet A\",\"blocks\":[{\"label\":\"Rack B\",\"box\":[433,174,483,218]},{\"label\":\"Rack C\",\"box\":[105,241,159,272]}],\"question\":\"Starting at the camera, which obstacle stops the warehouse sightline first?\",\"choices\":[\"Pallet A\",\"Rack B\",\"Rack C\"]}",
+      "question": "Starting at the camera, which obstacle stops the warehouse sightline first?",
+      "options": [
+        "Pallet A",
+        "Rack B",
+        "Rack C"
+      ],
+      "image_sha256": "7093a64327fb7522665f0a28603b20b876984c74a4c6787fa6125d75f57e8d8f"
+    },
+    {
+      "id": "dock/mirror-alignment",
+      "image": "practice-input-dock-mirror-alignment.png",
+      "signature": "{\"title\":\"Check a replacement mirror\",\"difficulty\":\"Medium\",\"site\":\"Loading dock\",\"theme\":\"dock\",\"brief\":\"A replacement mirror was mounted on an existing rail. The camera and marker cannot be moved.\",\"layout\":{\"camera\":135,\"mirror\":225,\"block\":92,\"target\":555},\"obstacle\":\"Pallet A\",\"blocks\":[],\"question\":\"After a mirror replacement, why can\u2019t the camera see the dispatch marker?\",\"choices\":[\"At an obstacle before the mirror\",\"Past the mirror edge\",\"At an obstacle after reflection\"],\"diagnose\":true}",
+      "question": "After a mirror replacement, why can\u2019t the camera see the dispatch marker?",
+      "options": [
+        "At an obstacle before the mirror",
+        "Past the mirror edge",
+        "At an obstacle after reflection"
+      ],
+      "image_sha256": "6cc8446c4386742aca8d4c6f7226d6028ec2d32a66476ef77defdc9923e07c95"
+    },
+    {
+      "id": "dock/first-of-two",
+      "image": "practice-input-dock-first-of-two.png",
+      "signature": "{\"title\":\"Prioritize a dock clearance\",\"difficulty\":\"Medium\",\"site\":\"Dispatch lane\",\"theme\":\"dock\",\"brief\":\"Temporary equipment is staged around the dispatch lane. Trace from the camera to decide what to check first.\",\"layout\":{\"camera\":135,\"mirror\":335,\"block\":225,\"target\":555},\"obstacle\":\"Pallet A\",\"blocks\":[{\"label\":\"Rack B\",\"box\":[435,174,485,218]},{\"label\":\"Rack C\",\"box\":[74,241,125,272]}],\"question\":\"Which obstacle is the first one the ray meets?\",\"choices\":[\"Pallet A\",\"Rack B\",\"Rack C\"]}",
+      "question": "Which obstacle is the first one the ray meets?",
+      "options": [
+        "Pallet A",
+        "Rack B",
+        "Rack C"
+      ],
+      "image_sha256": "14a52eb8780fbbee431c441717d52f831712abc3a894b62ca7cdb2daeefed514"
+    },
+    {
+      "id": "cell/return-path",
+      "image": "practice-input-cell-return-path.png",
+      "signature": "{\"title\":\"Diagnose a new parts rack\",\"difficulty\":\"Medium\",\"site\":\"Packaging cell\",\"theme\":\"cell\",\"brief\":\"A new rack was installed behind the line. Identify which part of the reflected route the team should check.\",\"layout\":{\"camera\":135,\"mirror\":335,\"block\":92,\"target\":555},\"obstacle\":\"Carton A\",\"blocks\":[{\"label\":\"Rack B\",\"box\":[435,174,485,218]}],\"question\":\"Where does the optical path fail?\",\"choices\":[\"At an obstacle before the mirror\",\"Past the mirror edge\",\"At an obstacle after reflection\"],\"diagnose\":true}",
+      "question": "Where does the optical path fail?",
+      "options": [
+        "At an obstacle before the mirror",
+        "Past the mirror edge",
+        "At an obstacle after reflection"
+      ],
+      "image_sha256": "a53e2ad899a9ba570da3a990eb156c3253b66c2e30d8124905abd08b41ad5a0e"
+    },
+    {
+      "id": "cell/hard/1",
+      "image": "practice-input-cell-hard-1.png",
+      "signature": "{\"title\":\"Recover the bracket inspection spot\",\"difficulty\":\"Hard\",\"site\":\"Auto-parts inspection\",\"theme\":\"cell\",\"brief\":\"A fixture change has interrupted a fixed camera\u2019s mirror view of the bracket. Keep the camera, bracket, and clamp fixed while choosing a mirror adjustment.\",\"layout\":{\"camera\":135,\"mirror\":335,\"block\":470,\"target\":555},\"obstacle\":\"Fixture clamp\",\"blocks\":[],\"question\":\"Which mirror adjustment restores the view of the marked spot?\",\"actions\":[{\"label\":\"Slide the mirror sideways\",\"mirror\":400},{\"label\":\"Move the mirror farther away\",\"plane\":343},{\"label\":\"Move the mirror closer\",\"plane\":230}]}",
+      "question": "Which mirror adjustment restores the view of the marked spot?",
+      "options": [
+        "Slide the mirror sideways",
+        "Move the mirror farther away",
+        "Move the mirror closer"
+      ],
+      "image_sha256": "0582492692fd9a94396046e007ff289133d77cd5cd4d6c648083dc23bd5e5ba8"
+    },
+    {
+      "id": "dock/maintenance-recovery",
+      "image": "practice-input-dock-maintenance-recovery.png",
+      "signature": "{\"title\":\"Recover coverage after maintenance\",\"difficulty\":\"Hard\",\"site\":\"Dispatch station\",\"theme\":\"dock\",\"brief\":\"The dispatch camera lost its view after maintenance. The camera and marker are fixed, but the team can move the pallet and adjust the mirror rail.\",\"layout\":{\"camera\":135,\"mirror\":225,\"block\":225,\"target\":555},\"obstacle\":\"Pallet A\",\"blocks\":[],\"question\":\"Which intervention restores the complete sightline?\",\"actions\":[{\"label\":\"Move pallet A to staging\",\"block\":92},{\"label\":\"Recenter the mirror\",\"mirror\":335},{\"label\":\"Move pallet A and recenter the mirror\",\"block\":92,\"mirror\":335}]}",
+      "question": "Which intervention restores the complete sightline?",
+      "options": [
+        "Move pallet A to staging",
+        "Recenter the mirror",
+        "Move pallet A and recenter the mirror"
+      ],
+      "image_sha256": "e748f11245632cf9511c0391470996fd6650ae70b66a4aab05127f4fa4c43a77"
+    },
+    {
+      "id": "warehouse/two-segment-repair",
+      "image": "practice-input-warehouse-two-segment-repair.png",
+      "signature": "{\"title\":\"Clear a two-part obstruction\",\"difficulty\":\"Hard\",\"site\":\"Warehouse audit lane\",\"theme\":\"warehouse\",\"brief\":\"A fixed audit camera needs to verify a shelf marker. Inspect both legs of the reflection before deciding which equipment to relocate.\",\"layout\":{\"camera\":135,\"mirror\":335,\"block\":225,\"target\":555},\"obstacle\":\"Pallet A\",\"blocks\":[{\"label\":\"Rack B\",\"box\":[435,174,485,218]}],\"question\":\"Which clearance plan restores the reflected view?\",\"actions\":[{\"label\":\"Move pallet A to staging\",\"block\":92},{\"label\":\"Relocate rack B\",\"remove\":\"Rack B\"},{\"label\":\"Move pallet A and relocate rack B\",\"block\":92,\"remove\":\"Rack B\"}]}",
+      "question": "Which clearance plan restores the reflected view?",
+      "options": [
+        "Move pallet A to staging",
+        "Relocate rack B",
+        "Move pallet A and relocate rack B"
+      ],
+      "image_sha256": "86473d9d3c4a20d8e3904dcf256860afc6638461910ad123610e8d3ac619f409"
+    }
+  ],
+  "models": [
+    {
+      "name": "Gemini 3.1 Flash-Lite",
+      "model": "gemini-3.1-flash-lite",
+      "provider": "gemini",
+      "runner": "API",
+      "rows": [
+        {
+          "case": "dock/easy/1",
+          "mode": "vision",
+          "predicted": "A",
+          "at": "2026-11-29T09:35:33.296456+00:00",
+          "prompt_sha256": "afb96fbbfbe9aff4a90c1b0f9574a6e1125aeb0593a5edabb040fd1663bd8d43",
+          "image_sha256": "457213cf85c95ea8ccaaa5f01153dfee6719b85a60dddb0133394f73fa55ce8b"
+        },
+        {
+          "case": "cell/fixture-clearance",
+          "mode": "vision",
+          "predicted": "B",
+          "at": "2026-11-29T09:35:43.178043+00:00",
+          "prompt_sha256": "bffefaa8c2cc2fc8f8b47afbddb1d626d00ab0fa9e894f942df201baecdd941a",
+          "image_sha256": "6df8e88af88a18a684a1407e63818fd57bd57eee5361cfd7b63b873c602225e0"
+        },
+        {
+          "case": "warehouse/staging-clearance",
+          "mode": "vision",
+          "predicted": "B",
+          "at": "2026-11-29T09:35:55.974404+00:00",
+          "prompt_sha256": "dc4b308bc6c717989924789591fc191194b27bd2dfa88864d504ff6ada2e6bf6",
+          "image_sha256": "ccf6c9e772e3f5e8adb854d5c69293b5db5ba0fd11195d6a010411438a10dba7"
+        },
+        {
+          "case": "warehouse/medium/2",
+          "mode": "vision",
+          "predicted": "A",
+          "at": "2026-11-29T09:36:06.049000+00:00",
+          "prompt_sha256": "b751c74cb81e5f1526dd017e4f8fccc2333bf7374261105700853d9f431e91ac",
+          "image_sha256": "7093a64327fb7522665f0a28603b20b876984c74a4c6787fa6125d75f57e8d8f"
+        },
+        {
+          "case": "dock/mirror-alignment",
+          "mode": "vision",
+          "predicted": "B",
+          "at": "2026-11-29T09:36:15.824547+00:00",
+          "prompt_sha256": "1177e28b555c3c617d9017ccd1445b76d819406d1cca1ac269f1b10d282a697f",
+          "image_sha256": "6cc8446c4386742aca8d4c6f7226d6028ec2d32a66476ef77defdc9923e07c95"
+        },
+        {
+          "case": "dock/first-of-two",
+          "mode": "vision",
+          "predicted": "A",
+          "at": "2026-11-29T09:36:26.773827+00:00",
+          "prompt_sha256": "ff3ebd85df1cf12ef61bf44d1b7d521a6ab04b8283ca91d8fa495827a7b72d57",
+          "image_sha256": "14a52eb8780fbbee431c441717d52f831712abc3a894b62ca7cdb2daeefed514"
+        },
+        {
+          "case": "cell/return-path",
+          "mode": "vision",
+          "predicted": "C",
+          "at": "2026-11-29T09:36:36.218953+00:00",
+          "prompt_sha256": "16bcd3379696ae9d9237829c90d760fe894d2b5486d289d0c3deb60b3064f469",
+          "image_sha256": "a53e2ad899a9ba570da3a990eb156c3253b66c2e30d8124905abd08b41ad5a0e"
+        },
+        {
+          "case": "cell/hard/1",
+          "mode": "vision",
+          "predicted": "A",
+          "at": "2026-11-29T09:37:15.119838+00:00",
+          "prompt_sha256": "496e22376603ee030e9eedf577416672bbebd930bdfeb0daa917a2f30ef4d316",
+          "image_sha256": "0582492692fd9a94396046e007ff289133d77cd5cd4d6c648083dc23bd5e5ba8"
+        },
+        {
+          "case": "dock/maintenance-recovery",
+          "mode": "vision",
+          "predicted": "C",
+          "at": "2026-11-29T09:37:24.350723+00:00",
+          "prompt_sha256": "b82803bb56ced9e59ac420a1cf9f754229444fb0841f99fbc29e2b078dac3d4b",
+          "image_sha256": "e748f11245632cf9511c0391470996fd6650ae70b66a4aab05127f4fa4c43a77"
+        },
+        {
+          "case": "warehouse/two-segment-repair",
+          "mode": "vision",
+          "predicted": "C",
+          "at": "2026-11-29T09:37:34.512103+00:00",
+          "prompt_sha256": "56a4f734eff5c05caed36cac18d4ac1b0f2548d7204c43961798544b20711f96",
+          "image_sha256": "86473d9d3c4a20d8e3904dcf256860afc6638461910ad123610e8d3ac619f409"
+        }
+      ]
+    },
+    {
+      "name": "Qwen 3.8 27B",
+      "model": "qwen/qwen3.8-27b",
+      "provider": "groq",
+      "runner": "API",
+      "rows": [
+        {
+          "case": "dock/easy/1",
+          "mode": "vision",
+          "predicted": "A",
+          "at": "2026-11-29T09:35:30.238500+00:00",
+          "prompt_sha256": "afb96fbbfbe9aff4a90c1b0f9574a6e1125aeb0593a5edabb040fd1663bd8d43",
+          "image_sha256": "457213cf85c95ea8ccaaa5f01153dfee6719b85a60dddb0133394f73fa55ce8b"
+        },
+        {
+          "case": "cell/fixture-clearance",
+          "mode": "vision",
+          "predicted": "B",
+          "at": "2026-11-29T09:35:53.068174+00:00",
+          "prompt_sha256": "bffefaa8c2cc2fc8f8b47afbddb1d626d00ab0fa9e894f942df201baecdd941a",
+          "image_sha256": "6df8e88af88a18a684a1407e63818fd57bd57eee5361cfd7b63b873c602225e0"
+        },
+        {
+          "case": "warehouse/staging-clearance",
+          "mode": "vision",
+          "predicted": "A",
+          "at": "2026-11-29T09:37:02.391898+00:00",
+          "prompt_sha256": "dc4b308bc6c717989924789591fc191194b27bd2dfa88864d504ff6ada2e6bf6",
+          "image_sha256": "ccf6c9e772e3f5e8adb854d5c69293b5db5ba0fd11195d6a010411438a10dba7"
+        },
+        {
+          "case": "warehouse/medium/2",
+          "mode": "vision",
+          "predicted": "A",
+          "at": "2026-11-29T09:37:25.040993+00:00",
+          "prompt_sha256": "b751c74cb81e5f1526dd017e4f8fccc2333bf7374261105700853d9f431e91ac",
+          "image_sha256": "7093a64327fb7522665f0a28603b20b876984c74a4c6787fa6125d75f57e8d8f"
+        },
+        {
+          "case": "dock/mirror-alignment",
+          "mode": "vision",
+          "predicted": "B",
+          "at": "2026-11-29T09:37:47.760928+00:00",
+          "prompt_sha256": "1177e28b555c3c617d9017ccd1445b76d819406d1cca1ac269f1b10d282a697f",
+          "image_sha256": "6cc8446c4386742aca8d4c6f7226d6028ec2d32a66476ef77defdc9923e07c95"
+        },
+        {
+          "case": "dock/first-of-two",
+          "mode": "vision",
+          "predicted": "B",
+          "at": "2026-11-29T09:38:10.803495+00:00",
+          "prompt_sha256": "ff3ebd85df1cf12ef61bf44d1b7d521a6ab04b8283ca91d8fa495827a7b72d57",
+          "image_sha256": "14a52eb8780fbbee431c441717d52f831712abc3a894b62ca7cdb2daeefed514"
+        },
+        {
+          "case": "cell/return-path",
+          "mode": "vision",
+          "predicted": "C",
+          "at": "2026-11-29T09:38:34.185410+00:00",
+          "prompt_sha256": "16bcd3379696ae9d9237829c90d760fe894d2b5486d289d0c3deb60b3064f469",
+          "image_sha256": "a53e2ad899a9ba570da3a990eb156c3253b66c2e30d8124905abd08b41ad5a0e"
+        },
+        {
+          "case": "cell/hard/1",
+          "mode": "vision",
+          "predicted": "C",
+          "at": "2026-11-29T09:38:56.857414+00:00",
+          "prompt_sha256": "496e22376603ee030e9eedf577416672bbebd930bdfeb0daa917a2f30ef4d316",
+          "image_sha256": "0582492692fd9a94396046e007ff289133d77cd5cd4d6c648083dc23bd5e5ba8"
+        },
+        {
+          "case": "dock/maintenance-recovery",
+          "mode": "vision",
+          "predicted": "C",
+          "at": "2026-11-29T09:39:19.727753+00:00",
+          "prompt_sha256": "b82803bb56ced9e59ac420a1cf9f754229444fb0841f99fbc29e2b078dac3d4b",
+          "image_sha256": "e748f11245632cf9511c0391470996fd6650ae70b66a4aab05127f4fa4c43a77"
+        },
+        {
+          "case": "warehouse/two-segment-repair",
+          "mode": "vision",
+          "predicted": "A",
+          "at": "2026-11-29T09:39:42.429232+00:00",
+          "prompt_sha256": "56a4f734eff5c05caed36cac18d4ac1b0f2548d7204c43961798544b20711f96",
+          "image_sha256": "86473d9d3c4a20d8e3904dcf256860afc6638461910ad123610e8d3ac619f409"
+        }
+      ]
+    }
+  ]
+}
