@@ -1286,3 +1286,10 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
 .comparison-row[data-kind="model"] p { grid-column: 1 / -1; }
 #practice-exact-input:empty { display: none; }
 #practice-exact-input .exact-benchmark-input { margin-block: .35rem .55rem; }
+
+.question-clock:not([hidden]) { display: grid; grid-template-columns: 5rem minmax(0, 1fr); align-items: center; gap: .5rem; margin: .6rem 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.question-clock progress { width: 100%; accent-color: var(--blue-dark); }
+.question-clock[data-low] { color: #923c22; }
+.question-clock[data-low] progress { accent-color: #a6492b; }
+.comparison-proof ol { margin: .35rem 0 0; padding-inline-start: 1.3rem; }
+.comparison-proof li + li { margin-top: .3rem; }

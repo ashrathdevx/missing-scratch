@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#eff6f4">
-<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=practice-model-reveal-v1"><script src="bench.js?v=inspection-round-v2" defer></script><script src="builder.js" defer></script><script src="app.js?v=v4-pixel-evidence-v1" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
+<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=timed-inspection-v1"><script src="bench.js?v=inspection-round-v2" defer></script><script src="builder.js" defer></script><script src="app.js?v=timed-inspection-v1" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
 </head>
 <body>
 <div class="site-opening" aria-hidden="true">
@@ -202,13 +202,14 @@
 <div class="mission-site"><p id="mission-context" class="detail" hidden></p><span id="mission-difficulty" class="difficulty-tag"></span></div>
 <h2 id="coverage" aria-live="polite" tabindex="-1">Calculating coverage</h2>
 <div id="practice-exact-input"></div>
+<div class="question-clock" id="practice-clock" hidden><span></span><progress aria-label="Time remaining"></progress></div>
 <div id="trial-actions" class="mission-answers" role="group" aria-label="Submit your inspection decision" hidden></div>
 <section id="trial-result" class="answer-comparison" tabindex="-1" hidden></section>
+<p id="practice-tally" class="detail round-tally" hidden></p>
 <div id="practice-question-nav" class="practice-question-nav" role="group" aria-label="Practice question controls" hidden>
   <button id="practice-reset" type="button">Reset question</button>
   <a id="practice-next" class="secondary" href="#simulator">Next question <span aria-hidden="true">→</span></a>
 </div>
-<p id="practice-tally" class="detail round-tally" hidden></p>
 <a id="practice-round-link" class="text-link" href="#lab/round" hidden>Try the recorded model round →</a>
 <button id="practice-repair" type="button" hidden>Show original setup</button>
 <details id="practice-notes" class="practice-notes">
@@ -253,6 +254,7 @@
 <p id="round-position" class="round-position" hidden></p>
 <h2 id="lab-question" tabindex="-1"></h2>
 <div id="lab-exact-input"></div>
+<div class="question-clock" id="lab-clock" hidden><span></span><progress aria-label="Time remaining"></progress></div>
 <div id="lab-choices" class="mission-answers" role="group" aria-label="Answer choices"></div>
 <section id="lab-models" class="answer-comparison" tabindex="-1" hidden></section>
 <button id="lab-reset" type="button" hidden>Reset answer</button>
