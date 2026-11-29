@@ -285,7 +285,18 @@
 </div>
 <p>The camera, mirror, and target stay fixed. The obstacle moves, so the reflected sightline clears.</p>
 <div class="actions"><a class="primary" href="#evidence">Inspect both scenes and the verified sightlines</a><a class="text-link" href="model-reports.json" download>Download recorded results</a></div>
-<p class="detail"><a class="text-link" href="#evidence">See geometry validation, human review, and physical capture status</a></p>
+</section>
+<section class="panel table-panel" aria-labelledby="benchmark-validation-title">
+<h2 id="benchmark-validation-title">How to verify this benchmark</h2>
+<dl>
+<dt><strong>Repeatability</strong></dt>
+<dd>The frozen manifest and images matched a clean Linux ARM64 rebuild. <a href="rebuild-guide.md">Run the rebuild</a> or <a href="reproduction.json" download>inspect the rebuild record</a>.</dd>
+<dt><strong>Answer validity</strong></dt>
+<dd>Two geometry methods check the reference answers independently of the evaluated models. The obstacle-position audit tests one shortcut. Blind reviewer agreement and physical observations are pending. <a href="#evidence">Inspect the validation evidence</a>.</dd>
+<dt><strong>Meaningful variation</strong></dt>
+<dd>Visibility asks whether the spot can be seen. Obstruction asks what blocks the view first. Repair asks which adjustment restores the sightline. Matched pairs change the geometry and flip the answer.</dd>
+</dl>
+<p class="detail">The frozen scenes model idealized planar reflections. The reported errors measure performance on these synthetic inspection tasks.</p>
 </section>
 <section id="matched-prefix" class="panel table-panel matched-prefix" hidden aria-labelledby="matched-prefix-title">
 <div class="control-heading"><h2 id="matched-prefix-title">Do both models catch a blocked view?</h2><a class="secondary" href="#evidence">Predict both scenes</a></div>
