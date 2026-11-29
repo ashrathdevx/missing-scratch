@@ -273,6 +273,31 @@
 <p class="eyebrow">Model evaluation</p><h1 class="page-title">Benchmark</h1>
 <p class="lead">Compare model accuracy with the scene image and with the question alone.</p>
 <div class="stats"><div class="panel"><strong id="scene-count">—</strong><span>Synthetic scenes</span></div><div class="panel"><strong id="pair-count">—</strong><span>Matched pairs</span></div><div class="panel"><strong>3</strong><span>Inspection tasks</span></div></div>
+<section class="panel table-panel" aria-labelledby="benchmark-finding">
+<h2 id="benchmark-finding">122/200 scenes correct. Only 34/100 pairs fully correct.</h2>
+<p>In the frozen V4 run, Gemini 3.1 Flash-Lite answered 122 of 200 scenes correctly with images. A pair earns credit only when both scenes are correct.</p>
+<p><strong>Visibility errors with images:</strong> 14 of 34 blocked targets were marked visible, and 20 of 34 visible targets were marked blocked.</p>
+<p class="detail">Gemini scored 89/200 with the question alone. Invalid replies: 19/200 question-only and 0/200 with images.</p>
+<h3>One obstacle moved. The model kept the same answer.</h3>
+<div class="stats">
+<figure class="sample"><img src="images/0001-0.png" width="680" height="248" loading="lazy" alt="Frozen benchmark scene 0001-0"><figcaption><strong>0001-0 · Verified: Blocked</strong><br>Gemini: Visible</figcaption></figure>
+<figure class="sample"><img src="images/0001-1.png" width="680" height="248" loading="lazy" alt="Frozen benchmark scene 0001-1"><figcaption><strong>0001-1 · Verified: Visible</strong><br>Gemini: Visible</figcaption></figure>
+</div>
+<p>The camera, mirror, and target stay fixed. The obstacle moves, so the reflected sightline clears.</p>
+<div class="actions"><a class="primary" href="#evidence">Inspect both scenes and the verified sightlines</a><a class="text-link" href="model-reports.json" download>Download recorded results</a></div>
+</section>
+<section class="panel table-panel" aria-labelledby="benchmark-validation-title">
+<h2 id="benchmark-validation-title">How to verify this benchmark</h2>
+<dl>
+<dt><strong>Repeatability</strong></dt>
+<dd>The frozen manifest and images matched a clean Linux ARM64 rebuild. <a href="rebuild-guide.md">Run the rebuild</a> or <a href="reproduction.json" download>inspect the rebuild record</a>.</dd>
+<dt><strong>Answer validity</strong></dt>
+<dd>Two geometry methods check the reference answers independently of the evaluated models. The obstacle-position audit tests one shortcut. Blind reviewer agreement and physical observations are pending. <a href="#evidence">Inspect the validation evidence</a>.</dd>
+<dt><strong>Meaningful variation</strong></dt>
+<dd>Visibility asks whether the spot can be seen. Obstruction asks what blocks the view first. Repair asks which adjustment restores the sightline. Matched pairs change the geometry and flip the answer.</dd>
+</dl>
+<p class="detail">The frozen scenes model idealized planar reflections. The reported errors measure performance on these synthetic inspection tasks.</p>
+</section>
 <section id="matched-prefix" class="panel table-panel matched-prefix" hidden aria-labelledby="matched-prefix-title">
 <div class="control-heading"><h2 id="matched-prefix-title">Do both models catch a blocked view?</h2><a class="secondary" href="#evidence">Predict both scenes</a></div>
 <p id="matched-prefix-scope" class="detail"></p>
@@ -282,19 +307,6 @@
 <p id="matched-prefix-baseline" class="detail"></p>
 <details><summary>Where the image changed correctness</summary><ul id="matched-prefix-transitions"></ul></details>
 <a class="text-link" href="v4-matched-prefix.json" download>Download the cohort and case-level choices</a>
-</section>
-<section class="panel table-panel benchmark-pilot">
-<div class="control-heading"><h2>Recorded model pilot</h2><a class="secondary" href="#lab">Compare pilot answers</a></div>
-<p id="benchmark-pilot-count" class="detail" role="status">Loading recorded pilot answers…</p>
-<div class="scroll" id="benchmark-pilot-table" hidden>
-<table aria-label="Recorded model pilot scores"><thead><tr>
-<th scope="col">Model</th><th scope="col">With image</th><th scope="col">Question only</th><th scope="col">Image pairs</th><th scope="col">Question-only pairs</th>
-</tr></thead><tbody id="benchmark-pilot-rows"></tbody></table>
-</div>
-<p class="detail">Pilot scores use subsets of the 200 scenes. A pair earns one point only when both answers are correct.</p>
-<details class="pair-rule"><summary>How can 1/2 scenes earn 0/1 pairs?</summary>
-<p>Gemini 3 Flash Preview called both opening scenes blocked. It got the blocked scene right and missed the visible scene. The pair therefore earned zero points.</p>
-<a class="text-link" href="#evidence/opening">Try that pair and inspect the recorded replies</a></details>
 </section>
 <div class="panel table-panel"><h2>Full benchmark results</h2>
 <p class="detail">Easy, Medium, and Hard are generator settings. Compare performance within each task using scene and strict pair counts. <a class="text-link" href="difficulty-rubric.md">Read the rubric</a></p>
@@ -315,7 +327,23 @@
 <a class="text-link" href="model-progress.json" download>Download checkpoint counts</a>
 </details>
 <a id="full-report-download" class="text-link" href="model-reports.json" download hidden>Download complete-mode scores and uncertainty</a>
-<p class="detail">A pair counts as correct when both answers are correct. Scores use complete logs from this exact dataset. Codex CLI is tracked separately as an agent evaluation.</p></div></section>
+<p class="detail">A pair counts as correct when both answers are correct. Scores use complete logs from this exact dataset. Codex CLI is tracked separately as an agent evaluation.</p></div>
+<details class="panel table-panel"><summary>Earlier pilot results</summary>
+<section class="benchmark-pilot">
+<div class="control-heading"><h2>Recorded model pilot</h2><a class="secondary" href="#lab">Compare pilot answers</a></div>
+<p id="benchmark-pilot-count" class="detail" role="status">Loading recorded pilot answers…</p>
+<div class="scroll" id="benchmark-pilot-table" hidden>
+<table aria-label="Recorded model pilot scores"><thead><tr>
+<th scope="col">Model</th><th scope="col">With image</th><th scope="col">Question only</th><th scope="col">Image pairs</th><th scope="col">Question-only pairs</th>
+</tr></thead><tbody id="benchmark-pilot-rows"></tbody></table>
+</div>
+<p class="detail">Pilot scores use subsets of the 200 scenes. A pair earns one point only when both answers are correct.</p>
+<details class="pair-rule"><summary>How can 1/2 scenes earn 0/1 pairs?</summary>
+<p>Gemini 3 Flash Preview called both opening scenes blocked. It got the blocked scene right and missed the visible scene. The pair therefore earned zero points.</p>
+<a class="text-link" href="#evidence/opening">Try that pair and inspect the recorded replies</a></details>
+</section>
+</details>
+</section>
 
 <section data-page="evidence" class="page" hidden>
 <p class="eyebrow">Track 2 · Validation</p><h1 class="page-title">Evidence</h1>
