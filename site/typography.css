@@ -1393,7 +1393,7 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
 
 #practice-scene-readout:not([hidden]) {
   position: absolute;
-  inset: auto 8px 8px auto;
+  inset: 48px auto auto 14px;
   z-index: 2;
   display: block;
   max-width: calc(100% - 16px);
@@ -1402,7 +1402,7 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
   background: none;
   pointer-events: none;
 }
-#practice-scene-readout ul { justify-items: end; gap: 3px; }
+#practice-scene-readout ul { justify-items: start; gap: 3px; }
 #practice-scene-readout li {
   padding: 2px 5px;
   background: rgb(13 25 34 / 90%);
@@ -1419,11 +1419,6 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
 }
 @media (max-width: 600px) {
   #practice-scene-readout:not([hidden]) {
-    position: relative;
-    inset: auto;
-    max-width: none;
-    padding: .35rem .5rem;
-    background: var(--navy);
+    inset: 34px auto auto 6px;
   }
-  #practice-scene-readout ul { justify-items: start; }
 }
