@@ -115,6 +115,48 @@ const practiceCases = {
   },
 };
 const practiceOrder = Object.keys(practiceCases);
+const practiceSeconds = [20, 20, 25, 35, 30, 35, 40, 45, 55, 60];
+const timedOut = 'Time ran out';
+let stopQuestionTimer = () => {};
+
+function startQuestionTimer(id, seconds, expire) {
+  stopQuestionTimer();
+  const clock = by(id);
+  const count = clock.querySelector('span');
+  const bar = clock.querySelector('progress');
+  const deadline = performance.now() + seconds * 1000;
+  bar.max = seconds;
+  clock.hidden = false;
+  function update() {
+    const remaining = Math.max(0, (deadline - performance.now()) / 1000);
+    count.textContent = Math.ceil(remaining) + ' s left';
+    bar.value = remaining;
+    clock.toggleAttribute('data-low', remaining <= 10);
+    if (remaining === 0) {
+      stopQuestionTimer();
+      expire();
+    }
+  }
+  const interval = setInterval(update, 100);
+  stopQuestionTimer = () => {
+    clearInterval(interval);
+    clock.hidden = true;
+  };
+  update();
+}
+
+function startPracticeTimer() {
+  if (trialPrediction !== null || !activeCasePath) return;
+  const casePath = activeCasePath;
+  startQuestionTimer('practice-clock', practiceSeconds[practiceOrder.indexOf(casePath)], () => {
+    if (location.hash !== '#simulator/' + casePath) return;
+    trialPrediction = timedOut;
+    humanAnswers.set(casePath, timedOut);
+    simulate();
+    by('trial-result').focus({preventScroll:true});
+  });
+}
+
 let mission = null;
 let activeCasePath = null;
 let showRepair = true;
@@ -246,7 +288,7 @@ function simulate() {
     by('trial-actions').hidden = true;
     if (result.hidden) {
       const {scene, pilot} = practiceComparison(activeCasePath, activeMission);
-      renderComparison(result, {scene, pilot, choice:trialPrediction, proof:practiceProof(activeMission),
+      renderComparison(result, {scene, pilot, choice:trialPrediction, proof:practiceSteps(activeMission),
         explain:answer => practiceReplyProof(activeMission, answer, expected)});
       renderSceneReadout(by('practice-scene-readout'), scene, pilot);
       result.hidden = false;
@@ -303,12 +345,14 @@ function revealPracticePanel() {
 skipCaseIntro.addEventListener('click', () => {
   cancelCaseEntrance();
   window.opticsBench.framePlan();
+  startPracticeTimer();
   by('coverage').focus({preventScroll:true});
 });
 
 function openSimulation(fragment = location.hash.slice(1), inLab = false, animateEntrance = true) {
   const [page, site] = fragment.split('/');
   const workspace = by('sim-workspace');
+  stopQuestionTimer();
   cancelCaseEntrance();
   workspace.removeAttribute('data-practice-view');
   if (!inLab && by('sim-viewport').parentElement !== by('sim-workspace')) {
@@ -359,7 +403,7 @@ function openSimulation(fragment = location.hash.slice(1), inLab = false, animat
     const nextPath = practiceOrder[practiceOrder.indexOf(casePath) + 1];
     const nextLink = by('practice-next');
     nextLink.href = nextPath ? '#simulator/' + nextPath : '#simulator';
-    nextLink.textContent = nextPath ? 'Next case →' : 'All practice cases';
+    nextLink.textContent = nextPath ? 'Next question →' : 'All practice cases';
   }
   by('builder-reset').hidden = !isSandbox;
   if (!isCase) {
@@ -374,6 +418,7 @@ function openSimulation(fragment = location.hash.slice(1), inLab = false, animat
   const answers = by('trial-actions');
   renderAnswerOptions(answers, mission.choices ?? mission.actions.map(action => action.label), choice => {
     if (trialPrediction !== null) return;
+    stopQuestionTimer();
     trialPrediction = choice;
     humanAnswers.set(casePath, choice);
     simulate();
@@ -398,6 +443,7 @@ function openSimulation(fragment = location.hash.slice(1), inLab = false, animat
         document.activeElement === skipCaseIntro || document.activeElement === by('practice-next');
       panelEntrance = [];
       setCaseOpening(false);
+      startPracticeTimer();
       if (moveFocus) by('coverage').focus({preventScroll:true});
     });
   }, () => {
@@ -413,6 +459,7 @@ by('practice-reset').addEventListener('click', () => {
   const {scene, pilot} = practiceComparison(activeCasePath, mission);
   if (pilot) by('practice-exact-input').append(exactBenchmarkInput(scene, {practice:true}));
   window.opticsBench.framePlan();
+  startPracticeTimer();
 });
 
 by('practice-repair').addEventListener('click', () => {
@@ -552,6 +599,17 @@ function practiceProof(scenario) {
     describeTrace(original);
 }
 
+function practiceSteps(scenario) {
+  const trace = traceBench(scenario.layout, scenario.blocks, scenario.obstacle);
+  const steps = [
+    'The candidate reflection lands at x = ' + trace.reflection[0].toFixed(1) +
+      ' in plan units, ' + (trace.inside ? 'inside' : 'outside') + ' the mirror span.',
+    describeTrace(trace),
+  ];
+  if (scenario.actions) steps.push('The verified adjustment puts the reflection on the mirror and clears both segments.');
+  return steps;
+}
+
 function practiceReplyProof(scenario, answer, expected) {
   if (!scenario.actions) return practiceProof(scenario);
   if (answer === expected) return 'This change puts the bounce on the mirror and clears both segments.';
@@ -576,7 +634,7 @@ function exactBenchmarkInput(scene, options = {}) {
   const details = document.createElement('details');
   details.className = 'exact-benchmark-input';
   const title = document.createElement('summary');
-  title.textContent = options.practice ? 'Exact model input' : 'Exact benchmark input';
+  title.textContent = 'What the models saw';
   const question = document.createElement('p');
   question.textContent = scene.question;
   const choices = document.createElement('ol');
@@ -703,13 +761,19 @@ function renderComparison(card, {scene, choice, proof, pilot, explain}) {
   }
   addResult(verdicts, 'verified', 'Verified', scene.answer ?? 'Unavailable', 'Computed from the scene geometry');
   addResult(verdicts, 'human', 'You', choice, '', scene.answer == null ? 'Unscored' :
-    choice === scene.answer ? 'Correct' : 'Incorrect');
+    choice === timedOut ? 'Timed out' : choice === scene.answer ? 'Correct' : 'Incorrect');
   if (proof) {
-    const explanation = document.createElement('p');
+    const explanation = document.createElement('div');
     explanation.className = 'comparison-proof';
     const label = document.createElement('strong');
     label.textContent = 'Why this is the answer';
-    explanation.append(label, document.createTextNode(proof));
+    const steps = document.createElement('ol');
+    for (const step of Array.isArray(proof) ? proof : [proof]) {
+      const item = document.createElement('li');
+      item.textContent = step;
+      steps.append(item);
+    }
+    explanation.append(label, steps);
     card.append(explanation);
   }
   if (!rows.length) {
@@ -737,7 +801,7 @@ function renderComparison(card, {scene, choice, proof, pilot, explain}) {
       if (!invalid) name.append(' · Option ' + raw);
       addResult(group, 'model', name, invalid ? (raw ? 'Invalid response' : 'Blank reply') : answer,
         invalid ? (raw ? 'Recorded reply “' + raw + '” does not match an offered option.' : 'No option was recorded in the reply.') :
-          (correct ? 'Why this answer matches. ' : 'Why this answer misses. ') + (explain?.(answer) ?? proof),
+          (correct ? 'Why this answer matches. ' : 'Why this answer misses. ') + (explain?.(answer) ?? (Array.isArray(proof) ? proof.join(' ') : proof)),
         invalid ? 'No point' : correct ? 'Correct' : 'Incorrect');
     }
     card.append(group);
@@ -792,7 +856,13 @@ function frozenSightline(scene, layout) {
     marker.setAttribute('stroke-width', '2');
     ray.append(marker);
   }
-  return {ray, proof};
+  const onMirror = bounce[0] >= mirror[0] && bounce[0] <= mirror[1];
+  const steps = [
+    'The candidate reflection lands at x = ' + Number(bounce[0]).toFixed(1) +
+      ' in plan units, ' + (onMirror ? 'inside' : 'outside') + ' the mirror span.',
+    proof,
+  ];
+  return {ray, proof, steps};
 }
 
 function makeInspectionRound(pilot) {
@@ -806,7 +876,7 @@ function makeInspectionRound(pilot) {
   try {
     const saved = JSON.parse(sessionStorage.getItem(key) ?? '{}');
     for (const scene of scenes) {
-      if (!scene.options.includes(saved[scene.id])) break;
+      if (saved[scene.id] !== timedOut && !scene.options.includes(saved[scene.id])) break;
       answers.set(scene.id, saved[scene.id]);
     }
   } catch { /* Continue in memory if storage is unavailable. */ }
@@ -972,6 +1042,7 @@ function buildLab(pilot, geometry = {}) {
     });
 
     function reveal(choice, focusResult) {
+      stopQuestionTimer();
       if (inRound && !round.answers.has(scene.id)) {
         round.answers.set(scene.id, choice);
         round.save();
@@ -989,7 +1060,7 @@ function buildLab(pilot, geometry = {}) {
       const records = practice ? practiceCase.pilot : inRound ? {models:round.models} : pilot;
       if (!practice) renderSceneReadout(by('lab-scene-readout'), scene, records);
       renderComparison(result, {scene, choice, pilot:records,
-        proof:practice ? practiceProof(scenario) : sightline?.proof ?? frozenProof(scene),
+        proof:practice ? practiceSteps(scenario) : sightline?.steps ?? frozenProof(scene),
         explain:practice ? answer => practiceReplyProof(scenario, answer, scene.answer) : undefined});
       controls.hidden = true;
       result.hidden = false;
@@ -1012,6 +1083,18 @@ function buildLab(pilot, geometry = {}) {
     };
     const saved = inRound ? round.answers.get(scene.id) : practice ? humanAnswers.get(casePath) : undefined;
     if (saved !== undefined) reveal(saved, false);
+    else if (inRound) {
+      const route = location.hash;
+      const firstChoice = controls.firstElementChild;
+      for (const button of controls.children) button.disabled = true;
+      by('lab-image').decode().catch(() => {}).then(() => {
+        if (location.hash !== route || !result.hidden || !controls.contains(firstChoice)) return;
+        for (const button of controls.children) button.disabled = false;
+        startQuestionTimer('lab-clock', 25, () => {
+          if (location.hash === route && result.hidden) reveal(timedOut, true);
+        });
+      });
+    }
   }
   by('round-reset').onclick = () => {
     if (!round) return;
