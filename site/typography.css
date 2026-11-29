@@ -1404,9 +1404,9 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
 }
 #practice-scene-readout ul { justify-items: start; gap: 3px; }
 #practice-scene-readout li {
-  padding: 2px 5px;
+  padding: 3px 7px;
   background: rgb(13 25 34 / 90%);
-  font-size: .72rem;
+  font-size: clamp(.875rem, 1.25vw, 1rem);
 }
 @media (min-width: 1021px) {
   #sim-workspace[data-practice-view]:not([hidden]) {
