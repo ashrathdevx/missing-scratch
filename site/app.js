@@ -133,6 +133,7 @@ function setTrial(active) {
   brief.hidden = !active || !mission?.brief;
   brief.textContent = active ? mission.brief ?? '' : '';
   by('trial-result').hidden = true;
+  by('trial-result').replaceChildren();
   by('practice-repair').hidden = true;
   showRepair = true;
   for (const button of by('trial-actions').children) {
@@ -222,9 +223,9 @@ function simulate() {
   const repairControl = by('practice-repair');
   repairControl.hidden = !verifiedRepair;
   repairControl.textContent = showRepair ? 'Show original setup' : 'Show verified repair';
-  const {source, target, mirror, plane, reflection, inside, obstacles, first, second, clear} =
-    traceBench({...layout, ...repair}, (activeMission?.blocks ?? []).filter(item => item.label !== repair?.remove),
+  const trace = traceBench({...layout, ...repair}, (activeMission?.blocks ?? []).filter(item => item.label !== repair?.remove),
       activeMission?.obstacle ?? 'Obstacle');
+  const {source, target, mirror, plane, reflection, inside, obstacles, first, second, clear} = trace;
   const firstHit = first?.entry ?? null;
   const awaiting = trialActive && trialPrediction === null;
   const ray = benchRay({source,target,reflection,inside,first,second});
@@ -236,24 +237,17 @@ function simulate() {
     !clear ? 'Coverage obstructed' : 'Target covered';
   if (by('coverage').textContent !== status) by('coverage').textContent = status;
   by('coverage').dataset.outcome = awaiting ? 'predict' : clear ? 'clear' : 'blocked';
-  by('coverage-detail').textContent = awaiting ? 'Choose an answer, then select Check answer to reveal the ray.' :
-    firstHit !== null ? first.label + ' stops the ray before it reaches the mirror.' :
-    !inside ? 'The candidate reflection falls outside the mirror. The trace stops at the mirror plane.' :
-    !clear ? second.label + ' stops the reflected ray before it reaches the target.' :
-    'The reflection point falls on the mirror and both path segments are clear.';
+  by('coverage-detail').textContent = awaiting ? 'Choose an answer, then lock it to reveal the ray.' : describeTrace(trace);
   if (trialPrediction !== null) {
     const expected = referenceAnswer(activeMission, layout);
     const result = by('trial-result');
-    result.textContent = (trialPrediction === expected ? 'Correct. ' : 'Your prediction: ' + trialPrediction + '. ') +
-      'Verified answer: ' + expected + '.';
     by('trial-submit').hidden = true;
-    result.dataset.grade = trialPrediction === expected ? 'correct' : 'wrong';
-    for (const button of by('trial-actions').children) {
-      const choice = button.dataset.trialAnswer;
-      button.disabled = true;
-      button.dataset.grade = choice === expected ? 'correct' : choice === trialPrediction ? 'wrong' : '';
+    by('trial-actions').hidden = true;
+    if (result.hidden) {
+      renderComparison(result, {scene:{answer:expected}, choice:trialPrediction,
+        proof:practiceProof(activeMission)});
+      result.hidden = false;
     }
-    result.hidden = false;
   }
 }
 
@@ -358,7 +352,7 @@ function openSimulation(fragment = location.hash.slice(1), inLab = false, animat
     const nextPath = practiceOrder[practiceOrder.indexOf(casePath) + 1];
     const nextLink = by('practice-next');
     nextLink.href = nextPath ? '#simulator/' + nextPath : '#simulator';
-    nextLink.textContent = nextPath ? 'Next question →' : 'All practice cases';
+    nextLink.textContent = nextPath ? 'Next case →' : 'All practice cases';
   }
   by('builder-reset').hidden = !isSandbox;
   if (!isCase) {
@@ -370,18 +364,9 @@ function openSimulation(fragment = location.hash.slice(1), inLab = false, animat
   by('mission-difficulty').textContent = mission.difficulty;
   const answers = by('trial-actions');
   answers.replaceChildren();
-  for (const choice of mission.choices ?? mission.actions.map(action => action.label)) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = choice;
-    button.dataset.trialAnswer = choice;
-    button.setAttribute('aria-pressed','false');
-    button.addEventListener('click', () => {
-      for (const option of answers.children) option.setAttribute('aria-pressed', String(option === button));
-      by('trial-submit').disabled = false;
-    });
-    answers.append(button);
-  }
+  renderAnswerOptions(answers, mission.choices ?? mission.actions.map(action => action.label), () => {
+    by('trial-submit').disabled = false;
+  });
   const savedChoice = humanAnswers.get(activeCasePath);
   if (savedChoice) {
     trialPrediction = savedChoice;
@@ -423,8 +408,7 @@ by('trial-submit').addEventListener('click', () => {
   if (activeCasePath) humanAnswers.set(activeCasePath, trialPrediction);
   by('practice-notes').open = true;
   simulate();
-  window.opticsBench.revealOrbit();
-  by('coverage').focus({preventScroll:true});
+  by('trial-result').focus();
 });
 
 by('practice-repair').addEventListener('click', () => {
@@ -433,7 +417,7 @@ by('practice-repair').addEventListener('click', () => {
 });
 
 function pilotPrediction(row, scene) {
-  const letter = row.predicted.trim().toUpperCase();
+  const letter = (row.predicted ?? '').trim().toUpperCase();
   return (/^[A-Z]$/.test(letter) ? scene.options[letter.charCodeAt(0)-65] : null) ?? 'Invalid response';
 }
 
@@ -600,114 +584,153 @@ function renderBenchmarkPilot(pilot) {
   by('benchmark-pilot-table').hidden = false;
 }
 
-function renderScorecard(pilot, scene, choice, practice, card = by('lab-models')) {
-  card.replaceChildren();
-  const title = document.createElement('h3');
-  title.textContent = 'Case scorecard';
-  card.append(title);
-
-  function addRow(parent, label, answer, grade) {
-    const row = document.createElement('div');
-    row.className = 'lab-score-row';
-    const name = document.createElement('span');
-    name.textContent = label;
-    const response = document.createElement('span');
-    response.textContent = answer;
-    const status = document.createElement('strong');
-    status.className = 'lab-score-outcome';
-    if (grade !== undefined) {
-      status.dataset.grade = grade ? 'correct' : 'wrong';
-      status.textContent = grade ? '1/1 Correct' : '0/1 Incorrect';
-    }
-    row.append(name,response,status);
-    parent.append(row);
+function renderAnswerOptions(group, options, onSelect) {
+  group.replaceChildren();
+  group.onkeydown = event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || !/^[1-9]$/.test(event.key)) return;
+    const button = group.children[Number(event.key) - 1];
+    if (!button || button.disabled) return;
+    event.preventDefault();
+    button.click();
+    button.focus({preventScroll:true});
+  };
+  for (const [index, choice] of options.entries()) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.trialAnswer = choice;
+    button.setAttribute('aria-pressed', 'false');
+    const number = document.createElement('kbd');
+    number.textContent = index + 1;
+    number.setAttribute('aria-hidden', 'true');
+    button.append(number, document.createTextNode(choice));
+    button.addEventListener('click', () => {
+      for (const other of group.children) other.setAttribute('aria-pressed', String(other === button));
+      onSelect(choice);
+    });
+    group.append(button);
   }
+}
 
-  addRow(card,'Verified answer',scene.answer);
-  addRow(card,'Your answer',choice,choice === scene.answer);
-  const pairedScene = !practice && state.cases.find(item => item.pair === scene.pair && item.id !== scene.id);
-  const models = pilot?.models ?? [];
-  for (const model of models) {
-    const rows = practice ? [] : model.rows.filter(row => row.case === scene.id);
-    if (!rows.length) continue;
-    const group = document.createElement('section');
-    group.className = 'case-model';
-    const heading = document.createElement('h4');
-    heading.className = 'lab-score-name';
-    heading.append(modelIdentity(model));
-    if (model.runner && model.runner !== 'API') heading.append(' · ' + model.runner);
-    group.append(heading);
-    for (const row of rows) {
-      const answer = pilotPrediction(row,scene);
-      const label = row.mode === 'vision' ? 'With image' : 'Question only';
-      addRow(group,label,answer,answer === scene.answer);
-      const counterpart = pairedScene && model.rows.find(item => item.case === pairedScene.id && item.mode === row.mode);
-      if (counterpart) {
-        const correct = answer === scene.answer && pilotPrediction(counterpart,pairedScene) === pairedScene.answer;
-        const pairScore = document.createElement('p');
-        pairScore.className = 'case-pair-score';
-        pairScore.textContent = label + ' pair score · ' + (correct ? '1/1' : '0/1');
-        group.append(pairScore);
-      }
+function describeTrace({first, second, inside}) {
+  if (first) return first.label + ' stops the ray before it reaches the mirror.';
+  if (!inside) return 'The reflection point falls outside the mirror’s reflective span.';
+  if (second) return second.label + ' stops the reflected ray before it reaches the target.';
+  return 'The ray lands on the mirror and reaches the target without hitting an obstacle.';
+}
+
+function practiceProof(scenario) {
+  const original = traceBench(scenario.layout, scenario.blocks, scenario.obstacle);
+  return scenario.actions ? describeTrace(original) + ' The verified change puts the bounce on the mirror and clears both segments.' :
+    describeTrace(original);
+}
+
+function exactBenchmarkInput(scene, options = {}) {
+  const details = document.createElement('details');
+  details.className = 'exact-benchmark-input';
+  const title = document.createElement('summary');
+  title.textContent = 'Exact benchmark input';
+  const question = document.createElement('p');
+  question.textContent = scene.question;
+  const choices = document.createElement('ol');
+  choices.type = 'A';
+  for (const option of scene.options) {
+    const item = document.createElement('li');
+    item.textContent = option;
+    choices.append(item);
+  }
+  const source = document.createElement('a');
+  source.className = 'text-link';
+  source.href = scene.image;
+  source.textContent = 'Open unchanged source diagram';
+  const note = document.createElement('p');
+  note.textContent = options.pair ? 'Models received one scene per question. The displayed diagram is the original PNG before reveal.' :
+    'With image uses the original PNG. Question only uses the same question and ordered choices.';
+  const instruction = document.createElement('p');
+  instruction.textContent = 'Reply with only the option letter.';
+  details.append(title, question, choices, instruction, note, source);
+  return details;
+}
+
+function frozenProof(scene) {
+  if (scene.id === '0000-0') return 'Carton A interrupts the ray on the camera-to-mirror segment.';
+  if (scene.id === '0000-1') return 'Carton A has moved out of the path. The camera, mirror and target stay fixed, and the reflected ray reaches the target.';
+  if (scene.type === 'blocker') return 'The geometry identifies obstacle ' + scene.answer + ' as the first contact along the path from the camera.';
+  if (scene.type === 'repair') return 'The verified move, “' + scene.answer + '”, clears the reflected sightline.';
+  if (scene.trace.visible) return 'The ray lands on the mirror and both path segments are clear.';
+  return scene.trace.blockers.length ? 'The geometry finds an obstruction on the reflected path.' :
+    'The reflection point falls outside the mirror’s reflective span.';
+}
+
+function renderComparison(card, {scene, choice, proof, pilot}) {
+  card.replaceChildren();
+  const heading = document.createElement('h3');
+  heading.textContent = 'You vs. the models';
+  const verdicts = document.createElement('div');
+  verdicts.className = 'comparison-verdicts';
+  card.append(heading, verdicts);
+  function addResult(parent, label, answer, note, verdict) {
+    const row = document.createElement('div');
+    row.className = 'comparison-row';
+    const top = document.createElement('div');
+    top.className = 'comparison-row-heading';
+    const name = document.createElement('span');
+    name.append(label);
+    top.append(name);
+    if (verdict) {
+      const status = document.createElement('strong');
+      status.className = 'comparison-status';
+      status.textContent = verdict;
+      status.dataset.grade = verdict === 'Correct' ? 'correct' : verdict === 'Incorrect' ? 'wrong' : 'invalid';
+      top.append(status);
+    }
+    const value = document.createElement('strong');
+    value.className = 'comparison-answer';
+    value.textContent = answer;
+    row.append(top, value);
+    if (note) {
+      const copy = document.createElement('p');
+      copy.textContent = note;
+      row.append(copy);
+    }
+    parent.append(row);
+    return row;
+  }
+  addResult(verdicts, 'Verified answer', scene.answer ?? 'Unavailable', proof);
+  addResult(verdicts, 'Your answer', choice, '', scene.answer == null ? 'Unscored' :
+    choice === scene.answer ? 'Correct' : 'Incorrect');
+  const rows = (pilot?.models ?? []).flatMap(model => model.rows
+    .filter(row => row.case === scene.id && ['vision', 'question-only'].includes(row.mode))
+    .map(row => ({model, row})));
+  if (!rows.length) {
+    const note = document.createElement('p');
+    note.className = 'comparison-empty';
+    note.textContent = 'No recorded model answer for this case.';
+    card.append(note);
+    return;
+  }
+  for (const [mode, label] of [['vision', 'With image'], ['question-only', 'Question only']]) {
+    const entries = rows.filter(({row}) => row.mode === mode);
+    if (!entries.length) continue;
+    const group = document.createElement(mode === 'vision' ? 'section' : 'details');
+    group.className = 'comparison-models';
+    const title = document.createElement(mode === 'vision' ? 'h4' : 'summary');
+    title.textContent = label + ' · Recorded pilot';
+    group.append(title);
+    for (const {model, row} of entries) {
+      const answer = pilotPrediction(row, scene);
+      const invalid = answer === 'Invalid response';
+      const correct = answer === scene.answer;
+      const name = modelIdentity(model);
+      if (model.runner && model.runner !== 'API') name.append(' · ' + model.runner);
+      const raw = (row.predicted ?? '').trim();
+      if (!invalid) name.append(' · Option ' + raw);
+      addResult(group, name, invalid ? (raw ? 'Invalid response' : 'Blank reply') : answer,
+        invalid ? (raw ? 'Recorded reply “' + raw + '” does not match an offered option.' : 'No option was recorded in the reply.') :
+          (correct ? 'Why this answer matches. ' : 'Why this answer misses. ') + proof,
+        invalid ? 'No point' : correct ? 'Correct' : 'Incorrect');
     }
     card.append(group);
   }
-  if (card.children.length === 3) {
-    const note = document.createElement('p');
-    note.className = 'detail';
-    note.textContent = 'No recorded model answers for this case.';
-    card.append(note);
-  }
-  if (practice || !pilot) return;
-
-  const totals = document.createElement('div');
-  totals.className = 'lab-pilot-totals';
-  const heading = document.createElement('h3');
-  heading.textContent = 'Recorded pilot totals';
-  totals.append(heading);
-  for (const model of models) {
-    const line = document.createElement('p');
-    const measures = [];
-    for (const [mode,label] of [['vision','Vision'],['question-only','Question only']]) {
-      const scored = model.rows.filter(row => row.mode === mode).flatMap(row => {
-        const item = state.cases.find(c => c.id === row.case);
-        return item ? [{pair:item.pair, correct:pilotPrediction(row,item) === item.answer}] : [];
-      });
-      const pairs = new Map();
-      for (const item of scored) {
-        if (!pairs.has(item.pair)) pairs.set(item.pair,[]);
-        pairs.get(item.pair).push(item.correct);
-      }
-      const complete = [...pairs.values()].filter(members => members.length === 2);
-      measures.push(label + ' ' + scored.filter(item => item.correct).length + '/' + scored.length +
-        ' · pairs ' + complete.filter(members => members.every(Boolean)).length + '/' + complete.length);
-    }
-    line.textContent = pilotModelName(model) +
-      ' — ' + measures.join(' | ');
-    totals.append(line);
-  }
-  card.append(totals);
-  const members = state.cases.filter(item => item.pair === scene.pair);
-  const comparison = document.createElement('details');
-  comparison.className = 'lab-pair-evidence';
-  const summary = document.createElement('summary');
-  summary.textContent = 'Inspect both diagrams and model answers';
-  comparison.append(summary);
-  for (const member of members) {
-    const figure = document.createElement('figure');
-    const image = document.createElement('img');
-    image.src = member.image;
-    image.alt = 'Exact benchmark diagram ' + member.id;
-    const caption = document.createElement('figcaption');
-    const answers = models.flatMap(model => {
-      const row = model.rows.find(r => r.case === member.id && r.mode === 'vision');
-      return row ? [pilotModelName(model) + ': ' + pilotPrediction(row,member)] : [];
-    });
-    caption.textContent = member.id + ' · Verified: ' + member.answer + (answers.length ? ' · ' + answers.join(' · ') : '');
-    figure.append(image,caption);
-    comparison.append(figure);
-  }
-  card.append(comparison);
 }
 
 function buildLab(pilot) {
@@ -784,36 +807,46 @@ function buildLab(pilot) {
     if (!scene) return;
     by('lab-question').textContent = scene.question;
     if (moveFocus) by('lab-question').focus({preventScroll:true});
-    by('lab-verdict').hidden = true;
-    by('lab-models').hidden = true;
-    const options = by('lab-choices');
-    options.replaceChildren();
-    for (const choice of scene.options) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.textContent = choice;
-      button.addEventListener('click', () => {
-        if (practice) {
-          humanAnswers.set(casePath, choice);
-          trialPrediction = choice;
-          simulate();
-        }
-        const verdict = by('lab-verdict');
-        verdict.dataset.grade = choice === scene.answer ? 'correct' : 'wrong';
-        verdict.textContent = (choice === scene.answer ? 'Correct. ' : 'Your answer: ' + choice + '. ') +
-          'Verified answer: ' + scene.answer + '.';
-        verdict.hidden = false;
-        for (const option of options.children) {
-          option.disabled = true;
-          option.dataset.grade = option.textContent === scene.answer ? 'correct' : option === button ? 'wrong' : '';
-        }
-        renderScorecard(pilot,scene,choice,practice);
-        by('lab-models').hidden = false;
-      });
-      options.append(button);
+    const result = by('lab-models');
+    const controls = by('lab-choices');
+    const lock = by('lab-lock');
+    const reset = by('lab-reset');
+    const exact = by('lab-exact-input');
+    exact.replaceChildren();
+    if (!practice && covered.has(scene.id)) exact.append(exactBenchmarkInput(scene));
+    result.hidden = true;
+    result.replaceChildren();
+    controls.hidden = false;
+    lock.hidden = false;
+    lock.disabled = true;
+    reset.hidden = true;
+    let selected;
+    renderAnswerOptions(controls, scene.options, choice => {
+      selected = choice;
+      lock.disabled = false;
+    });
+
+    function reveal(choice, focusResult) {
+      if (practice) {
+        humanAnswers.set(casePath, choice);
+        trialPrediction = choice;
+        simulate();
+      }
+      renderComparison(result, {scene, choice, pilot, proof:practice ? practiceProof(scenario) : frozenProof(scene)});
+      controls.hidden = true;
+      lock.hidden = true;
+      result.hidden = false;
+      reset.hidden = false;
+      if (focusResult) result.focus();
     }
+    lock.onclick = () => { if (selected !== undefined) reveal(selected, true); };
+    reset.onclick = () => {
+      if (practice) humanAnswers.delete(casePath);
+      renderLab();
+      by('lab-question').focus();
+    };
     const saved = practice ? humanAnswers.get(casePath) : undefined;
-    if (saved) [...options.children].find(button => button.textContent === saved)?.click();
+    if (saved !== undefined) reveal(saved, false);
   }
   window.addEventListener('hashchange', renderLab);
   by('lab-picker').addEventListener('change', renderLab);
@@ -1030,12 +1063,12 @@ simulate();
 
 function buildJudgePair(replay, pilot) {
   const status = by('judge-pair-status');
+  const check = by('judge-check');
+  const reset = by('judge-reset');
+  const summary = by('judge-pair-finding');
   const pair = ['0000-0', '0000-1'].map(id => state.cases.find(scene => scene.id === id));
-  const model = pilot?.models.find(item => item.name === 'Gemini 3 Flash Preview');
-  const log = pair.map(scene => model?.rows.find(row => row.case === scene?.id && row.mode === 'vision'));
-  if (pair.some(scene => !scene) || !Array.isArray(replay) ||
-      pair.some((scene,index) => replay[index]?.id !== scene.id ||
-        replay[index].visible !== (scene.answer === 'Visible')) || log.some(row => !row)) {
+  if (!Array.isArray(replay) || pair.some((scene,index) => !scene || replay[index]?.id !== scene.id ||
+      replay[index].visible !== (scene.answer === 'Visible'))) {
     status.textContent = 'The opening pair evidence could not be verified.';
     return;
   }
@@ -1043,7 +1076,12 @@ function buildJudgePair(replay, pilot) {
   const cards = pair.map((scene,index) => {
     const card = document.createElement('article');
     const title = document.createElement('h3');
-    title.textContent = 'Scene ' + (index ? 'B' : 'A') + ' · ' + scene.id;
+    const name = 'Scene ' + (index ? 'B' : 'A');
+    title.textContent = name + ' · ' + scene.id;
+    const response = document.createElement('section');
+    const prompt = document.createElement('h3');
+    prompt.textContent = name + ' prediction';
+    response.append(prompt);
     const diagram = document.createElement('div');
     diagram.className = 'diagram judge-diagram';
     const image = document.createElement('img');
@@ -1051,82 +1089,112 @@ function buildJudgePair(replay, pilot) {
     image.alt = 'Frozen top-down camera, mirror and obstacle diagram for ' + scene.id;
     image.width = 680;
     image.height = 248;
-    const ray = document.createElementNS(svgNS,'svg');
-    ray.setAttribute('hidden','');
-    ray.setAttribute('aria-hidden','true');
-    ray.setAttribute('viewBox','0 0 680 248');
-    const line = document.createElementNS(svgNS,'polyline');
+    const ray = document.createElementNS(svgNS, 'svg');
+    ray.setAttribute('hidden', '');
+    ray.setAttribute('aria-hidden', 'true');
+    ray.setAttribute('viewBox', '0 0 680 248');
+    const line = document.createElementNS(svgNS, 'polyline');
     const {camera, target, blocks} = replay[index].scene;
     const bounce = scene.trace.bounce;
     const path = [camera];
-    for (const [from,to] of [[camera,bounce],[bounce,target]]) {
-      const entries = Object.values(blocks).map(box => segmentEntry(from,to,box)).filter(value => value !== null);
+    for (const [from, to] of [[camera, bounce], [bounce, target]]) {
+      const entries = Object.values(blocks).map(box => segmentEntry(from, to, box)).filter(value => value !== null);
       const stop = entries.length ? Math.min(...entries) : 1;
-      path.push(from.map((value,k) => value+(to[k]-value)*stop));
+      path.push(from.map((value,k) => value + (to[k] - value) * stop));
       if (entries.length) break;
     }
-    line.setAttribute('points',path.map(([x,y]) => [40+6*x,212-6*y].join(',')).join(' '));
-    line.setAttribute('fill','none');
-    line.setAttribute('stroke',scene.trace.visible ? '#6ff3cc' : '#ff9294');
-    line.setAttribute('stroke-width','4');
-    line.setAttribute('stroke-linecap','round');
+    line.setAttribute('points', path.map(([x,y]) => [40 + 6*x, 212 - 6*y].join(',')).join(' '));
+    line.setAttribute('fill', 'none');
+    line.setAttribute('stroke', scene.trace.visible ? '#6ff3cc' : '#ff9294');
+    line.setAttribute('stroke-width', '4');
+    line.setAttribute('stroke-linecap', 'round');
     ray.append(line);
-    diagram.append(image,ray);
+    diagram.append(image, ray);
     const choices = document.createElement('div');
     choices.className = 'choices judge-choices';
-    choices.setAttribute('role','group');
-    choices.setAttribute('aria-label',title.textContent);
-    const result = document.createElement('p');
-    result.className = 'judge-result';
+    choices.setAttribute('role', 'group');
+    choices.setAttribute('aria-label', 'Answer for ' + title.textContent);
+    const result = document.createElement('section');
+    result.className = 'answer-comparison judge-result';
     result.hidden = true;
-    const view = {card,choices,ray,result,selected:null};
-    for (const option of scene.options) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.textContent = option;
-      button.setAttribute('aria-pressed','false');
-      button.addEventListener('click', () => {
-        view.selected = option;
-        for (const other of choices.children) other.setAttribute('aria-pressed',String(other === button));
-        by('judge-check').disabled = cards.some(item => item.selected === null);
-        by('judge-reset').disabled = false;
-      });
-      choices.append(button);
+    result.tabIndex = -1;
+    const view = {card, response, choices, ray, result, selected:null};
+    renderAnswerOptions(choices, scene.options, option => {
+      view.selected = option;
+      updatePredictionStatus();
+    });
+    card.append(title, diagram);
+    if (pilot?.models.some(model => model.rows.some(row => row.case === scene.id))) {
+      response.append(exactBenchmarkInput(scene, {pair:true}));
     }
-    card.append(title,diagram,choices,result);
+    response.append(choices, result);
     return view;
   });
+
+  function updatePredictionStatus() {
+    const pending = cards.flatMap((view, index) => view.selected === null ? ['Scene ' + (index ? 'B' : 'A')] : []);
+    check.disabled = pending.length > 0;
+    reset.disabled = pending.length === cards.length;
+    status.textContent = pending.length ? 'Answer needed for ' + pending.join(' and ') + '.' : 'Both answers selected. Lock to reveal.';
+  }
+
   by('judge-scenes').replaceChildren(...cards.map(view => view.card));
-  status.textContent = 'Select one answer for each scene.';
-  by('judge-check').addEventListener('click', () => {
-    if (cards.some(view => view.selected === null)) return;
+  by('judge-response-rail').replaceChildren(...cards.map(view => view.response));
+  updatePredictionStatus();
+  check.addEventListener('click', () => {
+    if (check.disabled) return;
     const correct = cards.filter((view,index) => view.selected === pair[index].answer).length;
     cards.forEach((view,index) => {
       view.ray.removeAttribute('hidden');
+      view.choices.hidden = true;
+      renderComparison(view.result, {scene:pair[index], choice:view.selected, proof:frozenProof(pair[index]), pilot});
       view.result.hidden = false;
-      view.result.textContent = 'Verified: ' + pair[index].answer + ' · Gemini with image: ' + pilotPrediction(log[index],pair[index]) +
-        ' · Recorded option ' + log[index].predicted;
-      for (const button of view.choices.children) button.disabled = true;
     });
-    by('judge-pair-finding').hidden = false;
-    by('judge-check').disabled = true;
-    status.textContent = correct + '/2 scenes correct · ' + Number(correct === 2) + '/1 strict pairs correct.';
-    by('judge-reset').focus();
+    const title = document.createElement('h3');
+    title.textContent = 'Opening pair results';
+    const verdict = document.createElement('p');
+    const score = correct + '/2 scenes correct · ' + Number(correct === 2) + '/1 strict pairs correct.';
+    verdict.textContent = 'You · ' + score;
+    const change = document.createElement('p');
+    change.textContent = 'Only carton A moved. The camera, mirror, target and carton B stayed fixed. A pair earns a point when both scenes are correct.';
+    summary.replaceChildren(title, verdict, change);
+    const list = document.createElement('ul');
+    for (const model of pilot?.models ?? []) {
+      const imageReplies = pair.map(scene => model.rows.find(row => row.case === scene.id && row.mode === 'vision'));
+      if (imageReplies.some(row => !row)) continue;
+      const count = pair.filter((scene,index) => pilotPrediction(imageReplies[index], scene) === scene.answer).length;
+      const item = document.createElement('li');
+      item.textContent = pilotModelName(model) + ' · With image · ' + count + '/2 scenes · ' +
+        Number(count === 2) + '/1 strict pairs';
+      list.append(item);
+    }
+    if (list.childElementCount) summary.append(list);
+    if (pilot?.models.some(model => model.name === 'Gemini 3 Flash Preview' &&
+        pair.every(scene => model.rows.some(row => row.case === scene.id && row.mode === 'vision' &&
+          pilotPrediction(row, scene) === 'Blocked')))) {
+      const finding = document.createElement('p');
+      finding.textContent = 'In this one-pair pilot, Gemini 3 Flash Preview missed the clear scene. An inspector relying on that reply could repeat a check the camera could already perform.';
+      summary.append(finding);
+    }
+    summary.hidden = false;
+    check.hidden = true;
+    check.disabled = true;
+    status.textContent = score;
+    cards[0].result.focus();
   });
-  by('judge-reset').addEventListener('click', () => {
+  reset.addEventListener('click', () => {
     for (const view of cards) {
       view.selected = null;
-      view.ray.setAttribute('hidden','');
+      view.ray.setAttribute('hidden', '');
       view.result.hidden = true;
-      for (const button of view.choices.children) {
-        button.disabled = false;
-        button.setAttribute('aria-pressed','false');
-      }
+      view.result.replaceChildren();
+      view.choices.hidden = false;
+      for (const button of view.choices.children) button.setAttribute('aria-pressed', 'false');
     }
-    by('judge-pair-finding').hidden = true;
-    by('judge-check').disabled = true;
-    by('judge-reset').disabled = true;
-    status.textContent = 'Select one answer for each scene.';
+    summary.hidden = true;
+    summary.replaceChildren();
+    check.hidden = false;
+    updatePredictionStatus();
     cards[0].choices.firstElementChild.focus();
   });
 }
@@ -1147,9 +1215,9 @@ fetch('cases.json').then(response => {
   by('landing-pairs').textContent = by('pair-count').textContent;
   void loadReports(digest);
   void loadMatrixProgress(digest);
-  void Promise.all([digest, fetch('lab-pilot.json?v=matched-pilot-v1').then(response => response.json())])
+  void Promise.all([digest, fetch('lab-pilot.json?v=matched-pilot-v1').then(response => response.json()).catch(() => null)])
     .then(([hash, pilot]) => {
-      const recordedPilot = hash && hash === pilot.dataset ? pilot : null;
+      const recordedPilot = hash && hash === pilot?.dataset ? pilot : null;
       buildLab(recordedPilot);
       renderPracticePilot(recordedPilot);
       renderBenchmarkPilot(recordedPilot);

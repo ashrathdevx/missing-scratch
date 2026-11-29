@@ -541,27 +541,6 @@
     step(start);
   }
 
-  function revealOrbit() {
-    cancelAnimationFrame(orbitFrame);
-    if (reducedMotion.matches || auto.getAttribute('aria-pressed') === 'true') return;
-    if (view.tilt > 0) {
-      auto.click();
-      return;
-    }
-    const start = performance.now();
-    const heading = view.heading;
-    function step(now) {
-      const progress = clamp((now - start) / 620, 0, 1);
-      const eased = 1 - (1 - progress) ** 3;
-      view.heading = wrap(heading - 24 * eased);
-      view.tilt = initial.tilt * eased;
-      refreshView();
-      if (progress < 1) orbitFrame = requestAnimationFrame(step);
-      else auto.click();
-    }
-    orbitFrame = requestAnimationFrame(step);
-  }
-
   function practicePreview(trace, scene, difficulty) {
     if (difficulty === 'medium') return preview(trace, scene);
 
@@ -659,5 +638,5 @@
     return surface.image;
   }
 
-  window.opticsBench = {draw, bind, framePlan, revealOrbit, preview, practicePreview, previewSurface};
+  window.opticsBench = {draw, bind, framePlan, preview, practicePreview, previewSurface};
 })();
