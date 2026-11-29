@@ -6,7 +6,7 @@ A camera can see a mirror and still miss the target. Predict what the camera can
 
 **200 frozen scenes · 100 matched pairs · 3 inspection tasks · 2 geometry methods**
 
-[Browse practice cases](https://missing-scratch-five.vercel.app/#simulator) · [Live Inspection](https://missing-scratch-five.vercel.app/#live) · [Benchmark](https://missing-scratch-five.vercel.app/#benchmark) · [Evidence](https://missing-scratch-five.vercel.app/#evidence) · [API](https://missing-scratch-five.vercel.app/docs)
+[Take the two-scene challenge](https://missing-scratch-five.vercel.app/#evidence) · [Browse practice cases](https://missing-scratch-five.vercel.app/#simulator) · [Live Inspection](https://missing-scratch-five.vercel.app/#live) · [Benchmark](https://missing-scratch-five.vercel.app/#benchmark) · [Evidence](https://missing-scratch-five.vercel.app/#evidence) · [API](https://missing-scratch-five.vercel.app/docs)
 
 ## Problem statement
 
@@ -21,10 +21,9 @@ The camera, target, and mirror stay fixed. These PNGs are the exact inputs for t
 
 ## Judge walkthrough
 
-1. **Predict.** [Open Live Inspection](https://missing-scratch-five.vercel.app/#live) and answer both generated scenes to reveal the sightlines.
-2. **Compare.** Open the [Lab](https://missing-scratch-five.vercel.app/#lab/benchmark/0000-0) to compare the verified answers and recorded replies on the frozen diagrams. Follow the [case study](evidence/PILOT-FINDING.md) to see the Gemini miss and its inspection consequence.
-3. **Practice.** Open the [Simulator gallery](https://missing-scratch-five.vercel.app/#simulator) for ten simulated workplace cases (3 easy, 4 medium and 3 hard) covering visibility, obstruction, mirror alignment and repair.
-4. **Explore.** Open [Live Inspection](https://missing-scratch-five.vercel.app/#live) to generate a new task, or use the [setup builder](https://missing-scratch-five.vercel.app/#simulator/sandbox) to move equipment and compare a saved baseline with a verified repair.
+1. **Predict.** [Decide whether the camera sees the target](https://missing-scratch-five.vercel.app/#evidence) in two exact frozen diagrams. Both predictions unlock the verified rays and both recorded image replies.
+2. **Compare.** [Review the shared checkpoint cohort](https://missing-scratch-five.vercel.app/#benchmark). With the image, Gemini called 7/18 blocked targets visible and Groq Qwen called 8/18 visible on the same scenes. Read the [case-level comparison](site/v4-matched-prefix.json).
+3. **Generate.** Open [Live Inspection](https://missing-scratch-five.vercel.app/#live) for a fresh case, the [Simulator](https://missing-scratch-five.vercel.app/#simulator) for ten practice cases, or the [setup builder](https://missing-scratch-five.vercel.app/#simulator/sandbox) to verify a repair.
 
 The public prediction flow requires no model API key. Live-generated tasks and browser layouts have their own results. The frozen benchmark uses the checked-in V4 release.
 
@@ -49,7 +48,9 @@ The frozen optical model uses one finite horizontal mirror, a point camera and t
 | [Clean rebuild record](site/reproduction.json) | Frozen manifest and 200 PNGs matched on Linux ARM64 at the recorded commit. A teammate rerun remains pending. |
 | [Shortcut audit](datasets/v4/validity-audit.json) | On held-out layouts, tested visibility position rules scored 34/68. Camera side scored 38/66 for obstruction and 36/66 for repair. |
 | [Opening pilot replies](site/lab-pilot.json) and [case study](evidence/PILOT-FINDING.md) | Two models on the same opening pair in both input modes. The log also includes a separate GPT obstruction pair. |
-| [Aggregate reports](site/model-reports.json) | Full 200-scene model comparisons pending. |
+| [Full-mode results](site/model-reports.json) and [checkpoint progress](site/model-progress.json) | Gemini completed 200 scenes in both modes. Groq completed question only. Across the planned matrix, 703/1,200 replies are recorded. |
+| [Shared-pair comparison](site/v4-matched-prefix.json) | Gemini and Groq share 51 complete pairs in both modes. The downloadable comparison includes case IDs, normalized choices, and reply categories. |
+| [Rendered PNG audit](site/pixel-audit.json) | All 200 answers recovered. The boundary sensitivity check flagged case 0070-0. |
 | [Blind review runbook](evidence/RUNBOOK.md#collect-the-evidence) | 72-case packet checked against the frozen inputs. Independent agreement pending. |
 | [Camera capture protocol](evidence/DEMO.md#physical-camera-pair) | Planned tabletop check. Matching physical frames pending. |
 
@@ -96,6 +97,6 @@ For local generator development, install `requirements.txt` in a virtual environ
 | Packaging and CI | Docker Compose, Go offline server target, GitHub Actions, pip-audit, Trivy | [Dockerfile](Dockerfile), [workflows](.github/workflows/) |
 | Research protocol and design | Review, scoring, deployment, and maintenance docs | [evidence/](evidence/), [docs/](docs/) |
 
-[Technical design](docs/TRD.md) · [Product requirements](docs/PRD.md) · [Development lifecycle](docs/SDLC.md) · [Evidence runbook](evidence/RUNBOOK.md) · [Track 2 judging checklist](evidence/JUDGING.md)
+[Technical design](docs/TRD.md) · [Product requirements](docs/PRD.md) · [Development lifecycle](docs/SDLC.md) · [Evidence runbook](evidence/RUNBOOK.md) · [Track 2 judging checklist](evidence/JUDGING.md) · [Competitive review and submission plan](evidence/COMPETITIVE-REVIEW.md)
 
 Keep provider credentials, coordinator keys, and raw reviewer submissions in private storage. Model icons are from [Lobe Icons](https://github.com/lobehub/lobe-icons).

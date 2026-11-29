@@ -1376,3 +1376,17 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
     grid-template-columns: minmax(0, 4fr) minmax(260px, 1fr);
   }
 }
+
+.matched-prefix {
+  border-top: 3px solid var(--blue-dark);
+}
+.matched-prefix table {
+  min-width: 43rem;
+}
+.matched-prefix tbody th {
+  color: var(--ink);
+  text-align: left;
+}
+.matched-prefix details {
+  margin-block: .85rem;
+}

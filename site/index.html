@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#eff6f4">
-<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=inspection-merge-v1"><script src="bench.js?v=inspection-round-v2" defer></script><script src="builder.js?v=inspection-merge-v1" defer></script><script src="app.js?v=inspection-merge-v1" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
+<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=judge-evidence-v1"><script src="bench.js?v=inspection-round-v2" defer></script><script src="builder.js?v=judge-evidence-v1" defer></script><script src="app.js?v=judge-evidence-v1" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
 </head>
 <body>
 <div class="site-opening" aria-hidden="true">
@@ -21,13 +21,13 @@
 <a class="brand" href="#overview"><img class="brand-mark" src="missing-scratch-mark.png?v=2" alt="" width="48" height="48"><span class="brand-copy"><strong>Missing Scratch</strong><span class="brand-tagline">Camera Coverage Lab</span></span></a>
 <nav class="product-nav" aria-label="Main navigation">
 <a href="#overview">Overview</a><a href="#simulator">Simulator</a><a href="#live">Live inspection</a><a href="#benchmark">Benchmark</a><a href="#lab">Lab</a><a href="#evidence">Evidence</a>
-</nav><a class="header-action" href="#lab/round">Try a case <span aria-hidden="true">↗</span></a></div></header>
+</nav><a class="header-action" href="#evidence">Try a case <span aria-hidden="true">↗</span></a></div></header>
 <main id="main-content" tabindex="-1">
 <section data-page="overview" class="page landing">
 <div class="hero"><div class="hero-copy">
 <h1>Verify the <em>sightline.</em></h1>
 <p class="lead">A camera can show a metal bracket while missing the exact spot that needs a scratch check. Can AI tell the difference?</p>
-<div class="actions"><button type="button" class="primary" data-scroll="fixture-story">See the inspection problem</button><a class="secondary" href="#simulator">Browse practice cases</a></div>
+<div class="actions"><a class="primary" href="#evidence">Take the two-scene challenge <span aria-hidden="true">→</span></a><button type="button" class="secondary" data-scroll="fixture-story">See the inspection problem</button></div>
 </div>
 </div>
 <section class="fixture-story" id="fixture-story" aria-labelledby="fixture-title">
@@ -273,6 +273,16 @@
 <p class="eyebrow">Model evaluation</p><h1 class="page-title">Benchmark</h1>
 <p class="lead">Compare model accuracy with the scene image and with the question alone.</p>
 <div class="stats"><div class="panel"><strong id="scene-count">—</strong><span>Synthetic scenes</span></div><div class="panel"><strong id="pair-count">—</strong><span>Matched pairs</span></div><div class="panel"><strong>3</strong><span>Inspection tasks</span></div></div>
+<section id="matched-prefix" class="panel table-panel matched-prefix" hidden aria-labelledby="matched-prefix-title">
+<div class="control-heading"><h2 id="matched-prefix-title">Do both models catch a blocked view?</h2><a class="secondary" href="#evidence">Predict both scenes</a></div>
+<p id="matched-prefix-scope" class="detail"></p>
+<div class="scroll"><table aria-labelledby="matched-prefix-title"><thead><tr>
+<th scope="col">Model and input</th><th scope="col">Scenes correct</th><th scope="col">Both scenes correct</th><th scope="col">Blocked marked visible</th><th scope="col">Same choice across pair</th>
+</tr></thead><tbody id="matched-prefix-rows"></tbody></table></div>
+<p id="matched-prefix-baseline" class="detail"></p>
+<details><summary>Where the image changed correctness</summary><ul id="matched-prefix-transitions"></ul></details>
+<a class="text-link" href="v4-matched-prefix.json" download>Download the cohort and case-level choices</a>
+</section>
 <section class="panel table-panel benchmark-pilot">
 <div class="control-heading"><h2>Recorded model pilot</h2><a class="secondary" href="#lab">Compare pilot answers</a></div>
 <p id="benchmark-pilot-count" class="detail" role="status">Loading recorded pilot answers…</p>
@@ -309,7 +319,7 @@
 
 <section data-page="evidence" class="page" hidden>
 <p class="eyebrow">Track 2 · Validation</p><h1 class="page-title">Evidence</h1>
-<p class="lead">Review the dataset checks, rebuild record, and validation status.</p>
+<p class="lead">Make both predictions, then compare the verified ray with what the model answered on those exact diagrams.</p>
 <section class="panel table-panel judge-pair" aria-labelledby="judge-pair-title" id="judge-pair">
 <h2 id="judge-pair-title">Inspect a visibility pair</h2>
 <nav class="tool-row" aria-label="Evidence examples">
@@ -368,7 +378,7 @@
 </article>
 <div class="evidence-rows">
 <article class="panel evidence-row"><div><h2>Blind human review</h2><p>72 exact inputs verified: 24 per task. Independent reviewer agreement is pending.</p><a class="text-link" href="https://github.com/ashrathdevx/missing-scratch/blob/main/evidence/RUNBOOK.md#collect-the-evidence">Review protocol</a></div><span class="status pending">Agreement pending</span></article>
-<article class="panel evidence-row"><div><h2>Model comparison</h2><p>The Lab shows recorded pilot answers. Benchmark lists the official checkpoint counts and scores for any completed modes.</p><a class="text-link" href="#lab">Open the pilot comparison</a></div><span class="status pending">Pilot recorded</span></article>
+<article class="panel evidence-row"><div><h2>Model comparison</h2><p>Benchmark reports completed modes and a separate comparison on pairs with replies from both models in both modes.</p><a class="text-link" href="#benchmark">Compare model performance</a></div><span class="status done">Results published</span></article>
 <article class="panel evidence-row"><div><h2>Physical spot checks</h2><p>Cases 0000-0 and 0000-1 each need an overhead setup photo and an original frame showing the mirror. Physical observations are pending.</p><a class="text-link" href="https://github.com/ashrathdevx/missing-scratch/blob/main/evidence/CAPTURE.md">Capture protocol</a></div><span class="status pending">Capture pending</span></article>
 </div>
 </section>

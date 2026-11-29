@@ -1,13 +1,13 @@
 # Track 2 judging checklist
 
-Source: [Hack2Skill's Track 2 criteria](https://hack2skill.com/event/innodata/?sectionid=6aee108b9be15aea67016065). Weights are indicative.
+Source: [Hack2Skill's Track 2 criteria](https://hack2skill.com/event/innodata/?sectionid=6aee108b9be15aea67016065). Weights are indicative. The [competitive review](COMPETITIVE-REVIEW.md) tracks the current comparison and remaining evidence.
 
 | Criterion | Evidence available | Finish before submitting |
 |---|---|---|
 | Implementation · 25% | Seeded generator, exact manifest, Docker demo, reproducible scoring. The [clean rebuild](../site/reproduction.json) matched the v4 manifest and all 200 images. | Have a teammate repeat the rebuild and record their result. |
-| Validity · 25% | Two geometry methods, exact image checksums, and held-out shortcut checks for all three tasks | Have two reviewers independently complete the 72-case packet. Report agreement, ambiguities and any exclusions. Complete question-only controls across all 200 cases. |
+| Validity · 25% | Two geometry methods, checksums, answers recovered from all 200 PNGs, and held-out shortcut checks | Have two reviewers independently complete the 72-case packet. Report agreement, ambiguities and any exclusions. Complete question-only controls across all 200 cases. |
 | Variation · 20% | Three tasks and 100 pairs. The report computes task-by-difficulty scores for both model modes. | Treat the difficulty labels as generated settings until measured results show how performance changes. |
-| Engineering judgment · 15% | Corrected a synthetic shortcut and measured the effect. The report surfaces both diagrams when a model repeats an answer across an answer-changing pair. | Run three vision models and their question-only controls. Verify the example and publish counts and denominators. |
+| Engineering judgment · 15% | Corrected a synthetic shortcut and measured the effect. The report surfaces both diagrams when a model repeats an answer across an answer-changing pair. | Complete Groq image and a third model in both modes. The shared 51-pair comparison and full Gemini run are published. |
 | Impact and communication · 15% | Paired judge challenge and live simulator | Show how false coverage can leave a target uninspected. Add 5–10 camera checks when recorded, including mismatches. |
 
 ## Measured design finding

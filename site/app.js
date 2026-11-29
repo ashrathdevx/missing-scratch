@@ -1468,11 +1468,54 @@ function buildJudgePair(replay, pilot, finding) {
   };
 }
 
+function renderMatchedPrefix(digest, report) {
+  if (!digest || report?.dataset !== digest) return;
+  const scope = report.random_choice.overall;
+  by('matched-prefix-scope').textContent = scope.scenes + ' of ' + report.total_dataset_scenes +
+    ' frozen scenes form ' + scope.pairs + ' whole pairs shared by both models in both input modes. ' +
+    'This checkpoint comparison follows dataset order and describes the scenes available so far.';
+  const rows = by('matched-prefix-rows');
+  const transitions = by('matched-prefix-transitions');
+  const percentage = value => (value * 100).toFixed(1);
+  for (const {model, modes, transitions: changes, matched_comparison: comparison} of report.reports) {
+    const name = model === 'qwen/qwen3.8-27b' ? 'Groq · Qwen 3.8 27B' :
+      model === 'gemini-3.1-flash-lite' ? 'Gemini 3.1 Flash-Lite' : model;
+    for (const [mode, {scores, visibility}] of Object.entries(modes)) {
+      const row = document.createElement('tr');
+      const label = document.createElement('th');
+      label.scope = 'row';
+      label.textContent = name + ' · ' + (mode === 'vision' ? 'With image' : 'Question only');
+      row.append(label);
+      for (const value of [scoreText(scores.overall), scoreText(scores.both_pair_members),
+        visibility.false_visible + '/' + visibility.blocked, visibility.repeated + '/' + visibility.pairs]) {
+        const cell = document.createElement('td');
+        cell.textContent = value;
+        row.append(cell);
+      }
+      rows.append(row);
+    }
+    const item = document.createElement('li');
+    const interval = comparison.scenes;
+    item.textContent = name + ' was correct only with the image on ' + (changes.vision_only_correct ?? 0) +
+      ' scenes and correct only without it on ' + (changes.question_only_correct ?? 0) +
+      '. The image changed accuracy by ' + percentage(interval.difference) +
+      ' percentage points (95% interval ' + percentage(interval.low) + ' to ' + percentage(interval.high) +
+      ', across ' + comparison.groups + ' layout groups).';
+    transitions.append(item);
+  }
+  by('matched-prefix-baseline').textContent = 'Uniform guessing on this cohort would average ' +
+    percentage(scope.scene_accuracy) + '% on individual scenes and ' + percentage(scope.strict_pair_accuracy) +
+    '% on whole pairs. Whole-pair credit requires two correct answers. The last two columns count visibility cases only.';
+  by('matched-prefix').hidden = false;
+}
+
 async function loadEvidencePair(digest, pilot) {
   const read = name => fetch(name).then(response => response.ok ? response.json() : null).catch(() => null);
-  const [replay, pixels, report, repeats] = await Promise.all([
-    read('replay.json'), read('pixel-audit.json'), read('v4-evidence.json'), read('v4-stability.json')
+  const [replay, pixels, report, repeats, matched] = await Promise.all([
+    read('replay.json'), read('pixel-audit.json'), read('v4-evidence.json'), read('v4-stability.json'),
+    read('v4-matched-prefix.json')
   ]);
+  if (matched?.reports.length) renderMatchedPrefix(digest, matched);
   const imageRun = report?.runs.find(run => run.model === 'gemini-3.1-flash-lite' && run.mode === 'vision');
   const imageReplies = report?.showcase ?? [];
   const showcaseValid = digest && report?.dataset === digest && pixels?.dataset === digest && imageRun &&
@@ -1519,10 +1562,16 @@ async function loadEvidencePair(digest, pilot) {
       buildJudgePair(replay ?? [], pilot);
       return;
     }
-    const model = {name:'Gemini 3.1 Flash-Lite', provider:'gemini', rows:imageReplies.map(row =>
-      ({case:row.case, mode:'vision', predicted:row.reply}))};
+    const models = [{name:'Gemini 3.1 Flash-Lite', provider:'gemini', rows:imageReplies.map(row =>
+      ({case:row.case, mode:'vision', predicted:row.reply}))}];
+    const groq = matched?.dataset === digest && matched.reports.find(run => run.model === 'qwen/qwen3.8-27b');
+    const replies = groq?.modes.vision.showcase;
+    if (replies && imageReplies.every(row => typeof replies[row.case] === 'string')) {
+      models.push({name:'Qwen 3.8 27B', provider:'groq', rows:imageReplies.map(row =>
+        ({case:row.case, mode:'vision', predicted:replies[row.case]}))});
+    }
     buildJudgePair(imageReplies.map(row => ({id:row.case, visible:row.answer === 'Visible',
-      scene:pixels.showcase[row.case]})), {models:[model]}, imageRun.visibility);
+      scene:pixels.showcase[row.case]})), {models}, imageRun.visibility);
   }
   window.addEventListener('hashchange', routePair);
   routePair();

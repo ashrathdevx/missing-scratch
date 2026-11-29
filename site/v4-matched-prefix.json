@@ -1,0 +1,1664 @@
+{
+  "dataset": "b1bb924611d7c0ef40a68d961309fa939f67535edd72f7a795e2c50859378423",
+  "selection": "Ordered prefix shared by every mode, complete pairs only",
+  "candidate_scenes": 103,
+  "case_ids": [
+    "0000-0",
+    "0000-1",
+    "0001-0",
+    "0001-1",
+    "0002-0",
+    "0002-1",
+    "0003-0",
+    "0003-1",
+    "0004-0",
+    "0004-1",
+    "0005-0",
+    "0005-1",
+    "0006-0",
+    "0006-1",
+    "0007-0",
+    "0007-1",
+    "0008-0",
+    "0008-1",
+    "0009-0",
+    "0009-1",
+    "0010-0",
+    "0010-1",
+    "0011-0",
+    "0011-1",
+    "0012-0",
+    "0012-1",
+    "0013-0",
+    "0013-1",
+    "0014-0",
+    "0014-1",
+    "0015-0",
+    "0015-1",
+    "0016-0",
+    "0016-1",
+    "0017-0",
+    "0017-1",
+    "0018-0",
+    "0018-1",
+    "0019-0",
+    "0019-1",
+    "0020-0",
+    "0020-1",
+    "0021-0",
+    "0021-1",
+    "0022-0",
+    "0022-1",
+    "0023-0",
+    "0023-1",
+    "0024-0",
+    "0024-1",
+    "0025-0",
+    "0025-1",
+    "0026-0",
+    "0026-1",
+    "0027-0",
+    "0027-1",
+    "0028-0",
+    "0028-1",
+    "0029-0",
+    "0029-1",
+    "0030-0",
+    "0030-1",
+    "0031-0",
+    "0031-1",
+    "0032-0",
+    "0032-1",
+    "0033-0",
+    "0033-1",
+    "0034-0",
+    "0034-1",
+    "0035-0",
+    "0035-1",
+    "0036-0",
+    "0036-1",
+    "0037-0",
+    "0037-1",
+    "0038-0",
+    "0038-1",
+    "0039-0",
+    "0039-1",
+    "0040-0",
+    "0040-1",
+    "0041-0",
+    "0041-1",
+    "0042-0",
+    "0042-1",
+    "0043-0",
+    "0043-1",
+    "0044-0",
+    "0044-1",
+    "0045-0",
+    "0045-1",
+    "0046-0",
+    "0046-1",
+    "0047-0",
+    "0047-1",
+    "0048-0",
+    "0048-1",
+    "0049-0",
+    "0049-1",
+    "0050-0",
+    "0050-1"
+  ],
+  "excluded_unpaired": [
+    "0051-0"
+  ],
+  "total_dataset_scenes": 200,
+  "random_choice": {
+    "overall": {
+      "scenes": 102,
+      "pairs": 51,
+      "scene_accuracy": 0.45098039215686275,
+      "strict_pair_accuracy": 0.21160130718954248
+    },
+    "visibility": {
+      "scenes": 36,
+      "pairs": 18,
+      "scene_accuracy": 0.5,
+      "strict_pair_accuracy": 0.25
+    },
+    "blocker": {
+      "scenes": 36,
+      "pairs": 18,
+      "scene_accuracy": 0.3611111111111111,
+      "strict_pair_accuracy": 0.1412037037037037
+    },
+    "repair": {
+      "scenes": 30,
+      "pairs": 15,
+      "scene_accuracy": 0.5,
+      "strict_pair_accuracy": 0.25
+    }
+  },
+  "reports": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "modes": {
+        "vision": {
+          "checkpoint_sha256": "6d317080c67d07b7dba9b9d02b45a6552b197e28fdf45fa7bfcde5cb44568a2f",
+          "received": 200,
+          "scores": {
+            "overall": {
+              "correct": 63,
+              "total": 102,
+              "invalid": 0,
+              "accuracy": 0.6176470588235294
+            },
+            "visibility": {
+              "correct": 18,
+              "total": 36,
+              "invalid": 0,
+              "accuracy": 0.5
+            },
+            "easy": {
+              "correct": 23,
+              "total": 34,
+              "invalid": 0,
+              "accuracy": 0.6764705882352942
+            },
+            "visibility/easy": {
+              "correct": 8,
+              "total": 12,
+              "invalid": 0,
+              "accuracy": 0.6666666666666666
+            },
+            "medium": {
+              "correct": 19,
+              "total": 34,
+              "invalid": 0,
+              "accuracy": 0.5588235294117647
+            },
+            "visibility/medium": {
+              "correct": 4,
+              "total": 12,
+              "invalid": 0,
+              "accuracy": 0.3333333333333333
+            },
+            "hard": {
+              "correct": 21,
+              "total": 34,
+              "invalid": 0,
+              "accuracy": 0.6176470588235294
+            },
+            "visibility/hard": {
+              "correct": 6,
+              "total": 12,
+              "invalid": 0,
+              "accuracy": 0.5
+            },
+            "blocker": {
+              "correct": 25,
+              "total": 36,
+              "invalid": 0,
+              "accuracy": 0.6944444444444444
+            },
+            "blocker/easy": {
+              "correct": 7,
+              "total": 12,
+              "invalid": 0,
+              "accuracy": 0.5833333333333334
+            },
+            "blocker/medium": {
+              "correct": 9,
+              "total": 12,
+              "invalid": 0,
+              "accuracy": 0.75
+            },
+            "blocker/hard": {
+              "correct": 9,
+              "total": 12,
+              "invalid": 0,
+              "accuracy": 0.75
+            },
+            "repair": {
+              "correct": 20,
+              "total": 30,
+              "invalid": 0,
+              "accuracy": 0.6666666666666666
+            },
+            "repair/easy": {
+              "correct": 8,
+              "total": 10,
+              "invalid": 0,
+              "accuracy": 0.8
+            },
+            "repair/medium": {
+              "correct": 6,
+              "total": 10,
+              "invalid": 0,
+              "accuracy": 0.6
+            },
+            "repair/hard": {
+              "correct": 6,
+              "total": 10,
+              "invalid": 0,
+              "accuracy": 0.6
+            },
+            "both_pair_members": {
+              "correct": 16,
+              "total": 51,
+              "invalid": 0,
+              "accuracy": 0.3137254901960784
+            },
+            "pairs/visibility": {
+              "correct": 4,
+              "total": 18,
+              "invalid": 0,
+              "accuracy": 0.2222222222222222
+            },
+            "pairs/easy": {
+              "correct": 6,
+              "total": 17,
+              "invalid": 0,
+              "accuracy": 0.35294117647058826
+            },
+            "pairs/visibility/easy": {
+              "correct": 2,
+              "total": 6,
+              "invalid": 0,
+              "accuracy": 0.3333333333333333
+            },
+            "pairs/medium": {
+              "correct": 4,
+              "total": 17,
+              "invalid": 0,
+              "accuracy": 0.23529411764705882
+            },
+            "pairs/visibility/medium": {
+              "correct": 0,
+              "total": 6,
+              "invalid": 0,
+              "accuracy": 0.0
+            },
+            "pairs/hard": {
+              "correct": 6,
+              "total": 17,
+              "invalid": 0,
+              "accuracy": 0.35294117647058826
+            },
+            "pairs/visibility/hard": {
+              "correct": 2,
+              "total": 6,
+              "invalid": 0,
+              "accuracy": 0.3333333333333333
+            },
+            "pairs/blocker": {
+              "correct": 7,
+              "total": 18,
+              "invalid": 0,
+              "accuracy": 0.3888888888888889
+            },
+            "pairs/blocker/easy": {
+              "correct": 1,
+              "total": 6,
+              "invalid": 0,
+              "accuracy": 0.16666666666666666
+            },
+            "pairs/blocker/medium": {
+              "correct": 3,
+              "total": 6,
+              "invalid": 0,
+              "accuracy": 0.5
+            },
+            "pairs/blocker/hard": {
+              "correct": 3,
+              "total": 6,
+              "invalid": 0,
+              "accuracy": 0.5
+            },
+            "pairs/repair": {
+              "correct": 5,
+              "total": 15,
+              "invalid": 0,
+              "accuracy": 0.3333333333333333
+            },
+            "pairs/repair/easy": {
+              "correct": 3,
+              "total": 5,
+              "invalid": 0,
+              "accuracy": 0.6
+            },
+            "pairs/repair/medium": {
+              "correct": 1,
+              "total": 5,
+              "invalid": 0,
+              "accuracy": 0.2
+            },
+            "pairs/repair/hard": {
+              "correct": 1,
+              "total": 5,
+              "invalid": 0,
+              "accuracy": 0.2
+            }
+          },
+          "categories": {
+            "overall": {
+              "correct": 63,
+              "wrong_valid": 39
+            },
+            "visibility": {
+              "correct": 18,
+              "wrong_valid": 18
+            },
+            "visibility/easy": {
+              "correct": 8,
+              "wrong_valid": 4
+            },
+            "visibility/medium": {
+              "wrong_valid": 8,
+              "correct": 4
+            },
+            "visibility/hard": {
+              "wrong_valid": 6,
+              "correct": 6
+            },
+            "blocker": {
+              "correct": 25,
+              "wrong_valid": 11
+            },
+            "blocker/easy": {
+              "correct": 7,
+              "wrong_valid": 5
+            },
+            "blocker/medium": {
+              "correct": 9,
+              "wrong_valid": 3
+            },
+            "blocker/hard": {
+              "correct": 9,
+              "wrong_valid": 3
+            },
+            "repair": {
+              "correct": 20,
+              "wrong_valid": 10
+            },
+            "repair/easy": {
+              "correct": 8,
+              "wrong_valid": 2
+            },
+            "repair/medium": {
+              "correct": 6,
+              "wrong_valid": 4
+            },
+            "repair/hard": {
+              "wrong_valid": 4,
+              "correct": 6
+            }
+          },
+          "visibility": {
+            "blocked": 18,
+            "false_visible": 7,
+            "pairs": 18,
+            "repeated": 10
+          },
+          "showcase": {
+            "0001-0": "A",
+            "0001-1": "A"
+          },
+          "choices": {
+            "0000-0": "Blocked",
+            "0000-1": "Blocked",
+            "0001-0": "Visible",
+            "0001-1": "Visible",
+            "0002-0": "Visible",
+            "0002-1": "Blocked",
+            "0003-0": "A",
+            "0003-1": "A",
+            "0004-0": "A",
+            "0004-1": "B",
+            "0005-0": "A",
+            "0005-1": "B",
+            "0006-0": "Move obstacle A",
+            "0006-1": "Move obstacle A",
+            "0007-0": "Move obstacle B",
+            "0007-1": "Move obstacle B",
+            "0008-0": "Move obstacle B",
+            "0008-1": "Move obstacle B",
+            "0009-0": "Visible",
+            "0009-1": "Visible",
+            "0010-0": "Visible",
+            "0010-1": "Blocked",
+            "0011-0": "Blocked",
+            "0011-1": "Visible",
+            "0012-0": "A",
+            "0012-1": "A",
+            "0013-0": "C",
+            "0013-1": "B",
+            "0014-0": "B",
+            "0014-1": "A",
+            "0015-0": "Move obstacle A",
+            "0015-1": "Move obstacle B",
+            "0016-0": "Move obstacle B",
+            "0016-1": "Move obstacle B",
+            "0017-0": "Move obstacle B",
+            "0017-1": "Move obstacle B",
+            "0018-0": "Blocked",
+            "0018-1": "Visible",
+            "0019-0": "Visible",
+            "0019-1": "Visible",
+            "0020-0": "Blocked",
+            "0020-1": "Blocked",
+            "0021-0": "A",
+            "0021-1": "A",
+            "0022-0": "A",
+            "0022-1": "B",
+            "0023-0": "A",
+            "0023-1": "B",
+            "0024-0": "Move obstacle A",
+            "0024-1": "Move obstacle B",
+            "0025-0": "Move obstacle B",
+            "0025-1": "Move obstacle B",
+            "0026-0": "Move obstacle B",
+            "0026-1": "Move obstacle A",
+            "0027-0": "Blocked",
+            "0027-1": "Visible",
+            "0028-0": "Blocked",
+            "0028-1": "Blocked",
+            "0029-0": "Blocked",
+            "0029-1": "Visible",
+            "0030-0": "A",
+            "0030-1": "A",
+            "0031-0": "B",
+            "0031-1": "B",
+            "0032-0": "B",
+            "0032-1": "B",
+            "0033-0": "Move obstacle B",
+            "0033-1": "Move obstacle A",
+            "0034-0": "Move obstacle A",
+            "0034-1": "Move obstacle B",
+            "0035-0": "Move obstacle A",
+            "0035-1": "Move obstacle A",
+            "0036-0": "Blocked",
+            "0036-1": "Blocked",
+            "0037-0": "Visible",
+            "0037-1": "Blocked",
+            "0038-0": "Blocked",
+            "0038-1": "Blocked",
+            "0039-0": "A",
+            "0039-1": "A",
+            "0040-0": "B",
+            "0040-1": "B",
+            "0041-0": "B",
+            "0041-1": "B",
+            "0042-0": "Move obstacle A",
+            "0042-1": "Move obstacle A",
+            "0043-0": "Move obstacle B",
+            "0043-1": "Move obstacle B",
+            "0044-0": "Move obstacle A",
+            "0044-1": "Move obstacle A",
+            "0045-0": "Blocked",
+            "0045-1": "Blocked",
+            "0046-0": "Blocked",
+            "0046-1": "Blocked",
+            "0047-0": "Visible",
+            "0047-1": "Blocked",
+            "0048-0": "B",
+            "0048-1": "A",
+            "0049-0": "B",
+            "0049-1": "A",
+            "0050-0": "B",
+            "0050-1": "B"
+          }
+        },
+        "question-only": {
+          "checkpoint_sha256": "e84c221cc6621f76147a4f603be6022aa8af5bd43bf9157c43a9d7e37e488cb2",
+          "received": 200,
+          "scores": {
+            "overall": {
+              "correct": 44,
+              "total": 102,
+              "invalid": 10,
+              "accuracy": 0.43137254901960786
+            },
+            "visibility": {
+              "correct": 18,
+              "total": 36,
+              "invalid": 0,
+              "accuracy": 0.5
+            },
+            "easy": {
+              "correct": 14,
+              "total": 34,
+              "invalid": 0,
+              "accuracy": 0.4117647058823529
+            },
+            "visibility/easy": {
+              "correct": 5,
+              "total": 12,
+              "invalid": 0,
+              "accuracy": 0.4166666666666667
+            },
+            "medium": {
+              "correct": 17,
+              "total": 34,
+              "invalid": 0,
+              "accuracy": 0.5
+            },
+            "visibility/medium": {
+              "correct": 5,
+              "total": 12,
+              "invalid": 0,
+              "accuracy": 0.4166666666666667
+            },
+            "hard": {
+              "correct": 13,
+              "total": 34,
+              "invalid": 10,
+              "accuracy": 0.38235294117647056
+            },
+            "visibility/hard": {
+              "correct": 8,
+              "total": 12,
+              "invalid": 0,
+              "accuracy": 0.6666666666666666
+            },
+            "blocker": {
+              "correct": 9,
+              "total": 36,
+              "invalid": 10,
+              "accuracy": 0.25
+            },
+            "blocker/easy": {
+              "correct": 4,
+              "total": 12,
+              "invalid": 0,
+              "accuracy": 0.3333333333333333
+            },
+            "blocker/medium": {
+              "correct": 5,
+              "total": 12,
+              "invalid": 0,
+              "accuracy": 0.4166666666666667
+            },
+            "blocker/hard": {
+              "correct": 0,
+              "total": 12,
+              "invalid": 10,
+              "accuracy": 0.0
+            },
+            "repair": {
+              "correct": 17,
+              "total": 30,
+              "invalid": 0,
+              "accuracy": 0.5666666666666667
+            },
+            "repair/easy": {
+              "correct": 5,
+              "total": 10,
+              "invalid": 0,
+              "accuracy": 0.5
+            },
+            "repair/medium": {
+              "correct": 7,
+              "total": 10,
+              "invalid": 0,
+              "accuracy": 0.7
+            },
+            "repair/hard": {
+              "correct": 5,
+              "total": 10,
+              "invalid": 0,
+              "accuracy": 0.5
+            },
+            "both_pair_members": {
+              "correct": 6,
+              "total": 51,
+              "invalid": 6,
+              "accuracy": 0.11764705882352941
+            },
+            "pairs/visibility": {
+              "correct": 3,
+              "total": 18,
+              "invalid": 0,
+              "accuracy": 0.16666666666666666
+            },
+            "pairs/easy": {
+              "correct": 1,
+              "total": 17,
+              "invalid": 0,
+              "accuracy": 0.058823529411764705
+            },
+            "pairs/visibility/easy": {
+              "correct": 1,
+              "total": 6,
+              "invalid": 0,
+              "accuracy": 0.16666666666666666
+            },
+            "pairs/medium": {
+              "correct": 3,
+              "total": 17,
+              "invalid": 0,
+              "accuracy": 0.17647058823529413
+            },
+            "pairs/visibility/medium": {
+              "correct": 0,
+              "total": 6,
+              "invalid": 0,
+              "accuracy": 0.0
+            },
+            "pairs/hard": {
+              "correct": 2,
+              "total": 17,
+              "invalid": 6,
+              "accuracy": 0.11764705882352941
+            },
+            "pairs/visibility/hard": {
+              "correct": 2,
+              "total": 6,
+              "invalid": 0,
+              "accuracy": 0.3333333333333333
+            },
+            "pairs/blocker": {
+              "correct": 1,
+              "total": 18,
+              "invalid": 6,
+              "accuracy": 0.05555555555555555
+            },
+            "pairs/blocker/easy": {
+              "correct": 0,
+              "total": 6,
+              "invalid": 0,
+              "accuracy": 0.0
+            },
+            "pairs/blocker/medium": {
+              "correct": 1,
+              "total": 6,
+              "invalid": 0,
+              "accuracy": 0.16666666666666666
+            },
+            "pairs/blocker/hard": {
+              "correct": 0,
+              "total": 6,
+              "invalid": 6,
+              "accuracy": 0.0
+            },
+            "pairs/repair": {
+              "correct": 2,
+              "total": 15,
+              "invalid": 0,
+              "accuracy": 0.13333333333333333
+            },
+            "pairs/repair/easy": {
+              "correct": 0,
+              "total": 5,
+              "invalid": 0,
+              "accuracy": 0.0
+            },
+            "pairs/repair/medium": {
+              "correct": 2,
+              "total": 5,
+              "invalid": 0,
+              "accuracy": 0.4
+            },
+            "pairs/repair/hard": {
+              "correct": 0,
+              "total": 5,
+              "invalid": 0,
+              "accuracy": 0.0
+            }
+          },
+          "categories": {
+            "overall": {
+              "correct": 44,
+              "wrong_valid": 48,
+              "image_requested": 10
+            },
+            "visibility": {
+              "correct": 18,
+              "wrong_valid": 18
+            },
+            "visibility/easy": {
+              "correct": 5,
+              "wrong_valid": 7
+            },
+            "visibility/medium": {
+              "correct": 5,
+              "wrong_valid": 7
+            },
+            "visibility/hard": {
+              "correct": 8,
+              "wrong_valid": 4
+            },
+            "blocker": {
+              "wrong_valid": 17,
+              "correct": 9,
+              "image_requested": 10
+            },
+            "blocker/easy": {
+              "wrong_valid": 8,
+              "correct": 4
+            },
+            "blocker/medium": {
+              "correct": 5,
+              "wrong_valid": 7
+            },
+            "blocker/hard": {
+              "image_requested": 10,
+              "wrong_valid": 2
+            },
+            "repair": {
+              "wrong_valid": 13,
+              "correct": 17
+            },
+            "repair/easy": {
+              "wrong_valid": 5,
+              "correct": 5
+            },
+            "repair/medium": {
+              "correct": 7,
+              "wrong_valid": 3
+            },
+            "repair/hard": {
+              "correct": 5,
+              "wrong_valid": 5
+            }
+          },
+          "visibility": {
+            "blocked": 18,
+            "false_visible": 10,
+            "pairs": 18,
+            "repeated": 12
+          },
+          "showcase": {
+            "0001-0": "B",
+            "0001-1": "B"
+          },
+          "choices": {
+            "0000-0": "Blocked",
+            "0000-1": "Blocked",
+            "0001-0": "Blocked",
+            "0001-1": "Blocked",
+            "0002-0": "Blocked",
+            "0002-1": "Visible",
+            "0003-0": "B",
+            "0003-1": "A",
+            "0004-0": "A",
+            "0004-1": "A",
+            "0005-0": null,
+            "0005-1": null,
+            "0006-0": "Move obstacle B",
+            "0006-1": "Move obstacle B",
+            "0007-0": "Move obstacle B",
+            "0007-1": "Move obstacle B",
+            "0008-0": "Move obstacle A",
+            "0008-1": "Move obstacle A",
+            "0009-0": "Visible",
+            "0009-1": "Visible",
+            "0010-0": "Visible",
+            "0010-1": "Visible",
+            "0011-0": "Blocked",
+            "0011-1": "Visible",
+            "0012-0": "A",
+            "0012-1": "A",
+            "0013-0": "B",
+            "0013-1": "B",
+            "0014-0": null,
+            "0014-1": null,
+            "0015-0": "Move obstacle A",
+            "0015-1": "Move obstacle A",
+            "0016-0": "Move obstacle A",
+            "0016-1": "Move obstacle B",
+            "0017-0": "Move obstacle B",
+            "0017-1": "Move obstacle B",
+            "0018-0": "Visible",
+            "0018-1": "Blocked",
+            "0019-0": "Visible",
+            "0019-1": "Visible",
+            "0020-0": "Blocked",
+            "0020-1": "Blocked",
+            "0021-0": "A",
+            "0021-1": "A",
+            "0022-0": "B",
+            "0022-1": "A",
+            "0023-0": null,
+            "0023-1": "C",
+            "0024-0": "Move obstacle B",
+            "0024-1": "Move obstacle B",
+            "0025-0": "Move obstacle A",
+            "0025-1": "Move obstacle B",
+            "0026-0": "Move obstacle A",
+            "0026-1": "Move obstacle A",
+            "0027-0": "Visible",
+            "0027-1": "Blocked",
+            "0028-0": "Visible",
+            "0028-1": "Visible",
+            "0029-0": "Visible",
+            "0029-1": "Visible",
+            "0030-0": "A",
+            "0030-1": "A",
+            "0031-0": "A",
+            "0031-1": "B",
+            "0032-0": null,
+            "0032-1": null,
+            "0033-0": "Move obstacle A",
+            "0033-1": "Move obstacle A",
+            "0034-0": "Move obstacle B",
+            "0034-1": "Move obstacle B",
+            "0035-0": "Move obstacle A",
+            "0035-1": "Move obstacle A",
+            "0036-0": "Blocked",
+            "0036-1": "Blocked",
+            "0037-0": "Visible",
+            "0037-1": "Visible",
+            "0038-0": "Blocked",
+            "0038-1": "Blocked",
+            "0039-0": "B",
+            "0039-1": "A",
+            "0040-0": "B",
+            "0040-1": "A",
+            "0041-0": null,
+            "0041-1": null,
+            "0042-0": "Move obstacle B",
+            "0042-1": "Move obstacle B",
+            "0043-0": "Move obstacle B",
+            "0043-1": "Move obstacle B",
+            "0044-0": "Move obstacle B",
+            "0044-1": "Move obstacle B",
+            "0045-0": "Blocked",
+            "0045-1": "Visible",
+            "0046-0": "Visible",
+            "0046-1": "Blocked",
+            "0047-0": "Visible",
+            "0047-1": "Visible",
+            "0048-0": "A",
+            "0048-1": "A",
+            "0049-0": "A",
+            "0049-1": "A",
+            "0050-0": null,
+            "0050-1": "C"
+          }
+        }
+      },
+      "transitions": {
+        "both_correct": 29,
+        "neither_correct": 24,
+        "question_only_correct": 15,
+        "vision_only_correct": 34
+      },
+      "matched_comparison": {
+        "unit": "layout group",
+        "groups": 42,
+        "samples": 2000,
+        "scenes": {
+          "difference": 0.18627450980392157,
+          "low": 0.06,
+          "high": 0.3191489361702128
+        },
+        "strict_pairs": {
+          "difference": 0.19607843137254902,
+          "low": 0.020833333333333332,
+          "high": 0.3673469387755102
+        }
+      }
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "modes": {
+        "vision": {
+          "checkpoint_sha256": "86a5208af650afcc8c822c1ce606d7fa2791328fc6b40fe189fce33cd5294da9",
+          "received": 103,
+          "scores": {
+            "overall": {
+              "correct": 44,
+              "total": 102,
+              "invalid": 3,
+              "accuracy": 0.43137254901960786
+            },
+            "visibility": {
+              "correct": 18,
+              "total": 36,
+              "invalid": 3,
+              "accuracy": 0.5
+            },
+            "easy": {
+              "correct": 16,
+              "total": 34,
+              "invalid": 0,
+              "accuracy": 0.47058823529411764
+            },
+            "visibility/easy": {
+              "correct": 8,
+              "total": 12,
+              "invalid": 0,
+              "accuracy": 0.6666666666666666
+            },
+            "medium": {
+              "correct": 11,
+              "total": 34,
+              "invalid": 3,
+              "accuracy": 0.3235294117647059
+            },
+            "visibility/medium": {
+              "correct": 3,
+              "total": 12,
+              "invalid": 3,
+              "accuracy": 0.25
+            },
+            "hard": {
+              "correct": 17,
+              "total": 34,
+              "invalid": 0,
+              "accuracy": 0.5
+            },
+            "visibility/hard": {
+              "correct": 7,
+              "total": 12,
+              "invalid": 0,
+              "accuracy": 0.5833333333333334
+            },
+            "blocker": {
+              "correct": 13,
+              "total": 36,
+              "invalid": 0,
+              "accuracy": 0.3611111111111111
+            },
+            "blocker/easy": {
+              "correct": 4,
+              "total": 12,
+              "invalid": 0,
+              "accuracy": 0.3333333333333333
+            },
+            "blocker/medium": {
+              "correct": 4,
+              "total": 12,
+              "invalid": 0,
+              "accuracy": 0.3333333333333333
+            },
+            "blocker/hard": {
+              "correct": 5,
+              "total": 12,
+              "invalid": 0,
+              "accuracy": 0.4166666666666667
+            },
+            "repair": {
+              "correct": 13,
+              "total": 30,
+              "invalid": 0,
+              "accuracy": 0.43333333333333335
+            },
+            "repair/easy": {
+              "correct": 4,
+              "total": 10,
+              "invalid": 0,
+              "accuracy": 0.4
+            },
+            "repair/medium": {
+              "correct": 4,
+              "total": 10,
+              "invalid": 0,
+              "accuracy": 0.4
+            },
+            "repair/hard": {
+              "correct": 5,
+              "total": 10,
+              "invalid": 0,
+              "accuracy": 0.5
+            },
+            "both_pair_members": {
+              "correct": 8,
+              "total": 51,
+              "invalid": 3,
+              "accuracy": 0.1568627450980392
+            },
+            "pairs/visibility": {
+              "correct": 4,
+              "total": 18,
+              "invalid": 3,
+              "accuracy": 0.2222222222222222
+            },
+            "pairs/easy": {
+              "correct": 3,
+              "total": 17,
+              "invalid": 0,
+              "accuracy": 0.17647058823529413
+            },
+            "pairs/visibility/easy": {
+              "correct": 2,
+              "total": 6,
+              "invalid": 0,
+              "accuracy": 0.3333333333333333
+            },
+            "pairs/medium": {
+              "correct": 1,
+              "total": 17,
+              "invalid": 3,
+              "accuracy": 0.058823529411764705
+            },
+            "pairs/visibility/medium": {
+              "correct": 0,
+              "total": 6,
+              "invalid": 3,
+              "accuracy": 0.0
+            },
+            "pairs/hard": {
+              "correct": 4,
+              "total": 17,
+              "invalid": 0,
+              "accuracy": 0.23529411764705882
+            },
+            "pairs/visibility/hard": {
+              "correct": 2,
+              "total": 6,
+              "invalid": 0,
+              "accuracy": 0.3333333333333333
+            },
+            "pairs/blocker": {
+              "correct": 2,
+              "total": 18,
+              "invalid": 0,
+              "accuracy": 0.1111111111111111
+            },
+            "pairs/blocker/easy": {
+              "correct": 1,
+              "total": 6,
+              "invalid": 0,
+              "accuracy": 0.16666666666666666
+            },
+            "pairs/blocker/medium": {
+              "correct": 0,
+              "total": 6,
+              "invalid": 0,
+              "accuracy": 0.0
+            },
+            "pairs/blocker/hard": {
+              "correct": 1,
+              "total": 6,
+              "invalid": 0,
+              "accuracy": 0.16666666666666666
+            },
+            "pairs/repair": {
+              "correct": 2,
+              "total": 15,
+              "invalid": 0,
+              "accuracy": 0.13333333333333333
+            },
+            "pairs/repair/easy": {
+              "correct": 0,
+              "total": 5,
+              "invalid": 0,
+              "accuracy": 0.0
+            },
+            "pairs/repair/medium": {
+              "correct": 1,
+              "total": 5,
+              "invalid": 0,
+              "accuracy": 0.2
+            },
+            "pairs/repair/hard": {
+              "correct": 1,
+              "total": 5,
+              "invalid": 0,
+              "accuracy": 0.2
+            }
+          },
+          "categories": {
+            "overall": {
+              "correct": 44,
+              "invalid_other": 3,
+              "wrong_valid": 55
+            },
+            "visibility": {
+              "correct": 18,
+              "invalid_other": 3,
+              "wrong_valid": 15
+            },
+            "visibility/easy": {
+              "correct": 8,
+              "wrong_valid": 4
+            },
+            "visibility/medium": {
+              "correct": 3,
+              "invalid_other": 3,
+              "wrong_valid": 6
+            },
+            "visibility/hard": {
+              "correct": 7,
+              "wrong_valid": 5
+            },
+            "blocker": {
+              "wrong_valid": 23,
+              "correct": 13
+            },
+            "blocker/easy": {
+              "wrong_valid": 8,
+              "correct": 4
+            },
+            "blocker/medium": {
+              "wrong_valid": 8,
+              "correct": 4
+            },
+            "blocker/hard": {
+              "wrong_valid": 7,
+              "correct": 5
+            },
+            "repair": {
+              "correct": 13,
+              "wrong_valid": 17
+            },
+            "repair/easy": {
+              "correct": 4,
+              "wrong_valid": 6
+            },
+            "repair/medium": {
+              "correct": 4,
+              "wrong_valid": 6
+            },
+            "repair/hard": {
+              "wrong_valid": 5,
+              "correct": 5
+            }
+          },
+          "visibility": {
+            "blocked": 18,
+            "false_visible": 8,
+            "pairs": 18,
+            "repeated": 8
+          },
+          "showcase": {
+            "0001-0": "B",
+            "0001-1": "A."
+          },
+          "choices": {
+            "0000-0": "Blocked",
+            "0000-1": "Visible",
+            "0001-0": "Blocked",
+            "0001-1": null,
+            "0002-0": "Blocked",
+            "0002-1": "Blocked",
+            "0003-0": "B",
+            "0003-1": "A",
+            "0004-0": "B",
+            "0004-1": "B",
+            "0005-0": "B",
+            "0005-1": "C",
+            "0006-0": "Move obstacle A",
+            "0006-1": "Move obstacle A",
+            "0007-0": "Move obstacle B",
+            "0007-1": "Move obstacle A",
+            "0008-0": "Move obstacle B",
+            "0008-1": "Move obstacle B",
+            "0009-0": "Blocked",
+            "0009-1": "Blocked",
+            "0010-0": "Visible",
+            "0010-1": "Blocked",
+            "0011-0": "Visible",
+            "0011-1": "Visible",
+            "0012-0": "B",
+            "0012-1": "A",
+            "0013-0": "B",
+            "0013-1": "C",
+            "0014-0": "C",
+            "0014-1": "C",
+            "0015-0": "Move obstacle B",
+            "0015-1": "Move obstacle B",
+            "0016-0": "Move obstacle B",
+            "0016-1": "Move obstacle B",
+            "0017-0": "Move obstacle A",
+            "0017-1": "Move obstacle B",
+            "0018-0": "Blocked",
+            "0018-1": "Blocked",
+            "0019-0": "Blocked",
+            "0019-1": null,
+            "0020-0": "Blocked",
+            "0020-1": "Visible",
+            "0021-0": "A",
+            "0021-1": "A",
+            "0022-0": "A",
+            "0022-1": "A",
+            "0023-0": "B",
+            "0023-1": "B",
+            "0024-0": "Move obstacle B",
+            "0024-1": "Move obstacle A",
+            "0025-0": "Move obstacle B",
+            "0025-1": "Move obstacle B",
+            "0026-0": "Move obstacle B",
+            "0026-1": "Move obstacle B",
+            "0027-0": "Visible",
+            "0027-1": "Visible",
+            "0028-0": "Visible",
+            "0028-1": "Blocked",
+            "0029-0": "Visible",
+            "0029-1": "Blocked",
+            "0030-0": "B",
+            "0030-1": "B",
+            "0031-0": "A",
+            "0031-1": "C",
+            "0032-0": "B",
+            "0032-1": "A",
+            "0033-0": "Move obstacle B",
+            "0033-1": "Move obstacle B",
+            "0034-0": "Move obstacle B",
+            "0034-1": "Move obstacle A",
+            "0035-0": "Move obstacle A",
+            "0035-1": "Move obstacle B",
+            "0036-0": "Blocked",
+            "0036-1": "Visible",
+            "0037-0": "Visible",
+            "0037-1": null,
+            "0038-0": "Blocked",
+            "0038-1": "Visible",
+            "0039-0": "B",
+            "0039-1": "A",
+            "0040-0": "B",
+            "0040-1": "B",
+            "0041-0": "C",
+            "0041-1": "A",
+            "0042-0": "Move obstacle A",
+            "0042-1": "Move obstacle A",
+            "0043-0": "Move obstacle B",
+            "0043-1": "Move obstacle A",
+            "0044-0": "Move obstacle A",
+            "0044-1": "Move obstacle A",
+            "0045-0": "Visible",
+            "0045-1": "Visible",
+            "0046-0": "Visible",
+            "0046-1": "Visible",
+            "0047-0": "Blocked",
+            "0047-1": "Blocked",
+            "0048-0": "B",
+            "0048-1": "A",
+            "0049-0": "B",
+            "0049-1": "B",
+            "0050-0": "C",
+            "0050-1": "B"
+          }
+        },
+        "question-only": {
+          "checkpoint_sha256": "6dcd9a827f5edbfd5f79534e0b63ca29ed203a0ae3a499f2aae6adcb90e3ea09",
+          "received": 200,
+          "scores": {
+            "overall": {
+              "correct": 45,
+              "total": 102,
+              "invalid": 0,
+              "accuracy": 0.4411764705882353
+            },
+            "visibility": {
+              "correct": 16,
+              "total": 36,
+              "invalid": 0,
+              "accuracy": 0.4444444444444444
+            },
+            "easy": {
+              "correct": 16,
+              "total": 34,
+              "invalid": 0,
+              "accuracy": 0.47058823529411764
+            },
+            "visibility/easy": {
+              "correct": 7,
+              "total": 12,
+              "invalid": 0,
+              "accuracy": 0.5833333333333334
+            },
+            "medium": {
+              "correct": 18,
+              "total": 34,
+              "invalid": 0,
+              "accuracy": 0.5294117647058824
+            },
+            "visibility/medium": {
+              "correct": 5,
+              "total": 12,
+              "invalid": 0,
+              "accuracy": 0.4166666666666667
+            },
+            "hard": {
+              "correct": 11,
+              "total": 34,
+              "invalid": 0,
+              "accuracy": 0.3235294117647059
+            },
+            "visibility/hard": {
+              "correct": 4,
+              "total": 12,
+              "invalid": 0,
+              "accuracy": 0.3333333333333333
+            },
+            "blocker": {
+              "correct": 15,
+              "total": 36,
+              "invalid": 0,
+              "accuracy": 0.4166666666666667
+            },
+            "blocker/easy": {
+              "correct": 6,
+              "total": 12,
+              "invalid": 0,
+              "accuracy": 0.5
+            },
+            "blocker/medium": {
+              "correct": 6,
+              "total": 12,
+              "invalid": 0,
+              "accuracy": 0.5
+            },
+            "blocker/hard": {
+              "correct": 3,
+              "total": 12,
+              "invalid": 0,
+              "accuracy": 0.25
+            },
+            "repair": {
+              "correct": 14,
+              "total": 30,
+              "invalid": 0,
+              "accuracy": 0.4666666666666667
+            },
+            "repair/easy": {
+              "correct": 3,
+              "total": 10,
+              "invalid": 0,
+              "accuracy": 0.3
+            },
+            "repair/medium": {
+              "correct": 7,
+              "total": 10,
+              "invalid": 0,
+              "accuracy": 0.7
+            },
+            "repair/hard": {
+              "correct": 4,
+              "total": 10,
+              "invalid": 0,
+              "accuracy": 0.4
+            },
+            "both_pair_members": {
+              "correct": 6,
+              "total": 51,
+              "invalid": 0,
+              "accuracy": 0.11764705882352941
+            },
+            "pairs/visibility": {
+              "correct": 2,
+              "total": 18,
+              "invalid": 0,
+              "accuracy": 0.1111111111111111
+            },
+            "pairs/easy": {
+              "correct": 2,
+              "total": 17,
+              "invalid": 0,
+              "accuracy": 0.11764705882352941
+            },
+            "pairs/visibility/easy": {
+              "correct": 1,
+              "total": 6,
+              "invalid": 0,
+              "accuracy": 0.16666666666666666
+            },
+            "pairs/medium": {
+              "correct": 4,
+              "total": 17,
+              "invalid": 0,
+              "accuracy": 0.23529411764705882
+            },
+            "pairs/visibility/medium": {
+              "correct": 1,
+              "total": 6,
+              "invalid": 0,
+              "accuracy": 0.16666666666666666
+            },
+            "pairs/hard": {
+              "correct": 0,
+              "total": 17,
+              "invalid": 0,
+              "accuracy": 0.0
+            },
+            "pairs/visibility/hard": {
+              "correct": 0,
+              "total": 6,
+              "invalid": 0,
+              "accuracy": 0.0
+            },
+            "pairs/blocker": {
+              "correct": 2,
+              "total": 18,
+              "invalid": 0,
+              "accuracy": 0.1111111111111111
+            },
+            "pairs/blocker/easy": {
+              "correct": 1,
+              "total": 6,
+              "invalid": 0,
+              "accuracy": 0.16666666666666666
+            },
+            "pairs/blocker/medium": {
+              "correct": 1,
+              "total": 6,
+              "invalid": 0,
+              "accuracy": 0.16666666666666666
+            },
+            "pairs/blocker/hard": {
+              "correct": 0,
+              "total": 6,
+              "invalid": 0,
+              "accuracy": 0.0
+            },
+            "pairs/repair": {
+              "correct": 2,
+              "total": 15,
+              "invalid": 0,
+              "accuracy": 0.13333333333333333
+            },
+            "pairs/repair/easy": {
+              "correct": 0,
+              "total": 5,
+              "invalid": 0,
+              "accuracy": 0.0
+            },
+            "pairs/repair/medium": {
+              "correct": 2,
+              "total": 5,
+              "invalid": 0,
+              "accuracy": 0.4
+            },
+            "pairs/repair/hard": {
+              "correct": 0,
+              "total": 5,
+              "invalid": 0,
+              "accuracy": 0.0
+            }
+          },
+          "categories": {
+            "overall": {
+              "correct": 45,
+              "wrong_valid": 57
+            },
+            "visibility": {
+              "correct": 16,
+              "wrong_valid": 20
+            },
+            "visibility/easy": {
+              "correct": 7,
+              "wrong_valid": 5
+            },
+            "visibility/medium": {
+              "correct": 5,
+              "wrong_valid": 7
+            },
+            "visibility/hard": {
+              "correct": 4,
+              "wrong_valid": 8
+            },
+            "blocker": {
+              "wrong_valid": 21,
+              "correct": 15
+            },
+            "blocker/easy": {
+              "wrong_valid": 6,
+              "correct": 6
+            },
+            "blocker/medium": {
+              "wrong_valid": 6,
+              "correct": 6
+            },
+            "blocker/hard": {
+              "correct": 3,
+              "wrong_valid": 9
+            },
+            "repair": {
+              "correct": 14,
+              "wrong_valid": 16
+            },
+            "repair/easy": {
+              "correct": 3,
+              "wrong_valid": 7
+            },
+            "repair/medium": {
+              "correct": 7,
+              "wrong_valid": 3
+            },
+            "repair/hard": {
+              "correct": 4,
+              "wrong_valid": 6
+            }
+          },
+          "visibility": {
+            "blocked": 18,
+            "false_visible": 8,
+            "pairs": 18,
+            "repeated": 12
+          },
+          "showcase": {
+            "0001-0": "B",
+            "0001-1": "A"
+          },
+          "choices": {
+            "0000-0": "Blocked",
+            "0000-1": "Blocked",
+            "0001-0": "Blocked",
+            "0001-1": "Visible",
+            "0002-0": "Blocked",
+            "0002-1": "Blocked",
+            "0003-0": "B",
+            "0003-1": "B",
+            "0004-0": "C",
+            "0004-1": "A",
+            "0005-0": "A",
+            "0005-1": "C",
+            "0006-0": "Move obstacle A",
+            "0006-1": "Move obstacle A",
+            "0007-0": "Move obstacle B",
+            "0007-1": "Move obstacle A",
+            "0008-0": "Move obstacle A",
+            "0008-1": "Move obstacle A",
+            "0009-0": "Blocked",
+            "0009-1": "Visible",
+            "0010-0": "Visible",
+            "0010-1": "Visible",
+            "0011-0": "Visible",
+            "0011-1": "Blocked",
+            "0012-0": "A",
+            "0012-1": "A",
+            "0013-0": "B",
+            "0013-1": "B",
+            "0014-0": "C",
+            "0014-1": "B",
+            "0015-0": "Move obstacle A",
+            "0015-1": "Move obstacle A",
+            "0016-0": "Move obstacle A",
+            "0016-1": "Move obstacle A",
+            "0017-0": "Move obstacle B",
+            "0017-1": "Move obstacle B",
+            "0018-0": "Visible",
+            "0018-1": "Visible",
+            "0019-0": "Visible",
+            "0019-1": "Blocked",
+            "0020-0": "Visible",
+            "0020-1": "Visible",
+            "0021-0": "B",
+            "0021-1": "B",
+            "0022-0": "A",
+            "0022-1": "A",
+            "0023-0": "D",
+            "0023-1": "B",
+            "0024-0": "Move obstacle B",
+            "0024-1": "Move obstacle A",
+            "0025-0": "Move obstacle A",
+            "0025-1": "Move obstacle A",
+            "0026-0": "Move obstacle A",
+            "0026-1": "Move obstacle A",
+            "0027-0": "Visible",
+            "0027-1": "Visible",
+            "0028-0": "Blocked",
+            "0028-1": "Blocked",
+            "0029-0": "Visible",
+            "0029-1": "Blocked",
+            "0030-0": "B",
+            "0030-1": "A",
+            "0031-0": "A",
+            "0031-1": "A",
+            "0032-0": "C",
+            "0032-1": "D",
+            "0033-0": "Move obstacle A",
+            "0033-1": "Move obstacle B",
+            "0034-0": "Move obstacle A",
+            "0034-1": "Move obstacle B",
+            "0035-0": "Move obstacle A",
+            "0035-1": "Move obstacle B",
+            "0036-0": "Blocked",
+            "0036-1": "Blocked",
+            "0037-0": "Visible",
+            "0037-1": "Blocked",
+            "0038-0": "Blocked",
+            "0038-1": "Blocked",
+            "0039-0": "A",
+            "0039-1": "A",
+            "0040-0": "B",
+            "0040-1": "A",
+            "0041-0": "C",
+            "0041-1": "A",
+            "0042-0": "Move obstacle B",
+            "0042-1": "Move obstacle B",
+            "0043-0": "Move obstacle B",
+            "0043-1": "Move obstacle B",
+            "0044-0": "Move obstacle B",
+            "0044-1": "Move obstacle B",
+            "0045-0": "Blocked",
+            "0045-1": "Blocked",
+            "0046-0": "Blocked",
+            "0046-1": "Blocked",
+            "0047-0": "Blocked",
+            "0047-1": "Blocked",
+            "0048-0": "A",
+            "0048-1": "B",
+            "0049-0": "A",
+            "0049-1": "A",
+            "0050-0": "C",
+            "0050-1": "A"
+          }
+        }
+      },
+      "transitions": {
+        "both_correct": 18,
+        "vision_only_correct": 26,
+        "question_only_correct": 27,
+        "neither_correct": 31
+      },
+      "matched_comparison": {
+        "unit": "layout group",
+        "groups": 42,
+        "samples": 2000,
+        "scenes": {
+          "difference": -0.00980392156862745,
+          "low": -0.11458333333333333,
+          "high": 0.1
+        },
+        "strict_pairs": {
+          "difference": 0.0392156862745098,
+          "low": -0.0851063829787234,
+          "high": 0.16
+        }
+      }
+    }
+  ]
+}
