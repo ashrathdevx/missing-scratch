@@ -1,6 +1,6 @@
 {
   "dataset": "b1bb924611d7c0ef40a68d961309fa939f67535edd72f7a795e2c50859378423",
-  "recorded_at": "2026-11-29T09:58:23.288638+00:00",
+  "recorded_at": "2026-11-29T10:10:02.802862+00:00",
   "runs": [
     {
       "provider": "gemini",
@@ -20,7 +20,7 @@
       "provider": "groq",
       "model": "qwen/qwen3.8-27b",
       "mode": "vision",
-      "received": 63,
+      "received": 87,
       "target": 200
     },
     {

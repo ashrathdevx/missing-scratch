@@ -1,0 +1,80 @@
+{
+  "dataset": "b1bb924611d7c0ef40a68d961309fa939f67535edd72f7a795e2c50859378423",
+  "trials": 3,
+  "sampling": "provider defaults",
+  "design": "One complete pair per task and tier, selected by a fixed hash of pair ID",
+  "strata": [
+    {
+      "task": "blocker",
+      "difficulty": "easy",
+      "ids": [
+        "0057-0",
+        "0057-1"
+      ]
+    },
+    {
+      "task": "blocker",
+      "difficulty": "hard",
+      "ids": [
+        "0032-0",
+        "0032-1"
+      ]
+    },
+    {
+      "task": "blocker",
+      "difficulty": "medium",
+      "ids": [
+        "0067-0",
+        "0067-1"
+      ]
+    },
+    {
+      "task": "repair",
+      "difficulty": "easy",
+      "ids": [
+        "0033-0",
+        "0033-1"
+      ]
+    },
+    {
+      "task": "repair",
+      "difficulty": "hard",
+      "ids": [
+        "0080-0",
+        "0080-1"
+      ]
+    },
+    {
+      "task": "repair",
+      "difficulty": "medium",
+      "ids": [
+        "0034-0",
+        "0034-1"
+      ]
+    },
+    {
+      "task": "visibility",
+      "difficulty": "easy",
+      "ids": [
+        "0027-0",
+        "0027-1"
+      ]
+    },
+    {
+      "task": "visibility",
+      "difficulty": "hard",
+      "ids": [
+        "0056-0",
+        "0056-1"
+      ]
+    },
+    {
+      "task": "visibility",
+      "difficulty": "medium",
+      "ids": [
+        "0019-0",
+        "0019-1"
+      ]
+    }
+  ]
+}

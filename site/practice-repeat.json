@@ -1,0 +1,59 @@
+{
+  "dataset": "f16552c192b21d90a5f35c5fad059f896e2f46fa84c1ba8b52979698bed2f76d",
+  "scope": "Simulator with-image practice only",
+  "results": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "compared": 10,
+      "first_correct": 6,
+      "second_correct": 6,
+      "same": 10,
+      "changed": []
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "compared": 10,
+      "first_correct": 4,
+      "second_correct": 6,
+      "same": 4,
+      "changed": [
+        {
+          "case": "cell/fixture-clearance",
+          "before": "B",
+          "after": "A",
+          "expected": "A"
+        },
+        {
+          "case": "warehouse/staging-clearance",
+          "before": "A",
+          "after": "B",
+          "expected": "B"
+        },
+        {
+          "case": "dock/first-of-two",
+          "before": "B",
+          "after": "A",
+          "expected": "A"
+        },
+        {
+          "case": "cell/return-path",
+          "before": "C",
+          "after": "B",
+          "expected": "C"
+        },
+        {
+          "case": "dock/maintenance-recovery",
+          "before": "C",
+          "after": "A",
+          "expected": "C"
+        },
+        {
+          "case": "warehouse/two-segment-repair",
+          "before": "A",
+          "after": "C",
+          "expected": "C"
+        }
+      ]
+    }
+  ]
+}

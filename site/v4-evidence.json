@@ -1,0 +1,244 @@
+{
+  "dataset": "b1bb924611d7c0ef40a68d961309fa939f67535edd72f7a795e2c50859378423",
+  "random_choice": {
+    "overall": {
+      "scenes": 200,
+      "pairs": 100,
+      "scene_accuracy": 0.45416666666666666,
+      "strict_pair_accuracy": 0.21409722222222222
+    },
+    "visibility": {
+      "scenes": 68,
+      "pairs": 34,
+      "scene_accuracy": 0.5,
+      "strict_pair_accuracy": 0.25
+    },
+    "blocker": {
+      "scenes": 66,
+      "pairs": 33,
+      "scene_accuracy": 0.3611111111111111,
+      "strict_pair_accuracy": 0.1412037037037037
+    },
+    "repair": {
+      "scenes": 66,
+      "pairs": 33,
+      "scene_accuracy": 0.5,
+      "strict_pair_accuracy": 0.25
+    }
+  },
+  "runs": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "mode": "vision",
+      "replies": {
+        "overall": {
+          "correct": 122,
+          "wrong_valid": 78
+        },
+        "visibility": {
+          "correct": 34,
+          "wrong_valid": 34
+        },
+        "visibility/easy": {
+          "correct": 15,
+          "wrong_valid": 9
+        },
+        "visibility/medium": {
+          "wrong_valid": 13,
+          "correct": 9
+        },
+        "visibility/hard": {
+          "wrong_valid": 12,
+          "correct": 10
+        },
+        "blocker": {
+          "correct": 46,
+          "wrong_valid": 20
+        },
+        "blocker/easy": {
+          "correct": 13,
+          "wrong_valid": 9
+        },
+        "blocker/medium": {
+          "correct": 16,
+          "wrong_valid": 6
+        },
+        "blocker/hard": {
+          "correct": 17,
+          "wrong_valid": 5
+        },
+        "repair": {
+          "correct": 42,
+          "wrong_valid": 24
+        },
+        "repair/easy": {
+          "correct": 16,
+          "wrong_valid": 6
+        },
+        "repair/medium": {
+          "correct": 14,
+          "wrong_valid": 8
+        },
+        "repair/hard": {
+          "wrong_valid": 10,
+          "correct": 12
+        }
+      },
+      "visibility": {
+        "blocked": 34,
+        "false_visible": 14,
+        "pairs": 34,
+        "repeated": 20
+      }
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "mode": "question-only",
+      "replies": {
+        "overall": {
+          "correct": 89,
+          "wrong_valid": 92,
+          "image_requested": 19
+        },
+        "visibility": {
+          "correct": 34,
+          "wrong_valid": 34
+        },
+        "visibility/easy": {
+          "correct": 9,
+          "wrong_valid": 15
+        },
+        "visibility/medium": {
+          "correct": 10,
+          "wrong_valid": 12
+        },
+        "visibility/hard": {
+          "correct": 15,
+          "wrong_valid": 7
+        },
+        "blocker": {
+          "wrong_valid": 29,
+          "correct": 18,
+          "image_requested": 19
+        },
+        "blocker/easy": {
+          "wrong_valid": 13,
+          "correct": 9
+        },
+        "blocker/medium": {
+          "correct": 9,
+          "wrong_valid": 13
+        },
+        "blocker/hard": {
+          "image_requested": 19,
+          "wrong_valid": 3
+        },
+        "repair": {
+          "wrong_valid": 29,
+          "correct": 37
+        },
+        "repair/easy": {
+          "wrong_valid": 10,
+          "correct": 12
+        },
+        "repair/medium": {
+          "correct": 13,
+          "wrong_valid": 9
+        },
+        "repair/hard": {
+          "correct": 12,
+          "wrong_valid": 10
+        }
+      },
+      "visibility": {
+        "blocked": 34,
+        "false_visible": 17,
+        "pairs": 34,
+        "repeated": 22
+      }
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "mode": "question-only",
+      "replies": {
+        "overall": {
+          "correct": 90,
+          "wrong_valid": 110
+        },
+        "visibility": {
+          "correct": 30,
+          "wrong_valid": 38
+        },
+        "visibility/easy": {
+          "correct": 13,
+          "wrong_valid": 11
+        },
+        "visibility/medium": {
+          "correct": 9,
+          "wrong_valid": 13
+        },
+        "visibility/hard": {
+          "correct": 8,
+          "wrong_valid": 14
+        },
+        "blocker": {
+          "wrong_valid": 33,
+          "correct": 33
+        },
+        "blocker/easy": {
+          "wrong_valid": 8,
+          "correct": 14
+        },
+        "blocker/medium": {
+          "wrong_valid": 12,
+          "correct": 10
+        },
+        "blocker/hard": {
+          "correct": 9,
+          "wrong_valid": 13
+        },
+        "repair": {
+          "correct": 27,
+          "wrong_valid": 39
+        },
+        "repair/easy": {
+          "correct": 6,
+          "wrong_valid": 16
+        },
+        "repair/medium": {
+          "correct": 12,
+          "wrong_valid": 10
+        },
+        "repair/hard": {
+          "correct": 9,
+          "wrong_valid": 13
+        }
+      },
+      "visibility": {
+        "blocked": 34,
+        "false_visible": 15,
+        "pairs": 34,
+        "repeated": 24
+      }
+    }
+  ],
+  "showcase": [
+    {
+      "case": "0001-0",
+      "answer": "Blocked",
+      "reply": "A",
+      "choice": "Visible",
+      "image_sha256": "c8cc6035ab76b2b3bfc47e6157eba57411b8dd59d44b19976b70b97319209421"
+    },
+    {
+      "case": "0001-1",
+      "answer": "Visible",
+      "reply": "A",
+      "choice": "Visible",
+      "image_sha256": "32950cac56c242e5aa6cbf683d047d900e1d737fb5ff8d485e514738c76191ef"
+    }
+  ]
+}

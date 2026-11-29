@@ -1213,16 +1213,19 @@ window.addEventListener('hashchange', event => {
 });
 simulate();
 
-function buildJudgePair(replay, pilot) {
+function buildJudgePair(replay, pilot, finding) {
   const status = by('judge-pair-status');
   const reset = by('judge-reset');
   const summary = by('judge-pair-finding');
-  const pair = ['0000-0', '0000-1'].map(id => state.cases.find(scene => scene.id === id));
-  if (!Array.isArray(replay) || pair.some((scene,index) => !scene || replay[index]?.id !== scene.id ||
+  const pair = replay.map(item => state.cases.find(scene => scene.id === item.id));
+  if (pair.length !== 2 || pair.some((scene,index) => !scene ||
       replay[index].visible !== (scene.answer === 'Visible'))) {
-    status.textContent = 'The opening pair evidence could not be verified.';
+    status.textContent = 'The pair evidence could not be verified.';
     return;
   }
+  summary.hidden = true;
+  summary.replaceChildren();
+  by('judge-pair-title').textContent = finding ? 'Predict the full-run visibility pair' : 'Try the opening visibility pair';
   const cards = pair.map((scene,index) => {
     const card = document.createElement('article');
     const title = document.createElement('h3');
@@ -1239,7 +1242,7 @@ function buildJudgePair(replay, pilot) {
     image.alt = 'Frozen top-down camera, mirror and obstacle diagram for ' + scene.id;
     image.width = 680;
     image.height = 248;
-    const {ray} = frozenSightline(scene, replay[index].scene);
+    const {ray, proof} = frozenSightline(scene, replay[index].scene);
     ray.setAttribute('hidden', '');
     diagram.append(image, ray);
     const choices = document.createElement('div');
@@ -1253,7 +1256,7 @@ function buildJudgePair(replay, pilot) {
     const readout = document.createElement('div');
     readout.className = 'scene-readout';
     readout.hidden = true;
-    const view = {card, response, choices, ray, readout, result, selected:null};
+    const view = {card, response, choices, ray, proof, readout, result, selected:null};
     renderAnswerOptions(choices, scene.options, option => {
       view.selected = option;
       updatePredictionStatus();
@@ -1282,11 +1285,11 @@ function buildJudgePair(replay, pilot) {
       view.ray.removeAttribute('hidden');
       renderSceneReadout(view.readout, pair[index], pilot);
       view.choices.hidden = true;
-      renderComparison(view.result, {scene:pair[index], choice:view.selected, proof:frozenProof(pair[index]), pilot});
+      renderComparison(view.result, {scene:pair[index], choice:view.selected, proof:view.proof, pilot});
       view.result.hidden = false;
     });
     const title = document.createElement('h3');
-    title.textContent = 'Opening pair results';
+    title.textContent = 'Visibility pair results';
     const verdict = document.createElement('p');
     const score = correct + '/2 scenes correct · ' + Number(correct === 2) + '/1 strict pairs correct.';
     verdict.textContent = 'You · ' + score;
@@ -1304,7 +1307,14 @@ function buildJudgePair(replay, pilot) {
       list.append(item);
     }
     if (list.childElementCount) summary.append(list);
-    if (pilot?.models.some(model => model.name === 'Gemini 3 Flash Preview' &&
+    if (finding) {
+      const paragraph = document.createElement('p');
+      paragraph.textContent = 'Gemini 3.1 Flash-Lite answered Visible on both scenes. In the full with-image run, ' +
+        finding.false_visible + '/' + finding.blocked + ' blocked targets were marked visible, and the model repeated ' +
+        'the same answer on ' + finding.repeated + '/' + finding.pairs +
+        ' visibility pairs. An inspector relying on a false Visible reply could skip the hidden spot.';
+      summary.append(paragraph);
+    } else if (pilot?.models.some(model => model.name === 'Gemini 3 Flash Preview' &&
         pair.every(scene => model.rows.some(row => row.case === scene.id && row.mode === 'vision' &&
           pilotPrediction(row, scene) === 'Blocked')))) {
       const finding = document.createElement('p');
@@ -1315,7 +1325,7 @@ function buildJudgePair(replay, pilot) {
     status.textContent = score;
     focusView.result.focus({preventScroll:true});
   }
-  reset.addEventListener('click', () => {
+  reset.onclick = () => {
     for (const view of cards) {
       view.selected = null;
       view.ray.setAttribute('hidden', '');
@@ -1329,7 +1339,67 @@ function buildJudgePair(replay, pilot) {
     summary.replaceChildren();
     updatePredictionStatus();
     cards[0].choices.firstElementChild.focus();
-  });
+  };
+}
+
+async function loadEvidencePair(digest, pilot) {
+  const read = name => fetch(name).then(response => response.ok ? response.json() : null).catch(() => null);
+  const [replay, pixels, report, repeats] = await Promise.all([
+    read('replay.json'), read('pixel-audit.json'), read('v4-evidence.json'), read('v4-stability.json')
+  ]);
+  const imageRun = report?.runs.find(run => run.model === 'gemini-3.1-flash-lite' && run.mode === 'vision');
+  const imageReplies = report?.showcase ?? [];
+  const showcaseValid = digest && report?.dataset === digest && pixels?.dataset === digest && imageRun &&
+    imageReplies.length === 2 && imageReplies.every(row => pixels.showcase[row.case] &&
+      state.cases.some(scene => scene.id === row.case && scene.answer === row.answer && scene.image_sha256 === row.image_sha256));
+  if (digest && pixels?.dataset === digest) {
+    by('pixel-proof-text').textContent = pixels.decoded_and_matched + '/' + pixels.cases +
+      ' PNGs produced the frozen answer. A ±3 px boundary check flagged ' + pixels.sensitive.length +
+      (pixels.sensitive.length ? ' case for sensitivity: ' + pixels.sensitive.join(', ') + '.' : ' cases.');
+    by('pixel-proof').hidden = false;
+    if (repeats?.dataset === digest) {
+      const modes = repeats.reports.reduce((sum, record) => sum + record.trials.length, 0);
+      const settled = repeats.reports.some(record => record.trials.length >= repeats.plan.trials);
+      by('v4-stability-status').textContent = 'V4 stability snapshot: ' + repeats.unique_scenes +
+        ' scenes across ' + repeats.plan.strata.length + ' pairs. ' + modes + ' complete trial modes recorded. ' +
+        (settled ? 'See the repeat-run report for agreement and correctness changes.' : 'The three-trial comparison is pending.');
+    }
+  }
+  if (showcaseValid) {
+    const counts = imageRun.visibility;
+    by('v4-finding').textContent = 'Gemini 3.1 Flash-Lite with image marked ' + counts.false_visible + '/' + counts.blocked +
+      ' blocked targets visible and repeated its answer on ' + counts.repeated + '/' + counts.pairs + ' visibility pairs.';
+    const textRun = report.runs.find(run => run.model === imageRun.model && run.mode === 'question-only');
+    if (textRun) by('v4-reply-categories').textContent = 'Question only: ' + (textRun.replies.overall.image_requested ?? 0) +
+      ' requests for an image, ' + (textRun.replies.overall.blank ?? 0) + ' blank replies and ' +
+      (textRun.replies.overall.invalid_other ?? 0) + ' other invalid replies.';
+    const pct = value => (100 * value).toFixed(1) + '%';
+    by('v4-baselines').replaceChildren(...Object.entries(report.random_choice).map(([task, entry]) => {
+      const item = document.createElement('li');
+      item.textContent = (task === 'blocker' ? 'First obstruction' : task[0].toUpperCase() + task.slice(1)) +
+        ' · ' + pct(entry.scene_accuracy) + ' across ' + entry.scenes + ' scenes · ' +
+        pct(entry.strict_pair_accuracy) + ' across ' + entry.pairs + ' strict pairs';
+      return item;
+    }));
+    by('v4-controls').hidden = false;
+  }
+  let selection;
+  function routePair() {
+    if (!location.hash.startsWith('#evidence')) return;
+    const showOpening = !showcaseValid || location.hash === '#evidence/opening';
+    if (selection === showOpening) return;
+    selection = showOpening;
+    if (showOpening) {
+      buildJudgePair(replay ?? [], pilot);
+      return;
+    }
+    const model = {name:'Gemini 3.1 Flash-Lite', provider:'gemini', rows:imageReplies.map(row =>
+      ({case:row.case, mode:'vision', predicted:row.reply}))};
+    buildJudgePair(imageReplies.map(row => ({id:row.case, visible:row.answer === 'Visible',
+      scene:pixels.showcase[row.case]})), {models:[model]}, imageRun.visibility);
+  }
+  window.addEventListener('hashchange', routePair);
+  routePair();
 }
 
 const practicePilotReady = fetch('practice-pilot.json')
@@ -1373,8 +1443,8 @@ fetch('cases.json').then(response => {
       const recordedPilot = hash && hash === pilot?.dataset ? pilot : null;
       buildLab(recordedPilot, hash && hash === roundGeometry?.dataset ? roundGeometry.scenes : {});
       renderBenchmarkPilot(recordedPilot);
-      void fetch('replay.json').then(response => response.json()).then(replay => buildJudgePair(replay, recordedPilot))
-        .catch(() => { by('judge-pair-status').textContent = 'The opening pair evidence is unavailable.'; });
+      void loadEvidencePair(hash, recordedPilot)
+        .catch(() => { by('judge-pair-status').textContent = 'The pair evidence is unavailable.'; });
       const coverage = new Set(recordedPilot?.models.flatMap(model => model.rows.map(row => row.case)) ?? []);
       by('benchmark-pilot-count').textContent = coverage.size
         ? coverage.size + ' scenes with recorded pilot answers' : 'No verified pilot results are available.';

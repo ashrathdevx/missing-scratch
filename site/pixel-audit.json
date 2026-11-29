@@ -1,0 +1,73 @@
+{
+  "dataset": "b1bb924611d7c0ef40a68d961309fa939f67535edd72f7a795e2c50859378423",
+  "cases": 200,
+  "decoded_and_matched": 200,
+  "matches_by_task": {
+    "visibility": 68,
+    "blocker": 66,
+    "repair": 66
+  },
+  "sensitivity": "Answer or uniqueness changed at \u00b13 px obstacle and mirror margins",
+  "sensitive": [
+    "0070-0"
+  ],
+  "failures": {},
+  "showcase": {
+    "0001-0": {
+      "camera": [
+        42.0,
+        21.0
+      ],
+      "target": [
+        64.0,
+        21.0
+      ],
+      "mirror": [
+        43.0,
+        63.0
+      ],
+      "blocks": {
+        "B": [
+          86.0,
+          11.0,
+          90.0,
+          15.0
+        ],
+        "A": [
+          44.0,
+          9.0,
+          50.0,
+          13.0
+        ]
+      }
+    },
+    "0001-1": {
+      "camera": [
+        42.0,
+        21.0
+      ],
+      "target": [
+        64.0,
+        21.0
+      ],
+      "mirror": [
+        43.0,
+        63.0
+      ],
+      "blocks": {
+        "A": [
+          33.0,
+          9.0,
+          39.0,
+          13.0
+        ],
+        "B": [
+          86.0,
+          11.0,
+          90.0,
+          15.0
+        ]
+      }
+    }
+  }
+}
