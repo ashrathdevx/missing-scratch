@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#eff6f4">
-<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=readable-practice-answers-v1"><script src="bench.js?v=inspection-round-v2" defer></script><script src="builder.js?v=judge-evidence-v1" defer></script><script src="app.js?v=inspection-polish-v1" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
+<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=evidence-reading-v1"><script src="bench.js?v=inspection-round-v2" defer></script><script src="builder.js?v=judge-evidence-v1" defer></script><script src="app.js?v=evidence-reading-v1" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
 </head>
 <body>
 <div class="site-opening" aria-hidden="true">
@@ -345,70 +345,132 @@
 </details>
 </section>
 
-<section data-page="evidence" class="page" hidden>
-<p class="eyebrow">Track 2 · Validation</p><h1 class="page-title">Evidence</h1>
-<p class="lead">Make both predictions, then compare the verified ray with what the model answered on those exact diagrams.</p>
-<section class="panel table-panel judge-pair" aria-labelledby="judge-pair-title" id="judge-pair">
-<h2 id="judge-pair-title">Inspect a visibility pair</h2>
+<section data-page="evidence" class="page evidence-page" hidden>
+<header class="evidence-intro">
+<h1 class="page-title">Evidence</h1>
+<p class="lead">Try the inspection decision, then see how we checked the answers and what still needs validation.</p>
+<div class="actions evidence-jump" role="group" aria-label="On this page">
+<button type="button" class="primary" data-scroll="judge-pair">Try the two-scene challenge</button>
+<button type="button" class="secondary" data-scroll="evidence-validation">See validation results</button>
+</div>
+</header>
+
+<section class="panel table-panel judge-pair" aria-labelledby="judge-pair-title" id="judge-pair" tabindex="-1">
+<div class="evidence-challenge-head">
+<div><h2 id="judge-pair-title">Inspect a visibility pair</h2>
+<p class="evidence-question">Can the camera see the marked target through the mirror?</p>
+<p class="detail">Answer both scenes to reveal the verified sightlines and recorded model replies.</p></div>
 <nav class="tool-row" aria-label="Evidence examples">
 <a class="text-link" href="#evidence">Full-run example</a><a class="text-link" href="#evidence/opening">Opening pilot pair</a>
 </nav>
-<p class="detail">Can the camera see the marked target through the mirror? Choose an answer for each diagram to reveal both sightlines and compare replies.</p>
+</div>
 <div class="judge-workspace">
 <div id="judge-scenes" class="judge-scenes"></div>
 <div id="judge-response-rail" class="judge-response-rail"></div>
 </div>
-<div class="tool-row judge-actions"><button id="judge-reset" type="button" disabled>Reset</button></div>
+<div class="tool-row judge-actions">
 <p id="judge-pair-status" class="detail" role="status">Loading the frozen diagrams…</p>
+<button id="judge-reset" type="button" disabled>Reset</button>
+</div>
 <div id="judge-pair-finding" class="pair-summary" hidden></div>
 <nav class="tool-row judge-followup" aria-label="More inspection cases">
 <a class="text-link" href="#lab/benchmark/0003-0">Next benchmark case <span aria-hidden="true">→</span></a>
-<a class="text-link" href="#simulator">All practice cases</a>
+<a class="text-link" href="#simulator">Browse practice cases</a>
 </nav>
 </section>
-<div class="panel evidence-proof">
-<div><span class="status done">Synthetic geometry checked</span><h2><span id="evidence-count">—</span> cases with reference answers</h2>
-<p>Two geometry methods check each generated case. The manifest ties each answer to the exact image evaluated.</p></div>
-<div class="actions"><a class="primary" href="#lab/benchmark/0000-0">Open the benchmark example in Lab</a><a class="secondary" href="cases.json" download>Download manifest</a></div>
+
+<section class="evidence-section" id="evidence-validation" tabindex="-1" aria-labelledby="evidence-validation-title">
+<h2 id="evidence-validation-title">What we verified</h2>
+<div class="evidence-grid">
+<article class="panel evidence-card">
+<h3>Reference answers</h3>
+<strong class="evidence-metric" id="evidence-count">—</strong>
+<p>Two geometry methods check each case. The manifest links every answer to its exact image.</p>
+<a class="text-link" href="cases.json" download>Download V4 manifest</a>
+</article>
+<article class="panel evidence-card" id="pixel-proof" hidden>
+<h3>Answers recovered from images</h3>
+<strong class="evidence-metric" id="pixel-proof-score"></strong>
+<p id="pixel-proof-text"></p>
+<a class="text-link" href="pixel-audit.json" download>Download PNG audit</a>
+</article>
+<article class="panel evidence-card" id="reproduction-proof" hidden>
+<h3>Images rebuilt byte for byte</h3>
+<strong class="evidence-metric" id="reproduction-images"></strong>
+<p>The frozen manifest and images matched a clean Docker rebuild on Linux ARM64.</p>
+<a class="text-link" href="reproduction.json" download>Download rebuild record</a>
+</article>
 </div>
-<article id="pixel-proof" class="panel evidence-proof" hidden>
-<div><h2>Answers recovered from the rendered PNGs</h2><p id="pixel-proof-text"></p><p id="v4-stability-status" class="detail"></p>
-<p class="detail">The decoder uses the V4 palette and known label vocabulary. It reconstructs the diagram, then runs the existing geometry checks. It measures evidence in the image and leaves human readability to the blind review.</p></div>
-<div class="actions"><a class="text-link" href="pixel-audit.json" download>Download PNG audit</a><a class="text-link" href="v4-stability.json" download>Download V4 repeat-run status</a><a class="text-link" href="practice-repeat.json" download>Download separate practice repeats</a></div>
-</article>
-<div class="panel evidence-proof"><div><h2>Shortcut checks</h2>
+<div class="evidence-details panel">
+<details>
+<summary>How we checked the rendered diagrams</summary>
+<div>
+<p>The decoder uses the V4 palette and known labels to reconstruct each diagram, then applies the geometry checks. The planned blind review will measure whether people can read the same diagrams reliably.</p>
+<a class="text-link" href="validation-v4.json" download>Download geometry and review-packet audit</a>
+</div>
+</details>
+<details>
+<summary>Could models guess from layout shortcuts?</summary>
+<div>
 <p id="shortcut-audit" role="status">Loading the shortcut audit…</p>
-<p class="detail">Each obstacle position now appears with both outcomes across different camera layouts. This diagnostic rules out position alone on these visibility cases. It does not rule out other shortcuts.</p></div>
-<div class="actions"><a class="text-link" href="validity-audit.json" download>Download layout audit</a><a class="text-link" href="validation-v4.json" download>Download geometry and packet audit</a></div></div>
-<article class="panel evidence-proof">
-<div><h2>What difficulty changes in V4</h2>
-<p>Obstruction cases add choices from two to four. Visibility and repair use overlapping clearance ranges across tiers. In Gemini’s completed image run, repair accuracy declined across tiers while obstruction accuracy increased. Human difficulty calibration is pending.</p></div>
-<div class="actions"><a class="text-link" href="difficulty-rubric.md">Read the difficulty rubric</a><a class="text-link" href="difficulty-v4.json" download>Download per-case measurements</a></div>
-</article>
-<article id="reproduction-proof" class="panel evidence-proof" hidden>
-<div><span class="status done">Clean Docker rebuild</span><h2><span id="reproduction-images"></span> images matched byte for byte</h2>
-<p>The frozen manifest and images matched a rebuild from the committed source on Linux ARM64. A second operator’s run is pending.</p></div>
-<div class="actions"><a class="text-link" href="rebuild-guide.md">Run the clean rebuild</a><a class="text-link" href="reproduction.json" download>Download original rebuild record</a><a class="text-link" href="reproduction-operator.json" download>Download follow-up rebuild record</a></div>
-</article>
-<article class="panel evidence-proof tabletop-video">
-<div><h2>How to stage the tabletop check</h2>
+<p>Across different camera layouts, the same obstacle position can lead to either visibility outcome. The audit tests specific position-based rules.</p>
+<a class="text-link" href="validity-audit.json" download>Download shortcut audit</a>
+</div>
+</details>
+<details>
+<summary>Do difficulty tiers and repeated runs hold up?</summary>
+<div>
+<p>Obstruction cases add choices from two to four. Visibility and repair use overlapping clearance ranges. In Gemini’s image run, repair accuracy fell across tiers while obstruction accuracy rose.</p>
+<p id="v4-stability-status" class="detail"></p>
+<ul class="evidence-links">
+<li><a class="text-link" href="difficulty-rubric.md">Read the difficulty rubric</a></li>
+<li><a class="text-link" href="difficulty-v4.json" download>Download per-case measurements</a></li>
+<li><a class="text-link" href="v4-stability.json" download>Download V4 repeat-run status</a></li>
+<li><a class="text-link" href="practice-repeat.json" download>Download separate practice repeats</a></li>
+</ul>
+</div>
+</details>
+<details>
+<summary>How to reproduce the release</summary>
+<div>
+<p>The rebuild guide gives the commands and explains how to check the manifest and image hashes.</p>
+<ul class="evidence-links">
+<li><a class="text-link" href="rebuild-guide.md">Read the rebuild guide</a></li>
+<li><a class="text-link" href="reproduction-operator.json" download>Download follow-up rebuild record</a></li>
+</ul>
+</div>
+</details>
+</div>
+</section>
+
+<section class="evidence-section" aria-labelledby="evidence-pending-title">
+<h2 id="evidence-pending-title">What still needs validation</h2>
+<div class="evidence-grid">
+<article class="panel evidence-card"><h3>Blind human review</h3><p>The packet contains 72 verified inputs, 24 per task. Independent reviewer agreement and human difficulty calibration are pending.</p><a class="text-link" href="https://github.com/ashrathdevx/missing-scratch/blob/main/evidence/RUNBOOK.md#collect-the-evidence">Read the review protocol</a></article>
+<article class="panel evidence-card"><h3>Physical camera check</h3><p>The two tabletop layouts still need overhead photos, original mirror-view frames, and recorded observations.</p><a class="text-link" href="https://github.com/ashrathdevx/missing-scratch/blob/main/evidence/CAPTURE.md">Read the capture protocol</a></article>
+<article class="panel evidence-card"><h3>Independent rebuild</h3><p>A second operator’s rebuild from a separate checkout is pending.</p><a class="text-link" href="rebuild-guide.md">Run the rebuild</a></article>
+</div>
+<div class="evidence-details panel">
+<details class="tabletop-video">
+<summary>See how to stage the tabletop check</summary>
+<div>
 <p>Keep the phone, mirror, and marked target fixed. Slide the carton, then compare what the phone sees through the mirror in each position.</p>
-<p class="detail">This AI-generated clip illustrates how to set up the experiment.</p></div>
+<p>This AI-generated clip illustrates the experimental setup.</p>
 <video controls playsinline preload="none" poster="tabletop-reenactment.jpg" aria-label="AI-generated tabletop setup demonstration" width="1280" height="720">
 <source src="tabletop-reenactment.mp4" type="video/mp4">
 <a href="tabletop-reenactment.mp4">Download the setup video</a></video>
-<a class="text-link" href="#lab/benchmark/0000-0">Inspect the carton example in Lab <span aria-hidden="true">↗</span></a>
-<div class="tabletop-reference">
-<h3>See the effect with a real mirror</h3>
-<p>In this external demonstration, changing the viewing angle reveals an object hidden behind a sheet of paper. The Missing Scratch camera check is pending.</p>
-<a class="text-link" href="https://www.youtube.com/watch?v=Tx-JofebHWE">Watch Amitesh’s mirror demonstration on YouTube <span aria-hidden="true">↗</span></a>
+<ul class="evidence-links">
+<li><a class="text-link" href="#lab/benchmark/0000-0">Inspect the carton example in Lab</a></li>
+<li><a class="text-link" href="https://www.youtube.com/watch?v=Tx-JofebHWE">Watch Amitesh’s real-mirror demonstration</a></li>
+</ul>
 </div>
-</article>
-<div class="evidence-rows">
-<article class="panel evidence-row"><div><h2>Blind human review</h2><p>72 exact inputs verified: 24 per task. Independent reviewer agreement is pending.</p><a class="text-link" href="https://github.com/ashrathdevx/missing-scratch/blob/main/evidence/RUNBOOK.md#collect-the-evidence">Review protocol</a></div><span class="status pending">Agreement pending</span></article>
-<article class="panel evidence-row"><div><h2>Model comparison</h2><p>Benchmark reports completed modes and a separate comparison on pairs with replies from both models in both modes.</p><a class="text-link" href="#benchmark">Compare model performance</a></div><span class="status done">Results published</span></article>
-<article class="panel evidence-row"><div><h2>Physical spot checks</h2><p>Cases 0000-0 and 0000-1 each need an overhead setup photo and an original frame showing the mirror. Physical observations are pending.</p><a class="text-link" href="https://github.com/ashrathdevx/missing-scratch/blob/main/evidence/CAPTURE.md">Capture protocol</a></div><span class="status pending">Capture pending</span></article>
+</details>
 </div>
+</section>
+<aside class="panel evidence-next">
+<div><h2>Compare the models</h2><p>See how often models claimed a blocked target was visible, and how often they got both scenes right.</p></div>
+<a class="secondary" href="#benchmark">Open Benchmark <span aria-hidden="true">→</span></a>
+</aside>
 </section>
 </main>
 <footer class="site-footer">

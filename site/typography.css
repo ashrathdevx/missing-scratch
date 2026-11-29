@@ -1422,3 +1422,96 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
     inset: 34px auto auto 6px;
   }
 }
+
+.evidence-page {
+  --evidence-spacing: clamp(1rem, 2.5vw, 2rem);
+  font-size: clamp(1rem, .97rem + .2vw, 1.125rem);
+}
+.evidence-page :is(p, li) { line-height: 1.6; }
+.evidence-intro .lead { max-width: 52ch; }
+.evidence-jump { margin-block: 1.25rem var(--evidence-spacing); }
+.evidence-page :is(#judge-pair, .evidence-section) { scroll-margin-block-start: 5.75rem; }
+.evidence-page .judge-pair { padding: var(--evidence-spacing); margin-bottom: 0; }
+.evidence-challenge-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: .5rem 1.5rem;
+  margin-bottom: 1.1rem;
+}
+.evidence-challenge-head h2 { font-size: clamp(1.4rem, 2.5vw, 2rem); margin-block: 0 .55rem; }
+.evidence-challenge-head .text-link { margin-top: 0; }
+.evidence-challenge-head p { margin-block: .2rem; }
+.evidence-question { font-size: 1.2em; font-weight: 650; }
+.evidence-page :is(.detail, .judge-result, .comparison-row p, .comparison-empty) { font-size: 1em; }
+.evidence-page :is(.judge-scenes, .judge-response-rail) h3 { font-size: 1.1em; }
+.evidence-page :is(.comparison-label, .comparison-status, .scene-readout li, .scene-readout-result span) { font-size: .9em; }
+.evidence-page .judge-actions {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: .65rem;
+}
+.evidence-page #judge-pair-status { margin: 0; }
+.evidence-page :is(#judge-pair, #evidence-validation):focus { outline: none; }
+.evidence-page #judge-pair:focus-visible #judge-pair-title,
+.evidence-page #evidence-validation:focus-visible #evidence-validation-title {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.evidence-page .pair-summary { padding: var(--evidence-spacing); background: #e8f4ef; }
+.evidence-section { margin-block: clamp(2rem, 5vw, 4rem); }
+.evidence-section > h2, .evidence-next h2 {
+  font-size: clamp(1.55rem, 3vw, 2.25rem);
+  line-height: 1.18;
+  letter-spacing: -.025em;
+  margin: 0 0 .8rem;
+}
+.evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .85rem;
+}
+.evidence-card {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: .6rem;
+  padding: clamp(1rem, 2.2vw, 1.5rem);
+  min-width: 0;
+}
+.evidence-card h3 { font-size: 1.1em; line-height: 1.35; margin: 0; }
+.evidence-card p { margin: 0; color: var(--muted); max-width: 47ch; }
+.evidence-card .text-link { margin-top: auto; padding-block: .35rem; }
+.evidence-metric {
+  color: var(--blue-dark);
+  font-size: clamp(2.05rem, 4vw, 3.1rem);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.evidence-details { margin-top: .85rem; padding-inline: var(--evidence-spacing); }
+.evidence-details details + details { border-top: 1px solid var(--line); }
+.evidence-details summary {
+  cursor: pointer;
+  color: var(--blue-dark);
+  font-weight: 700;
+  line-height: 1.4;
+  padding-block: .85rem;
+}
+.evidence-details details > div { padding-bottom: 1.15rem; max-width: 68ch; }
+.evidence-details p { margin-block: .35rem .75rem; }
+.evidence-details .text-link { margin-top: .3rem; }
+.evidence-links { padding-inline-start: 1.3rem; margin-block: .7rem 0; }
+.evidence-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: var(--evidence-spacing);
+}
+.evidence-next p { margin: 0; max-width: 60ch; }
+
+@media (max-width: 700px) {
+  .evidence-page :is(#judge-pair, .evidence-section) { scroll-margin-block-start: 7.5rem; }
+}

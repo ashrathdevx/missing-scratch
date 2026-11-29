@@ -1399,7 +1399,7 @@ function buildJudgePair(replay, pilot, finding) {
   }
   summary.hidden = true;
   summary.replaceChildren();
-  by('judge-pair-title').textContent = finding ? 'Predict the full-run visibility pair' : 'Try the opening visibility pair';
+  by('judge-pair-title').textContent = finding ? 'Full-run visibility challenge' : 'Opening pilot challenge';
   const cards = pair.map((scene,index) => {
     const card = document.createElement('article');
     const title = document.createElement('h3');
@@ -1570,9 +1570,10 @@ async function loadEvidencePair(digest, pilot) {
     imageReplies.length === 2 && imageReplies.every(row => pixels.showcase[row.case] &&
       state.cases.some(scene => scene.id === row.case && scene.answer === row.answer && scene.image_sha256 === row.image_sha256));
   if (digest && pixels?.dataset === digest) {
-    by('pixel-proof-text').textContent = pixels.decoded_and_matched + '/' + pixels.cases +
-      ' PNGs produced the frozen answer. A ±3 px boundary check flagged ' + pixels.sensitive.length +
-      (pixels.sensitive.length ? ' case for sensitivity: ' + pixels.sensitive.join(', ') + '.' : ' cases.');
+    by('pixel-proof-score').textContent = pixels.decoded_and_matched + '/' + pixels.cases;
+    by('pixel-proof-text').textContent = 'The decoded diagrams matched the frozen answers. Moving boundaries by ±3 pixels flagged ' +
+      (pixels.sensitive.length === 1 ? 'one sensitive case (' + pixels.sensitive[0] + ').' :
+        pixels.sensitive.length + ' sensitive cases' + (pixels.sensitive.length ? ' (' + pixels.sensitive.join(', ') + ').' : '.'));
     by('pixel-proof').hidden = false;
     if (repeats?.dataset === digest) {
       const modes = repeats.reports.reduce((sum, record) => sum + record.trials.length, 0);
@@ -1606,6 +1607,10 @@ async function loadEvidencePair(digest, pilot) {
     const showOpening = !showcaseValid || location.hash === '#evidence/opening';
     if (selection === showOpening) return;
     selection = showOpening;
+    for (const link of by('judge-pair').querySelectorAll('nav[aria-label="Evidence examples"] a')) {
+      if (link.hash === (showOpening ? '#evidence/opening' : '#evidence')) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
     if (showOpening) {
       buildJudgePair(replay ?? [], pilot);
       return;
@@ -1683,9 +1688,13 @@ fetch('cases.json').then(response => {
 });
 
 for (const button of document.querySelectorAll('[data-scroll]')) {
-  button.addEventListener('click', () => by(button.dataset.scroll).scrollIntoView({
-    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
-  }));
+  button.addEventListener('click', () => {
+    const target = by(button.dataset.scroll);
+    if (target.hasAttribute('tabindex')) target.focus({preventScroll:true});
+    target.scrollIntoView({
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
+  });
 }
 if ('IntersectionObserver' in window) {
   const reveal = new IntersectionObserver(entries => {
