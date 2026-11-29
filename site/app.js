@@ -698,6 +698,25 @@ function clearSceneReadout(readout) {
 }
 
 function renderSceneReadout(readout, scene, pilot) {
+  if (readout.id === 'practice-scene-readout') {
+    const replies = document.createElement('ul');
+    replies.setAttribute('aria-label', 'Recorded model answers');
+    const rows = recordedSceneReplies(scene, pilot).filter(({row}) => row.mode === 'vision');
+    for (const [label, matches] of [
+      ['Luna', model => model.name === 'gpt-6-luna'],
+      ['Gemini', model => model.provider === 'gemini'],
+      ['Groq', model => model.provider === 'groq'],
+    ]) {
+      const recorded = rows.find(({model}) => matches(model));
+      const item = document.createElement('li');
+      const answer = recorded ? pilotPrediction(recorded.row, scene) : 'No recorded answer';
+      item.textContent = label + ': ' + answer;
+      replies.append(item);
+    }
+    readout.replaceChildren(replies);
+    readout.hidden = false;
+    return;
+  }
   const result = document.createElement('div');
   result.className = 'scene-readout-result';
   const label = document.createElement('span');

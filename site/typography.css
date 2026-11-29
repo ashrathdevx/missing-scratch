@@ -1390,3 +1390,21 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
 .matched-prefix details {
   margin-block: .85rem;
 }
+
+#practice-scene-readout:not([hidden]) {
+  position: absolute;
+  inset: auto 8px 8px auto;
+  z-index: 2;
+  display: block;
+  max-width: calc(100% - 16px);
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: none;
+}
+#practice-scene-readout ul { justify-items: end; gap: 3px; }
+#practice-scene-readout li {
+  padding: 2px 5px;
+  background: rgb(13 25 34 / 90%);
+  font-size: .72rem;
+}
