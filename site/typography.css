@@ -1250,12 +1250,12 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
 @media (min-width: 1021px) {
   body:has(.lab-page:not([hidden])) main {
     max-width: none;
-    padding: 14px clamp(12px, 1.5vw, 28px) 40px;
+    padding: 14px clamp(8px, 1vw, 18px) 40px;
   }
   .lab-page > .page-title { font-size: clamp(1.65rem, 2.2vw, 2.3rem); }
   .lab-page > .lead { margin-bottom: 14px; }
-  #lab-layout { grid-template-columns: minmax(0, 7fr) minmax(290px, 3fr); gap: clamp(10px, 1.2vw, 24px); }
-  #lab-stage:not([hidden]) { min-height: max(400px, calc(100svh - 9rem)); }
+  #lab-layout { grid-template-columns: minmax(0, 4fr) minmax(280px, 1fr); gap: clamp(10px, 1vw, 18px); }
+  #lab-stage:not([hidden]) { min-height: max(480px, calc(100svh - 5rem)); }
   #lab-layout .lab-controls { padding: clamp(14px, 1.4vw, 24px); }
   body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main {
     padding-inline: clamp(10px, 1.25vw, 24px);
