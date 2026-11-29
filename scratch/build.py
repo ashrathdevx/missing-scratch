@@ -190,7 +190,14 @@ def main():
         shutil.copyfile(source,args.out/source.name)
     replay=[]
     diagnostic={}
-    rows=generate(args.seed,args.pairs,args.out,replay,diagnostic,previews=True)
+    geometry = {}
+    rows=generate(args.seed,args.pairs,args.out,replay,diagnostic,previews=True,geometry=geometry)
+    pilot = json.loads((ROOT/'site'/'lab-pilot.json').read_text())
+    round_ids = set(pilot['comparison']['cases'])
+    (args.out/'inspection-round.json').write_text(json.dumps({
+        'scenes': {row['id']: geometry[row['id']][0] for row in rows
+                   if row['id'] in round_ids and row['type'] == 'visibility'}
+    }, indent=2)+'\n')
     payload=json.dumps(dict(seed=args.seed,cases=rows),sort_keys=True,indent=2)
     (args.out/'cases.json').write_text(payload)
     (args.out/'replay.json').write_text(json.dumps(replay, indent=2)+'\n')

@@ -134,6 +134,8 @@ function setTrial(active) {
   brief.textContent = active ? mission.brief ?? '' : '';
   by('trial-result').hidden = true;
   by('trial-result').replaceChildren();
+  by('practice-tally').hidden = true;
+  by('practice-round-link').hidden = true;
   by('practice-repair').hidden = true;
   showRepair = true;
   for (const button of by('trial-actions').children) {
@@ -247,6 +249,11 @@ function simulate() {
       renderComparison(result, {scene:{answer:expected}, choice:trialPrediction,
         proof:practiceProof(activeMission)});
       result.hidden = false;
+      const answers = [...humanAnswers].map(([path, answer]) => answer === referenceAnswer(practiceCases[path], practiceCases[path].layout));
+      const tally = by('practice-tally');
+      tally.textContent = 'Practice tally · ' + answers.filter(Boolean).length + '/' + answers.length + ' correct';
+      tally.hidden = false;
+      by('practice-round-link').hidden = false;
     }
   }
 }
@@ -303,7 +310,6 @@ function openSimulation(fragment = location.hash.slice(1), inLab = false, animat
   const workspace = by('sim-workspace');
   cancelCaseEntrance();
   workspace.removeAttribute('data-practice-view');
-  workspace.removeAttribute('data-pilot-enter');
   if (!inLab && by('sim-viewport').parentElement !== by('sim-workspace')) {
     by('sim-workspace').prepend(by('sim-viewport'));
   }
@@ -385,7 +391,6 @@ function openSimulation(fragment = location.hash.slice(1), inLab = false, animat
       const moveFocus = document.activeElement === document.body ||
         document.activeElement === skipCaseIntro || document.activeElement === by('practice-next');
       panelEntrance = [];
-      if (playIntro) workspace.setAttribute('data-pilot-enter', '');
       setCaseOpening(false);
       if (moveFocus) by('coverage').focus({preventScroll:true});
     });
@@ -473,82 +478,6 @@ function pilotScoreGroups(pilot) {
     {title:'Earlier pilots', detail:'Coverage varies by model.',
       models:pilot.models.filter(model => model.runner !== 'API'), scenes:state.cases}
   ];
-}
-
-function renderPilotSummary(pilot, target, practice = false) {
-  target.replaceChildren();
-  target.hidden = true;
-  if (!pilot?.models?.length) return;
-  const heading = document.createElement('h3');
-  heading.textContent = 'Model pilot scores';
-  target.append(heading);
-  if (practice) {
-    const scope = document.createElement('p');
-    scope.className = 'pilot-summary-scope';
-    scope.textContent = 'Frozen benchmark results. No scores for this practice case.';
-    target.append(scope);
-  }
-  for (const group of pilotScoreGroups(pilot)) {
-    if (!group.models.length) continue;
-    const subtitle = document.createElement('h4');
-    subtitle.textContent = group.title + (group.title === 'Matched API pilot' ? ' · ' + group.scenes.length + ' scenes' : '');
-    target.append(subtitle);
-    for (const model of group.models) {
-      const line = document.createElement('p');
-      const name = modelIdentity(model);
-      if (model.runner && model.runner !== 'API') name.append(' · ' + model.runner);
-      const totals = document.createElement('span');
-      totals.textContent = ['vision','question-only'].map((mode,index) =>
-        (index ? 'Text only ' : 'Image ') + pilotModeScore(model,group.scenes,mode).scenes).join(' · ');
-      line.append(name, totals);
-      target.append(line);
-    }
-  }
-  target.hidden = false;
-}
-
-function renderPracticePilot(pilot) {
-  const target = by('practice-pilot-scores');
-  target.replaceChildren();
-  target.setAttribute('aria-busy','false');
-  if (!pilot?.models?.length) {
-    const message = document.createElement('p');
-    message.className = 'detail';
-    message.textContent = 'Recorded scores are unavailable. You can still answer this case.';
-    target.append(message);
-    return;
-  }
-  for (const group of pilotScoreGroups(pilot)) {
-    if (!group.models.length) continue;
-    const table = document.createElement('table');
-    const caption = table.createCaption();
-    caption.textContent = group.title === 'Matched API pilot'
-      ? group.title + ' · ' + group.detail : group.title + ' · Coverage varies';
-    const headers = table.createTHead().insertRow();
-    for (const title of ['Model','With image','Question only']) {
-      const cell = document.createElement('th');
-      cell.scope = 'col';
-      cell.textContent = title;
-      headers.append(cell);
-    }
-    const body = table.createTBody();
-    for (const model of group.models) {
-      const row = body.insertRow();
-      const name = document.createElement('th');
-      name.scope = 'row';
-      name.append(modelIdentity(model));
-      if (model.runner && model.runner !== 'API') {
-        const runner = document.createElement('small');
-        runner.textContent = model.runner;
-        name.append(runner);
-      }
-      row.append(name);
-      for (const mode of ['vision','question-only']) {
-        row.insertCell().textContent = pilotModeScore(model,group.scenes,mode).scenes;
-      }
-    }
-    target.append(table);
-  }
 }
 
 function renderBenchmarkPilot(pilot) {
@@ -733,7 +662,104 @@ function renderComparison(card, {scene, choice, proof, pilot}) {
   }
 }
 
-function buildLab(pilot) {
+function frozenSightline(scene, layout) {
+  const {camera, mirror, target, blocks} = layout;
+  const bounce = scene.trace.bounce;
+  const path = [camera];
+  let proof = 'The ray lands on the mirror and reaches the target without hitting an obstacle.';
+  for (const [index, [from, to]] of [[camera, bounce], [bounce, target]].entries()) {
+    const contacts = Object.entries(blocks).flatMap(([label, box]) => {
+      const entry = segmentEntry(from, to, box);
+      return entry === null ? [] : [{label, entry}];
+    }).sort((a,b) => a.entry - b.entry);
+    const first = contacts[0];
+    const end = first?.entry ?? 1;
+    path.push(from.map((value,k) => value + (to[k] - value) * end));
+    if (first) {
+      proof = 'Carton ' + first.label + (index ? ' stops the reflected ray before the target.' :
+        ' stops the ray before it reaches the mirror.');
+      break;
+    }
+    if (!index && (bounce[0] < mirror[0] || bounce[0] > mirror[1])) {
+      proof = 'The reflection point falls outside the mirror’s reflective span.';
+      break;
+    }
+  }
+  const ns = 'http://www.w3.org/2000/svg';
+  const ray = document.createElementNS(ns, 'svg');
+  ray.setAttribute('aria-hidden', 'true');
+  ray.setAttribute('viewBox', '0 0 680 248');
+  const line = document.createElementNS(ns, 'polyline');
+  line.setAttribute('points', path.map(([x,y]) => [40 + 6*x, 212 - 6*y].join(',')).join(' '));
+  line.setAttribute('fill', 'none');
+  line.setAttribute('stroke', scene.trace.visible ? '#6ff3cc' : '#ff9294');
+  line.setAttribute('stroke-width', '4');
+  line.setAttribute('stroke-linecap', 'round');
+  ray.append(line);
+  return {ray, proof};
+}
+
+function makeInspectionRound(pilot) {
+  const ids = pilot?.comparison?.cases ?? [];
+  const scenes = ids.map(id => state.cases.find(scene => scene.id === id));
+  const models = pilot?.models.filter(model => model.runner === 'API' &&
+    ids.every(id => model.rows.filter(row => row.case === id && row.mode === 'vision').length === 1)) ?? [];
+  if (!ids.length || new Set(ids).size !== ids.length || scenes.some(scene => !scene) || !models.length) return null;
+  const key = 'missing-scratch:round:' + [pilot.dataset, ...ids, ...models.map(model => model.name)].join('/');
+  const answers = new Map();
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(key) ?? '{}');
+    for (const scene of scenes) {
+      if (!scene.options.includes(saved[scene.id])) break;
+      answers.set(scene.id, saved[scene.id]);
+    }
+  } catch { /* Continue in memory if storage is unavailable. */ }
+  function save() {
+    try { sessionStorage.setItem(key, JSON.stringify(Object.fromEntries(answers))); } catch { /* In-memory session. */ }
+  }
+  return {scenes, models, answers, save};
+}
+
+function renderRoundTally(round, container) {
+  const completed = round.scenes.filter(scene => round.answers.has(scene.id));
+  const pairs = new Map();
+  for (const scene of completed) {
+    if (!pairs.has(scene.pair)) pairs.set(scene.pair, []);
+    pairs.get(scene.pair).push(scene);
+  }
+  const completePairs = [...pairs.values()].filter(scenes => scenes.length === 2);
+  const entries = [
+    ['You', scene => round.answers.get(scene.id)],
+    ...round.models.map(model => [pilotModelName(model), scene => pilotPrediction(
+      model.rows.find(row => row.case === scene.id && row.mode === 'vision'), scene)])
+  ];
+  const heading = document.createElement('h3');
+  heading.textContent = completed.length === round.scenes.length ? 'Final round tally' : 'Round tally';
+  const scores = document.createElement('dl');
+  for (const [name, reply] of entries) {
+    const correct = scene => reply(scene) === scene.answer;
+    const row = document.createElement('div');
+    const label = document.createElement('dt');
+    label.textContent = name;
+    const result = document.createElement('dd');
+    result.textContent = completed.filter(correct).length + '/' + completed.length + ' scenes' +
+      (completePairs.length ? ' · ' + completePairs.filter(pair => pair.every(correct)).length + '/' +
+        completePairs.length + ' pairs' : '');
+    row.append(label, result);
+    scores.append(row);
+  }
+  const rule = document.createElement('p');
+  rule.className = 'detail';
+  rule.textContent = 'With-image replies from the same scenes. A pair scores only when both answers are correct.';
+  container.replaceChildren(heading, scores, rule);
+}
+
+function buildLab(pilot, geometry = {}) {
+  const round = makeInspectionRound(pilot);
+  const roundHref = scene => '#lab/round/' + scene.id;
+  const roundTally = by('round-tally');
+  const roundNext = by('round-next');
+  const roundControls = by('round-controls');
   const covered = new Set(pilot?.models.flatMap(model => model.rows.map(row => row.case)) ?? []);
   if (covered.size) {
     const picker = by('lab-picker');
@@ -762,14 +788,20 @@ function buildLab(pilot) {
     }
   }
   function renderLab() {
-    const moveFocus = questionNav.contains(document.activeElement);
+    const moveFocus = questionNav.contains(document.activeElement) || roundControls.contains(document.activeElement);
     const fragment = location.hash.slice(1);
     const [page, site, id] = fragment.split('/');
     if (page !== 'lab') return;
     const casePath = fragment.slice('lab/'.length);
     const scenario = Object.hasOwn(practiceCases, casePath) ? practiceCases[casePath] : null;
     const practice = Boolean(scenario);
-    const benchmarkId = site === 'benchmark' ? id : null;
+    const inRound = site === 'round';
+    if (inRound && !round) { location.replace('#lab'); return; }
+    const upcoming = inRound ? round.scenes.find(scene => !round.answers.has(scene.id)) : null;
+    const roundScene = inRound ? round.scenes.find(scene => scene.id === id &&
+      (round.answers.has(scene.id) || scene === upcoming)) ?? upcoming ?? round.scenes.at(-1) : null;
+    if (inRound && id && id !== roundScene.id) history.replaceState(null, '', roundHref(roundScene));
+    const benchmarkId = inRound ? roundScene.id : site === 'benchmark' ? id : null;
     if (site && !practice && !benchmarkId) {
       location.replace('#simulator');
       return;
@@ -779,16 +811,28 @@ function buildLab(pilot) {
     const preview = by('lab-preview');
     by('lab-layout').dataset.difficulty = (scenario?.difficulty ?? scene?.difficulty ?? '').toLowerCase();
     preview.hidden = !practice;
-    by('lab-image').hidden = practice;
+    by('lab-diagram').hidden = practice;
+    by('lab-layout').toggleAttribute('data-round', inRound);
+    by('lab-heading').textContent = inRound ? 'Inspection round' : 'Model comparison lab';
+    by('lab-round-entry').hidden = inRound || !round;
+    by('round-position').hidden = !inRound;
+    roundTally.hidden = true;
+    roundTally.replaceChildren();
+    roundNext.hidden = true;
+    roundControls.hidden = !inRound;
+    const optics = by('lab-sightline');
+    optics.hidden = true;
+    optics.replaceChildren();
+    if (inRound) by('round-position').textContent = 'Scene ' + (round.scenes.indexOf(roundScene) + 1) + ' of ' + round.scenes.length;
     by('lab-picker').hidden = practice || Boolean(benchmarkId);
     by('lab-picker-label').hidden = practice || Boolean(benchmarkId);
-    by('lab-back').hidden = !practice && !benchmarkId;
+    by('lab-back').hidden = inRound || (!practice && !benchmarkId);
     by('lab-back').textContent = practice ? 'Return to case' : 'All Lab scenes';
     by('lab-benchmark-link').hidden = !practice;
-    by('lab-intro').textContent = practice ?
+    by('lab-intro').textContent = inRound ? 'Inspect the original diagram, lock your decision, then see how the models answered.' : practice ?
       'Check your answer against the simulated sightline.' :
       'Answer the question, then compare your result with the recorded model answers.';
-    by('lab-scope').textContent = practice ? 'Practice case. No model results have been recorded for this scene.' :
+    by('lab-scope').textContent = inRound ? 'Six frozen V4 pilot scenes. The recorded comparison uses the image for each scene.' : practice ? 'Practice case. No model results have been recorded for this scene.' :
       covered.size ? 'Recorded pilot covers ' + covered.size + ' scenes. The full benchmark run is incomplete.' : 'No verified pilot results are available.';
     if (practice) {
       scene = {id:casePath, question:scenario.question, options:scenario.choices ?? scenario.actions.map(action => action.label),
@@ -802,8 +846,8 @@ function buildLab(pilot) {
       by('lab-image').src = scene.image;
       by('lab-case').textContent = scene.id + ' · Frozen benchmark v4';
     }
-    setQuestionNavigation(scene, practice);
-    renderPilotSummary(pilot, by('lab-pilot-scores'), practice);
+    if (inRound) questionNav.hidden = true;
+    else setQuestionNavigation(scene, practice);
     if (!scene) return;
     by('lab-question').textContent = scene.question;
     if (moveFocus) by('lab-question').focus({preventScroll:true});
@@ -827,16 +871,35 @@ function buildLab(pilot) {
     });
 
     function reveal(choice, focusResult) {
+      if (inRound && !round.answers.has(scene.id)) {
+        round.answers.set(scene.id, choice);
+        round.save();
+      }
       if (practice) {
         humanAnswers.set(casePath, choice);
         trialPrediction = choice;
         simulate();
       }
-      renderComparison(result, {scene, choice, pilot, proof:practice ? practiceProof(scenario) : frozenProof(scene)});
+      const sightline = !practice && geometry[scene.id] ? frozenSightline(scene, geometry[scene.id]) : null;
+      if (sightline) {
+        optics.replaceChildren(sightline.ray);
+        optics.hidden = false;
+      }
+      renderComparison(result, {scene, choice, pilot:inRound ? {models:round.models} : pilot,
+        proof:practice ? practiceProof(scenario) : sightline?.proof ?? frozenProof(scene)});
       controls.hidden = true;
       lock.hidden = true;
       result.hidden = false;
-      reset.hidden = false;
+      reset.hidden = inRound;
+      if (inRound) {
+        renderRoundTally(round, roundTally);
+        roundTally.hidden = false;
+        const next = round.scenes.find(item => !round.answers.has(item.id));
+        if (next) {
+          roundNext.href = roundHref(next);
+          roundNext.hidden = false;
+        }
+      }
       if (focusResult) result.focus();
     }
     lock.onclick = () => { if (selected !== undefined) reveal(selected, true); };
@@ -845,9 +908,16 @@ function buildLab(pilot) {
       renderLab();
       by('lab-question').focus();
     };
-    const saved = practice ? humanAnswers.get(casePath) : undefined;
+    const saved = inRound ? round.answers.get(scene.id) : practice ? humanAnswers.get(casePath) : undefined;
     if (saved !== undefined) reveal(saved, false);
   }
+  by('round-reset').onclick = () => {
+    if (!round) return;
+    round.answers.clear();
+    round.save();
+    if (location.hash !== '#lab/round') location.hash = '#lab/round';
+    else renderLab();
+  };
   window.addEventListener('hashchange', renderLab);
   by('lab-picker').addEventListener('change', renderLab);
   renderLab();
@@ -1072,7 +1142,6 @@ function buildJudgePair(replay, pilot) {
     status.textContent = 'The opening pair evidence could not be verified.';
     return;
   }
-  const svgNS = 'http://www.w3.org/2000/svg';
   const cards = pair.map((scene,index) => {
     const card = document.createElement('article');
     const title = document.createElement('h3');
@@ -1089,26 +1158,8 @@ function buildJudgePair(replay, pilot) {
     image.alt = 'Frozen top-down camera, mirror and obstacle diagram for ' + scene.id;
     image.width = 680;
     image.height = 248;
-    const ray = document.createElementNS(svgNS, 'svg');
+    const {ray} = frozenSightline(scene, replay[index].scene);
     ray.setAttribute('hidden', '');
-    ray.setAttribute('aria-hidden', 'true');
-    ray.setAttribute('viewBox', '0 0 680 248');
-    const line = document.createElementNS(svgNS, 'polyline');
-    const {camera, target, blocks} = replay[index].scene;
-    const bounce = scene.trace.bounce;
-    const path = [camera];
-    for (const [from, to] of [[camera, bounce], [bounce, target]]) {
-      const entries = Object.values(blocks).map(box => segmentEntry(from, to, box)).filter(value => value !== null);
-      const stop = entries.length ? Math.min(...entries) : 1;
-      path.push(from.map((value,k) => value + (to[k] - value) * stop));
-      if (entries.length) break;
-    }
-    line.setAttribute('points', path.map(([x,y]) => [40 + 6*x, 212 - 6*y].join(',')).join(' '));
-    line.setAttribute('fill', 'none');
-    line.setAttribute('stroke', scene.trace.visible ? '#6ff3cc' : '#ff9294');
-    line.setAttribute('stroke-width', '4');
-    line.setAttribute('stroke-linecap', 'round');
-    ray.append(line);
     diagram.append(image, ray);
     const choices = document.createElement('div');
     choices.className = 'choices judge-choices';
@@ -1215,11 +1266,14 @@ fetch('cases.json').then(response => {
   by('landing-pairs').textContent = by('pair-count').textContent;
   void loadReports(digest);
   void loadMatrixProgress(digest);
-  void Promise.all([digest, fetch('lab-pilot.json?v=matched-pilot-v1').then(response => response.json()).catch(() => null)])
-    .then(([hash, pilot]) => {
+  void Promise.all([
+    digest,
+    fetch('lab-pilot.json?v=matched-pilot-v1').then(response => response.json()).catch(() => null),
+    fetch('inspection-round.json').then(response => response.json()).catch(() => null)
+  ])
+    .then(([hash, pilot, roundGeometry]) => {
       const recordedPilot = hash && hash === pilot?.dataset ? pilot : null;
-      buildLab(recordedPilot);
-      renderPracticePilot(recordedPilot);
+      buildLab(recordedPilot, hash && hash === roundGeometry?.dataset ? roundGeometry.scenes : {});
       renderBenchmarkPilot(recordedPilot);
       void fetch('replay.json').then(response => response.json()).then(replay => buildJudgePair(replay, recordedPilot))
         .catch(() => { by('judge-pair-status').textContent = 'The opening pair evidence is unavailable.'; });
@@ -1231,12 +1285,10 @@ fetch('cases.json').then(response => {
       by('benchmark-pilot-count').textContent = 'No verified pilot results are available.';
       buildLab(null);
       by('judge-pair-status').textContent = 'The opening pair evidence is unavailable.';
-      renderPracticePilot(null);
     });
 }).catch(() => {
   by('lab-question').textContent = 'The synthetic dataset could not be loaded.';
   by('judge-pair-status').textContent = 'The frozen diagrams are unavailable.';
-  renderPracticePilot(null);
 });
 
 for (const button of document.querySelectorAll('[data-scroll]')) {
