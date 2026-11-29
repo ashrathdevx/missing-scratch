@@ -239,12 +239,24 @@ function bindFixtureStory() {
   const original = by('fixture-original');
   const adjusted = by('fixture-adjusted');
   adjusted.disabled = !repair;
+  const planContainer = by('fixture-plan');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let displayed;
   function show(adjustedPosition) {
+    const changed = displayed !== undefined && displayed !== adjustedPosition;
+    displayed = adjustedPosition;
     const layout = adjustedPosition ? {...scenario.layout, ...repair} : scenario.layout;
     const trace = traceBench(layout, scenario.blocks, scenario.obstacle);
     const plan = window.opticsBench.preview(trace, scenario.theme, benchRay(trace));
     plan.classList.add('fixture-plan-graphic');
-    by('fixture-plan').replaceChildren(plan);
+    planContainer.replaceChildren(plan);
+    if (changed && !reducedMotion.matches) {
+      plan.animate([{opacity:.35}, {opacity:1}], {duration:420, easing:'ease-out'});
+      (adjustedPosition ? adjusted : original).animate(
+        [{boxShadow:'0 0 0 3px #6cd8c5'}, {boxShadow:'0 0 0 0 transparent'}],
+        {duration:650, easing:'ease-out'}
+      );
+    }
     original.setAttribute('aria-pressed', String(!adjustedPosition));
     adjusted.setAttribute('aria-pressed', String(adjustedPosition));
     by('fixture-visibility').textContent = trace.clear ? 'Inspection spot visible' : 'Inspection spot hidden';
@@ -253,15 +265,32 @@ function bindFixtureStory() {
       : 'The candidate reflection point is on the mirror, but the clamp blocks the path between the marked spot and the mirror.';
   }
   let switchTimer;
+  let inView = !('IntersectionObserver' in window);
+  let pending = false;
+  function armSwitch() {
+    clearTimeout(switchTimer);
+    if (!pending || !inView) return;
+    switchTimer = setTimeout(() => {
+      pending = false;
+      show(true);
+    }, 10000);
+  }
   function choose(adjustedPosition) {
+    pending = false;
     clearTimeout(switchTimer);
     show(adjustedPosition);
   }
   function scheduleOverviewDemo() {
-    clearTimeout(switchTimer);
-    if (!['', '#overview'].includes(location.hash)) return;
-    show(false);
-    if (repair) switchTimer = setTimeout(() => show(true), 10000);
+    pending = Boolean(repair) && ['', '#overview'].includes(location.hash);
+    if (pending) show(false);
+    armSwitch();
+  }
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= .35;
+      armSwitch();
+    }, {threshold:.35});
+    observer.observe(planContainer);
   }
   original.addEventListener('click', () => choose(false));
   adjusted.addEventListener('click', () => choose(true));
