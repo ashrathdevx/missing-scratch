@@ -126,8 +126,7 @@ function setTrial(active) {
   trialActive = active;
   trialPrediction = null;
   by('trial-actions').hidden = !active;
-  by('trial-submit').hidden = !active;
-  by('trial-submit').disabled = true;
+  clearSceneReadout(by('practice-scene-readout'));
   by('mission-context').hidden = !active;
   const brief = by('mission-brief');
   brief.hidden = !active || !mission?.brief;
@@ -234,20 +233,20 @@ function simulate() {
   window.opticsBench.draw({source, target, mirror, plane, obstacles, ray, reflection,
     clear, awaiting, locked:trialActive, scene:activeMission?.theme ?? 'dock', decor:[]});
   by('bench-step').textContent = awaiting ? 'Step 1 of 2 · Predict' : trialActive ? 'Step 2 of 2 · Reveal' : 'Explore the setup';
-  const status = awaiting ? activeMission.question :
+  const status = trialActive ? activeMission.question :
     firstHit !== null ? 'Coverage obstructed' : !inside ? 'Mirror misses the sightline' :
     !clear ? 'Coverage obstructed' : 'Target covered';
   if (by('coverage').textContent !== status) by('coverage').textContent = status;
   by('coverage').dataset.outcome = awaiting ? 'predict' : clear ? 'clear' : 'blocked';
-  by('coverage-detail').textContent = awaiting ? 'Choose an answer, then lock it to reveal the ray.' : describeTrace(trace);
+  by('coverage-detail').textContent = awaiting ? 'Select an answer to reveal the sightline.' : describeTrace(trace);
   if (trialPrediction !== null) {
     const expected = referenceAnswer(activeMission, layout);
     const result = by('trial-result');
-    by('trial-submit').hidden = true;
     by('trial-actions').hidden = true;
     if (result.hidden) {
       renderComparison(result, {scene:{answer:expected}, choice:trialPrediction,
         proof:practiceProof(activeMission)});
+      renderSceneReadout(by('practice-scene-readout'), {answer:expected});
       result.hidden = false;
       const answers = [...humanAnswers].map(([path, answer]) => answer === referenceAnswer(practiceCases[path], practiceCases[path].layout));
       const tally = by('practice-tally');
@@ -290,7 +289,7 @@ function revealPracticePanel() {
   by('sim-workspace').dataset.handoff = 'panel';
   const sections = [
     by('mission-context').parentElement, by('coverage'), ...by('trial-actions').children,
-    by('trial-submit'), by('trial-result'), by('practice-repair'), by('practice-notes')
+    by('trial-result'), by('practice-repair'), by('practice-notes')
   ].filter(element => !element.hidden);
   panelEntrance = sections.map((element, index) => element.animate(
     [{opacity:0, transform:'translateY(-7px)'}, {opacity:1, transform:'translateY(0)'}],
@@ -369,9 +368,12 @@ function openSimulation(fragment = location.hash.slice(1), inLab = false, animat
   by('mission-context').textContent = mission.site;
   by('mission-difficulty').textContent = mission.difficulty;
   const answers = by('trial-actions');
-  answers.replaceChildren();
-  renderAnswerOptions(answers, mission.choices ?? mission.actions.map(action => action.label), () => {
-    by('trial-submit').disabled = false;
+  renderAnswerOptions(answers, mission.choices ?? mission.actions.map(action => action.label), choice => {
+    if (trialPrediction !== null) return;
+    trialPrediction = choice;
+    humanAnswers.set(casePath, choice);
+    simulate();
+    by('trial-result').focus({preventScroll:true});
   });
   const savedChoice = humanAnswers.get(activeCasePath);
   if (savedChoice) {
@@ -405,15 +407,6 @@ by('practice-reset').addEventListener('click', () => {
   by('practice-notes').open = false;
   setTrial(true);
   window.opticsBench.framePlan();
-});
-
-by('trial-submit').addEventListener('click', () => {
-  trialPrediction = by('trial-actions').querySelector('[aria-pressed="true"]')?.dataset.trialAnswer;
-  if (!trialPrediction) return;
-  if (activeCasePath) humanAnswers.set(activeCasePath, trialPrediction);
-  by('practice-notes').open = true;
-  simulate();
-  by('trial-result').focus();
 });
 
 by('practice-repair').addEventListener('click', () => {
@@ -520,8 +513,8 @@ function renderAnswerOptions(group, options, onSelect) {
     const button = group.children[Number(event.key) - 1];
     if (!button || button.disabled) return;
     event.preventDefault();
-    button.click();
     button.focus({preventScroll:true});
+    button.click();
   };
   for (const [index, choice] of options.entries()) {
     const button = document.createElement('button');
@@ -590,6 +583,44 @@ function frozenProof(scene) {
     'The reflection point falls outside the mirror’s reflective span.';
 }
 
+function recordedSceneReplies(scene, pilot) {
+  return (pilot?.models ?? []).flatMap(model => model.rows
+    .filter(row => row.case === scene.id && ['vision', 'question-only'].includes(row.mode))
+    .map(row => ({model, row})));
+}
+
+function clearSceneReadout(readout) {
+  readout.hidden = true;
+  readout.replaceChildren();
+}
+
+function renderSceneReadout(readout, scene, pilot) {
+  const result = document.createElement('div');
+  result.className = 'scene-readout-result';
+  const label = document.createElement('span');
+  label.textContent = 'Verified answer';
+  const answer = document.createElement('strong');
+  answer.textContent = scene.answer ?? 'Unavailable';
+  result.append(label, answer);
+  readout.replaceChildren(result);
+
+  const imageReplies = recordedSceneReplies(scene, pilot).filter(({row}) => row.mode === 'vision');
+  if (imageReplies.length) {
+    const replies = document.createElement('ul');
+    replies.setAttribute('aria-label', 'Recorded model replies with image');
+    for (const {model, row} of imageReplies) {
+      const value = pilotPrediction(row, scene);
+      const item = document.createElement('li');
+      item.dataset.grade = value === 'Invalid response' ? 'invalid' : value === scene.answer ? 'correct' : 'wrong';
+      item.textContent = pilotModelName(model) + ' · ' +
+        (value === 'Invalid response' && !(row.predicted ?? '').trim() ? 'Blank reply' : value);
+      replies.append(item);
+    }
+    readout.append(replies);
+  }
+  readout.hidden = false;
+}
+
 function renderComparison(card, {scene, choice, proof, pilot}) {
   card.replaceChildren();
   const heading = document.createElement('h3');
@@ -597,39 +628,35 @@ function renderComparison(card, {scene, choice, proof, pilot}) {
   const verdicts = document.createElement('div');
   verdicts.className = 'comparison-verdicts';
   card.append(heading, verdicts);
-  function addResult(parent, label, answer, note, verdict) {
+  function addResult(parent, kind, label, answer, note, verdict) {
     const row = document.createElement('div');
     row.className = 'comparison-row';
-    const top = document.createElement('div');
-    top.className = 'comparison-row-heading';
+    row.dataset.kind = kind;
     const name = document.createElement('span');
+    name.className = 'comparison-label';
     name.append(label);
-    top.append(name);
+    const value = document.createElement('strong');
+    value.className = 'comparison-answer';
+    value.textContent = answer;
+    row.append(name, value);
     if (verdict) {
       const status = document.createElement('strong');
       status.className = 'comparison-status';
       status.textContent = verdict;
       status.dataset.grade = verdict === 'Correct' ? 'correct' : verdict === 'Incorrect' ? 'wrong' : 'invalid';
-      top.append(status);
+      row.append(status);
     }
-    const value = document.createElement('strong');
-    value.className = 'comparison-answer';
-    value.textContent = answer;
-    row.append(top, value);
     if (note) {
       const copy = document.createElement('p');
       copy.textContent = note;
       row.append(copy);
     }
     parent.append(row);
-    return row;
   }
-  addResult(verdicts, 'Verified answer', scene.answer ?? 'Unavailable', proof);
-  addResult(verdicts, 'Your answer', choice, '', scene.answer == null ? 'Unscored' :
+  addResult(verdicts, 'verified', 'Verified', scene.answer ?? 'Unavailable', proof);
+  addResult(verdicts, 'human', 'You', choice, '', scene.answer == null ? 'Unscored' :
     choice === scene.answer ? 'Correct' : 'Incorrect');
-  const rows = (pilot?.models ?? []).flatMap(model => model.rows
-    .filter(row => row.case === scene.id && ['vision', 'question-only'].includes(row.mode))
-    .map(row => ({model, row})));
+  const rows = recordedSceneReplies(scene, pilot);
   if (!rows.length) {
     const note = document.createElement('p');
     note.className = 'comparison-empty';
@@ -653,7 +680,7 @@ function renderComparison(card, {scene, choice, proof, pilot}) {
       if (model.runner && model.runner !== 'API') name.append(' · ' + model.runner);
       const raw = (row.predicted ?? '').trim();
       if (!invalid) name.append(' · Option ' + raw);
-      addResult(group, name, invalid ? (raw ? 'Invalid response' : 'Blank reply') : answer,
+      addResult(group, 'model', name, invalid ? (raw ? 'Invalid response' : 'Blank reply') : answer,
         invalid ? (raw ? 'Recorded reply “' + raw + '” does not match an offered option.' : 'No option was recorded in the reply.') :
           (correct ? 'Why this answer matches. ' : 'Why this answer misses. ') + proof,
         invalid ? 'No point' : correct ? 'Correct' : 'Incorrect');
@@ -820,6 +847,7 @@ function buildLab(pilot, geometry = {}) {
     roundTally.replaceChildren();
     roundNext.hidden = true;
     roundControls.hidden = !inRound;
+    clearSceneReadout(by('lab-scene-readout'));
     const optics = by('lab-sightline');
     optics.hidden = true;
     optics.replaceChildren();
@@ -829,7 +857,7 @@ function buildLab(pilot, geometry = {}) {
     by('lab-back').hidden = inRound || (!practice && !benchmarkId);
     by('lab-back').textContent = practice ? 'Return to case' : 'All Lab scenes';
     by('lab-benchmark-link').hidden = !practice;
-    by('lab-intro').textContent = inRound ? 'Inspect the original diagram, lock your decision, then see how the models answered.' : practice ?
+    by('lab-intro').textContent = inRound ? 'Inspect the original diagram. Pick an answer to see the proof and the recorded model replies.' : practice ?
       'Check your answer against the simulated sightline.' :
       'Answer the question, then compare your result with the recorded model answers.';
     by('lab-scope').textContent = inRound ? 'Six frozen V4 pilot scenes. The recorded comparison uses the image for each scene.' : practice ? 'Practice case. No model results have been recorded for this scene.' :
@@ -861,7 +889,6 @@ function buildLab(pilot, geometry = {}) {
     if (moveFocus) by('lab-question').focus({preventScroll:true});
     const result = by('lab-models');
     const controls = by('lab-choices');
-    const lock = by('lab-lock');
     const reset = by('lab-reset');
     const exact = by('lab-exact-input');
     exact.replaceChildren();
@@ -869,13 +896,9 @@ function buildLab(pilot, geometry = {}) {
     result.hidden = true;
     result.replaceChildren();
     controls.hidden = false;
-    lock.hidden = false;
-    lock.disabled = true;
     reset.hidden = true;
-    let selected;
     renderAnswerOptions(controls, scene.options, choice => {
-      selected = choice;
-      lock.disabled = false;
+      if (result.hidden) reveal(choice, true);
     });
 
     function reveal(choice, focusResult) {
@@ -893,10 +916,11 @@ function buildLab(pilot, geometry = {}) {
         optics.replaceChildren(sightline.ray);
         optics.hidden = false;
       }
-      renderComparison(result, {scene, choice, pilot:inRound ? {models:round.models} : pilot,
+      const records = inRound ? {models:round.models} : pilot;
+      if (!practice) renderSceneReadout(by('lab-scene-readout'), scene, records);
+      renderComparison(result, {scene, choice, pilot:records,
         proof:practice ? practiceProof(scenario) : sightline?.proof ?? frozenProof(scene)});
       controls.hidden = true;
-      lock.hidden = true;
       result.hidden = false;
       reset.hidden = inRound;
       if (inRound) {
@@ -908,9 +932,8 @@ function buildLab(pilot, geometry = {}) {
           roundNext.hidden = false;
         }
       }
-      if (focusResult) result.focus();
+      if (focusResult) result.focus({preventScroll:true});
     }
-    lock.onclick = () => { if (selected !== undefined) reveal(selected, true); };
     reset.onclick = () => {
       if (practice) humanAnswers.delete(casePath);
       renderLab();
@@ -1141,7 +1164,6 @@ simulate();
 
 function buildJudgePair(replay, pilot) {
   const status = by('judge-pair-status');
-  const check = by('judge-check');
   const reset = by('judge-reset');
   const summary = by('judge-pair-finding');
   const pair = ['0000-0', '0000-1'].map(id => state.cases.find(scene => scene.id === id));
@@ -1177,12 +1199,16 @@ function buildJudgePair(replay, pilot) {
     result.className = 'answer-comparison judge-result';
     result.hidden = true;
     result.tabIndex = -1;
-    const view = {card, response, choices, ray, result, selected:null};
+    const readout = document.createElement('div');
+    readout.className = 'scene-readout';
+    readout.hidden = true;
+    const view = {card, response, choices, ray, readout, result, selected:null};
     renderAnswerOptions(choices, scene.options, option => {
       view.selected = option;
       updatePredictionStatus();
+      if (cards.every(item => item.selected !== null)) revealPair(view);
     });
-    card.append(title, diagram);
+    card.append(title, readout, diagram);
     if (pilot?.models.some(model => model.rows.some(row => row.case === scene.id))) {
       response.append(exactBenchmarkInput(scene, {pair:true}));
     }
@@ -1192,19 +1218,18 @@ function buildJudgePair(replay, pilot) {
 
   function updatePredictionStatus() {
     const pending = cards.flatMap((view, index) => view.selected === null ? ['Scene ' + (index ? 'B' : 'A')] : []);
-    check.disabled = pending.length > 0;
     reset.disabled = pending.length === cards.length;
-    status.textContent = pending.length ? 'Answer needed for ' + pending.join(' and ') + '.' : 'Both answers selected. Lock to reveal.';
+    status.textContent = pending.length ? 'Answer needed for ' + pending.join(' and ') + '.' : 'Both results revealed.';
   }
 
   by('judge-scenes').replaceChildren(...cards.map(view => view.card));
   by('judge-response-rail').replaceChildren(...cards.map(view => view.response));
   updatePredictionStatus();
-  check.addEventListener('click', () => {
-    if (check.disabled) return;
+  function revealPair(focusView) {
     const correct = cards.filter((view,index) => view.selected === pair[index].answer).length;
     cards.forEach((view,index) => {
       view.ray.removeAttribute('hidden');
+      renderSceneReadout(view.readout, pair[index], pilot);
       view.choices.hidden = true;
       renderComparison(view.result, {scene:pair[index], choice:view.selected, proof:frozenProof(pair[index]), pilot});
       view.result.hidden = false;
@@ -1236,15 +1261,14 @@ function buildJudgePair(replay, pilot) {
       summary.append(finding);
     }
     summary.hidden = false;
-    check.hidden = true;
-    check.disabled = true;
     status.textContent = score;
-    cards[0].result.focus();
-  });
+    focusView.result.focus({preventScroll:true});
+  }
   reset.addEventListener('click', () => {
     for (const view of cards) {
       view.selected = null;
       view.ray.setAttribute('hidden', '');
+      clearSceneReadout(view.readout);
       view.result.hidden = true;
       view.result.replaceChildren();
       view.choices.hidden = false;
@@ -1252,7 +1276,6 @@ function buildJudgePair(replay, pilot) {
     }
     summary.hidden = true;
     summary.replaceChildren();
-    check.hidden = false;
     updatePredictionStatus();
     cards[0].choices.firstElementChild.focus();
   });

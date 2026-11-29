@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#eff6f4">
-<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=inspection-round-v2"><script src="bench.js?v=inspection-round-v2" defer></script><script src="builder.js" defer></script><script src="app.js?v=inspection-round-v2" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
+<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=inline-reveal-v1"><script src="bench.js?v=inspection-round-v2" defer></script><script src="builder.js" defer></script><script src="app.js?v=inline-reveal-v1" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
 </head>
 <body>
 <div class="site-opening" aria-hidden="true">
@@ -181,7 +181,7 @@
 <button id="bench-out" type="button" aria-label="Zoom out">−</button>
 <button id="bench-in" type="button" aria-label="Zoom in">+</button>
 </div>
-<div class="sim-view"><button id="skip-case-intro" type="button" hidden>Skip intro <span aria-hidden="true">↗</span></button><span class="bench-view-tag" id="bench-view-tag">3D view</span><svg id="layout" viewBox="0 0 760 410" role="img" tabindex="0" aria-label="Optical bench" aria-describedby="bench-help">
+<div class="scene-readout" id="practice-scene-readout" hidden></div><div class="sim-view"><button id="skip-case-intro" type="button" hidden>Skip intro <span aria-hidden="true">↗</span></button><span class="bench-view-tag" id="bench-view-tag">3D view</span><svg id="layout" viewBox="0 0 760 410" role="img" tabindex="0" aria-label="Optical bench" aria-describedby="bench-help">
 <defs>
 <linearGradient id="bench-rail" x2="100%" y2="100%"><stop stop-color="#566275"/><stop offset="1" stop-color="#1d2736"/></linearGradient>
 <radialGradient id="bench-backdrop" cx="50%" cy="30%" r="70%"><stop stop-color="#23334a"/><stop offset="1" stop-color="#0b111c"/></radialGradient>
@@ -202,7 +202,7 @@
 <div class="mission-site"><p id="mission-context" class="detail" hidden></p><span id="mission-difficulty" class="difficulty-tag"></span></div>
 <h2 id="coverage" aria-live="polite" tabindex="-1">Calculating coverage</h2>
 <div id="trial-actions" class="mission-answers" role="group" aria-label="Submit your inspection decision" hidden></div>
-<button id="trial-submit" class="primary" type="button" hidden disabled>Lock answer</button><section id="trial-result" class="answer-comparison" tabindex="-1" hidden></section>
+<section id="trial-result" class="answer-comparison" tabindex="-1" hidden></section>
 <div id="practice-question-nav" class="practice-question-nav" role="group" aria-label="Practice question controls" hidden>
   <button id="practice-reset" type="button">Reset question</button>
   <a id="practice-next" class="secondary" href="#simulator">Next question <span aria-hidden="true">→</span></a>
@@ -240,7 +240,7 @@
 <h1 id="lab-heading" class="page-title">Model comparison lab</h1>
 <p id="lab-intro" class="lead">Answer the question, then compare your result with the recorded model answers.</p>
 <div class="lab-layout" id="lab-layout">
-<figure><div id="lab-preview" hidden></div><div class="diagram" id="lab-diagram"><img id="lab-image" alt="Exact benchmark diagram"><div id="lab-sightline" hidden></div></div><figcaption id="lab-case"></figcaption></figure>
+<figure><div id="lab-preview" hidden></div><div class="scene-readout" id="lab-scene-readout" hidden></div><div class="diagram" id="lab-diagram"><img id="lab-image" alt="Exact benchmark diagram"><div id="lab-sightline" hidden></div></div><figcaption id="lab-case"></figcaption></figure>
 <div class="panel lab-controls">
 <a id="lab-back" class="secondary" href="#simulator" hidden>Return to case</a><label id="lab-picker-label" for="lab-picker">Benchmark scene</label>
 <select id="lab-picker"><option value="0000-0">Scene A · 0000-0</option><option value="0000-1">Scene B · 0000-1</option></select>
@@ -253,9 +253,8 @@
 <h2 id="lab-question" tabindex="-1"></h2>
 <div id="lab-exact-input"></div>
 <div id="lab-choices" class="mission-answers" role="group" aria-label="Answer choices"></div>
-<button id="lab-lock" class="primary" type="button" disabled>Lock answer</button>
-<button id="lab-reset" type="button" hidden>Reset answer</button>
 <section id="lab-models" class="answer-comparison" tabindex="-1" hidden></section>
+<button id="lab-reset" type="button" hidden>Reset answer</button>
 <section id="round-tally" class="round-tally" aria-label="Round tally" hidden></section>
 <nav id="round-controls" class="round-controls" aria-label="Inspection round controls" hidden>
 <a id="round-next" class="primary" hidden>Next scene →</a>
@@ -303,12 +302,12 @@
 <p class="lead">Review the dataset checks, rebuild record, and validation status.</p>
 <section class="panel table-panel judge-pair" aria-labelledby="judge-pair-title" id="judge-pair">
 <h2 id="judge-pair-title">Try the opening visibility pair</h2>
-<p class="detail">Can the camera see the marked target through the mirror? Choose an answer for each diagram, then lock both to reveal the sightlines and compare replies.</p>
+<p class="detail">Can the camera see the marked target through the mirror? Choose an answer for each diagram, to reveal both sightlines and compare replies.</p>
 <div class="judge-workspace">
 <div id="judge-scenes" class="judge-scenes"></div>
 <div id="judge-response-rail" class="judge-response-rail"></div>
 </div>
-<div class="tool-row judge-actions"><button id="judge-check" class="primary" type="button" disabled>Lock both answers</button><button id="judge-reset" type="button" disabled>Reset</button></div>
+<div class="tool-row judge-actions"><button id="judge-reset" type="button" disabled>Reset</button></div>
 <p id="judge-pair-status" class="detail" role="status">Loading the frozen diagrams…</p>
 <div id="judge-pair-finding" class="pair-summary" hidden></div>
 <nav class="tool-row judge-followup" aria-label="More inspection cases">
