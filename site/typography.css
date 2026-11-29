@@ -1409,44 +1409,12 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
   font-size: clamp(.875rem, 1.25vw, 1rem);
 }
 @media (min-width: 1021px) {
-  body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main {
-    padding: 0 0 28px;
-  }
-  #simulator-page:has(#sim-workspace[data-practice-view]) > .simulator-heading {
-    padding: 3px 10px;
-  }
-  #simulator-page:has(#sim-workspace[data-practice-view]) .page-title {
-    font-size: 1rem;
-  }
-  #simulator-page #sim-workspace[data-practice-view]:not([hidden]) {
-    grid-template-columns: minmax(0, 4fr) minmax(270px, 1fr);
-    gap: 0;
-    margin-top: 0;
-  }
-  #sim-workspace[data-practice-view] > :is(.viewport, .bench-inspector) {
-    border-radius: 0;
-    box-shadow: none;
-  }
-  #sim-workspace[data-practice-view]:not([data-opening]) > .viewport:not(:fullscreen, .bench-fallback-full) {
-    position: static;
+  #sim-workspace[data-practice-view]:not([hidden]) {
+    grid-template-columns: minmax(0, 3.5fr) minmax(270px, 1fr);
+    gap: clamp(10px, 1.2vw, 20px);
   }
   #sim-workspace[data-practice-view] .viewport:not(:fullscreen, .bench-fallback-full) #layout {
-    height: max(400px, calc(100svh - 12rem));
-    max-height: none;
-  }
-  #sim-workspace[data-practice-view]:not([data-opening]) .viewport:not(:fullscreen, .bench-fallback-full)
-    .sim-view:has(#practice-scene-readout:not([hidden])) {
-    padding-top: 110px;
-  }
-  #sim-workspace[data-practice-view]:not([data-opening]) .viewport:not(:fullscreen, .bench-fallback-full)
-    .sim-view:has(#practice-scene-readout:not([hidden])) #layout {
-    height: max(320px, calc(100svh - 12rem - 110px));
-  }
-  #practice-scene-readout ul {
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, auto);
-    justify-content: start;
-    align-items: start;
+    max-height: max(400px, calc(100svh - 8rem));
   }
 }
 @media (max-width: 600px) {
