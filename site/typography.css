@@ -1302,3 +1302,59 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
 }
 :is(#lab-scene-readout, #practice-scene-readout) ul { display: grid; justify-items: start; }
 .scene-readout li[data-grade="missing"] { background: #293834; color: #e0ebe7; }
+
+@media (max-width: 600px) {
+  .header-inner { padding: 6px 8px; }
+  .header-inner .product-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: min(100%, 420px);
+    border-radius: 18px;
+  }
+  .header-inner .product-nav a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 4px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.15;
+  }
+
+  main,
+  body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main {
+    padding-inline: 10px;
+  }
+  #sim-workspace:not([hidden]), #lab-layout { gap: 12px; }
+  #lab-layout > figure, #sim-workspace > * { min-width: 0; }
+  #lab-layout > figure:has(#lab-stage:not([hidden])) { position: static; }
+
+  #sim-viewport .bar { flex-wrap: wrap; padding-inline: 10px; }
+  #sim-viewport .bench-actions, #sim-viewport .bench-buttons { gap: 5px; }
+  #sim-viewport .bench-buttons { flex-wrap: wrap; padding-inline: 8px; }
+  #sim-viewport :is(.bench-actions, .bench-buttons) button {
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: 8px;
+  }
+  #sim-viewport:not(:fullscreen, .bench-fallback-full) .bench-view-tag {
+    inset: 6px auto auto 6px;
+    font-size: .7rem;
+  }
+
+  .sim-nav a, .lab-question-nav a, .round-controls > :is(a, button),
+  .practice-question-nav > :is(a, button), .mission-answers button {
+    min-height: 44px;
+    white-space: normal;
+  }
+  .sim-nav a, .lab-question-nav a, .round-controls > a {
+    display: inline-flex;
+    align-items: center;
+  }
+  .panel:is(.bench-inspector, .lab-controls) { padding: 12px; }
+  .comparison-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+  .comparison-row p { grid-column: 1 / -1; }
+  :is(#lab-scene-readout, #practice-scene-readout) .scene-readout-result strong {
+    font-size: clamp(1.2rem, 5vw, 1.6rem);
+  }
+}
