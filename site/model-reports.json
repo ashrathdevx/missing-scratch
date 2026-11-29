@@ -1,4 +1,1493 @@
 {
   "dataset": "b1bb924611d7c0ef40a68d961309fa939f67535edd72f7a795e2c50859378423",
-  "reports": []
+  "reports": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "modes": {
+        "vision": {
+          "scores": {
+            "overall": {
+              "correct": 122,
+              "total": 200,
+              "invalid": 0,
+              "accuracy": 0.61
+            },
+            "visibility": {
+              "correct": 34,
+              "total": 68,
+              "invalid": 0,
+              "accuracy": 0.5
+            },
+            "easy": {
+              "correct": 44,
+              "total": 68,
+              "invalid": 0,
+              "accuracy": 0.6470588235294118
+            },
+            "visibility/easy": {
+              "correct": 15,
+              "total": 24,
+              "invalid": 0,
+              "accuracy": 0.625
+            },
+            "medium": {
+              "correct": 39,
+              "total": 66,
+              "invalid": 0,
+              "accuracy": 0.5909090909090909
+            },
+            "visibility/medium": {
+              "correct": 9,
+              "total": 22,
+              "invalid": 0,
+              "accuracy": 0.4090909090909091
+            },
+            "hard": {
+              "correct": 39,
+              "total": 66,
+              "invalid": 0,
+              "accuracy": 0.5909090909090909
+            },
+            "visibility/hard": {
+              "correct": 10,
+              "total": 22,
+              "invalid": 0,
+              "accuracy": 0.45454545454545453
+            },
+            "blocker": {
+              "correct": 46,
+              "total": 66,
+              "invalid": 0,
+              "accuracy": 0.696969696969697
+            },
+            "blocker/easy": {
+              "correct": 13,
+              "total": 22,
+              "invalid": 0,
+              "accuracy": 0.5909090909090909
+            },
+            "blocker/medium": {
+              "correct": 16,
+              "total": 22,
+              "invalid": 0,
+              "accuracy": 0.7272727272727273
+            },
+            "blocker/hard": {
+              "correct": 17,
+              "total": 22,
+              "invalid": 0,
+              "accuracy": 0.7727272727272727
+            },
+            "repair": {
+              "correct": 42,
+              "total": 66,
+              "invalid": 0,
+              "accuracy": 0.6363636363636364
+            },
+            "repair/easy": {
+              "correct": 16,
+              "total": 22,
+              "invalid": 0,
+              "accuracy": 0.7272727272727273
+            },
+            "repair/medium": {
+              "correct": 14,
+              "total": 22,
+              "invalid": 0,
+              "accuracy": 0.6363636363636364
+            },
+            "repair/hard": {
+              "correct": 12,
+              "total": 22,
+              "invalid": 0,
+              "accuracy": 0.5454545454545454
+            },
+            "both_pair_members": {
+              "correct": 34,
+              "total": 100,
+              "invalid": 0,
+              "accuracy": 0.34
+            },
+            "pairs/visibility": {
+              "correct": 7,
+              "total": 34,
+              "invalid": 0,
+              "accuracy": 0.20588235294117646
+            },
+            "pairs/easy": {
+              "correct": 13,
+              "total": 34,
+              "invalid": 0,
+              "accuracy": 0.38235294117647056
+            },
+            "pairs/visibility/easy": {
+              "correct": 4,
+              "total": 12,
+              "invalid": 0,
+              "accuracy": 0.3333333333333333
+            },
+            "pairs/medium": {
+              "correct": 10,
+              "total": 33,
+              "invalid": 0,
+              "accuracy": 0.30303030303030304
+            },
+            "pairs/visibility/medium": {
+              "correct": 0,
+              "total": 11,
+              "invalid": 0,
+              "accuracy": 0.0
+            },
+            "pairs/hard": {
+              "correct": 11,
+              "total": 33,
+              "invalid": 0,
+              "accuracy": 0.3333333333333333
+            },
+            "pairs/visibility/hard": {
+              "correct": 3,
+              "total": 11,
+              "invalid": 0,
+              "accuracy": 0.2727272727272727
+            },
+            "pairs/blocker": {
+              "correct": 15,
+              "total": 33,
+              "invalid": 0,
+              "accuracy": 0.45454545454545453
+            },
+            "pairs/blocker/easy": {
+              "correct": 3,
+              "total": 11,
+              "invalid": 0,
+              "accuracy": 0.2727272727272727
+            },
+            "pairs/blocker/medium": {
+              "correct": 6,
+              "total": 11,
+              "invalid": 0,
+              "accuracy": 0.5454545454545454
+            },
+            "pairs/blocker/hard": {
+              "correct": 6,
+              "total": 11,
+              "invalid": 0,
+              "accuracy": 0.5454545454545454
+            },
+            "pairs/repair": {
+              "correct": 12,
+              "total": 33,
+              "invalid": 0,
+              "accuracy": 0.36363636363636365
+            },
+            "pairs/repair/easy": {
+              "correct": 6,
+              "total": 11,
+              "invalid": 0,
+              "accuracy": 0.5454545454545454
+            },
+            "pairs/repair/medium": {
+              "correct": 4,
+              "total": 11,
+              "invalid": 0,
+              "accuracy": 0.36363636363636365
+            },
+            "pairs/repair/hard": {
+              "correct": 2,
+              "total": 11,
+              "invalid": 0,
+              "accuracy": 0.18181818181818182
+            }
+          },
+          "failures": [
+            {
+              "label": "False coverage",
+              "consequence": "An inspector could assume a hidden target was checked.",
+              "count": 14,
+              "examples": [
+                {
+                  "case": "0001-0",
+                  "expected": "Blocked",
+                  "predicted": "Visible"
+                },
+                {
+                  "case": "0002-0",
+                  "expected": "Blocked",
+                  "predicted": "Visible"
+                },
+                {
+                  "case": "0009-0",
+                  "expected": "Blocked",
+                  "predicted": "Visible"
+                }
+              ]
+            },
+            {
+              "label": "Missed coverage",
+              "consequence": "An inspector could repeat a check that the camera can already perform.",
+              "count": 20,
+              "examples": [
+                {
+                  "case": "0000-1",
+                  "expected": "Visible",
+                  "predicted": "Blocked"
+                },
+                {
+                  "case": "0002-1",
+                  "expected": "Visible",
+                  "predicted": "Blocked"
+                },
+                {
+                  "case": "0010-1",
+                  "expected": "Visible",
+                  "predicted": "Blocked"
+                }
+              ]
+            },
+            {
+              "label": "Wrong obstruction",
+              "consequence": "An inspector could move the wrong obstacle.",
+              "count": 20,
+              "examples": [
+                {
+                  "case": "0003-1",
+                  "expected": "B",
+                  "predicted": "A"
+                },
+                {
+                  "case": "0012-1",
+                  "expected": "B",
+                  "predicted": "A"
+                },
+                {
+                  "case": "0013-0",
+                  "expected": "A",
+                  "predicted": "C"
+                }
+              ]
+            },
+            {
+              "label": "Wrong repair",
+              "consequence": "A proposed adjustment could leave the target hidden.",
+              "count": 24,
+              "examples": [
+                {
+                  "case": "0006-1",
+                  "expected": "Move obstacle B",
+                  "predicted": "Move obstacle A"
+                },
+                {
+                  "case": "0007-1",
+                  "expected": "Move obstacle A",
+                  "predicted": "Move obstacle B"
+                },
+                {
+                  "case": "0008-0",
+                  "expected": "Move obstacle A",
+                  "predicted": "Move obstacle B"
+                }
+              ]
+            }
+          ],
+          "pairs": {
+            "answer_flips": 100,
+            "exactly_one_correct": 54,
+            "repeated_answer": 52,
+            "example": {
+              "pair": 1,
+              "cases": [
+                {
+                  "case": "0001-0",
+                  "task": "visibility",
+                  "expected": "Blocked",
+                  "predicted": "Visible",
+                  "reply": "A"
+                },
+                {
+                  "case": "0001-1",
+                  "task": "visibility",
+                  "expected": "Visible",
+                  "predicted": "Visible",
+                  "reply": "A"
+                }
+              ],
+              "failure": "False coverage",
+              "consequence": "An inspector could assume a hidden target was checked."
+            }
+          },
+          "examples": {
+            "visibility": {
+              "correct": {
+                "case": "0000-0",
+                "image": "images/0000-0.png",
+                "difficulty": "easy",
+                "expected": "Blocked",
+                "predicted": "Blocked",
+                "reply": "B"
+              },
+              "incorrect": {
+                "case": "0000-1",
+                "image": "images/0000-1.png",
+                "difficulty": "easy",
+                "expected": "Visible",
+                "predicted": "Blocked",
+                "reply": "B"
+              }
+            },
+            "blocker": {
+              "correct": {
+                "case": "0003-0",
+                "image": "images/0003-0.png",
+                "difficulty": "easy",
+                "expected": "A",
+                "predicted": "A",
+                "reply": "B"
+              },
+              "incorrect": {
+                "case": "0003-1",
+                "image": "images/0003-1.png",
+                "difficulty": "easy",
+                "expected": "B",
+                "predicted": "A",
+                "reply": "B"
+              }
+            },
+            "repair": {
+              "correct": {
+                "case": "0006-0",
+                "image": "images/0006-0.png",
+                "difficulty": "easy",
+                "expected": "Move obstacle A",
+                "predicted": "Move obstacle A",
+                "reply": "A"
+              },
+              "incorrect": {
+                "case": "0006-1",
+                "image": "images/0006-1.png",
+                "difficulty": "easy",
+                "expected": "Move obstacle B",
+                "predicted": "Move obstacle A",
+                "reply": "A"
+              }
+            }
+          },
+          "source_sha256": "6d317080c67d07b7dba9b9d02b45a6552b197e28fdf45fa7bfcde5cb44568a2f",
+          "recorded_at": "2026-11-27T03:57:43.146407+00:00"
+        },
+        "question-only": {
+          "scores": {
+            "overall": {
+              "correct": 89,
+              "total": 200,
+              "invalid": 19,
+              "accuracy": 0.445
+            },
+            "visibility": {
+              "correct": 34,
+              "total": 68,
+              "invalid": 0,
+              "accuracy": 0.5
+            },
+            "easy": {
+              "correct": 30,
+              "total": 68,
+              "invalid": 0,
+              "accuracy": 0.4411764705882353
+            },
+            "visibility/easy": {
+              "correct": 9,
+              "total": 24,
+              "invalid": 0,
+              "accuracy": 0.375
+            },
+            "medium": {
+              "correct": 32,
+              "total": 66,
+              "invalid": 0,
+              "accuracy": 0.48484848484848486
+            },
+            "visibility/medium": {
+              "correct": 10,
+              "total": 22,
+              "invalid": 0,
+              "accuracy": 0.45454545454545453
+            },
+            "hard": {
+              "correct": 27,
+              "total": 66,
+              "invalid": 19,
+              "accuracy": 0.4090909090909091
+            },
+            "visibility/hard": {
+              "correct": 15,
+              "total": 22,
+              "invalid": 0,
+              "accuracy": 0.6818181818181818
+            },
+            "blocker": {
+              "correct": 18,
+              "total": 66,
+              "invalid": 19,
+              "accuracy": 0.2727272727272727
+            },
+            "blocker/easy": {
+              "correct": 9,
+              "total": 22,
+              "invalid": 0,
+              "accuracy": 0.4090909090909091
+            },
+            "blocker/medium": {
+              "correct": 9,
+              "total": 22,
+              "invalid": 0,
+              "accuracy": 0.4090909090909091
+            },
+            "blocker/hard": {
+              "correct": 0,
+              "total": 22,
+              "invalid": 19,
+              "accuracy": 0.0
+            },
+            "repair": {
+              "correct": 37,
+              "total": 66,
+              "invalid": 0,
+              "accuracy": 0.5606060606060606
+            },
+            "repair/easy": {
+              "correct": 12,
+              "total": 22,
+              "invalid": 0,
+              "accuracy": 0.5454545454545454
+            },
+            "repair/medium": {
+              "correct": 13,
+              "total": 22,
+              "invalid": 0,
+              "accuracy": 0.5909090909090909
+            },
+            "repair/hard": {
+              "correct": 12,
+              "total": 22,
+              "invalid": 0,
+              "accuracy": 0.5454545454545454
+            },
+            "both_pair_members": {
+              "correct": 14,
+              "total": 100,
+              "invalid": 11,
+              "accuracy": 0.14
+            },
+            "pairs/visibility": {
+              "correct": 6,
+              "total": 34,
+              "invalid": 0,
+              "accuracy": 0.17647058823529413
+            },
+            "pairs/easy": {
+              "correct": 3,
+              "total": 34,
+              "invalid": 0,
+              "accuracy": 0.08823529411764706
+            },
+            "pairs/visibility/easy": {
+              "correct": 1,
+              "total": 12,
+              "invalid": 0,
+              "accuracy": 0.08333333333333333
+            },
+            "pairs/medium": {
+              "correct": 6,
+              "total": 33,
+              "invalid": 0,
+              "accuracy": 0.18181818181818182
+            },
+            "pairs/visibility/medium": {
+              "correct": 1,
+              "total": 11,
+              "invalid": 0,
+              "accuracy": 0.09090909090909091
+            },
+            "pairs/hard": {
+              "correct": 5,
+              "total": 33,
+              "invalid": 11,
+              "accuracy": 0.15151515151515152
+            },
+            "pairs/visibility/hard": {
+              "correct": 4,
+              "total": 11,
+              "invalid": 0,
+              "accuracy": 0.36363636363636365
+            },
+            "pairs/blocker": {
+              "correct": 2,
+              "total": 33,
+              "invalid": 11,
+              "accuracy": 0.06060606060606061
+            },
+            "pairs/blocker/easy": {
+              "correct": 0,
+              "total": 11,
+              "invalid": 0,
+              "accuracy": 0.0
+            },
+            "pairs/blocker/medium": {
+              "correct": 2,
+              "total": 11,
+              "invalid": 0,
+              "accuracy": 0.18181818181818182
+            },
+            "pairs/blocker/hard": {
+              "correct": 0,
+              "total": 11,
+              "invalid": 11,
+              "accuracy": 0.0
+            },
+            "pairs/repair": {
+              "correct": 6,
+              "total": 33,
+              "invalid": 0,
+              "accuracy": 0.18181818181818182
+            },
+            "pairs/repair/easy": {
+              "correct": 2,
+              "total": 11,
+              "invalid": 0,
+              "accuracy": 0.18181818181818182
+            },
+            "pairs/repair/medium": {
+              "correct": 3,
+              "total": 11,
+              "invalid": 0,
+              "accuracy": 0.2727272727272727
+            },
+            "pairs/repair/hard": {
+              "correct": 1,
+              "total": 11,
+              "invalid": 0,
+              "accuracy": 0.09090909090909091
+            }
+          },
+          "failures": [
+            {
+              "label": "False coverage",
+              "consequence": "An inspector could assume a hidden target was checked.",
+              "count": 17,
+              "examples": [
+                {
+                  "case": "0009-0",
+                  "expected": "Blocked",
+                  "predicted": "Visible"
+                },
+                {
+                  "case": "0010-0",
+                  "expected": "Blocked",
+                  "predicted": "Visible"
+                },
+                {
+                  "case": "0018-0",
+                  "expected": "Blocked",
+                  "predicted": "Visible"
+                }
+              ]
+            },
+            {
+              "label": "Missed coverage",
+              "consequence": "An inspector could repeat a check that the camera can already perform.",
+              "count": 17,
+              "examples": [
+                {
+                  "case": "0000-1",
+                  "expected": "Visible",
+                  "predicted": "Blocked"
+                },
+                {
+                  "case": "0001-1",
+                  "expected": "Visible",
+                  "predicted": "Blocked"
+                },
+                {
+                  "case": "0018-1",
+                  "expected": "Visible",
+                  "predicted": "Blocked"
+                }
+              ]
+            },
+            {
+              "label": "Wrong obstruction",
+              "consequence": "An inspector could move the wrong obstacle.",
+              "count": 29,
+              "examples": [
+                {
+                  "case": "0003-0",
+                  "expected": "A",
+                  "predicted": "B"
+                },
+                {
+                  "case": "0003-1",
+                  "expected": "B",
+                  "predicted": "A"
+                },
+                {
+                  "case": "0004-1",
+                  "expected": "B",
+                  "predicted": "A"
+                }
+              ]
+            },
+            {
+              "label": "Wrong repair",
+              "consequence": "A proposed adjustment could leave the target hidden.",
+              "count": 29,
+              "examples": [
+                {
+                  "case": "0006-0",
+                  "expected": "Move obstacle A",
+                  "predicted": "Move obstacle B"
+                },
+                {
+                  "case": "0007-1",
+                  "expected": "Move obstacle A",
+                  "predicted": "Move obstacle B"
+                },
+                {
+                  "case": "0008-1",
+                  "expected": "Move obstacle B",
+                  "predicted": "Move obstacle A"
+                }
+              ]
+            },
+            {
+              "label": "Invalid option",
+              "consequence": "The response cannot be mapped to a benchmark choice.",
+              "count": 19,
+              "examples": [
+                {
+                  "case": "0005-0",
+                  "expected": "A",
+                  "predicted": null
+                },
+                {
+                  "case": "0005-1",
+                  "expected": "B",
+                  "predicted": null
+                },
+                {
+                  "case": "0014-0",
+                  "expected": "B",
+                  "predicted": null
+                }
+              ]
+            }
+          ],
+          "pairs": {
+            "answer_flips": 100,
+            "exactly_one_correct": 61,
+            "repeated_answer": 61,
+            "example": {
+              "pair": 9,
+              "cases": [
+                {
+                  "case": "0009-0",
+                  "task": "visibility",
+                  "expected": "Blocked",
+                  "predicted": "Visible",
+                  "reply": "B"
+                },
+                {
+                  "case": "0009-1",
+                  "task": "visibility",
+                  "expected": "Visible",
+                  "predicted": "Visible",
+                  "reply": "B"
+                }
+              ],
+              "failure": "False coverage",
+              "consequence": "An inspector could assume a hidden target was checked."
+            }
+          },
+          "examples": {
+            "visibility": {
+              "correct": {
+                "case": "0000-0",
+                "image": "images/0000-0.png",
+                "difficulty": "easy",
+                "expected": "Blocked",
+                "predicted": "Blocked",
+                "reply": "B"
+              },
+              "incorrect": {
+                "case": "0000-1",
+                "image": "images/0000-1.png",
+                "difficulty": "easy",
+                "expected": "Visible",
+                "predicted": "Blocked",
+                "reply": "B"
+              }
+            },
+            "blocker": {
+              "incorrect": {
+                "case": "0003-0",
+                "image": "images/0003-0.png",
+                "difficulty": "easy",
+                "expected": "A",
+                "predicted": "B",
+                "reply": "A"
+              },
+              "correct": {
+                "case": "0004-0",
+                "image": "images/0004-0.png",
+                "difficulty": "medium",
+                "expected": "A",
+                "predicted": "A",
+                "reply": "A"
+              }
+            },
+            "repair": {
+              "incorrect": {
+                "case": "0006-0",
+                "image": "images/0006-0.png",
+                "difficulty": "easy",
+                "expected": "Move obstacle A",
+                "predicted": "Move obstacle B",
+                "reply": "B"
+              },
+              "correct": {
+                "case": "0006-1",
+                "image": "images/0006-1.png",
+                "difficulty": "easy",
+                "expected": "Move obstacle B",
+                "predicted": "Move obstacle B",
+                "reply": "B"
+              }
+            }
+          },
+          "source_sha256": "e84c221cc6621f76147a4f603be6022aa8af5bd43bf9157c43a9d7e37e488cb2",
+          "recorded_at": "2026-11-27T03:57:43.146473+00:00"
+        }
+      },
+      "matched_comparison": {
+        "unit": "layout group",
+        "groups": 83,
+        "samples": 2000,
+        "scenes": {
+          "difference": 0.165,
+          "low": 0.06862745098039216,
+          "high": 0.265625
+        },
+        "strict_pairs": {
+          "difference": 0.2,
+          "low": 0.08163265306122448,
+          "high": 0.32608695652173914
+        }
+      },
+      "tier_comparison": {
+        "visibility": {
+          "groups": 17,
+          "contrasts": {
+            "easy/image-minus-text": {
+              "draws": 2000,
+              "scenes": {
+                "difference": 0.25,
+                "low": 0.0,
+                "high": 0.5
+              },
+              "strict_pairs": {
+                "difference": 0.25,
+                "low": -0.08333333333333334,
+                "high": 0.5833333333333333
+              }
+            },
+            "medium/image-minus-text": {
+              "draws": 2000,
+              "scenes": {
+                "difference": -0.045454545454545414,
+                "low": -0.25,
+                "high": 0.15384615384615385
+              },
+              "strict_pairs": {
+                "difference": -0.09090909090909091,
+                "low": -0.2857142857142857,
+                "high": 0.0
+              }
+            },
+            "hard/image-minus-text": {
+              "draws": 2000,
+              "scenes": {
+                "difference": -0.22727272727272724,
+                "low": -0.55,
+                "high": 0.09090909090909094
+              },
+              "strict_pairs": {
+                "difference": -0.09090909090909094,
+                "low": -0.49999999999999994,
+                "high": 0.3076923076923077
+              }
+            },
+            "medium-minus-easy/vision": {
+              "draws": 2000,
+              "scenes": {
+                "difference": -0.21590909090909088,
+                "low": -0.42613636363636365,
+                "high": -0.02307692307692305
+              },
+              "strict_pairs": {
+                "difference": -0.3333333333333333,
+                "low": -0.6,
+                "high": -0.08333333333333333
+              }
+            },
+            "medium-minus-easy/question-only": {
+              "draws": 2000,
+              "scenes": {
+                "difference": 0.07954545454545453,
+                "low": -0.16666666666666669,
+                "high": 0.2857142857142857
+              },
+              "strict_pairs": {
+                "difference": 0.007575757575757583,
+                "low": -0.25,
+                "high": 0.25
+              }
+            },
+            "hard-minus-medium/vision": {
+              "draws": 2000,
+              "scenes": {
+                "difference": 0.045454545454545414,
+                "low": -0.23484848484848486,
+                "high": 0.33333333333333337
+              },
+              "strict_pairs": {
+                "difference": 0.2727272727272727,
+                "low": 0.0,
+                "high": 0.5555555555555556
+              }
+            },
+            "hard-minus-medium/question-only": {
+              "draws": 2000,
+              "scenes": {
+                "difference": 0.22727272727272724,
+                "low": 0.050000000000000044,
+                "high": 0.4
+              },
+              "strict_pairs": {
+                "difference": 0.2727272727272727,
+                "low": -0.05555555555555555,
+                "high": 0.6153846153846154
+              }
+            },
+            "hard-minus-easy/image-advantage": {
+              "draws": 2000,
+              "scenes": {
+                "difference": -0.47727272727272724,
+                "low": -0.8785714285714286,
+                "high": -0.06153846153846154
+              },
+              "strict_pairs": {
+                "difference": -0.34090909090909094,
+                "low": -0.875,
+                "high": 0.21428571428571433
+              }
+            }
+          }
+        },
+        "blocker": {
+          "groups": 33,
+          "contrasts": {
+            "easy/image-minus-text": {
+              "draws": 2000,
+              "scenes": {
+                "difference": 0.18181818181818182,
+                "low": 0.0,
+                "high": 0.3636363636363636
+              },
+              "strict_pairs": {
+                "difference": 0.2727272727272727,
+                "low": 0.0,
+                "high": 0.5714285714285714
+              }
+            },
+            "medium/image-minus-text": {
+              "draws": 2000,
+              "scenes": {
+                "difference": 0.3181818181818182,
+                "low": -0.045454545454545525,
+                "high": 0.6666666666666667
+              },
+              "strict_pairs": {
+                "difference": 0.3636363636363636,
+                "low": -0.14285714285714285,
+                "high": 0.8333333333333334
+              }
+            },
+            "hard/image-minus-text": {
+              "draws": 2000,
+              "scenes": {
+                "difference": 0.7727272727272727,
+                "low": 0.6111111111111112,
+                "high": 0.9285714285714286
+              },
+              "strict_pairs": {
+                "difference": 0.5454545454545454,
+                "low": 0.2222222222222222,
+                "high": 0.8571428571428571
+              }
+            },
+            "medium-minus-easy/vision": {
+              "draws": 2000,
+              "scenes": {
+                "difference": 0.13636363636363635,
+                "low": -0.14583333333333337,
+                "high": 0.4
+              },
+              "strict_pairs": {
+                "difference": 0.2727272727272727,
+                "low": -0.16666666666666663,
+                "high": 0.6666666666666666
+              }
+            },
+            "medium-minus-easy/question-only": {
+              "draws": 2000,
+              "scenes": {
+                "difference": 0.0,
+                "low": -0.25,
+                "high": 0.26388888888888884
+              },
+              "strict_pairs": {
+                "difference": 0.18181818181818182,
+                "low": 0.0,
+                "high": 0.45454545454545453
+              }
+            },
+            "hard-minus-medium/vision": {
+              "draws": 2000,
+              "scenes": {
+                "difference": 0.045454545454545414,
+                "low": -0.20673076923076927,
+                "high": 0.29487179487179493
+              },
+              "strict_pairs": {
+                "difference": 0.0,
+                "low": -0.43333333333333335,
+                "high": 0.4343434343434343
+              }
+            },
+            "hard-minus-medium/question-only": {
+              "draws": 2000,
+              "scenes": {
+                "difference": -0.4090909090909091,
+                "low": -0.6363636363636364,
+                "high": -0.18181818181818182
+              },
+              "strict_pairs": {
+                "difference": -0.18181818181818182,
+                "low": -0.45454545454545453,
+                "high": 0.0
+              }
+            },
+            "hard-minus-easy/image-advantage": {
+              "draws": 2000,
+              "scenes": {
+                "difference": 0.5909090909090908,
+                "low": 0.32916666666666666,
+                "high": 0.8482142857142857
+              },
+              "strict_pairs": {
+                "difference": 0.2727272727272727,
+                "low": -0.14545454545454545,
+                "high": 0.6666666666666666
+              }
+            }
+          }
+        },
+        "repair": {
+          "groups": 33,
+          "contrasts": {
+            "easy/image-minus-text": {
+              "draws": 2000,
+              "scenes": {
+                "difference": 0.18181818181818188,
+                "low": -0.16666666666666663,
+                "high": 0.49999999999999994
+              },
+              "strict_pairs": {
+                "difference": 0.3636363636363636,
+                "low": -0.1333333333333333,
+                "high": 0.8181818181818182
+              }
+            },
+            "medium/image-minus-text": {
+              "draws": 2000,
+              "scenes": {
+                "difference": 0.045454545454545414,
+                "low": -0.20000000000000007,
+                "high": 0.28571428571428575
+              },
+              "strict_pairs": {
+                "difference": 0.09090909090909094,
+                "low": -0.33333333333333337,
+                "high": 0.5
+              }
+            },
+            "hard/image-minus-text": {
+              "draws": 2000,
+              "scenes": {
+                "difference": 0.0,
+                "low": -0.1923076923076923,
+                "high": 0.1923076923076923
+              },
+              "strict_pairs": {
+                "difference": 0.09090909090909091,
+                "low": -0.2222222222222222,
+                "high": 0.42857142857142855
+              }
+            },
+            "medium-minus-easy/vision": {
+              "draws": 2000,
+              "scenes": {
+                "difference": -0.09090909090909094,
+                "low": -0.3529411764705882,
+                "high": 0.18881118881118886
+              },
+              "strict_pairs": {
+                "difference": -0.18181818181818177,
+                "low": -0.595959595959596,
+                "high": 0.23636363636363633
+              }
+            },
+            "medium-minus-easy/question-only": {
+              "draws": 2000,
+              "scenes": {
+                "difference": 0.045454545454545525,
+                "low": -0.19886363636363635,
+                "high": 0.282051282051282
+              },
+              "strict_pairs": {
+                "difference": 0.09090909090909088,
+                "low": -0.2727272727272727,
+                "high": 0.4487179487179488
+              }
+            },
+            "hard-minus-medium/vision": {
+              "draws": 2000,
+              "scenes": {
+                "difference": -0.09090909090909094,
+                "low": -0.32142857142857145,
+                "high": 0.1428571428571429
+              },
+              "strict_pairs": {
+                "difference": -0.18181818181818182,
+                "low": -0.5416666666666666,
+                "high": 0.1875
+              }
+            },
+            "hard-minus-medium/question-only": {
+              "draws": 2000,
+              "scenes": {
+                "difference": -0.045454545454545525,
+                "low": -0.25,
+                "high": 0.15555555555555556
+              },
+              "strict_pairs": {
+                "difference": -0.1818181818181818,
+                "low": -0.5,
+                "high": 0.14393939393939398
+              }
+            },
+            "hard-minus-easy/image-advantage": {
+              "draws": 2000,
+              "scenes": {
+                "difference": -0.18181818181818188,
+                "low": -0.5432692307692308,
+                "high": 0.2222222222222222
+              },
+              "strict_pairs": {
+                "difference": -0.2727272727272727,
+                "low": -0.8257575757575758,
+                "high": 0.33333333333333326
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "modes": {
+        "question-only": {
+          "scores": {
+            "overall": {
+              "correct": 90,
+              "total": 200,
+              "invalid": 0,
+              "accuracy": 0.45
+            },
+            "visibility": {
+              "correct": 30,
+              "total": 68,
+              "invalid": 0,
+              "accuracy": 0.4411764705882353
+            },
+            "easy": {
+              "correct": 33,
+              "total": 68,
+              "invalid": 0,
+              "accuracy": 0.4852941176470588
+            },
+            "visibility/easy": {
+              "correct": 13,
+              "total": 24,
+              "invalid": 0,
+              "accuracy": 0.5416666666666666
+            },
+            "medium": {
+              "correct": 31,
+              "total": 66,
+              "invalid": 0,
+              "accuracy": 0.4696969696969697
+            },
+            "visibility/medium": {
+              "correct": 9,
+              "total": 22,
+              "invalid": 0,
+              "accuracy": 0.4090909090909091
+            },
+            "hard": {
+              "correct": 26,
+              "total": 66,
+              "invalid": 0,
+              "accuracy": 0.3939393939393939
+            },
+            "visibility/hard": {
+              "correct": 8,
+              "total": 22,
+              "invalid": 0,
+              "accuracy": 0.36363636363636365
+            },
+            "blocker": {
+              "correct": 33,
+              "total": 66,
+              "invalid": 0,
+              "accuracy": 0.5
+            },
+            "blocker/easy": {
+              "correct": 14,
+              "total": 22,
+              "invalid": 0,
+              "accuracy": 0.6363636363636364
+            },
+            "blocker/medium": {
+              "correct": 10,
+              "total": 22,
+              "invalid": 0,
+              "accuracy": 0.45454545454545453
+            },
+            "blocker/hard": {
+              "correct": 9,
+              "total": 22,
+              "invalid": 0,
+              "accuracy": 0.4090909090909091
+            },
+            "repair": {
+              "correct": 27,
+              "total": 66,
+              "invalid": 0,
+              "accuracy": 0.4090909090909091
+            },
+            "repair/easy": {
+              "correct": 6,
+              "total": 22,
+              "invalid": 0,
+              "accuracy": 0.2727272727272727
+            },
+            "repair/medium": {
+              "correct": 12,
+              "total": 22,
+              "invalid": 0,
+              "accuracy": 0.5454545454545454
+            },
+            "repair/hard": {
+              "correct": 9,
+              "total": 22,
+              "invalid": 0,
+              "accuracy": 0.4090909090909091
+            },
+            "both_pair_members": {
+              "correct": 13,
+              "total": 100,
+              "invalid": 0,
+              "accuracy": 0.13
+            },
+            "pairs/visibility": {
+              "correct": 3,
+              "total": 34,
+              "invalid": 0,
+              "accuracy": 0.08823529411764706
+            },
+            "pairs/easy": {
+              "correct": 5,
+              "total": 34,
+              "invalid": 0,
+              "accuracy": 0.14705882352941177
+            },
+            "pairs/visibility/easy": {
+              "correct": 1,
+              "total": 12,
+              "invalid": 0,
+              "accuracy": 0.08333333333333333
+            },
+            "pairs/medium": {
+              "correct": 5,
+              "total": 33,
+              "invalid": 0,
+              "accuracy": 0.15151515151515152
+            },
+            "pairs/visibility/medium": {
+              "correct": 1,
+              "total": 11,
+              "invalid": 0,
+              "accuracy": 0.09090909090909091
+            },
+            "pairs/hard": {
+              "correct": 3,
+              "total": 33,
+              "invalid": 0,
+              "accuracy": 0.09090909090909091
+            },
+            "pairs/visibility/hard": {
+              "correct": 1,
+              "total": 11,
+              "invalid": 0,
+              "accuracy": 0.09090909090909091
+            },
+            "pairs/blocker": {
+              "correct": 6,
+              "total": 33,
+              "invalid": 0,
+              "accuracy": 0.18181818181818182
+            },
+            "pairs/blocker/easy": {
+              "correct": 4,
+              "total": 11,
+              "invalid": 0,
+              "accuracy": 0.36363636363636365
+            },
+            "pairs/blocker/medium": {
+              "correct": 1,
+              "total": 11,
+              "invalid": 0,
+              "accuracy": 0.09090909090909091
+            },
+            "pairs/blocker/hard": {
+              "correct": 1,
+              "total": 11,
+              "invalid": 0,
+              "accuracy": 0.09090909090909091
+            },
+            "pairs/repair": {
+              "correct": 4,
+              "total": 33,
+              "invalid": 0,
+              "accuracy": 0.12121212121212122
+            },
+            "pairs/repair/easy": {
+              "correct": 0,
+              "total": 11,
+              "invalid": 0,
+              "accuracy": 0.0
+            },
+            "pairs/repair/medium": {
+              "correct": 3,
+              "total": 11,
+              "invalid": 0,
+              "accuracy": 0.2727272727272727
+            },
+            "pairs/repair/hard": {
+              "correct": 1,
+              "total": 11,
+              "invalid": 0,
+              "accuracy": 0.09090909090909091
+            }
+          },
+          "failures": [
+            {
+              "label": "False coverage",
+              "consequence": "An inspector could assume a hidden target was checked.",
+              "count": 15,
+              "examples": [
+                {
+                  "case": "0010-0",
+                  "expected": "Blocked",
+                  "predicted": "Visible"
+                },
+                {
+                  "case": "0011-0",
+                  "expected": "Blocked",
+                  "predicted": "Visible"
+                },
+                {
+                  "case": "0018-0",
+                  "expected": "Blocked",
+                  "predicted": "Visible"
+                }
+              ]
+            },
+            {
+              "label": "Missed coverage",
+              "consequence": "An inspector could repeat a check that the camera can already perform.",
+              "count": 23,
+              "examples": [
+                {
+                  "case": "0000-1",
+                  "expected": "Visible",
+                  "predicted": "Blocked"
+                },
+                {
+                  "case": "0002-1",
+                  "expected": "Visible",
+                  "predicted": "Blocked"
+                },
+                {
+                  "case": "0011-1",
+                  "expected": "Visible",
+                  "predicted": "Blocked"
+                }
+              ]
+            },
+            {
+              "label": "Wrong obstruction",
+              "consequence": "An inspector could move the wrong obstacle.",
+              "count": 33,
+              "examples": [
+                {
+                  "case": "0003-0",
+                  "expected": "A",
+                  "predicted": "B"
+                },
+                {
+                  "case": "0004-0",
+                  "expected": "A",
+                  "predicted": "C"
+                },
+                {
+                  "case": "0004-1",
+                  "expected": "B",
+                  "predicted": "A"
+                }
+              ]
+            },
+            {
+              "label": "Wrong repair",
+              "consequence": "A proposed adjustment could leave the target hidden.",
+              "count": 39,
+              "examples": [
+                {
+                  "case": "0006-1",
+                  "expected": "Move obstacle B",
+                  "predicted": "Move obstacle A"
+                },
+                {
+                  "case": "0008-1",
+                  "expected": "Move obstacle B",
+                  "predicted": "Move obstacle A"
+                },
+                {
+                  "case": "0015-1",
+                  "expected": "Move obstacle B",
+                  "predicted": "Move obstacle A"
+                }
+              ]
+            }
+          ],
+          "pairs": {
+            "answer_flips": 100,
+            "exactly_one_correct": 64,
+            "repeated_answer": 58,
+            "example": {
+              "pair": 10,
+              "cases": [
+                {
+                  "case": "0010-0",
+                  "task": "visibility",
+                  "expected": "Blocked",
+                  "predicted": "Visible",
+                  "reply": "B"
+                },
+                {
+                  "case": "0010-1",
+                  "task": "visibility",
+                  "expected": "Visible",
+                  "predicted": "Visible",
+                  "reply": "B"
+                }
+              ],
+              "failure": "False coverage",
+              "consequence": "An inspector could assume a hidden target was checked."
+            }
+          },
+          "examples": {
+            "visibility": {
+              "correct": {
+                "case": "0000-0",
+                "image": "images/0000-0.png",
+                "difficulty": "easy",
+                "expected": "Blocked",
+                "predicted": "Blocked",
+                "reply": "B"
+              },
+              "incorrect": {
+                "case": "0000-1",
+                "image": "images/0000-1.png",
+                "difficulty": "easy",
+                "expected": "Visible",
+                "predicted": "Blocked",
+                "reply": "B"
+              }
+            },
+            "blocker": {
+              "incorrect": {
+                "case": "0003-0",
+                "image": "images/0003-0.png",
+                "difficulty": "easy",
+                "expected": "A",
+                "predicted": "B",
+                "reply": "A"
+              },
+              "correct": {
+                "case": "0003-1",
+                "image": "images/0003-1.png",
+                "difficulty": "easy",
+                "expected": "B",
+                "predicted": "B",
+                "reply": "A"
+              }
+            },
+            "repair": {
+              "correct": {
+                "case": "0006-0",
+                "image": "images/0006-0.png",
+                "difficulty": "easy",
+                "expected": "Move obstacle A",
+                "predicted": "Move obstacle A",
+                "reply": "A"
+              },
+              "incorrect": {
+                "case": "0006-1",
+                "image": "images/0006-1.png",
+                "difficulty": "easy",
+                "expected": "Move obstacle B",
+                "predicted": "Move obstacle A",
+                "reply": "A"
+              }
+            }
+          },
+          "source_sha256": "6dcd9a827f5edbfd5f79534e0b63ca29ed203a0ae3a499f2aae6adcb90e3ea09",
+          "recorded_at": "2026-11-27T03:59:36.949778+00:00"
+        }
+      }
+    }
+  ]
 }
