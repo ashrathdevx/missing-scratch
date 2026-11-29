@@ -165,6 +165,7 @@ const humanAnswers = new Map();
 let trialPrediction = null;
 
 function setTrial(active) {
+  by('practice-reset').hidden = true;
   trialActive = active;
   trialPrediction = null;
   by('trial-actions').hidden = !active;
@@ -327,6 +328,7 @@ function simulate() {
     const expected = referenceAnswer(activeMission, layout);
     const result = by('trial-result');
     by('trial-actions').hidden = true;
+    by('practice-reset').hidden = trialPrediction === timedOut;
     if (result.hidden) {
       const {scene, pilot} = practiceComparison(activeCasePath, activeMission);
       renderComparison(result, {scene, pilot, choice:trialPrediction, proof:practiceSteps(activeMission),
