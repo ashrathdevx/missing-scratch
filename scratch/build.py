@@ -193,10 +193,10 @@ def main():
     geometry = {}
     rows=generate(args.seed,args.pairs,args.out,replay,diagnostic,previews=True,geometry=geometry)
     pilot = json.loads((ROOT/'site'/'lab-pilot.json').read_text())
-    round_ids = set(pilot['comparison']['cases'])
+    pilot_ids = {reply['case'] for model in pilot['models'] for reply in model['rows']}
     (args.out/'inspection-round.json').write_text(json.dumps({
         'scenes': {row['id']: geometry[row['id']][0] for row in rows
-                   if row['id'] in round_ids and row['type'] == 'visibility'}
+                   if row['id'] in pilot_ids and row['type'] in ('visibility', 'blocker')}
     }, indent=2)+'\n')
     payload=json.dumps(dict(seed=args.seed,cases=rows),sort_keys=True,indent=2)
     (args.out/'cases.json').write_text(payload)

@@ -831,6 +831,7 @@ function frozenSightline(scene, layout) {
   const bounce = scene.trace.bounce;
   const path = [camera];
   let stopped = false;
+  let reflected = false;
   let proof = 'The ray lands on the mirror and reaches the target without hitting an obstacle.';
   for (const [index, [from, to]] of [[camera, bounce], [bounce, target]].entries()) {
     const contacts = Object.entries(blocks).flatMap(([label, box]) => {
@@ -851,6 +852,7 @@ function frozenSightline(scene, layout) {
       proof = 'The reflection point falls outside the mirror’s reflective span.';
       break;
     }
+    if (index === 0) reflected = true;
   }
   const ns = 'http://www.w3.org/2000/svg';
   const ray = document.createElementNS(ns, 'svg');
@@ -863,13 +865,16 @@ function frozenSightline(scene, layout) {
   line.setAttribute('stroke-width', '4');
   line.setAttribute('stroke-linecap', 'round');
   ray.append(line);
-  if (stopped) {
-    const [x, y] = path.at(-1);
+  if (reflected) addMarker(bounce, '#c2f4ef', 5);
+  if (stopped) addMarker(path.at(-1), '#ff9294', 7);
+  else addMarker(target, '#6ff3cc', 7);
+
+  function addMarker([x, y], color, radius) {
     const marker = document.createElementNS(ns, 'circle');
     marker.setAttribute('cx', 40 + 6*x);
     marker.setAttribute('cy', 212 - 6*y);
-    marker.setAttribute('r', '6');
-    marker.setAttribute('fill', '#ff9294');
+    marker.setAttribute('r', radius);
+    marker.setAttribute('fill', color);
     marker.setAttribute('stroke', '#101c29');
     marker.setAttribute('stroke-width', '2');
     ray.append(marker);
