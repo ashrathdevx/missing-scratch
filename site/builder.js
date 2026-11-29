@@ -237,8 +237,8 @@
   }
   function bind(trace) {
     traceOptics = trace;
-    by('builder-load').addEventListener('click',() => {
-      const preset = by('builder-preset').value;
+    by('builder-preset').addEventListener('change', event => {
+      const preset = event.currentTarget.value;
       const next = fromPreset(preset);
       resetParts = structuredClone(next);
       resetSite = preset === 'empty' ? site : preset;
