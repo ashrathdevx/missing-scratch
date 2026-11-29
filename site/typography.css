@@ -1254,8 +1254,8 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
   }
   .lab-page > .page-title { font-size: clamp(1.65rem, 2.2vw, 2.3rem); }
   .lab-page > .lead { margin-bottom: 14px; }
-  #lab-layout { grid-template-columns: minmax(0, 1fr) clamp(290px, 24vw, 480px); gap: clamp(10px, 1.2vw, 24px); }
-  #lab-stage:not([hidden]) { min-height: max(400px, calc(100svh - 12rem)); }
+  #lab-layout { grid-template-columns: minmax(0, 7fr) minmax(290px, 3fr); gap: clamp(10px, 1.2vw, 24px); }
+  #lab-stage:not([hidden]) { min-height: max(400px, calc(100svh - 9rem)); }
   #lab-layout .lab-controls { padding: clamp(14px, 1.4vw, 24px); }
   body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main {
     padding-inline: clamp(10px, 1.25vw, 24px);
@@ -1265,7 +1265,7 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
 /* Keep the practice scene in view while the comparison grows alongside it. */
 @media (min-width: 1021px) {
   #sim-workspace[data-practice-view]:not([hidden]) {
-    grid-template-columns: minmax(0, 1fr) clamp(290px, 29vw, 490px);
+    grid-template-columns: minmax(0, 7fr) minmax(290px, 3fr);
     align-items: start;
   }
   #simulator-page:has(#sim-workspace[data-practice-view]) .page-title {
@@ -1276,8 +1276,8 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
     top: 4.8rem;
   }
   #sim-workspace[data-practice-view] .viewport:not(:fullscreen, .bench-fallback-full) #layout {
-    height: max(355px, calc(100svh - 16rem));
-    max-height: none;
+    height: auto;
+    max-height: max(355px, calc(100svh - 11rem));
   }
 }
 #sim-workspace[data-practice-view] .bench-inspector {
@@ -1286,3 +1286,75 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
 .comparison-row[data-kind="model"] p { grid-column: 1 / -1; }
 #practice-exact-input:empty { display: none; }
 #practice-exact-input .exact-benchmark-input { margin-block: .35rem .55rem; }
+
+#lab-scene-readout:not([hidden]), #practice-scene-readout:not([hidden]) {
+  display: grid;
+  justify-items: start;
+  gap: .55rem;
+}
+:is(#lab-scene-readout, #practice-scene-readout) .scene-readout-result {
+  display: grid;
+  gap: .15rem;
+}
+:is(#lab-scene-readout, #practice-scene-readout) .scene-readout-result strong {
+  color: #a5f3dd;
+  font-size: clamp(1.4rem, 3vw, 2.75rem);
+}
+:is(#lab-scene-readout, #practice-scene-readout) ul { display: grid; justify-items: start; }
+.scene-readout li[data-grade="missing"] { background: #293834; color: #e0ebe7; }
+
+@media (max-width: 600px) {
+  .header-inner { padding: 6px 8px; }
+  .header-inner .product-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: min(100%, 420px);
+    border-radius: 18px;
+  }
+  .header-inner .product-nav a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 4px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.15;
+  }
+
+  main,
+  body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main {
+    padding-inline: 10px;
+  }
+  #sim-workspace:not([hidden]), #lab-layout { gap: 12px; }
+  #lab-layout > figure, #sim-workspace > * { min-width: 0; }
+  #lab-layout > figure:has(#lab-stage:not([hidden])) { position: static; }
+
+  #sim-viewport .bar { flex-wrap: wrap; padding-inline: 10px; }
+  #sim-viewport .bench-actions, #sim-viewport .bench-buttons { gap: 5px; }
+  #sim-viewport .bench-buttons { flex-wrap: wrap; padding-inline: 8px; }
+  #sim-viewport :is(.bench-actions, .bench-buttons) button {
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: 8px;
+  }
+  #sim-viewport:not(:fullscreen, .bench-fallback-full) .bench-view-tag {
+    inset: 6px auto auto 6px;
+    font-size: .7rem;
+  }
+
+  .sim-nav a, .lab-question-nav a, .round-controls > :is(a, button),
+  .practice-question-nav > :is(a, button), .mission-answers button {
+    min-height: 44px;
+    white-space: normal;
+  }
+  .sim-nav a, .lab-question-nav a, .round-controls > a {
+    display: inline-flex;
+    align-items: center;
+  }
+  .panel:is(.bench-inspector, .lab-controls) { padding: 12px; }
+  .comparison-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+  .comparison-row p { grid-column: 1 / -1; }
+  :is(#lab-scene-readout, #practice-scene-readout) .scene-readout-result strong {
+    font-size: clamp(1.2rem, 5vw, 1.6rem);
+  }
+}

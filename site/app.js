@@ -632,18 +632,38 @@ function renderSceneReadout(readout, scene, pilot) {
   readout.replaceChildren(result);
 
   const imageReplies = recordedSceneReplies(scene, pilot).filter(({row}) => row.mode === 'vision');
-  if (imageReplies.length) {
+  {
     const replies = document.createElement('ul');
     replies.setAttribute('aria-label', 'Recorded model replies with image');
+    const requestedModels = [
+      ['GPT-6 Luna', model => model.name === 'gpt-6-luna'],
+      ['Gemini', model => model.provider === 'gemini'],
+      ['Groq', model => model.provider === 'groq'],
+    ];
+    for (const [label, matches] of requestedModels) {
+      for (const {model, row} of imageReplies.filter(({model}) => matches(model))) {
+        appendReply(model, row);
+      }
+      if (!imageReplies.some(({model}) => matches(model))) {
+        const item = document.createElement('li');
+        item.dataset.grade = 'missing';
+        item.textContent = label + ' · No recorded image answer for this case';
+        replies.append(item);
+      }
+    }
     for (const {model, row} of imageReplies) {
+      if (!requestedModels.some(([, matches]) => matches(model))) appendReply(model, row);
+    }
+    readout.append(replies);
+
+    function appendReply(model, row) {
       const value = pilotPrediction(row, scene);
       const item = document.createElement('li');
       item.dataset.grade = value === 'Invalid response' ? 'invalid' : value === scene.answer ? 'correct' : 'wrong';
-      item.textContent = pilotModelName(model) + ' · ' +
+      item.textContent = (model.provider === 'groq' ? 'Groq · ' : '') + pilotModelName(model) + ' · ' +
         (value === 'Invalid response' && !(row.predicted ?? '').trim() ? 'Blank reply' : value);
       replies.append(item);
     }
-    readout.append(replies);
   }
   readout.hidden = false;
 }
