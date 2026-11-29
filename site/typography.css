@@ -1390,3 +1390,37 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
 .matched-prefix details {
   margin-block: .85rem;
 }
+
+#practice-scene-readout:not([hidden]) {
+  position: absolute;
+  inset: clamp(8px, 1.2vw, 18px) auto auto clamp(8px, 1.2vw, 18px);
+  z-index: 2;
+  max-width: calc(100% - 24px);
+  padding: .5rem .65rem;
+  border: 0;
+  border-radius: 9px;
+  background: rgb(9 25 29 / 88%);
+  box-shadow: 0 4px 20px #07131f55;
+  pointer-events: none;
+}
+#practice-scene-readout:not([hidden]) ~ .bench-view-tag {
+  inset: auto 10px 10px auto;
+}
+@media (min-width: 1021px) {
+  #sim-workspace[data-practice-view]:not([hidden]) {
+    grid-template-columns: minmax(0, 3.5fr) minmax(270px, 1fr);
+    gap: clamp(10px, 1.2vw, 20px);
+  }
+  #sim-workspace[data-practice-view] .viewport:not(:fullscreen, .bench-fallback-full) #layout {
+    max-height: max(400px, calc(100svh - 8rem));
+  }
+}
+@media (max-width: 600px) {
+  #practice-scene-readout:not([hidden]) {
+    position: relative;
+    inset: auto;
+    max-width: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
