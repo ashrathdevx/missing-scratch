@@ -593,7 +593,10 @@ function frozenProof(scene) {
 function renderComparison(card, {scene, choice, proof, pilot}) {
   card.replaceChildren();
   const heading = document.createElement('h3');
-  heading.textContent = 'You vs. the models';
+  const rows = (pilot?.models ?? []).flatMap(model => model.rows
+    .filter(row => row.case === scene.id && ['vision', 'question-only'].includes(row.mode))
+    .map(row => ({model, row})));
+  heading.textContent = rows.length ? 'You vs. the models' : 'Your result';
   const verdicts = document.createElement('div');
   verdicts.className = 'comparison-verdicts';
   card.append(heading, verdicts);
@@ -624,12 +627,17 @@ function renderComparison(card, {scene, choice, proof, pilot}) {
     parent.append(row);
     return row;
   }
-  addResult(verdicts, 'Verified answer', scene.answer ?? 'Unavailable', proof);
+  addResult(verdicts, 'Verified answer', scene.answer ?? 'Unavailable', 'Computed from the scene geometry');
   addResult(verdicts, 'Your answer', choice, '', scene.answer == null ? 'Unscored' :
     choice === scene.answer ? 'Correct' : 'Incorrect');
-  const rows = (pilot?.models ?? []).flatMap(model => model.rows
-    .filter(row => row.case === scene.id && ['vision', 'question-only'].includes(row.mode))
-    .map(row => ({model, row})));
+  if (proof) {
+    const explanation = document.createElement('p');
+    explanation.className = 'comparison-proof';
+    const label = document.createElement('strong');
+    label.textContent = 'Why this is the answer';
+    explanation.append(label, document.createTextNode(proof));
+    card.append(explanation);
+  }
   if (!rows.length) {
     const note = document.createElement('p');
     note.className = 'comparison-empty';
@@ -655,7 +663,8 @@ function renderComparison(card, {scene, choice, proof, pilot}) {
       if (!invalid) name.append(' · Option ' + raw);
       addResult(group, name, invalid ? (raw ? 'Invalid response' : 'Blank reply') : answer,
         invalid ? (raw ? 'Recorded reply “' + raw + '” does not match an offered option.' : 'No option was recorded in the reply.') :
-          (correct ? 'Why this answer matches. ' : 'Why this answer misses. ') + proof,
+          !correct && scene.type === 'visibility' && scene.trace?.visible === false ? 'The model predicted visibility on a hidden scene.' :
+            !correct && scene.type === 'visibility' && scene.trace?.visible === true ? 'The model missed a clear sightline.' : '',
         invalid ? 'No point' : correct ? 'Correct' : 'Incorrect');
     }
     card.append(group);
@@ -666,6 +675,7 @@ function frozenSightline(scene, layout) {
   const {camera, mirror, target, blocks} = layout;
   const bounce = scene.trace.bounce;
   const path = [camera];
+  let stopped = false;
   let proof = 'The ray lands on the mirror and reaches the target without hitting an obstacle.';
   for (const [index, [from, to]] of [[camera, bounce], [bounce, target]].entries()) {
     const contacts = Object.entries(blocks).flatMap(([label, box]) => {
@@ -676,11 +686,13 @@ function frozenSightline(scene, layout) {
     const end = first?.entry ?? 1;
     path.push(from.map((value,k) => value + (to[k] - value) * end));
     if (first) {
+      stopped = true;
       proof = 'Carton ' + first.label + (index ? ' stops the reflected ray before the target.' :
         ' stops the ray before it reaches the mirror.');
       break;
     }
     if (!index && (bounce[0] < mirror[0] || bounce[0] > mirror[1])) {
+      stopped = true;
       proof = 'The reflection point falls outside the mirror’s reflective span.';
       break;
     }
@@ -696,6 +708,17 @@ function frozenSightline(scene, layout) {
   line.setAttribute('stroke-width', '4');
   line.setAttribute('stroke-linecap', 'round');
   ray.append(line);
+  if (stopped) {
+    const [x, y] = path.at(-1);
+    const marker = document.createElementNS(ns, 'circle');
+    marker.setAttribute('cx', 40 + 6*x);
+    marker.setAttribute('cy', 212 - 6*y);
+    marker.setAttribute('r', '6');
+    marker.setAttribute('fill', '#ff9294');
+    marker.setAttribute('stroke', '#101c29');
+    marker.setAttribute('stroke-width', '2');
+    ray.append(marker);
+  }
   return {ray, proof};
 }
 
@@ -811,7 +834,9 @@ function buildLab(pilot, geometry = {}) {
     const preview = by('lab-preview');
     by('lab-layout').dataset.difficulty = (scenario?.difficulty ?? scene?.difficulty ?? '').toLowerCase();
     preview.hidden = !practice;
-    by('lab-diagram').hidden = practice;
+    by('lab-stage').hidden = practice;
+    const sceneVerdict = by('lab-scene-verdict');
+    sceneVerdict.hidden = true;
     by('lab-layout').toggleAttribute('data-round', inRound);
     by('lab-heading').textContent = inRound ? 'Inspection round' : 'Model comparison lab';
     by('lab-round-entry').hidden = inRound || !round;
@@ -892,6 +917,10 @@ function buildLab(pilot, geometry = {}) {
       if (sightline) {
         optics.replaceChildren(sightline.ray);
         optics.hidden = false;
+      }
+      if (!practice && scene.answer != null) {
+        sceneVerdict.textContent = 'Verified · ' + scene.answer;
+        sceneVerdict.hidden = false;
       }
       renderComparison(result, {scene, choice, pilot:inRound ? {models:round.models} : pilot,
         proof:practice ? practiceProof(scenario) : sightline?.proof ?? frozenProof(scene)});
