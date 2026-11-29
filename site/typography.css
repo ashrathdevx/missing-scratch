@@ -1254,8 +1254,8 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
   }
   .lab-page > .page-title { font-size: clamp(1.65rem, 2.2vw, 2.3rem); }
   .lab-page > .lead { margin-bottom: 14px; }
-  #lab-layout { grid-template-columns: minmax(0, 7fr) minmax(290px, 3fr); gap: clamp(10px, 1.2vw, 24px); }
-  #lab-stage:not([hidden]) { min-height: max(400px, calc(100svh - 9rem)); }
+  #lab-layout { grid-template-columns: minmax(0, 4fr) minmax(280px, 1fr); gap: clamp(10px, 1vw, 18px); }
+  #lab-stage:not([hidden]) { min-height: max(480px, calc(100svh - 5rem)); }
   #lab-layout .lab-controls { padding: clamp(14px, 1.4vw, 24px); }
   body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main {
     padding-inline: clamp(10px, 1.25vw, 24px);
@@ -1389,4 +1389,22 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
 }
 .matched-prefix details {
   margin-block: .85rem;
+}
+
+#practice-scene-readout:not([hidden]) {
+  position: absolute;
+  inset: auto 8px 8px auto;
+  z-index: 2;
+  display: block;
+  max-width: calc(100% - 16px);
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: none;
+}
+#practice-scene-readout ul { justify-items: end; gap: 3px; }
+#practice-scene-readout li {
+  padding: 2px 5px;
+  background: rgb(13 25 34 / 90%);
+  font-size: .72rem;
 }
