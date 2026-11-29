@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#eff6f4">
-<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=inspection-merge-v1"><script src="bench.js?v=inspection-round-v2" defer></script><script src="builder.js" defer></script><script src="app.js?v=inspection-merge-v1" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
+<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=inspection-merge-v1"><script src="bench.js?v=inspection-round-v2" defer></script><script src="builder.js?v=inspection-merge-v1" defer></script><script src="app.js?v=inspection-merge-v1" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
 </head>
 <body>
 <div class="site-opening" aria-hidden="true">
@@ -145,7 +145,7 @@
 </nav>
 </div>
 <div id="sim-gallery">
-<p class="lead">Practice a camera inspection decision or build your own setup.</p>
+<p class="lead simulator-summary">Can the camera see the marked spot through the mirror? Practice three inspection decisions: check visibility, identify what blocks the view, and choose a fix. After you answer, follow the sightline to see why. Try the six-scene round to compare your answers with recorded model predictions, or use the setup builder to test your own layout.</p>
 <section class="round-entry"><div><h2>Inspection round</h2><p>Answer the same six frozen scenes as the two recorded models.</p></div><a class="primary" href="#lab/round">Start inspection round</a></section>
 <section class="builder-entry"><div><h2>Build your own setup</h2><p>Place equipment, test coverage, and compare a repair.</p></div><a class="primary" href="#simulator/sandbox">Open setup builder</a></section>
 <section class="practice-library" aria-labelledby="practice-title"><h2 id="practice-title">Practice simulations</h2>
@@ -221,7 +221,7 @@
 <aside id="setup-builder" class="panel inspector" hidden aria-labelledby="builder-title">
 <h2 id="builder-title">Custom setup</h2>
 <div id="builder-outcome" class="finding" role="status"></div>
-<div class="builder-toolbar"><label for="builder-preset">Starting layout</label><select id="builder-preset"><option value="warehouse">Warehouse · repair demo</option><option value="dock">Loading dock</option><option value="cell">Inspection cell</option><option value="empty">Empty floor</option></select><button id="builder-load" type="button">Load layout</button><button id="builder-undo" type="button">Undo</button></div>
+<div class="builder-toolbar"><label for="builder-preset">Starting layout</label><select id="builder-preset"><option value="warehouse">Warehouse · repair demo</option><option value="dock">Loading dock</option><option value="cell">Inspection cell</option><option value="empty">Empty floor</option></select><button id="builder-undo" type="button">Undo</button></div>
 <fieldset id="builder-tray"><legend>Add equipment</legend><button type="button" data-component="camera">Camera</button><button type="button" data-component="target">Target</button><button type="button" data-component="mirror">Mirror</button><button type="button" data-component="carton">Carton</button><button type="button" data-component="pallet">Pallet</button><button type="button" data-component="rack">Rack</button></fieldset>
 <label for="builder-selection">Selected equipment</label><select id="builder-selection"></select>
 <fieldset id="builder-properties" disabled><legend>Position in plan units</legend><div class="builder-toolbar"><label>X <input id="builder-x" type="number" step="1" required></label><label>Y <input id="builder-y" type="number" step="1" required></label><button id="builder-position" type="button">Move</button></div>

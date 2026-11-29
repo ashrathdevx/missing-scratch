@@ -249,12 +249,24 @@ function bindFixtureStory() {
     adjusted.setAttribute('aria-pressed', String(adjustedPosition));
     by('fixture-visibility').textContent = trace.clear ? 'Inspection spot visible' : 'Inspection spot hidden';
     by('fixture-explanation').textContent = trace.clear
-      ? 'With the mirror closer, the reflected ray passes the clamp and reaches the marked spot.'
-      : 'The ray reaches the mirror, but the clamp stops it before it reaches the marked spot.';
+      ? 'Moving the mirror closer lets light from the marked spot reach the camera via the mirror. The camera, bracket, and clamp stay fixed.'
+      : 'The candidate reflection point is on the mirror, but the clamp blocks the path between the marked spot and the mirror.';
   }
-  original.addEventListener('click', () => show(false));
-  adjusted.addEventListener('click', () => show(true));
-  show(false);
+  let switchTimer;
+  function choose(adjustedPosition) {
+    clearTimeout(switchTimer);
+    show(adjustedPosition);
+  }
+  function scheduleOverviewDemo() {
+    clearTimeout(switchTimer);
+    if (!['', '#overview'].includes(location.hash)) return;
+    show(false);
+    if (repair) switchTimer = setTimeout(() => show(true), 10000);
+  }
+  original.addEventListener('click', () => choose(false));
+  adjusted.addEventListener('click', () => choose(true));
+  window.addEventListener('hashchange', scheduleOverviewDemo);
+  scheduleOverviewDemo();
 }
 
 function simulate() {
@@ -595,8 +607,11 @@ function describeTrace({first, second, inside}) {
 
 function practiceProof(scenario) {
   const original = traceBench(scenario.layout, scenario.blocks, scenario.obstacle);
-  return scenario.actions ? describeTrace(original) + ' The verified change puts the bounce on the mirror and clears both segments.' :
-    describeTrace(original);
+  if (!scenario.actions) return describeTrace(original);
+  const [repair] = validRepairs(scenario, scenario.layout);
+  return describeTrace(original) + (repair
+    ? ' Verified adjustment: ' + repair.label + '. The reflected sightline clears both segments.'
+    : '');
 }
 
 function practiceSteps(scenario) {
@@ -606,7 +621,10 @@ function practiceSteps(scenario) {
       ' in plan units, ' + (trace.inside ? 'inside' : 'outside') + ' the mirror span.',
     describeTrace(trace),
   ];
-  if (scenario.actions) steps.push('The verified adjustment puts the reflection on the mirror and clears both segments.');
+  if (scenario.actions) {
+    const [repair] = validRepairs(scenario, scenario.layout);
+    if (repair) steps.push(repair.label + ' puts the reflection on the mirror and clears both segments.');
+  }
   return steps;
 }
 

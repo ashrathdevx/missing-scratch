@@ -1365,3 +1365,14 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
 .question-clock[data-low] progress { accent-color: #a6492b; }
 .comparison-proof ol { margin: .35rem 0 0; padding-inline-start: 1.3rem; }
 .comparison-proof li + li { margin-top: .3rem; }
+
+#simulator-page .simulator-summary {
+  max-width: 58ch;
+  margin-inline: auto;
+  text-align: center;
+}
+@media (min-width: 1180px) {
+  #sim-workspace.builder-workspace:not([hidden]) {
+    grid-template-columns: minmax(0, 4fr) minmax(260px, 1fr);
+  }
+}
