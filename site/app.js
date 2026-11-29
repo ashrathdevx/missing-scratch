@@ -843,7 +843,15 @@ function buildLab(pilot, geometry = {}) {
       by('lab-case').textContent = scenario.site;
     } else if (scene) {
       if (benchmarkId) by('lab-back').href = '#lab';
-      by('lab-image').src = scene.image;
+      const image = by('lab-image');
+      if (scene.type === 'visibility') {
+        image.width = 680;
+        image.height = 248;
+      } else {
+        image.removeAttribute('width');
+        image.removeAttribute('height');
+      }
+      image.src = scene.image;
       by('lab-case').textContent = scene.id + ' · Frozen benchmark v4';
     }
     if (inRound) questionNav.hidden = true;

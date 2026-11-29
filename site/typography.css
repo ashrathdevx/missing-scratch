@@ -1215,5 +1215,6 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
 .round-tally dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
 .round-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem; margin-bottom: .85rem; }
 #lab-round-entry { display: inline-block; margin-top: .75rem; }
+#lab-layout[data-round] #lab-diagram { aspect-ratio: 680 / 248; }
 #lab-layout[data-round] .lab-controls { background: var(--paper); }
 @media (min-width: 861px) { #lab-layout[data-round] { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); } }
