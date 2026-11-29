@@ -114,6 +114,7 @@ const practiceCases = {
       {label:'Move pallet A and relocate rack B', block:92, remove:'Rack B'}],
   },
 };
+const practiceOrder = Object.keys(practiceCases);
 let mission = null;
 let activeCasePath = null;
 let showRepair = true;
@@ -303,7 +304,7 @@ skipCaseIntro.addEventListener('click', () => {
   by('coverage').focus({preventScroll:true});
 });
 
-function openSimulation(fragment = location.hash.slice(1), inLab = false) {
+function openSimulation(fragment = location.hash.slice(1), inLab = false, animateEntrance = true) {
   const [page, site] = fragment.split('/');
   const workspace = by('sim-workspace');
   cancelCaseEntrance();
@@ -321,7 +322,7 @@ function openSimulation(fragment = location.hash.slice(1), inLab = false) {
   const isCase = Boolean(scenario);
   const isSandbox = site === 'sandbox';
   const showPractice = isCase && !inLab;
-  const playIntro = showPractice && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const playIntro = showPractice && animateEntrance && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   workspace.toggleAttribute('data-practice-view', showPractice);
   setCaseOpening(playIntro);
   window.setupBuilder.activate(isSandbox);
@@ -352,7 +353,13 @@ function openSimulation(fragment = location.hash.slice(1), inLab = false) {
   by('bench-help').textContent = isSandbox ?
     'Drag equipment to move it. Focus the scene and use arrow keys to nudge the selection. Hold Shift for larger steps.' :
     'Drag to pan. Turn on Orbit drag to rotate. Use + and − to zoom.';
-  by('practice-reset').hidden = !isCase || inLab;
+  by('practice-question-nav').hidden = !showPractice;
+  if (showPractice) {
+    const nextPath = practiceOrder[practiceOrder.indexOf(casePath) + 1];
+    const nextLink = by('practice-next');
+    nextLink.href = nextPath ? '#simulator/' + nextPath : '#simulator';
+    nextLink.textContent = nextPath ? 'Next question →' : 'All practice cases';
+  }
   by('builder-reset').hidden = !isSandbox;
   if (!isCase) {
     window.opticsBench.framePlan();
@@ -390,7 +397,8 @@ function openSimulation(fragment = location.hash.slice(1), inLab = false) {
     if (playIntro) workspace.dataset.handoff = 'ready';
     panelReady.then(() => {
       if (version !== openingVersion || location.hash !== '#' + fragment) return;
-      const moveFocus = document.activeElement === document.body || document.activeElement === skipCaseIntro;
+      const moveFocus = document.activeElement === document.body ||
+        document.activeElement === skipCaseIntro || document.activeElement === by('practice-next');
       panelEntrance = [];
       if (playIntro) workspace.setAttribute('data-pilot-enter', '');
       setCaseOpening(false);
@@ -1011,8 +1019,13 @@ window.setupBuilder.bind(traceOptics);
 window.opticsBench.bind(simulate);
 buildSimulationGallery();
 bindFixtureStory();
-openSimulation();
-window.addEventListener('hashchange', () => openSimulation());
+openSimulation(undefined, false, false);
+window.addEventListener('hashchange', event => {
+  const previous = new URL(event.oldURL).hash;
+  const wasPractice = previous.startsWith('#simulator/') &&
+    Object.hasOwn(practiceCases, previous.slice('#simulator/'.length));
+  openSimulation(undefined, false, !wasPractice);
+});
 simulate();
 
 function buildJudgePair(replay, pilot) {
@@ -1402,3 +1415,11 @@ async function loadAudit(digest) {
     display.textContent = 'No shortcut diagnostic could be verified for this dataset.';
   }
 }
+
+const siteHeader = document.querySelector('.header');
+function updateHeaderOnScroll() {
+  siteHeader.classList.toggle('header-scrolled', window.scrollY > 24);
+}
+window.addEventListener('scroll', updateHeaderOnScroll, {passive: true});
+window.addEventListener('pageshow', updateHeaderOnScroll);
+updateHeaderOnScroll();
