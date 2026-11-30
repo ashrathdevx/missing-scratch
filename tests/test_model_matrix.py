@@ -21,6 +21,16 @@ class ModelMatrixTests(unittest.TestCase):
         delay.assert_called_once_with(25)
         retry.assert_called_once_with(1, 'HTTP 503', 25)
 
+    def test_retries_connection_reset_before_advancing_the_checkpoint(self):
+        retry = unittest.mock.Mock()
+        with patch.object(model_matrix, 'request_model', side_effect=[ConnectionResetError(), 'B']) as request, \
+                patch.object(model_matrix, 'sleep') as delay:
+            result = model_matrix.send('groq', 'test', {}, Path('.'), 'vision', on_retry=retry)
+        self.assertEqual(result, 'B')
+        self.assertEqual(request.call_count, 2)
+        delay.assert_called_once_with(10)
+        retry.assert_called_once_with(1, 'ConnectionResetError', 10)
+
     def test_resumes_from_verified_prefix(self):
         case = dict(question='Can it be seen?', options=['Visible', 'Blocked'], image_sha256='image')
         cases = [dict(case, id='first'), dict(case, id='second')]

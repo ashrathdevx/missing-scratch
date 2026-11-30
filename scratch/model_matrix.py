@@ -58,7 +58,7 @@ def send(provider, model, case, folder, mode, *, on_retry=None):
             if on_retry:
                 on_retry(attempt + 1, f'HTTP {error.code}', interval)
             sleep(interval)
-        except (URLError, TimeoutError, KeyError, IndexError) as error:
+        except (URLError, TimeoutError, ConnectionError, KeyError, IndexError) as error:
             if attempt == 2:
                 raise RuntimeError(type(error).__name__) from None
             interval = 10 * (attempt + 1)

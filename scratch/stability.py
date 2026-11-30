@@ -104,13 +104,18 @@ def summarize(dataset, design, directory):
                    if case['type'] == 'visibility' and case['answer'] == 'Blocked']
         false_visible = [[row[index] == 'Visible' for row in answers] for index in blocked]
         reports.append(dict(provider=provider, model=model, mode=mode,
-                            trials=[dict(attempt=attempt, scores=metrics(cases, rows), visibility=visibility_summary(cases,rows))
-                                    for attempt,rows in trials],
+                            trials=[dict(attempt=attempt, scores=metrics(cases, rows),
+                                         visibility=visibility_summary(cases, rows),
+                                         choices={case['id']: choice for case, choice in zip(cases, normalized, strict=True)})
+                                    for (attempt, rows), normalized in zip(trials, answers, strict=True)],
                             agreement=sum(agree for rows in units for agree,_ in rows) if draws else None,
                             correctness_flips=sum(flip for rows in units for _,flip in rows) if draws else None,
                             blocked_visibility=dict(cases=len(blocked),
                                                     ever_false_visible=sum(map(any, false_visible)),
-                                                    always_false_visible=sum(map(all, false_visible))),
+                                                    always_false_visible=sum(map(all, false_visible)),
+                                                    always_false_visible_cases=[cases[index]['id']
+                                                        for index, outcomes in zip(blocked, false_visible, strict=True)
+                                                        if all(outcomes)]),
                             agreement_ci95=[sorted(draws)[index] for index in (49,1949)] if draws else None,
                             layout_groups=len(units)))
     return dict(dataset=digest, plan=design, unique_scenes=len(cases), checkpoints=checkpoints, reports=reports)

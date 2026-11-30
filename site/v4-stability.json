@@ -350,6 +350,26 @@
             "false_visible": 3,
             "pairs": 3,
             "repeated": 1
+          },
+          "choices": {
+            "0019-0": "Visible",
+            "0019-1": "Visible",
+            "0027-0": "Visible",
+            "0027-1": "Blocked",
+            "0032-0": "A",
+            "0032-1": "A",
+            "0033-0": "Move obstacle A",
+            "0033-1": "Move obstacle B",
+            "0034-0": "Move obstacle B",
+            "0034-1": "Move obstacle B",
+            "0056-0": "Visible",
+            "0056-1": "Blocked",
+            "0057-0": "A",
+            "0057-1": "A",
+            "0067-0": "A",
+            "0067-1": "B",
+            "0080-0": "Move obstacle A",
+            "0080-1": "Move obstacle A"
           }
         },
         {
@@ -553,6 +573,26 @@
             "false_visible": 2,
             "pairs": 3,
             "repeated": 2
+          },
+          "choices": {
+            "0019-0": "Visible",
+            "0019-1": "Visible",
+            "0027-0": "Visible",
+            "0027-1": "Blocked",
+            "0032-0": null,
+            "0032-1": null,
+            "0033-0": "Move obstacle A",
+            "0033-1": "Move obstacle A",
+            "0034-0": "Move obstacle B",
+            "0034-1": "Move obstacle B",
+            "0056-0": "Blocked",
+            "0056-1": "Blocked",
+            "0057-0": "A",
+            "0057-1": "A",
+            "0067-0": "B",
+            "0067-1": "B",
+            "0080-0": "Move obstacle A",
+            "0080-1": "Move obstacle A"
           }
         },
         {
@@ -756,6 +796,26 @@
             "false_visible": 2,
             "pairs": 3,
             "repeated": 3
+          },
+          "choices": {
+            "0019-0": "Visible",
+            "0019-1": "Visible",
+            "0027-0": "Blocked",
+            "0027-1": "Blocked",
+            "0032-0": null,
+            "0032-1": null,
+            "0033-0": "Move obstacle B",
+            "0033-1": "Move obstacle B",
+            "0034-0": "Move obstacle B",
+            "0034-1": "Move obstacle B",
+            "0056-0": "Visible",
+            "0056-1": "Visible",
+            "0057-0": "A",
+            "0057-1": "A",
+            "0067-0": "A",
+            "0067-1": "B",
+            "0080-0": "Move obstacle A",
+            "0080-1": "Move obstacle B"
           }
         }
       ],
@@ -764,7 +824,10 @@
       "blocked_visibility": {
         "cases": 3,
         "ever_false_visible": 3,
-        "always_false_visible": 1
+        "always_false_visible": 1,
+        "always_false_visible_cases": [
+          "0019-0"
+        ]
       },
       "agreement_ci95": [
         0.2222222222222222,
@@ -978,6 +1041,26 @@
             "false_visible": 1,
             "pairs": 3,
             "repeated": 1
+          },
+          "choices": {
+            "0019-0": "Visible",
+            "0019-1": "Blocked",
+            "0027-0": "Blocked",
+            "0027-1": "Visible",
+            "0032-0": "B",
+            "0032-1": "B",
+            "0033-0": "Move obstacle B",
+            "0033-1": "Move obstacle B",
+            "0034-0": "Move obstacle A",
+            "0034-1": "Move obstacle B",
+            "0056-0": "Blocked",
+            "0056-1": "Blocked",
+            "0057-0": "A",
+            "0057-1": "B",
+            "0067-0": "C",
+            "0067-1": "B",
+            "0080-0": "Move obstacle B",
+            "0080-1": "Move obstacle B"
           }
         },
         {
@@ -1181,6 +1264,26 @@
             "false_visible": 1,
             "pairs": 3,
             "repeated": 1
+          },
+          "choices": {
+            "0019-0": "Visible",
+            "0019-1": "Blocked",
+            "0027-0": "Blocked",
+            "0027-1": "Visible",
+            "0032-0": "B",
+            "0032-1": "B",
+            "0033-0": "Move obstacle A",
+            "0033-1": "Move obstacle B",
+            "0034-0": "Move obstacle B",
+            "0034-1": "Move obstacle A",
+            "0056-0": "Blocked",
+            "0056-1": "Blocked",
+            "0057-0": "A",
+            "0057-1": "B",
+            "0067-0": "C",
+            "0067-1": "B",
+            "0080-0": "Move obstacle B",
+            "0080-1": "Move obstacle A"
           }
         },
         {
@@ -1384,6 +1487,26 @@
             "false_visible": 1,
             "pairs": 3,
             "repeated": 2
+          },
+          "choices": {
+            "0019-0": "Visible",
+            "0019-1": "Visible",
+            "0027-0": "Blocked",
+            "0027-1": "Visible",
+            "0032-0": "B",
+            "0032-1": "B",
+            "0033-0": "Move obstacle B",
+            "0033-1": "Move obstacle B",
+            "0034-0": "Move obstacle A",
+            "0034-1": "Move obstacle A",
+            "0056-0": "Blocked",
+            "0056-1": "Blocked",
+            "0057-0": "A",
+            "0057-1": "B",
+            "0067-0": "C",
+            "0067-1": "B",
+            "0080-0": "Move obstacle B",
+            "0080-1": "Move obstacle A"
           }
         }
       ],
@@ -1392,7 +1515,10 @@
       "blocked_visibility": {
         "cases": 3,
         "ever_false_visible": 1,
-        "always_false_visible": 1
+        "always_false_visible": 1,
+        "always_false_visible_cases": [
+          "0019-0"
+        ]
       },
       "agreement_ci95": [
         0.5,
