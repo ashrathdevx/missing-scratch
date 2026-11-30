@@ -14,7 +14,12 @@ def read_review(file, ids):
             case_id=row['case_id']
             if case_id not in ids or case_id in answers:
                 raise ValueError(f'Unknown or duplicate case: {case_id}')
-            answers[case_id]=(row['reviewer answer letter'].strip().upper(), row.get('ambiguity notes', '').strip())
+            note = row.get('ambiguity notes', '').strip()
+            flag = row.get('ambiguous (yes/no)', '').strip().lower()
+            if flag not in {'', 'yes', 'no'}:
+                raise ValueError(f'Expected yes or no for ambiguity in {case_id}')
+            answers[case_id] = (row['reviewer answer letter'].strip().upper(), note,
+                                flag == 'yes' or (not flag and bool(note)))
     return answers
 
 
@@ -46,8 +51,8 @@ def main():
     issues = []
     for case_id, case in cases.items():
         task = by_task[case['type']]
-        a, note_a = left.get(case_id, ('', ''))
-        b, note_b = right.get(case_id, ('', ''))
+        a, note_a, ambiguous_a = left.get(case_id, ('', '', False))
+        b, note_b, ambiguous_b = right.get(case_id, ('', '', False))
         letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[:len(case['options'])]
         expected = letters[case['options'].index(case['answer'])]
         valid_a = len(a) == 1 and a in letters
@@ -65,11 +70,11 @@ def main():
             scores['disagreements'] += valid_a and valid_b and a != b
             scores['reviewer_a_matches'] += a == expected
             scores['reviewer_b_matches'] += b == expected
-            scores['ambiguous'] += bool(note_a or note_b)
-        if a != expected or b != expected or note_a or note_b:
+            scores['ambiguous'] += bool(ambiguous_a or ambiguous_b)
+        if a != expected or b != expected or ambiguous_a or ambiguous_b or note_a or note_b:
             task['issues'] += 1
             issues.append(dict(case=case_id, benchmark_case=case['id'], first=a, second=b,
-                               reference=expected, notes=[note_a, note_b]))
+                               reference=expected, ambiguous=[ambiguous_a, ambiguous_b], notes=[note_a, note_b]))
     report['issues'] = issues
     n=report['both_answered']
     for scores in (report, *by_task.values()):

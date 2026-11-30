@@ -1497,6 +1497,18 @@ function buildJudgePair(replay, pilot, finding) {
       finding.textContent = 'In this one-pair pilot, Gemini 3 Flash Preview missed the clear scene. An inspector relying on that reply could repeat a check the camera could already perform.';
       summary.append(finding);
     }
+    const links = document.createElement('div');
+    links.className = 'actions';
+    const benchmark = document.createElement('a');
+    benchmark.className = 'text-link';
+    benchmark.href = '#benchmark';
+    benchmark.textContent = 'Compare benchmark results';
+    const evidence = document.createElement('button');
+    evidence.type = 'button';
+    evidence.textContent = 'See validation and pending checks';
+    evidence.onclick = () => scrollToSection(by('evidence-validation'));
+    links.append(benchmark, evidence);
+    summary.append(links);
     summary.hidden = false;
     status.textContent = score;
     focusView.result.focus({preventScroll:true});
@@ -1561,11 +1573,19 @@ function renderMatchedPrefix(digest, report) {
 
 async function loadEvidencePair(digest, pilot) {
   const read = name => fetch(name).then(response => response.ok ? response.json() : null).catch(() => null);
-  const [replay, pixels, report, repeats, matched] = await Promise.all([
+  const [replay, pixels, report, repeats, matched, difficulty] = await Promise.all([
     read('replay.json'), read('pixel-audit.json'), read('v4-evidence.json'), read('v4-stability.json'),
-    read('v4-matched-prefix.json')
+    read('v4-matched-prefix.json'), read('difficulty-holdout-v4.json')
   ]);
   if (matched?.reports.length) renderMatchedPrefix(digest, matched);
+  if (digest && difficulty?.dataset === digest) {
+    const status = by('difficulty-holdout-status');
+    status.textContent = 'The candidate difficulty rule was checked on ' + difficulty.held_out_scenes.length +
+      ' scenes from held-out layout groups using recorded Gemini results. The candidate left some tiers empty, ' +
+      'and accuracy did not decrease across every task. V4 tiers remain unchanged.';
+    status.hidden = false;
+    by('difficulty-holdout-link').hidden = false;
+  }
   const imageRun = report?.runs.find(run => run.model === 'gemini-3.1-flash-lite' && run.mode === 'vision');
   const imageReplies = report?.showcase ?? [];
   const showcaseValid = digest && report?.dataset === digest && pixels?.dataset === digest && imageRun &&
@@ -1583,6 +1603,19 @@ async function loadEvidencePair(digest, pilot) {
       by('v4-stability-status').textContent = 'V4 stability snapshot: ' + repeats.unique_scenes +
         ' scenes across ' + repeats.plan.strata.length + ' pairs. ' + modes + ' complete trial modes recorded. ' +
         (settled ? 'See the repeat-run report for agreement and correctness changes.' : 'The three-trial comparison is pending.');
+      const entries = repeats.reports.filter(record => record.trials.length > 1).map(record => {
+        const item = document.createElement('li');
+        const blocked = record.blocked_visibility;
+        item.textContent = record.model + ' · ' + (record.mode === 'vision' ? 'With image' : 'Question only') +
+          ' · ' + record.trials.length + ' completed trials. Same valid choice on ' + record.agreement + '/' +
+          repeats.unique_scenes + ' scenes. Correctness changed on ' + record.correctness_flips + '/' +
+          repeats.unique_scenes + '. ' + (blocked ? blocked.always_false_visible + '/' + blocked.cases +
+          ' blocked visibility scenes were marked visible in every completed trial.' : '');
+        return item;
+      });
+      const results = by('v4-stability-results');
+      results.replaceChildren(...entries);
+      results.hidden = !entries.length;
     }
   }
   if (showcaseValid) {
@@ -1689,14 +1722,14 @@ fetch('cases.json').then(response => {
   by('judge-pair-status').textContent = 'The frozen diagrams are unavailable.';
 });
 
-for (const button of document.querySelectorAll('[data-scroll]')) {
-  button.addEventListener('click', () => {
-    const target = by(button.dataset.scroll);
-    if (target.hasAttribute('tabindex')) target.focus({preventScroll:true});
-    target.scrollIntoView({
-      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
-    });
+function scrollToSection(target) {
+  if (target.hasAttribute('tabindex')) target.focus({preventScroll:true});
+  target.scrollIntoView({
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
   });
+}
+for (const button of document.querySelectorAll('[data-scroll]')) {
+  button.addEventListener('click', () => scrollToSection(by(button.dataset.scroll)));
 }
 if ('IntersectionObserver' in window) {
   const reveal = new IntersectionObserver(entries => {

@@ -30,7 +30,9 @@ def snapshot(dataset, checkpoints, plan):
         identity = {key: run[key] for key in ('provider', 'model', 'mode')}
         path = checkpoints / f"{run['provider']}-{run['mode']}.jsonl"
         _, rows = read_checkpoint(path, dict(dataset=digest, **identity), cases)
-        progress.append(dict(**identity, received=len(rows), target=len(cases)))
+        progress.append(dict(**identity, received=len(rows), target=len(cases),
+                             with_input_hashes=sum('prompt_sha256' in row and 'image_sha256' in row
+                                                   for row in rows)))
         if len(rows) == len(cases):
             complete.append(path)
     return (dict(dataset=digest, recorded_at=datetime.now(timezone.utc).isoformat(), runs=progress),

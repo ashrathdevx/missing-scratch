@@ -35,3 +35,9 @@ class ReviewTests(unittest.TestCase):
             with patch('sys.argv', args), redirect_stdout(StringIO()) as output:
                 main()
             self.assertEqual(json.loads(output.getvalue())['reviewer_b_missing'], 1)
+            files[0].write_text(header.strip() + ',ambiguous (yes/no)\n0,A,,yes\n1,A,note,no\n2,A,,\n')
+            with patch('sys.argv', args), redirect_stdout(StringIO()) as output:
+                main()
+            data = json.loads(output.getvalue())
+            self.assertEqual(data['ambiguous'], 1)
+            self.assertEqual(data['issues'][0]['ambiguous'], [True, False])

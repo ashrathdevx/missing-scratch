@@ -1,0 +1,1438 @@
+{
+  "dataset": "b1bb924611d7c0ef40a68d961309fa939f67535edd72f7a795e2c50859378423",
+  "design": "V4-DIFFICULTY-DESIGN.md",
+  "model": "gemini-3.1-flash-lite",
+  "held_out_scenes": [
+    "0000-0",
+    "0000-1",
+    "0001-0",
+    "0001-1",
+    "0003-0",
+    "0003-1",
+    "0006-0",
+    "0006-1",
+    "0010-0",
+    "0010-1",
+    "0011-0",
+    "0011-1",
+    "0017-0",
+    "0017-1",
+    "0022-0",
+    "0022-1",
+    "0023-0",
+    "0023-1",
+    "0024-0",
+    "0024-1",
+    "0034-0",
+    "0034-1",
+    "0039-0",
+    "0039-1",
+    "0040-0",
+    "0040-1",
+    "0041-0",
+    "0041-1",
+    "0044-0",
+    "0044-1",
+    "0052-0",
+    "0052-1",
+    "0054-0",
+    "0054-1",
+    "0055-0",
+    "0055-1",
+    "0057-0",
+    "0057-1",
+    "0058-0",
+    "0058-1",
+    "0059-0",
+    "0059-1",
+    "0061-0",
+    "0061-1",
+    "0062-0",
+    "0062-1",
+    "0064-0",
+    "0064-1",
+    "0065-0",
+    "0065-1",
+    "0069-0",
+    "0069-1",
+    "0075-0",
+    "0075-1",
+    "0076-0",
+    "0076-1",
+    "0077-0",
+    "0077-1",
+    "0079-0",
+    "0079-1",
+    "0080-0",
+    "0080-1",
+    "0086-0",
+    "0086-1",
+    "0092-0",
+    "0092-1",
+    "0097-0",
+    "0097-1",
+    "0099-0",
+    "0099-1"
+  ],
+  "tiers": {
+    "0000-0": "easy",
+    "0000-1": "easy",
+    "0001-0": "easy",
+    "0001-1": "easy",
+    "0003-0": "medium",
+    "0003-1": "medium",
+    "0006-0": "easy",
+    "0006-1": "easy",
+    "0010-0": "easy",
+    "0010-1": "easy",
+    "0011-0": "easy",
+    "0011-1": "easy",
+    "0017-0": "easy",
+    "0017-1": "easy",
+    "0022-0": "hard",
+    "0022-1": "hard",
+    "0023-0": "hard",
+    "0023-1": "hard",
+    "0024-0": "easy",
+    "0024-1": "easy",
+    "0034-0": "easy",
+    "0034-1": "easy",
+    "0039-0": "medium",
+    "0039-1": "medium",
+    "0040-0": "medium",
+    "0040-1": "medium",
+    "0041-0": "hard",
+    "0041-1": "hard",
+    "0044-0": "hard",
+    "0044-1": "hard",
+    "0052-0": "hard",
+    "0052-1": "hard",
+    "0054-0": "hard",
+    "0054-1": "hard",
+    "0055-0": "hard",
+    "0055-1": "hard",
+    "0057-0": "medium",
+    "0057-1": "medium",
+    "0058-0": "hard",
+    "0058-1": "hard",
+    "0059-0": "hard",
+    "0059-1": "hard",
+    "0061-0": "hard",
+    "0061-1": "hard",
+    "0062-0": "medium",
+    "0062-1": "medium",
+    "0064-0": "hard",
+    "0064-1": "hard",
+    "0065-0": "hard",
+    "0065-1": "hard",
+    "0069-0": "medium",
+    "0069-1": "medium",
+    "0075-0": "medium",
+    "0075-1": "medium",
+    "0076-0": "medium",
+    "0076-1": "medium",
+    "0077-0": "hard",
+    "0077-1": "hard",
+    "0079-0": "medium",
+    "0079-1": "medium",
+    "0080-0": "medium",
+    "0080-1": "medium",
+    "0086-0": "hard",
+    "0086-1": "hard",
+    "0092-0": "easy",
+    "0092-1": "easy",
+    "0097-0": "medium",
+    "0097-1": "medium",
+    "0099-0": "easy",
+    "0099-1": "easy"
+  },
+  "development_cut_points": {
+    "visibility": [
+      0.421875,
+      0.5625
+    ],
+    "blocker": [
+      0.17499999999999996,
+      0.6499999999999999
+    ],
+    "repair": [
+      0.47817460317460314,
+      0.5436507936507937
+    ]
+  },
+  "results": {
+    "frozen": {
+      "group_counts": {
+        "visibility/easy": 3,
+        "visibility/medium": 4,
+        "visibility/hard": 3,
+        "blocker/easy": 4,
+        "blocker/medium": 4,
+        "blocker/hard": 5,
+        "repair/easy": 3,
+        "repair/medium": 5,
+        "repair/hard": 4
+      },
+      "contrasts": {
+        "visibility": {
+          "groups": 5,
+          "contrasts": {
+            "easy/image-minus-text": {
+              "draws": 1980,
+              "scenes": {
+                "difference": 0.3333333333333333,
+                "low": 0.0,
+                "high": 0.5
+              },
+              "strict_pairs": {
+                "difference": 0.3333333333333333,
+                "low": 0.0,
+                "high": 1.0
+              }
+            },
+            "medium/image-minus-text": {
+              "draws": 1999,
+              "scenes": {
+                "difference": 0.0,
+                "low": -0.375,
+                "high": 0.33333333333333337
+              },
+              "strict_pairs": {
+                "difference": 0.0,
+                "low": 0.0,
+                "high": 0.0
+              }
+            },
+            "hard/image-minus-text": {
+              "draws": 1982,
+              "scenes": {
+                "difference": 0.16666666666666674,
+                "low": 0.0,
+                "high": 0.5
+              },
+              "strict_pairs": {
+                "difference": 0.3333333333333333,
+                "low": 0.0,
+                "high": 1.0
+              }
+            },
+            "medium-minus-easy/vision": {
+              "draws": 1979,
+              "scenes": {
+                "difference": -0.29166666666666663,
+                "low": -0.8333333333333334,
+                "high": 0.0
+              },
+              "strict_pairs": {
+                "difference": -0.3333333333333333,
+                "low": -1.0,
+                "high": 0.0
+              }
+            },
+            "medium-minus-easy/question-only": {
+              "draws": 1979,
+              "scenes": {
+                "difference": 0.041666666666666685,
+                "low": -0.375,
+                "high": 0.4
+              },
+              "strict_pairs": {
+                "difference": 0.0,
+                "low": 0.0,
+                "high": 0.0
+              }
+            },
+            "hard-minus-medium/vision": {
+              "draws": 1981,
+              "scenes": {
+                "difference": 0.45833333333333337,
+                "low": 0.0,
+                "high": 0.8
+              },
+              "strict_pairs": {
+                "difference": 0.6666666666666666,
+                "low": 0.0,
+                "high": 1.0
+              }
+            },
+            "hard-minus-medium/question-only": {
+              "draws": 1981,
+              "scenes": {
+                "difference": 0.29166666666666663,
+                "low": 0.0,
+                "high": 0.5
+              },
+              "strict_pairs": {
+                "difference": 0.3333333333333333,
+                "low": 0.0,
+                "high": 1.0
+              }
+            },
+            "hard-minus-easy/image-advantage": {
+              "draws": 1962,
+              "scenes": {
+                "difference": -0.16666666666666657,
+                "low": -0.5,
+                "high": 0.375
+              },
+              "strict_pairs": {
+                "difference": 0.0,
+                "low": -0.8,
+                "high": 1.0
+              }
+            }
+          }
+        },
+        "blocker": {
+          "groups": 13,
+          "contrasts": {
+            "easy/image-minus-text": {
+              "draws": 1988,
+              "scenes": {
+                "difference": 0.375,
+                "low": 0.0,
+                "high": 0.5
+              },
+              "strict_pairs": {
+                "difference": 0.25,
+                "low": 0.0,
+                "high": 0.8
+              }
+            },
+            "medium/image-minus-text": {
+              "draws": 1986,
+              "scenes": {
+                "difference": 0.25,
+                "low": -0.5,
+                "high": 1.0
+              },
+              "strict_pairs": {
+                "difference": 0.25,
+                "low": -0.6666666666666666,
+                "high": 1.0
+              }
+            },
+            "hard/image-minus-text": {
+              "draws": 1998,
+              "scenes": {
+                "difference": 0.8,
+                "low": 0.5,
+                "high": 1.0
+              },
+              "strict_pairs": {
+                "difference": 0.6,
+                "low": 0.0,
+                "high": 1.0
+              }
+            },
+            "medium-minus-easy/vision": {
+              "draws": 1974,
+              "scenes": {
+                "difference": 0.0,
+                "low": -0.5,
+                "high": 0.5
+              },
+              "strict_pairs": {
+                "difference": 0.25,
+                "low": -0.5,
+                "high": 1.0
+              }
+            },
+            "medium-minus-easy/question-only": {
+              "draws": 1974,
+              "scenes": {
+                "difference": 0.125,
+                "low": -0.375,
+                "high": 0.6666666666666666
+              },
+              "strict_pairs": {
+                "difference": 0.25,
+                "low": 0.0,
+                "high": 0.75
+              }
+            },
+            "hard-minus-medium/vision": {
+              "draws": 1984,
+              "scenes": {
+                "difference": 0.17500000000000004,
+                "low": -0.2857142857142857,
+                "high": 0.7
+              },
+              "strict_pairs": {
+                "difference": 0.09999999999999998,
+                "low": -0.6,
+                "high": 0.75
+              }
+            },
+            "hard-minus-medium/question-only": {
+              "draws": 1984,
+              "scenes": {
+                "difference": -0.375,
+                "low": -0.8333333333333334,
+                "high": 0.0
+              },
+              "strict_pairs": {
+                "difference": -0.25,
+                "low": -0.75,
+                "high": 0.0
+              }
+            },
+            "hard-minus-easy/image-advantage": {
+              "draws": 1986,
+              "scenes": {
+                "difference": 0.42500000000000004,
+                "low": 0.10000000000000003,
+                "high": 0.7857142857142857
+              },
+              "strict_pairs": {
+                "difference": 0.35,
+                "low": -0.375,
+                "high": 1.0
+              }
+            }
+          }
+        },
+        "repair": {
+          "groups": 12,
+          "contrasts": {
+            "easy/image-minus-text": {
+              "draws": 1922,
+              "scenes": {
+                "difference": 0.33333333333333337,
+                "low": 0.0,
+                "high": 0.5
+              },
+              "strict_pairs": {
+                "difference": 0.6666666666666666,
+                "low": 0.0,
+                "high": 1.0
+              }
+            },
+            "medium/image-minus-text": {
+              "draws": 1995,
+              "scenes": {
+                "difference": 0.19999999999999996,
+                "low": -0.16666666666666669,
+                "high": 0.5
+              },
+              "strict_pairs": {
+                "difference": 0.4,
+                "low": 0.0,
+                "high": 1.0
+              }
+            },
+            "hard/image-minus-text": {
+              "draws": 1987,
+              "scenes": {
+                "difference": 0.0,
+                "low": -0.5,
+                "high": 0.375
+              },
+              "strict_pairs": {
+                "difference": 0.0,
+                "low": -1.0,
+                "high": 0.75
+              }
+            },
+            "medium-minus-easy/vision": {
+              "draws": 1917,
+              "scenes": {
+                "difference": -0.2333333333333334,
+                "low": -0.6666666666666667,
+                "high": 0.25
+              },
+              "strict_pairs": {
+                "difference": -0.2666666666666666,
+                "low": -1.0,
+                "high": 0.5714285714285714
+              }
+            },
+            "medium-minus-easy/question-only": {
+              "draws": 1917,
+              "scenes": {
+                "difference": -0.09999999999999998,
+                "low": -0.33333333333333337,
+                "high": 0.0
+              },
+              "strict_pairs": {
+                "difference": 0.0,
+                "low": 0.0,
+                "high": 0.0
+              }
+            },
+            "hard-minus-medium/vision": {
+              "draws": 1982,
+              "scenes": {
+                "difference": 0.025000000000000022,
+                "low": -0.375,
+                "high": 0.41666666666666663
+              },
+              "strict_pairs": {
+                "difference": -0.15000000000000002,
+                "low": -0.8,
+                "high": 0.5
+              }
+            },
+            "hard-minus-medium/question-only": {
+              "draws": 1982,
+              "scenes": {
+                "difference": 0.22499999999999998,
+                "low": 0.0,
+                "high": 0.5625
+              },
+              "strict_pairs": {
+                "difference": 0.25,
+                "low": 0.0,
+                "high": 1.0
+              }
+            },
+            "hard-minus-easy/image-advantage": {
+              "draws": 1909,
+              "scenes": {
+                "difference": -0.33333333333333337,
+                "low": -0.75,
+                "high": 0.19999999999999996
+              },
+              "strict_pairs": {
+                "difference": -0.6666666666666666,
+                "low": -1.5,
+                "high": 0.4
+              }
+            }
+          }
+        }
+      },
+      "scores": {
+        "vision": {
+          "overall": {
+            "correct": 46,
+            "total": 70,
+            "invalid": 0,
+            "accuracy": 0.6571428571428571
+          },
+          "visibility": {
+            "correct": 12,
+            "total": 20,
+            "invalid": 0,
+            "accuracy": 0.6
+          },
+          "easy": {
+            "correct": 14,
+            "total": 20,
+            "invalid": 0,
+            "accuracy": 0.7
+          },
+          "visibility/easy": {
+            "correct": 4,
+            "total": 6,
+            "invalid": 0,
+            "accuracy": 0.6666666666666666
+          },
+          "medium": {
+            "correct": 14,
+            "total": 26,
+            "invalid": 0,
+            "accuracy": 0.5384615384615384
+          },
+          "visibility/medium": {
+            "correct": 3,
+            "total": 8,
+            "invalid": 0,
+            "accuracy": 0.375
+          },
+          "blocker": {
+            "correct": 18,
+            "total": 26,
+            "invalid": 0,
+            "accuracy": 0.6923076923076923
+          },
+          "blocker/easy": {
+            "correct": 5,
+            "total": 8,
+            "invalid": 0,
+            "accuracy": 0.625
+          },
+          "repair": {
+            "correct": 16,
+            "total": 24,
+            "invalid": 0,
+            "accuracy": 0.6666666666666666
+          },
+          "repair/easy": {
+            "correct": 5,
+            "total": 6,
+            "invalid": 0,
+            "accuracy": 0.8333333333333334
+          },
+          "hard": {
+            "correct": 18,
+            "total": 24,
+            "invalid": 0,
+            "accuracy": 0.75
+          },
+          "visibility/hard": {
+            "correct": 5,
+            "total": 6,
+            "invalid": 0,
+            "accuracy": 0.8333333333333334
+          },
+          "repair/hard": {
+            "correct": 5,
+            "total": 8,
+            "invalid": 0,
+            "accuracy": 0.625
+          },
+          "blocker/medium": {
+            "correct": 5,
+            "total": 8,
+            "invalid": 0,
+            "accuracy": 0.625
+          },
+          "blocker/hard": {
+            "correct": 8,
+            "total": 10,
+            "invalid": 0,
+            "accuracy": 0.8
+          },
+          "repair/medium": {
+            "correct": 6,
+            "total": 10,
+            "invalid": 0,
+            "accuracy": 0.6
+          },
+          "both_pair_members": {
+            "correct": 14,
+            "total": 35,
+            "invalid": 0,
+            "accuracy": 0.4
+          },
+          "pairs/visibility": {
+            "correct": 3,
+            "total": 10,
+            "invalid": 0,
+            "accuracy": 0.3
+          },
+          "pairs/easy": {
+            "correct": 4,
+            "total": 10,
+            "invalid": 0,
+            "accuracy": 0.4
+          },
+          "pairs/visibility/easy": {
+            "correct": 1,
+            "total": 3,
+            "invalid": 0,
+            "accuracy": 0.3333333333333333
+          },
+          "pairs/medium": {
+            "correct": 4,
+            "total": 13,
+            "invalid": 0,
+            "accuracy": 0.3076923076923077
+          },
+          "pairs/visibility/medium": {
+            "correct": 0,
+            "total": 4,
+            "invalid": 0,
+            "accuracy": 0.0
+          },
+          "pairs/blocker": {
+            "correct": 6,
+            "total": 13,
+            "invalid": 0,
+            "accuracy": 0.46153846153846156
+          },
+          "pairs/blocker/easy": {
+            "correct": 1,
+            "total": 4,
+            "invalid": 0,
+            "accuracy": 0.25
+          },
+          "pairs/repair": {
+            "correct": 5,
+            "total": 12,
+            "invalid": 0,
+            "accuracy": 0.4166666666666667
+          },
+          "pairs/repair/easy": {
+            "correct": 2,
+            "total": 3,
+            "invalid": 0,
+            "accuracy": 0.6666666666666666
+          },
+          "pairs/hard": {
+            "correct": 6,
+            "total": 12,
+            "invalid": 0,
+            "accuracy": 0.5
+          },
+          "pairs/visibility/hard": {
+            "correct": 2,
+            "total": 3,
+            "invalid": 0,
+            "accuracy": 0.6666666666666666
+          },
+          "pairs/repair/hard": {
+            "correct": 1,
+            "total": 4,
+            "invalid": 0,
+            "accuracy": 0.25
+          },
+          "pairs/blocker/medium": {
+            "correct": 2,
+            "total": 4,
+            "invalid": 0,
+            "accuracy": 0.5
+          },
+          "pairs/blocker/hard": {
+            "correct": 3,
+            "total": 5,
+            "invalid": 0,
+            "accuracy": 0.6
+          },
+          "pairs/repair/medium": {
+            "correct": 2,
+            "total": 5,
+            "invalid": 0,
+            "accuracy": 0.4
+          }
+        },
+        "question-only": {
+          "overall": {
+            "correct": 26,
+            "total": 70,
+            "invalid": 8,
+            "accuracy": 0.37142857142857144
+          },
+          "visibility": {
+            "correct": 9,
+            "total": 20,
+            "invalid": 0,
+            "accuracy": 0.45
+          },
+          "easy": {
+            "correct": 7,
+            "total": 20,
+            "invalid": 0,
+            "accuracy": 0.35
+          },
+          "visibility/easy": {
+            "correct": 2,
+            "total": 6,
+            "invalid": 0,
+            "accuracy": 0.3333333333333333
+          },
+          "medium": {
+            "correct": 10,
+            "total": 26,
+            "invalid": 0,
+            "accuracy": 0.38461538461538464
+          },
+          "visibility/medium": {
+            "correct": 3,
+            "total": 8,
+            "invalid": 0,
+            "accuracy": 0.375
+          },
+          "blocker": {
+            "correct": 5,
+            "total": 26,
+            "invalid": 8,
+            "accuracy": 0.19230769230769232
+          },
+          "blocker/easy": {
+            "correct": 2,
+            "total": 8,
+            "invalid": 0,
+            "accuracy": 0.25
+          },
+          "repair": {
+            "correct": 12,
+            "total": 24,
+            "invalid": 0,
+            "accuracy": 0.5
+          },
+          "repair/easy": {
+            "correct": 3,
+            "total": 6,
+            "invalid": 0,
+            "accuracy": 0.5
+          },
+          "hard": {
+            "correct": 9,
+            "total": 24,
+            "invalid": 8,
+            "accuracy": 0.375
+          },
+          "visibility/hard": {
+            "correct": 4,
+            "total": 6,
+            "invalid": 0,
+            "accuracy": 0.6666666666666666
+          },
+          "repair/hard": {
+            "correct": 5,
+            "total": 8,
+            "invalid": 0,
+            "accuracy": 0.625
+          },
+          "blocker/medium": {
+            "correct": 3,
+            "total": 8,
+            "invalid": 0,
+            "accuracy": 0.375
+          },
+          "blocker/hard": {
+            "correct": 0,
+            "total": 10,
+            "invalid": 8,
+            "accuracy": 0.0
+          },
+          "repair/medium": {
+            "correct": 4,
+            "total": 10,
+            "invalid": 0,
+            "accuracy": 0.4
+          },
+          "both_pair_members": {
+            "correct": 3,
+            "total": 35,
+            "invalid": 5,
+            "accuracy": 0.08571428571428572
+          },
+          "pairs/visibility": {
+            "correct": 1,
+            "total": 10,
+            "invalid": 0,
+            "accuracy": 0.1
+          },
+          "pairs/easy": {
+            "correct": 0,
+            "total": 10,
+            "invalid": 0,
+            "accuracy": 0.0
+          },
+          "pairs/visibility/easy": {
+            "correct": 0,
+            "total": 3,
+            "invalid": 0,
+            "accuracy": 0.0
+          },
+          "pairs/medium": {
+            "correct": 1,
+            "total": 13,
+            "invalid": 0,
+            "accuracy": 0.07692307692307693
+          },
+          "pairs/visibility/medium": {
+            "correct": 0,
+            "total": 4,
+            "invalid": 0,
+            "accuracy": 0.0
+          },
+          "pairs/blocker": {
+            "correct": 1,
+            "total": 13,
+            "invalid": 5,
+            "accuracy": 0.07692307692307693
+          },
+          "pairs/blocker/easy": {
+            "correct": 0,
+            "total": 4,
+            "invalid": 0,
+            "accuracy": 0.0
+          },
+          "pairs/repair": {
+            "correct": 1,
+            "total": 12,
+            "invalid": 0,
+            "accuracy": 0.08333333333333333
+          },
+          "pairs/repair/easy": {
+            "correct": 0,
+            "total": 3,
+            "invalid": 0,
+            "accuracy": 0.0
+          },
+          "pairs/hard": {
+            "correct": 2,
+            "total": 12,
+            "invalid": 5,
+            "accuracy": 0.16666666666666666
+          },
+          "pairs/visibility/hard": {
+            "correct": 1,
+            "total": 3,
+            "invalid": 0,
+            "accuracy": 0.3333333333333333
+          },
+          "pairs/repair/hard": {
+            "correct": 1,
+            "total": 4,
+            "invalid": 0,
+            "accuracy": 0.25
+          },
+          "pairs/blocker/medium": {
+            "correct": 1,
+            "total": 4,
+            "invalid": 0,
+            "accuracy": 0.25
+          },
+          "pairs/blocker/hard": {
+            "correct": 0,
+            "total": 5,
+            "invalid": 5,
+            "accuracy": 0.0
+          },
+          "pairs/repair/medium": {
+            "correct": 0,
+            "total": 5,
+            "invalid": 0,
+            "accuracy": 0.0
+          }
+        }
+      }
+    },
+    "candidate": {
+      "group_counts": {
+        "visibility/easy": 3,
+        "visibility/medium": 0,
+        "visibility/hard": 2,
+        "blocker/easy": 0,
+        "blocker/medium": 6,
+        "blocker/hard": 7,
+        "repair/easy": 4,
+        "repair/medium": 5,
+        "repair/hard": 3
+      },
+      "contrasts": {
+        "visibility": {
+          "groups": 5,
+          "contrasts": {
+            "easy/image-minus-text": {
+              "draws": 1983,
+              "scenes": {
+                "difference": 0.0,
+                "low": -0.25,
+                "high": 0.25
+              },
+              "strict_pairs": {
+                "difference": 0.16666666666666666,
+                "low": 0.0,
+                "high": 0.5
+              }
+            }
+          }
+        },
+        "blocker": {
+          "groups": 13,
+          "contrasts": {
+            "medium/image-minus-text": {
+              "draws": 2000,
+              "scenes": {
+                "difference": 0.3333333333333333,
+                "low": -0.09999999999999998,
+                "high": 0.7000000000000001
+              },
+              "strict_pairs": {
+                "difference": 0.16666666666666666,
+                "low": -0.5,
+                "high": 0.75
+              }
+            },
+            "hard/image-minus-text": {
+              "draws": 2000,
+              "scenes": {
+                "difference": 0.6428571428571429,
+                "low": 0.1875,
+                "high": 1.0
+              },
+              "strict_pairs": {
+                "difference": 0.5714285714285714,
+                "low": 0.16666666666666666,
+                "high": 1.0
+              }
+            },
+            "hard-minus-medium/vision": {
+              "draws": 2000,
+              "scenes": {
+                "difference": 0.04761904761904767,
+                "low": -0.3194444444444444,
+                "high": 0.3571428571428571
+              },
+              "strict_pairs": {
+                "difference": 0.23809523809523808,
+                "low": -0.3055555555555556,
+                "high": 0.7777777777777778
+              }
+            },
+            "hard-minus-medium/question-only": {
+              "draws": 2000,
+              "scenes": {
+                "difference": -0.26190476190476186,
+                "low": -0.625,
+                "high": 0.0625
+              },
+              "strict_pairs": {
+                "difference": -0.16666666666666666,
+                "low": -0.5,
+                "high": 0.0
+              }
+            }
+          }
+        },
+        "repair": {
+          "groups": 12,
+          "contrasts": {
+            "easy/image-minus-text": {
+              "draws": 1984,
+              "scenes": {
+                "difference": 0.25,
+                "low": 0.0,
+                "high": 0.5
+              },
+              "strict_pairs": {
+                "difference": 0.5,
+                "low": 0.0,
+                "high": 1.0
+              }
+            },
+            "medium/image-minus-text": {
+              "draws": 1996,
+              "scenes": {
+                "difference": 0.20000000000000007,
+                "low": -0.16666666666666674,
+                "high": 0.5
+              },
+              "strict_pairs": {
+                "difference": 0.39999999999999997,
+                "low": -0.3333333333333333,
+                "high": 1.0
+              }
+            },
+            "hard/image-minus-text": {
+              "draws": 1938,
+              "scenes": {
+                "difference": 0.0,
+                "low": -0.5,
+                "high": 0.5
+              },
+              "strict_pairs": {
+                "difference": 0.0,
+                "low": 0.0,
+                "high": 0.0
+              }
+            },
+            "medium-minus-easy/vision": {
+              "draws": 1980,
+              "scenes": {
+                "difference": 0.050000000000000044,
+                "low": -0.2857142857142857,
+                "high": 0.4
+              },
+              "strict_pairs": {
+                "difference": 0.09999999999999998,
+                "low": -0.5714285714285714,
+                "high": 0.8
+              }
+            },
+            "medium-minus-easy/question-only": {
+              "draws": 1980,
+              "scenes": {
+                "difference": 0.09999999999999998,
+                "low": 0.0,
+                "high": 0.30000000000000004
+              },
+              "strict_pairs": {
+                "difference": 0.2,
+                "low": 0.0,
+                "high": 0.6
+              }
+            },
+            "hard-minus-medium/vision": {
+              "draws": 1934,
+              "scenes": {
+                "difference": -0.46666666666666673,
+                "low": -0.875,
+                "high": -0.125
+              },
+              "strict_pairs": {
+                "difference": -0.6,
+                "low": -1.0,
+                "high": 0.0
+              }
+            },
+            "hard-minus-medium/question-only": {
+              "draws": 1934,
+              "scenes": {
+                "difference": -0.26666666666666666,
+                "low": -0.6428571428571429,
+                "high": 0.0
+              },
+              "strict_pairs": {
+                "difference": -0.2,
+                "low": -0.6,
+                "high": 0.0
+              }
+            },
+            "hard-minus-easy/image-advantage": {
+              "draws": 1922,
+              "scenes": {
+                "difference": -0.25,
+                "low": -0.8333333333333334,
+                "high": 0.33333333333333337
+              },
+              "strict_pairs": {
+                "difference": -0.5,
+                "low": -1.0,
+                "high": 0.0
+              }
+            }
+          }
+        }
+      },
+      "scores": {
+        "vision": {
+          "overall": {
+            "correct": 46,
+            "total": 70,
+            "invalid": 0,
+            "accuracy": 0.6571428571428571
+          },
+          "visibility": {
+            "correct": 12,
+            "total": 20,
+            "invalid": 0,
+            "accuracy": 0.6
+          },
+          "easy": {
+            "correct": 13,
+            "total": 20,
+            "invalid": 0,
+            "accuracy": 0.65
+          },
+          "visibility/easy": {
+            "correct": 7,
+            "total": 12,
+            "invalid": 0,
+            "accuracy": 0.5833333333333334
+          },
+          "blocker": {
+            "correct": 18,
+            "total": 26,
+            "invalid": 0,
+            "accuracy": 0.6923076923076923
+          },
+          "medium": {
+            "correct": 16,
+            "total": 22,
+            "invalid": 0,
+            "accuracy": 0.7272727272727273
+          },
+          "blocker/medium": {
+            "correct": 8,
+            "total": 12,
+            "invalid": 0,
+            "accuracy": 0.6666666666666666
+          },
+          "repair": {
+            "correct": 16,
+            "total": 24,
+            "invalid": 0,
+            "accuracy": 0.6666666666666666
+          },
+          "repair/easy": {
+            "correct": 6,
+            "total": 8,
+            "invalid": 0,
+            "accuracy": 0.75
+          },
+          "hard": {
+            "correct": 17,
+            "total": 28,
+            "invalid": 0,
+            "accuracy": 0.6071428571428571
+          },
+          "blocker/hard": {
+            "correct": 10,
+            "total": 14,
+            "invalid": 0,
+            "accuracy": 0.7142857142857143
+          },
+          "repair/hard": {
+            "correct": 2,
+            "total": 6,
+            "invalid": 0,
+            "accuracy": 0.3333333333333333
+          },
+          "visibility/hard": {
+            "correct": 5,
+            "total": 8,
+            "invalid": 0,
+            "accuracy": 0.625
+          },
+          "repair/medium": {
+            "correct": 8,
+            "total": 10,
+            "invalid": 0,
+            "accuracy": 0.8
+          },
+          "both_pair_members": {
+            "correct": 14,
+            "total": 35,
+            "invalid": 0,
+            "accuracy": 0.4
+          },
+          "pairs/visibility": {
+            "correct": 3,
+            "total": 10,
+            "invalid": 0,
+            "accuracy": 0.3
+          },
+          "pairs/easy": {
+            "correct": 4,
+            "total": 10,
+            "invalid": 0,
+            "accuracy": 0.4
+          },
+          "pairs/visibility/easy": {
+            "correct": 2,
+            "total": 6,
+            "invalid": 0,
+            "accuracy": 0.3333333333333333
+          },
+          "pairs/blocker": {
+            "correct": 6,
+            "total": 13,
+            "invalid": 0,
+            "accuracy": 0.46153846153846156
+          },
+          "pairs/medium": {
+            "correct": 5,
+            "total": 11,
+            "invalid": 0,
+            "accuracy": 0.45454545454545453
+          },
+          "pairs/blocker/medium": {
+            "correct": 2,
+            "total": 6,
+            "invalid": 0,
+            "accuracy": 0.3333333333333333
+          },
+          "pairs/repair": {
+            "correct": 5,
+            "total": 12,
+            "invalid": 0,
+            "accuracy": 0.4166666666666667
+          },
+          "pairs/repair/easy": {
+            "correct": 2,
+            "total": 4,
+            "invalid": 0,
+            "accuracy": 0.5
+          },
+          "pairs/hard": {
+            "correct": 5,
+            "total": 14,
+            "invalid": 0,
+            "accuracy": 0.35714285714285715
+          },
+          "pairs/blocker/hard": {
+            "correct": 4,
+            "total": 7,
+            "invalid": 0,
+            "accuracy": 0.5714285714285714
+          },
+          "pairs/repair/hard": {
+            "correct": 0,
+            "total": 3,
+            "invalid": 0,
+            "accuracy": 0.0
+          },
+          "pairs/visibility/hard": {
+            "correct": 1,
+            "total": 4,
+            "invalid": 0,
+            "accuracy": 0.25
+          },
+          "pairs/repair/medium": {
+            "correct": 3,
+            "total": 5,
+            "invalid": 0,
+            "accuracy": 0.6
+          }
+        },
+        "question-only": {
+          "overall": {
+            "correct": 26,
+            "total": 70,
+            "invalid": 8,
+            "accuracy": 0.37142857142857144
+          },
+          "visibility": {
+            "correct": 9,
+            "total": 20,
+            "invalid": 0,
+            "accuracy": 0.45
+          },
+          "easy": {
+            "correct": 11,
+            "total": 20,
+            "invalid": 0,
+            "accuracy": 0.55
+          },
+          "visibility/easy": {
+            "correct": 7,
+            "total": 12,
+            "invalid": 0,
+            "accuracy": 0.5833333333333334
+          },
+          "blocker": {
+            "correct": 5,
+            "total": 26,
+            "invalid": 8,
+            "accuracy": 0.19230769230769232
+          },
+          "medium": {
+            "correct": 10,
+            "total": 22,
+            "invalid": 0,
+            "accuracy": 0.45454545454545453
+          },
+          "blocker/medium": {
+            "correct": 4,
+            "total": 12,
+            "invalid": 0,
+            "accuracy": 0.3333333333333333
+          },
+          "repair": {
+            "correct": 12,
+            "total": 24,
+            "invalid": 0,
+            "accuracy": 0.5
+          },
+          "repair/easy": {
+            "correct": 4,
+            "total": 8,
+            "invalid": 0,
+            "accuracy": 0.5
+          },
+          "hard": {
+            "correct": 5,
+            "total": 28,
+            "invalid": 8,
+            "accuracy": 0.17857142857142858
+          },
+          "blocker/hard": {
+            "correct": 1,
+            "total": 14,
+            "invalid": 8,
+            "accuracy": 0.07142857142857142
+          },
+          "repair/hard": {
+            "correct": 2,
+            "total": 6,
+            "invalid": 0,
+            "accuracy": 0.3333333333333333
+          },
+          "visibility/hard": {
+            "correct": 2,
+            "total": 8,
+            "invalid": 0,
+            "accuracy": 0.25
+          },
+          "repair/medium": {
+            "correct": 6,
+            "total": 10,
+            "invalid": 0,
+            "accuracy": 0.6
+          },
+          "both_pair_members": {
+            "correct": 3,
+            "total": 35,
+            "invalid": 5,
+            "accuracy": 0.08571428571428572
+          },
+          "pairs/visibility": {
+            "correct": 1,
+            "total": 10,
+            "invalid": 0,
+            "accuracy": 0.1
+          },
+          "pairs/easy": {
+            "correct": 1,
+            "total": 10,
+            "invalid": 0,
+            "accuracy": 0.1
+          },
+          "pairs/visibility/easy": {
+            "correct": 1,
+            "total": 6,
+            "invalid": 0,
+            "accuracy": 0.16666666666666666
+          },
+          "pairs/blocker": {
+            "correct": 1,
+            "total": 13,
+            "invalid": 5,
+            "accuracy": 0.07692307692307693
+          },
+          "pairs/medium": {
+            "correct": 2,
+            "total": 11,
+            "invalid": 0,
+            "accuracy": 0.18181818181818182
+          },
+          "pairs/blocker/medium": {
+            "correct": 1,
+            "total": 6,
+            "invalid": 0,
+            "accuracy": 0.16666666666666666
+          },
+          "pairs/repair": {
+            "correct": 1,
+            "total": 12,
+            "invalid": 0,
+            "accuracy": 0.08333333333333333
+          },
+          "pairs/repair/easy": {
+            "correct": 0,
+            "total": 4,
+            "invalid": 0,
+            "accuracy": 0.0
+          },
+          "pairs/hard": {
+            "correct": 0,
+            "total": 14,
+            "invalid": 5,
+            "accuracy": 0.0
+          },
+          "pairs/blocker/hard": {
+            "correct": 0,
+            "total": 7,
+            "invalid": 5,
+            "accuracy": 0.0
+          },
+          "pairs/repair/hard": {
+            "correct": 0,
+            "total": 3,
+            "invalid": 0,
+            "accuracy": 0.0
+          },
+          "pairs/visibility/hard": {
+            "correct": 0,
+            "total": 4,
+            "invalid": 0,
+            "accuracy": 0.0
+          },
+          "pairs/repair/medium": {
+            "correct": 1,
+            "total": 5,
+            "invalid": 0,
+            "accuracy": 0.2
+          }
+        }
+      }
+    }
+  }
+}

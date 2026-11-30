@@ -1,6 +1,7 @@
 """Summarize camera observations and retain mismatches with their photo references."""
 import argparse
 import csv
+from datetime import datetime
 import hashlib
 import json
 from pathlib import Path
@@ -55,6 +56,18 @@ def main():
         ids = {row['case_id'] for row in report['cases']}
         if ids != {'01-pair-blocked', '02-pair-clear'}:
             parser.error('Provide both opening-pair captures and observations')
+        hashes = {digest for row in report['cases'] for digest in row['photo_sha256'].values()}
+        if len(hashes) != 4:
+            parser.error('Provide four distinct original images for the opening pair')
+        for row in report['cases']:
+            if row.get('operator_prediction', '').strip().lower() not in {'visible', 'blocked'}:
+                parser.error('Record a separate operator prediction for each opening scene')
+            try:
+                prediction = datetime.fromisoformat(row.get('prediction_recorded_at', ''))
+                if prediction.utcoffset() is None:
+                    raise ValueError
+            except ValueError:
+                parser.error('Record each prediction time as an ISO timestamp with a timezone')
     elif not 5 <= report['total'] <= 10:
         parser.error('Record 5–10 camera cases before producing a validation summary')
     print(json.dumps(report, indent=2))

@@ -94,9 +94,9 @@ point `--record` to a fresh file. The runner copies the successful prefix and
 retries from the first failure. The request cap applies to new calls. Keep both
 logs for audit and publish only the complete replacement.
 
-For just the two opening captures, put rows `01-pair-blocked` and
-`02-pair-clear` in the observation CSV with their actual image files and
-observations. Add `--opening-pair` to the physical-report command. Report the
+For just the two opening captures, use the [two-row capture sheet](opening-pair-captures.csv).
+Record the actual image files, observations, and the operator’s original
+predictions with their zoned timestamps. Add `--opening-pair` to the physical-report command. Report the
 result as one physically checked pair.
 
 If one provider has stopped and another is still running, use the same matrix command with `--only gemini`, `--only groq`, or `--only openai` to resume only the stopped provider. Never start a second writer for the same provider and output folder. Run the full matrix once all six checkpoints are complete to assemble its aggregate.
@@ -105,7 +105,7 @@ Use `python -m scratch.validation --packet PATH_TO_PACKET --key PATH_TO_COORDINA
 
 ### Interpret difficulty results
 
-Generate the diagnostics with `python -m scratch.difficulty`. See the [V4 rubric](../site/difficulty-rubric.md) for the predefined measurements and the differences the generator actually creates. The within-task report resamples complete layout groups using 2,000 draws. Some visibility layout groups span tier boundaries, so contrasts reuse the same group draws. Treat the 95% percentile intervals as exploratory, especially with 11–12 pairs per cell. A reported interval is not adjusted for multiple comparisons.
+Generate the diagnostics with `python -m scratch.difficulty`. See the [V4 rubric](../site/difficulty-rubric.md) for the predefined measurements and the differences the generator actually creates. The within-task report resamples complete layout groups using 2,000 draws. Some visibility layout groups span tier boundaries, so contrasts reuse the same group draws. Treat the 95% percentile intervals as exploratory, especially with 11–12 pairs per cell. A reported interval is not adjusted for multiple comparisons. The separate [held-out candidate diagnostic](V4-DIFFICULTY-DESIGN.md) can be regenerated with `python -m scratch.difficulty_holdout`. It uses existing Gemini replies and leaves frozen labels intact.
 
 The recovery fixture runs with `python -m unittest discover -s tests -p test_model_matrix.py`. It interrupts a run after the first reply, verifies that the prefix survives byte for byte, rejects changes to the manifest, model, mode, and case order, and scores the resumed outputs. It uses synthetic replies and makes no provider requests.
 

@@ -9,7 +9,7 @@ from random import Random
 from time import sleep
 
 from .evidence_report import visibility_summary
-from .evaluate import input_hashes, metrics, selected_option
+from .evaluate import PROVIDER_KEYS, input_hashes, metrics, selected_option
 from .model_matrix import read_checkpoint, send
 
 
@@ -30,8 +30,8 @@ def plan(data):
 def run(dataset, design, directory, provider, model, interval):
     raw = dataset.read_bytes()
     digest = sha256(raw).hexdigest()
-    if design['dataset'] != digest:
-        raise ValueError('Stability plan belongs to another dataset')
+    if design != plan(raw):
+        raise ValueError('Stability plan differs from the frozen V4 design')
     wanted = {case_id for group in design['strata'] for case_id in group['ids']}
     cases = [case for case in json.loads(raw)['cases'] if case['id'] in wanted]
     for attempt in range(1, design['trials'] + 1):
@@ -62,17 +62,25 @@ def run(dataset, design, directory, provider, model, interval):
 def summarize(dataset, design, directory):
     raw = dataset.read_bytes()
     digest = sha256(raw).hexdigest()
-    if design['dataset'] != digest:
-        raise ValueError('Stability plan belongs to another dataset')
+    if design != plan(raw):
+        raise ValueError('Stability plan differs from the frozen V4 design')
     wanted = {case_id for group in design['strata'] for case_id in group['ids']}
     cases = [case for case in json.loads(raw)['cases'] if case['id'] in wanted]
     groups = defaultdict(list)
     checkpoints = []
+    seen = set()
     for path in sorted(directory.glob('*.jsonl')):
         if path.name == 'errors.jsonl':
             continue
         meta = json.loads(path.read_text().splitlines()[0])
-        _, rows = read_checkpoint(path, {**meta, 'dataset': digest}, cases)
+        identity = tuple(meta[key] for key in ('provider', 'model', 'mode', 'attempt'))
+        provider, model, mode, attempt = identity
+        if (provider not in PROVIDER_KEYS or not isinstance(model, str) or not model
+                or mode not in {'vision', 'question-only'} or type(attempt) is not int
+                or not 1 <= attempt <= design['trials'] or identity in seen):
+            raise ValueError(f'{path}: invalid or duplicate stability-run identity')
+        seen.add(identity)
+        _, rows = read_checkpoint(path, {**meta, 'dataset': digest, 'sampling': design['sampling']}, cases)
         checkpoints.append(dict(**meta, received=len(rows), planned=len(cases)))
         if len(rows) == len(cases):
             groups[meta['provider'], meta['model'], meta['mode']].append((meta['attempt'], rows))
@@ -92,11 +100,17 @@ def summarize(dataset, design, directory):
             for _ in range(2000):
                 sample = [row for group in rng.choices(units, k=len(units)) for row in group]
                 draws.append(sum(agree for agree, _ in sample)/len(sample))
+        blocked = [index for index, case in enumerate(cases)
+                   if case['type'] == 'visibility' and case['answer'] == 'Blocked']
+        false_visible = [[row[index] == 'Visible' for row in answers] for index in blocked]
         reports.append(dict(provider=provider, model=model, mode=mode,
                             trials=[dict(attempt=attempt, scores=metrics(cases, rows), visibility=visibility_summary(cases,rows))
                                     for attempt,rows in trials],
                             agreement=sum(agree for rows in units for agree,_ in rows) if draws else None,
                             correctness_flips=sum(flip for rows in units for _,flip in rows) if draws else None,
+                            blocked_visibility=dict(cases=len(blocked),
+                                                    ever_false_visible=sum(map(any, false_visible)),
+                                                    always_false_visible=sum(map(all, false_visible))),
                             agreement_ci95=[sorted(draws)[index] for index in (49,1949)] if draws else None,
                             layout_groups=len(units)))
     return dict(dataset=digest, plan=design, unique_scenes=len(cases), checkpoints=checkpoints, reports=reports)

@@ -23,9 +23,17 @@ def verify_packet(dataset, packet, key):
     pairs = set()
     codes = set()
     with (packet/'review.csv').open(newline='') as handle:
-        for code, image, question, choices, answer, notes in list(csv.reader(handle))[1:]:
+        rows = csv.DictReader(handle)
+        expected = ['case_id', 'image', 'question', 'choices A onward',
+                    'reviewer answer letter', 'ambiguity notes']
+        if rows.fieldnames not in (expected, [*expected, 'ambiguous (yes/no)']):
+            raise ValueError('Unexpected reviewer packet response fields')
+        for row in rows:
+            if None in row or None in row.values():
+                raise ValueError('Malformed reviewer packet row')
+            code, image, question, choices, answer, notes = (row[field] for field in expected)
             case = cases[mapping['cases'][code]]
-            if (code in codes or case['pair'] in pairs or answer or notes or
+            if (code in codes or case['pair'] in pairs or answer or notes or row.get('ambiguous (yes/no)') or
                     image != f'images/{code}.png' or question != case['question'] or
                     choices != ' | '.join(case['options']) or
                     hashlib.sha256((packet/image).read_bytes()).hexdigest() != case['image_sha256']):
