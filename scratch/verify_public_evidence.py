@@ -1,0 +1,147 @@
+"""Re-score the published V4 evidence without credentials or private checkpoints."""
+import argparse
+from collections import Counter
+from hashlib import sha256
+import json
+from pathlib import Path
+from string import ascii_uppercase
+
+from .evaluate import metrics, selected_option
+from .evidence_report import baseline, visibility_summary
+from .publish_reports import matched_uncertainty
+from .stability import plan, repeat_findings
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def rows_from_choices(cases, choices):
+    require(list(choices) == [case['id'] for case in cases], 'Published choices do not match the cohort order')
+    rows = []
+    for case in cases:
+        choice = choices[case['id']]
+        require(choice is None or choice in case['options'], f"Choice outside the frozen options for {case['id']}")
+        rows.append({'response': '' if choice is None else ascii_uppercase[case['options'].index(choice)]})
+    return rows
+
+
+def score(cases, mode):
+    rows = rows_from_choices(cases, mode['choices'])
+    require(metrics(cases, rows) == mode['scores'], 'Published scene or strict-pair score differs from the case choices')
+    if 'visibility' in mode:
+        require(visibility_summary(cases, rows) == mode['visibility'],
+                'Published visibility errors differ from the case choices')
+    return rows
+
+
+def verify(dataset, site):
+    raw = dataset.read_bytes()
+    digest = sha256(raw).hexdigest()
+    cases = json.loads(raw)['cases']
+
+    def read(name):
+        payload = json.loads((site / (name + '.json')).read_text())
+        require(payload['dataset'] == digest, f'{name} belongs to another release')
+        return payload
+
+    progress = read('model-progress')
+    received = {(row['provider'], row['model'], row['mode']): row['received'] for row in progress['runs']}
+    require(len(received) == len(progress['runs']), 'Duplicate checkpoint progress entry')
+    require(all(row['target'] == len(cases) and 0 <= row['received'] <= row['target']
+                for row in progress['runs']), 'Invalid checkpoint counts')
+
+    full = read('model-reports')['reports']
+    completed = {}
+    for run in full:
+        for mode, result in run['modes'].items():
+            key = (run['provider'], run['model'], mode)
+            require(key not in completed, 'Duplicate full evaluation mode')
+            completed[key] = score(cases, result)
+    require(set(completed) == {key for key, count in received.items() if count == len(cases)},
+            'Full reports and checkpoint progress disagree')
+    evidence = read('v4-evidence')
+    require(evidence['random_choice'] == baseline(cases), 'Full random-choice baseline differs')
+    identities = set()
+    for run in evidence['runs']:
+        key = (run['provider'], run['model'], run['mode'])
+        require(key not in identities and key in completed, 'Unexpected full failure report identity')
+        identities.add(key)
+        require(visibility_summary(cases, completed[key]) == run['visibility'],
+                'Full visibility errors differ from the case choices')
+    require(identities == set(completed), 'A completed mode has no full failure report')
+    manifest = {case['id']: case for case in cases}
+    for row in evidence['showcase']:
+        case = manifest[row['case']]
+        require(row['image_sha256'] == case['image_sha256'] and row['answer'] == case['answer'],
+                'Showcase image or answer differs from the frozen manifest')
+        run = completed[('gemini', 'gemini-3.1-flash-lite', 'vision')]
+        expected = selected_option(case, run[cases.index(case)])
+        require(selected_option(case, {'response': row['reply']}) == row['choice'] == expected,
+                'Showcase reply differs from the full image run')
+
+    shared = read('v4-matched-prefix')
+    prefix = cases[:shared['candidate_scenes']]
+    pairs = Counter(case['pair'] for case in prefix)
+    cohort = [case for case in prefix if pairs[case['pair']] == 2]
+    require(shared['case_ids'] == [case['id'] for case in cohort], 'The shared cohort must contain whole frozen pairs')
+    require(shared['random_choice'] == baseline(cohort), 'Shared random-choice baseline differs')
+    shared_counts = []
+    for run in shared['reports']:
+        rows_by_mode = {}
+        for mode, result in run['modes'].items():
+            key = (run['provider'], run['model'], mode)
+            require(result['received'] == received[key], 'Shared cohort and checkpoint progress disagree')
+            shared_counts.append(result['received'])
+            rows_by_mode[mode] = score(cohort, result)
+            if key in completed:
+                full_by_id = dict(zip(manifest, completed[key], strict=True))
+                require(rows_by_mode[mode] == [full_by_id[case['id']] for case in cohort],
+                        'Shared choices differ from the corresponding full evaluation')
+            counts = result['categories']['overall']
+            overall = result['scores']['overall']
+            require(sum(counts.values()) == len(cohort) and counts.get('correct', 0) == overall['correct']
+                    and sum(counts.get(category, 0) for category in ('blank', 'image_requested', 'invalid_other')) == overall['invalid'],
+                    'Reply categories do not reconcile with the public score')
+        require(matched_uncertainty(cohort, rows_by_mode['vision'], rows_by_mode['question-only']) ==
+                run['matched_comparison'], 'Shared layout-group intervals differ')
+    require(min(shared_counts) == shared['candidate_scenes'], 'Shared cohort exceeds a recorded mode')
+
+    repeats = read('v4-stability')
+    require(repeats['plan'] == plan(raw), 'The published repeat plan differs from the frozen plan')
+    wanted = {case_id for group in repeats['plan']['strata'] for case_id in group['ids']}
+    sample = [case for case in cases if case['id'] in wanted]
+    require(len(sample) == repeats['unique_scenes'], 'Wrong repeat sample size')
+    trials = 0
+    for run in repeats['reports']:
+        attempts = set()
+        choices = []
+        for trial in run['trials']:
+            attempt = trial['attempt']
+            require(1 <= attempt <= repeats['plan']['trials'] and attempt not in attempts, 'Invalid repeat attempt')
+            attempts.add(attempt)
+            score(sample, trial)
+            choices.append([trial['choices'][case['id']] for case in sample])
+            trials += 1
+        require(bool(choices), 'Repeat report has no scored trials')
+        for key, expected in repeat_findings(sample, choices).items():
+            require(run[key] == expected, 'Repeat agreement or recurring failure differs from the case choices')
+    return dict(manifest_sha256=digest, successful_replies=sum(received.values()), complete_modes=len(completed),
+                shared_scenes=len(cohort), shared_pairs=len(cohort) // 2, repeat_trial_modes=trials)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--dataset', type=Path, default=Path('datasets/v4/cases.json'))
+    parser.add_argument('--site', type=Path, default=Path('site'))
+    args = parser.parse_args()
+    try:
+        report = verify(args.dataset, args.site)
+    except (ValueError, KeyError, OSError) as error:
+        parser.exit(1, f'Public evidence check failed: {error}\n')
+    print(json.dumps(report, indent=2))
+
+
+if __name__ == '__main__':
+    main()

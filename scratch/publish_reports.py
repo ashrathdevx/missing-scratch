@@ -194,6 +194,8 @@ def report(dataset, logs):
         replies[key][mode] = rows
         models[key][mode] = dict(scores=metrics(cases, rows), failures=failure_breakdown(cases, rows),
                                  pairs=paired_findings(cases, rows), examples=task_examples(cases, rows),
+                                 choices={case['id']: selected_option(case, row)
+                                          for case, row in zip(cases, rows, strict=True)},
                                  source_sha256=hashlib.sha256(source).hexdigest(),
                                  recorded_at=meta.get('recorded_at'))
     reports = []

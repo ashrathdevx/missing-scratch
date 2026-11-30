@@ -1515,3 +1515,47 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
 @media (max-width: 700px) {
   .evidence-page :is(#judge-pair, .evidence-section) { scroll-margin-block-start: 7.5rem; }
 }
+
+.benchmark-feature { padding: clamp(1rem, 3vw, 2rem); }
+.benchmark-feature-intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.benchmark-feature-intro h2 { margin: 0 0 .35rem; font-size: clamp(1.55rem, 3vw, 2.35rem); }
+.benchmark-feature-intro p { max-width: 62ch; margin: 0; color: var(--muted); }
+.benchmark-results {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.8fr);
+  gap: .85rem;
+  margin-block: 1.15rem;
+}
+.benchmark-results article { min-width: 0; padding: 1rem; border: 1px solid var(--line); border-radius: 12px; }
+.benchmark-results h3 { font-size: 1rem; margin: 0 0 .6rem; }
+.benchmark-results p { color: var(--muted); margin: .55rem 0 0; }
+.benchmark-risk { background: #e8f4ef; }
+.benchmark-risk strong { display: block; color: var(--blue-dark); font-size: clamp(2.1rem, 4vw, 3.25rem); line-height: 1.05; }
+.benchmark-comparison { background: #f7fbfa; }
+#benchmark-feature-series { display: grid; gap: .6rem; }
+#benchmark-feature-series h4 { margin: 0 0 .18rem; font-size: .95rem; }
+.benchmark-series-row {
+  display: grid;
+  grid-template-columns: minmax(5.6rem, .9fr) minmax(3rem, 2fr) minmax(3.5rem, auto);
+  align-items: center;
+  gap: .45rem;
+  font-size: .9rem;
+}
+.benchmark-series-row strong { text-align: right; font-variant-numeric: tabular-nums; }
+.benchmark-series-row meter { display: block; width: 100%; height: .7rem; }
+.benchmark-series-row meter::-webkit-meter-bar { background: #e0edeb; border: 0; }
+.benchmark-series-row meter::-webkit-meter-optimum-value { background: var(--blue-dark); border-radius: 9px; }
+.benchmark-series-row[data-mode="question-only"] meter::-webkit-meter-optimum-value { background: #598074; }
+.benchmark-series-row meter::-moz-meter-bar { background: var(--blue-dark); }
+.benchmark-series-row[data-mode="question-only"] meter::-moz-meter-bar { background: #598074; }
+.benchmark-example { border-top: 1px solid var(--line); padding-top: .75rem; }
+.benchmark-example summary { font-weight: 680; color: var(--blue-dark); cursor: pointer; }
+.benchmark-example .stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.benchmark-methods .text-link { margin-top: 0; align-self: center; }
+@media (max-width: 860px) {
+  .benchmark-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .benchmark-comparison { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .benchmark-results, .benchmark-example .stats { grid-template-columns: minmax(0, 1fr); }
+}

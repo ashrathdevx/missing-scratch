@@ -1,102 +1,84 @@
-# The Missing Scratch
+# Missing Scratch
 
-**A reproducible visual reasoning benchmark for camera inspection coverage.**
+**Can an AI tell when a mirror hides the exact spot a factory needs to inspect?**
 
-A camera can see a mirror and still miss the target. Predict what the camera can see, reveal the reflected ray, and compare your decision with recorded model answers on the same diagrams.
+A camera can show a metal bracket while missing the point that needs a scratch check. Missing Scratch generates controlled inspection diagrams, computes the reflected sightline, and measures when vision models claim that a hidden point is visible.
 
-**200 frozen scenes · 100 matched pairs · 3 inspection tasks · 2 geometry methods**
+[**Take the two-scene challenge**](https://missing-scratch-five.vercel.app/#evidence) · [Benchmark](https://missing-scratch-five.vercel.app/#benchmark) · [Generate a fresh pair](https://missing-scratch-five.vercel.app/#live) · [Verify the evidence locally](#verify-and-run)
 
-[Take the two-scene challenge](https://missing-scratch-five.vercel.app/#evidence) · [Browse practice cases](https://missing-scratch-five.vercel.app/#simulator) · [Live Inspection](https://missing-scratch-five.vercel.app/#live) · [Benchmark](https://missing-scratch-five.vercel.app/#benchmark) · [Evidence](https://missing-scratch-five.vercel.app/#evidence) · [API](https://missing-scratch-five.vercel.app/docs)
+**200 frozen diagrams · 100 matched pairs · 3 inspection decisions · 200 answers recovered from the PNGs**
 
-## Problem statement
+## The result in one pair
 
-The benchmark tests three decisions: whether a target is visible in a mirror, which obstacle blocks the reflected sightline first, and which proposed repair restores coverage. Each matched pair changes one part of the layout and flips the correct answer. Both scenes must be answered correctly to earn pair credit.
+Move one carton. Keep the camera, mirror, target, and second carton fixed. The correct answer flips. Gemini 3.1 Flash-Lite answered **Visible** on both images.
 
-| 0000-0 · Obstacle in the ray path | 0000-1 · Obstacle moved clear |
+| Scene A · `0001-0` | Scene B · `0001-1` |
 | --- | --- |
-| ![Frozen benchmark image 0000-0](datasets/v4/images/0000-0.png) | ![Frozen benchmark image 0000-1](datasets/v4/images/0000-1.png) |
-| **Blocked** | **Visible** |
+| ![Frozen scene 0001-0 with the carton in its original position](datasets/v4/images/0001-0.png) | ![Frozen scene 0001-1 with the carton moved](datasets/v4/images/0001-1.png) |
+| Verified answer **Blocked** · Gemini answer **Visible** | Verified answer **Visible** · Gemini answer **Visible** |
 
-The camera, target, and mirror stay fixed. These PNGs are the exact inputs for the opening vision pilot.
+These are the original model inputs. In a workcell, a false **Visible** answer could let a required inspection point go unchecked. The challenge lets a judge commit both predictions before seeing the rays and recorded replies.
 
-## Judge walkthrough
+## What the benchmark measures
 
-1. **Predict.** [Decide whether the camera sees the target](https://missing-scratch-five.vercel.app/#evidence) in two exact frozen diagrams. Both predictions unlock the verified rays and both recorded image replies.
-2. **Compare.** [Review the shared checkpoint cohort](https://missing-scratch-five.vercel.app/#benchmark). The comparison shows how often each model called a blocked target visible on the same frozen scenes. Read the [case-level comparison](site/v4-matched-prefix.json).
-3. **Generate.** Open [Live Inspection](https://missing-scratch-five.vercel.app/#live) for a fresh case, the [Simulator](https://missing-scratch-five.vercel.app/#simulator) for ten practice cases, or the [setup builder](https://missing-scratch-five.vercel.app/#simulator/sandbox) to verify a repair.
-
-The public prediction flow requires no model API key. Live-generated tasks and browser layouts have their own results. The frozen benchmark uses the checked-in V4 release.
-
-## How the pipeline works
-
-| Stage | Implementation | Output |
+| Evidence | Result | Inspect |
 | --- | --- | --- |
-| Generate | [Seeded factory](scratch/build.py), seed 42 and 100 pairs | Top-down PNGs, questions, ordered options, and reference labels |
-| Verify geometry | [Exact-fraction solvers](scratch/geometry.py) | Virtual-target and equal-slope calculations with separate occlusion checks |
-| Freeze and check | [Release verifier](scratch/verify_release.py) | Hash and pair checks linked to the frozen release record |
-| Evaluate | [Model runner](scratch/evaluate.py) | Per-case responses with matching prompts in vision and question-only modes, plus restart from a saved successful prefix |
-| Score and publish | [Report exporter](scratch/publish_reports.py) | Scene accuracy, task and difficulty counts, strict pair accuracy, and paired failures for complete runs |
-| Serve and reveal | [Integrated app](integrated_app.py) | Static playground and same-origin API, with both server-side predictions required before a paired reveal |
+| **Full frozen Gemini run** | With images, **122/200 scenes** and **34/100 strict pairs** correct. Question only, **89/200 scenes** and **14/100 strict pairs**. | [Full-mode scores and case choices](site/model-reports.json) |
+| **False visibility** | With images, Gemini called **14/34 blocked targets visible** in its full run. | [Error counts and baselines](site/v4-evidence.json) |
+| **Two-model comparison** | Gemini and Groq Qwen are compared on the same complete pairs in both modes. The report identifies every scene and gives the observed false-visible count for each model. | [Matched comparison](site/v4-matched-prefix.json) |
+| **Repeat study** | Gemini completed three trials per input mode on **18 unique scenes**. The same blocked scene, `0019-0`, was marked visible in every image trial. | [Trial choices and scores](site/v4-stability.json) |
+| **Coverage of the planned matrix** | Counts track successful replies separately from complete 200-scene modes. Smaller pilots and the ten Simulator cases have separate records. | [Checkpoint status](site/model-progress.json) |
 
-The frozen optical model uses one finite horizontal mirror, a point camera and target, and opaque rectangular obstacles in a plane. The orbit view illustrates that plan geometry. Difficulty labels are generator settings pending calibration with model and human results.
+Strict pair credit requires both answers to be correct. Question-only runs use the same wording and choice order as image runs. Incorrect valid answers, blanks, image requests, and other invalid replies remain distinguishable in the diagnostic reports. [Benchmark methods](docs/BENCHMARK.md)
 
-## Reported artifacts
+## How the factory works
 
-| Artifact | Measured status |
+1. **Generate.** A seeded generator builds layouts for visibility, first obstruction, and repair. Each pair makes one controlled layout change that flips the answer.
+2. **Verify.** Two exact-arithmetic geometry methods check the reference labels. A separate PNG decoder reconstructs the diagrams and recovers all 200 answers.
+3. **Evaluate.** The runner sends the frozen inputs, verifies each checkpoint against its case order and digest, then grades scene and strict pair accuracy.
+4. **Expose the proof.** The judge demo reveals the computed ray after prediction. The public evidence includes the manifest, PNGs, normalized case-level choices, and reproducible scores.
+
+[Generator](scratch/build.py) · [Geometry](scratch/geometry.py) · [PNG audit](site/pixel-audit.json) · [Release manifest](datasets/v4/cases.json) · [Live API](https://missing-scratch-five.vercel.app/docs)
+
+## What is established and what is pending
+
+| Established | Pending |
 | --- | --- |
-| [V4 manifest](datasets/v4/cases.json), [PNGs](datasets/v4/images), [reveal traces](datasets/v4/replay.json) | 200 scenes across 100 pairs. 68 visibility, 66 obstruction, and 66 repair. |
-| [Clean rebuild record](site/reproduction.json) | Frozen manifest and 200 PNGs matched on Linux ARM64 at the recorded commit. A teammate rerun remains pending. |
-| [Shortcut audit](datasets/v4/validity-audit.json) | On held-out layouts, tested visibility position rules scored 34/68. Camera side scored 38/66 for obstruction and 36/66 for repair. |
-| [Opening pilot replies](site/lab-pilot.json) and [case study](evidence/PILOT-FINDING.md) | Two models on the same opening pair in both input modes. The log also includes a separate GPT obstruction pair. |
-| [Full-mode results](site/model-reports.json) and [checkpoint progress](site/model-progress.json) | The progress file records successful replies by model and mode. Full-mode scores require all 200 scenes. |
-| [Shared-pair comparison](site/v4-matched-prefix.json) | Gemini and Groq are compared on complete pairs shared by both modes. The download includes case IDs, normalized choices, and reply categories. |
-| [Rendered PNG audit](site/pixel-audit.json) | All 200 answers recovered. The boundary sensitivity check flagged case 0070-0. |
-| [Blind review runbook](evidence/RUNBOOK.md#collect-the-evidence) | 72-case packet checked against the frozen inputs. Independent agreement pending. |
-| [Camera capture protocol](evidence/DEMO.md#physical-camera-pair) | Planned tabletop check. Matching physical frames pending. |
+| The frozen manifest and **200 images** matched a clean Linux ARM64 rebuild. | A separately attributed teammate rebuild. |
+| The PNG audit recovered **200/200** labels. A boundary perturbation flagged repair case `0070-0`. | Two independent submissions on the 72-case blind packet. |
+| The model comparison measures errors on the same synthetic optical inputs. | Original blocked and clear mirror-view frames and observations from a tabletop replication. |
+| A 70-scene held-out diagnostic exposed overlapping candidate difficulty tiers. | Human difficulty calibration and a separately frozen revision if the data supports it. |
 
-## Pilot results
+The benchmark models planar single-mirror geometry with opaque obstacle footprints. The reported error rates describe these synthetic inspection decisions. [Submission evidence and limitations](evidence/SUBMISSION-EVIDENCE.md) · [Team validation handoff](evidence/TEAM-HANDOFF.md)
 
-Both models answered the same opening pair with and without the PNGs. GPT-6 Luna ran through Codex CLI.
+## Verify and run
 
-| Model | With image | Question only | Strict pair with image | Strict pair with question only |
-| --- | ---: | ---: | ---: | ---: |
-| GPT-6 Luna (`gpt-6-luna`) | 2/2 | 1/2 | 1/1 | 0/1 |
-| Gemini 3 Flash Preview (`gemini-3-flash-preview`) | 1/2 | 0/2 | 0/1 | 0/1 |
-
-Gemini answered **Blocked** for both scenes. Its miss on the clear scene could prompt an unnecessary repeat inspection. The result describes this pair.
-
-## Run and reproduce locally
-
-Requires Git, Python 3.12 or newer for the release commands, and Docker with Compose for the full app.
+Verify the frozen release and re-score its public results with Python 3.12+ from the repository root. Both checks run without provider credentials.
 
 ```sh
 git clone https://github.com/ashrathdevx/missing-scratch.git
 cd missing-scratch
 python3 -m scratch.verify_release
+python3 -m scratch.verify_public_evidence
+```
+
+Run the complete local app with Docker Compose, then open [localhost:8000](http://127.0.0.1:8000/).
+
+```sh
 docker compose up --build
 ```
 
-Open the [local app](http://127.0.0.1:8000/) or [local API docs](http://127.0.0.1:8000/docs). Compose stores live tasks and locked predictions in the local SQLite volume.
+For a static preview, install `requirements.txt`, run `python -m scratch.vercel_build`, and serve `dist` on localhost. The same build path overlays the exact frozen release used in production. Provider calls use separate, optional configuration. [Rebuild guide](site/rebuild-guide.md) · [Provider setup](docs/API-SETUP.md) · [Deployment](docs/VERCEL.md)
 
-To reproduce the release from a clean Git snapshot, build the generator on the original Linux ARM64 platform and compare its fresh output byte for byte. This command records the commit, platform, manifest hash, and image count:
+## Repository map
 
-```sh
-python3 -m scratch.reproduce datasets/v4 --revision ab5b79ddd6345f803efb6636110e6a5c93bdc0e0 --platform linux/arm64
-```
+| Path | Contents |
+| --- | --- |
+| [`datasets/v4/`](datasets/v4/) | Frozen manifest, PNGs, and reveal traces |
+| [`scratch/`](scratch/) | Generator, solvers, evaluator, and validation tools |
+| [`site/`](site/) | Judge challenge, Simulator, Benchmark, Evidence, and downloadable results |
+| [`backend/`](backend/) | Live generation and prediction-locking API |
+| [`evidence/`](evidence/) | Study designs, validation protocols, and source records |
+| [`.github/workflows/`](.github/workflows/) | Automated release, evidence, and test checks |
 
-For local generator development, install `requirements.txt` in a virtual environment and run `make test` and `make build`. Use [the API setup guide](docs/API-SETUP.md) for optional provider configuration.
-
-## Stack and repository map
-
-| Layer | Stack | Where to look |
-| --- | --- | --- |
-| Playground and builder | HTML, CSS, JavaScript, Canvas | [site/](site/) |
-| Frozen dataset and tooling | Python, Pillow, exact rational arithmetic | [datasets/v4/](datasets/v4/), [scratch/](scratch/) |
-| Live API | Python 3.12, FastAPI, Starlette, Pydantic, Uvicorn | [backend/](backend/), [integrated_app.py](integrated_app.py) |
-| Live persistence | SQLite under Compose, Neon PostgreSQL on Vercel | [storage adapter](backend/db/store.py), [deployment guide](docs/VERCEL.md) |
-| Packaging and CI | Docker Compose, Go offline server target, GitHub Actions, pip-audit, Trivy | [Dockerfile](Dockerfile), [workflows](.github/workflows/) |
-| Research protocol and design | Review, scoring, deployment, and maintenance docs | [evidence/](evidence/), [docs/](docs/) |
-
-[Technical design](docs/TRD.md) · [Product requirements](docs/PRD.md) · [Development lifecycle](docs/SDLC.md) · [Evidence runbook](evidence/RUNBOOK.md) · [Track 2 judging checklist](evidence/JUDGING.md) · [Submission evidence](evidence/SUBMISSION-EVIDENCE.md) · [Competitive review and submission plan](evidence/COMPETITIVE-REVIEW.md)
-
-Keep provider credentials, coordinator keys, and raw reviewer submissions in private storage. Model icons are from [Lobe Icons](https://github.com/lobehub/lobe-icons).
+Model marks are from [Lobe Icons](https://github.com/lobehub/lobe-icons).

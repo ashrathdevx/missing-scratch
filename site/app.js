@@ -1616,10 +1616,21 @@ async function loadEvidencePair(digest, pilot) {
       const results = by('v4-stability-results');
       results.replaceChildren(...entries);
       results.hidden = !entries.length;
+      const repeat = repeats.reports.find(record => record.model === 'gemini-3.1-flash-lite' &&
+        record.mode === 'vision' && record.trials.length === repeats.plan.trials);
+      const blocked = repeat?.blocked_visibility;
+      if (blocked?.cases) {
+        by('benchmark-repeat-count').textContent = blocked.always_false_visible + '/' + blocked.cases;
+        by('benchmark-repeat-context').textContent = 'Blocked scenes called visible in every image trial. ' +
+          repeat.trials.length + ' trials on ' + repeats.unique_scenes + ' unique diagrams.';
+        by('benchmark-repeat').hidden = false;
+      }
     }
   }
   if (showcaseValid) {
     const counts = imageRun.visibility;
+    by('benchmark-risk-count').textContent = counts.false_visible + '/' + counts.blocked;
+    by('benchmark-risk').hidden = false;
     by('v4-finding').textContent = 'Gemini 3.1 Flash-Lite with image marked ' + counts.false_visible + '/' + counts.blocked +
       ' blocked targets visible and repeated its answer on ' + counts.repeated + '/' + counts.pairs + ' visibility pairs.';
     const textRun = report.runs.find(run => run.model === imageRun.model && run.mode === 'question-only');
@@ -1818,6 +1829,36 @@ async function manifestDigest(raw) {
   const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw));
   return Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
 }
+function renderBenchmarkFeature(report) {
+  const gemini = report.reports.find(run => run.model === 'gemini-3.1-flash-lite');
+  if (!gemini?.modes.vision || !gemini.modes['question-only']) return;
+  const series = by('benchmark-feature-series');
+  for (const [metric, key] of [['Scenes correct', 'overall'], ['Strict pairs correct', 'both_pair_members']]) {
+    const group = document.createElement('div');
+    const heading = document.createElement('h4');
+    heading.textContent = metric;
+    group.append(heading);
+    for (const [name, mode] of [['With image', 'vision'], ['Question only', 'question-only']]) {
+      const score = gemini.modes[mode].scores[key];
+      const row = document.createElement('div');
+      row.className = 'benchmark-series-row';
+      row.dataset.mode = mode;
+      const label = document.createElement('span');
+      label.textContent = name;
+      const bar = document.createElement('meter');
+      bar.max = score.total;
+      bar.value = score.correct;
+      bar.setAttribute('aria-hidden', 'true');
+      const value = document.createElement('strong');
+      value.textContent = score.correct + '/' + score.total;
+      row.append(label, bar, value);
+      group.append(row);
+    }
+    series.append(group);
+  }
+  by('benchmark-feature-chart').hidden = false;
+}
+
 async function loadReports(digest) {
   try {
     const response = await fetch('model-reports.json');
@@ -1827,6 +1868,7 @@ async function loadReports(digest) {
       const hex = await digest;
       if (!hex || hex !== report.dataset) throw new Error('Reports belong to another dataset');
     }
+    renderBenchmarkFeature(report);
     const completeModes = report.reports.reduce((total, run) => total + Object.keys(run.modes).length, 0);
     const completeMatrix = completeModes === 6 && report.reports.length === 3 &&
       report.reports.every(run => run.modes.vision && run.modes['question-only']);

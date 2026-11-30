@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#eff6f4">
-<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=restore-practice-layout-v1"><script src="bench.js?v=inspection-round-v2" defer></script><script src="builder.js?v=judge-evidence-v1" defer></script><script src="app.js?v=submission-evidence-v1" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
+<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=judge-benchmark-v2"><script src="bench.js?v=inspection-round-v2" defer></script><script src="builder.js?v=judge-evidence-v1" defer></script><script src="app.js?v=judge-benchmark-v2" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
 </head>
 <body>
 <div class="site-opening" aria-hidden="true">
@@ -269,34 +269,44 @@
 </div>
 </div>
 </section>
-<section data-page="benchmark" class="page" hidden>
-<p class="eyebrow">Model evaluation</p><h1 class="page-title">Benchmark</h1>
+<section data-page="benchmark" class="page benchmark-page" hidden>
+<p class="eyebrow">Frozen V4 · Model evaluation</p><h1 class="page-title">Benchmark</h1>
 <p class="lead">Compare model accuracy with the scene image and with the question alone.</p>
 <div class="stats"><div class="panel"><strong id="scene-count">—</strong><span>Synthetic scenes</span></div><div class="panel"><strong id="pair-count">—</strong><span>Matched pairs</span></div><div class="panel"><strong>3</strong><span>Inspection tasks</span></div></div>
-<section class="panel table-panel" aria-labelledby="benchmark-finding">
-<h2 id="benchmark-finding">122/200 scenes correct. Only 34/100 pairs fully correct.</h2>
-<p>In the frozen V4 run, Gemini 3.1 Flash-Lite answered 122 of 200 scenes correctly with images. A pair earns credit only when both scenes are correct.</p>
-<p><strong>Visibility errors with images:</strong> 14 of 34 blocked targets were marked visible, and 20 of 34 visible targets were marked blocked.</p>
-<p class="detail">Gemini scored 89/200 with the question alone. Invalid replies: 19/200 question-only and 0/200 with images.</p>
-<h3>One obstacle moved. The model kept the same answer.</h3>
+<section class="panel table-panel benchmark-feature" aria-labelledby="benchmark-finding">
+<div class="benchmark-feature-intro">
+<div>
+<h2 id="benchmark-finding">A blocked target can look visible to a model</h2>
+<p>When the model claims it can see a hidden point, a technician could skip that inspection. V4 measures this error on frozen mirror layouts.</p>
+</div>
+<a class="primary" href="#evidence">Try the two-scene challenge</a>
+</div>
+<div class="benchmark-results">
+<article class="benchmark-risk" id="benchmark-risk" hidden>
+<h3>Blocked targets marked visible</h3>
+<strong id="benchmark-risk-count"></strong>
+<p>Gemini 3.1 Flash-Lite with images, among blocked visibility scenes in its full run.</p>
+</article>
+<article class="benchmark-risk" id="benchmark-repeat" hidden>
+<h3>Recurring false visibility</h3>
+<strong id="benchmark-repeat-count"></strong>
+<p id="benchmark-repeat-context"></p>
+</article>
+<article class="benchmark-comparison" id="benchmark-feature-chart" hidden aria-labelledby="benchmark-chart-title">
+<h3 id="benchmark-chart-title">Gemini 3.1 Flash-Lite · Complete V4 runs</h3>
+<div id="benchmark-feature-series"></div>
+<p>Pair credit requires two correct answers.</p>
+</article>
+</div>
+<details class="benchmark-example">
+<summary>See the exact pair behind the failure</summary>
 <div class="stats">
 <figure class="sample"><img src="images/0001-0.png" width="680" height="248" loading="lazy" alt="Frozen benchmark scene 0001-0"><figcaption><strong>0001-0 · Verified: Blocked</strong><br>Gemini: Visible</figcaption></figure>
 <figure class="sample"><img src="images/0001-1.png" width="680" height="248" loading="lazy" alt="Frozen benchmark scene 0001-1"><figcaption><strong>0001-1 · Verified: Visible</strong><br>Gemini: Visible</figcaption></figure>
 </div>
-<p>The camera, mirror, and target stay fixed. The obstacle moves, so the reflected sightline clears.</p>
-<div class="actions"><a class="primary" href="#evidence">Inspect both scenes and the verified sightlines</a><a class="text-link" href="model-reports.json" download>Download recorded results</a></div>
-</section>
-<section class="panel table-panel" aria-labelledby="benchmark-validation-title">
-<h2 id="benchmark-validation-title">How to verify this benchmark</h2>
-<dl>
-<dt><strong>Repeatability</strong></dt>
-<dd>The frozen manifest and images matched a clean Linux ARM64 rebuild. <a href="rebuild-guide.md">Run the rebuild</a> or <a href="reproduction.json" download>inspect the rebuild record</a>.</dd>
-<dt><strong>Answer validity</strong></dt>
-<dd>Two geometry methods check the reference answers independently of the evaluated models. The obstacle-position audit tests one shortcut. Blind reviewer agreement and physical observations are pending. <a href="#evidence">Inspect the validation evidence</a>.</dd>
-<dt><strong>Meaningful variation</strong></dt>
-<dd>Visibility asks whether the spot can be seen. Obstruction asks what blocks the view first. Repair asks which adjustment restores the sightline. Matched pairs change the geometry and flip the answer.</dd>
-</dl>
-<p class="detail">The frozen scenes model idealized planar reflections. The reported errors measure performance on these synthetic inspection tasks.</p>
+<p>The camera, mirror, target, and carton B stay fixed. Carton A moves, so the correct answer flips.</p>
+<a class="text-link" href="#evidence">Make both predictions and reveal the verified ray</a>
+</details>
 </section>
 <section id="matched-prefix" class="panel table-panel matched-prefix" hidden aria-labelledby="matched-prefix-title">
 <div class="control-heading"><h2 id="matched-prefix-title">Do both models catch a blocked view?</h2><a class="secondary" href="#evidence">Predict both scenes</a></div>
@@ -328,6 +338,15 @@
 </details>
 <a id="full-report-download" class="text-link" href="model-reports.json" download hidden>Download complete-mode scores and uncertainty</a>
 <p class="detail">A pair counts as correct when both answers are correct. Scores use complete logs from this exact dataset. Codex CLI is tracked separately as an agent evaluation.</p></div>
+<section class="panel table-panel benchmark-methods" aria-labelledby="benchmark-validation-title">
+<h2 id="benchmark-validation-title">Verify the evidence</h2>
+<p>The release verifier checks all PNG hashes and pair membership. The public scoring audit recomputes the reported scores from published case-level choices.</p>
+<div class="actions">
+<a class="secondary" href="#evidence">Inspect validation results</a>
+<a class="text-link" href="https://github.com/ashrathdevx/missing-scratch#verify-and-run">Run the offline verification</a>
+<a class="text-link" href="https://github.com/ashrathdevx/missing-scratch/blob/main/docs/BENCHMARK.md">Read the benchmark methods</a>
+</div>
+</section>
 <details class="panel table-panel"><summary>Earlier pilot results</summary>
 <section class="benchmark-pilot">
 <div class="control-heading"><h2>Recorded model pilot</h2><a class="secondary" href="#lab">Compare pilot answers</a></div>

@@ -59,6 +59,33 @@ def run(dataset, design, directory, provider, model, interval):
             print(provider, mode, attempt, f'{len(cases)}/{len(cases)}', flush=True)
 
 
+def repeat_findings(cases, answers):
+    observations = defaultdict(list)
+    blocked = []
+    for case, choices in zip(cases, zip(*answers, strict=True), strict=True):
+        valid_agreement = len(set(choices)) == 1 and None not in choices
+        correctness_changed = len({choice == case['answer'] for choice in choices}) > 1
+        observations[case['layout_group']].append((valid_agreement, correctness_changed))
+        if case['type'] == 'visibility' and case['answer'] == 'Blocked':
+            blocked.append((case['id'], [choice == 'Visible' for choice in choices]))
+    units = list(observations.values())
+    rng = Random(42)
+    draws = []
+    if len(answers) > 1:
+        for _ in range(2000):
+            sample = [row for group in rng.choices(units, k=len(units)) for row in group]
+            draws.append(sum(agree for agree, _ in sample) / len(sample))
+    always = [case_id for case_id, outcomes in blocked if all(outcomes)]
+    return dict(
+        agreement=sum(agree for rows in units for agree, _ in rows) if draws else None,
+        correctness_flips=sum(flip for rows in units for _, flip in rows) if draws else None,
+        blocked_visibility=dict(cases=len(blocked), ever_false_visible=sum(any(outcomes) for _, outcomes in blocked),
+                                always_false_visible=len(always), always_false_visible_cases=always),
+        agreement_ci95=[sorted(draws)[index] for index in (49, 1949)] if draws else None,
+        layout_groups=len(units),
+    )
+
+
 def summarize(dataset, design, directory):
     raw = dataset.read_bytes()
     digest = sha256(raw).hexdigest()
@@ -86,38 +113,14 @@ def summarize(dataset, design, directory):
             groups[meta['provider'], meta['model'], meta['mode']].append((meta['attempt'], rows))
     reports = []
     for (provider, model, mode), trials in sorted(groups.items()):
-        correctness = [[selected_option(case,row) == case['answer'] for case,row in zip(cases,rows)]
-                       for _, rows in trials]
-        answers = [[selected_option(case,row) for case,row in zip(cases,rows)] for _,rows in trials]
-        observations = defaultdict(list)
-        for case, choices, hits in zip(cases, zip(*answers), zip(*correctness)):
-            observations[case['layout_group']].append((
-                len(set(choices)) == 1 and None not in choices, len(set(hits)) > 1))
-        units = list(observations.values())
-        rng = Random(42)
-        draws = []
-        if len(trials) > 1:
-            for _ in range(2000):
-                sample = [row for group in rng.choices(units, k=len(units)) for row in group]
-                draws.append(sum(agree for agree, _ in sample)/len(sample))
-        blocked = [index for index, case in enumerate(cases)
-                   if case['type'] == 'visibility' and case['answer'] == 'Blocked']
-        false_visible = [[row[index] == 'Visible' for row in answers] for index in blocked]
+        answers = [[selected_option(case, row) for case, row in zip(cases, rows, strict=True)]
+                   for _, rows in trials]
         reports.append(dict(provider=provider, model=model, mode=mode,
                             trials=[dict(attempt=attempt, scores=metrics(cases, rows),
                                          visibility=visibility_summary(cases, rows),
                                          choices={case['id']: choice for case, choice in zip(cases, normalized, strict=True)})
                                     for (attempt, rows), normalized in zip(trials, answers, strict=True)],
-                            agreement=sum(agree for rows in units for agree,_ in rows) if draws else None,
-                            correctness_flips=sum(flip for rows in units for _,flip in rows) if draws else None,
-                            blocked_visibility=dict(cases=len(blocked),
-                                                    ever_false_visible=sum(map(any, false_visible)),
-                                                    always_false_visible=sum(map(all, false_visible)),
-                                                    always_false_visible_cases=[cases[index]['id']
-                                                        for index, outcomes in zip(blocked, false_visible, strict=True)
-                                                        if all(outcomes)]),
-                            agreement_ci95=[sorted(draws)[index] for index in (49,1949)] if draws else None,
-                            layout_groups=len(units)))
+                            **repeat_findings(cases, answers)))
     return dict(dataset=digest, plan=design, unique_scenes=len(cases), checkpoints=checkpoints, reports=reports)
 
 
