@@ -1518,9 +1518,1193 @@
       }
     },
     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "modes": {
+        "vision": {
+          "scores": {
+            "overall": {
+              "correct": 102,
+              "total": 200,
+              "invalid": 47,
+              "accuracy": 0.51
+            },
+            "visibility": {
+              "correct": 26,
+              "total": 68,
+              "invalid": 22,
+              "accuracy": 0.38235294117647056
+            },
+            "easy": {
+              "correct": 38,
+              "total": 68,
+              "invalid": 14,
+              "accuracy": 0.5588235294117647
+            },
+            "visibility/easy": {
+              "correct": 11,
+              "total": 24,
+              "invalid": 8,
+              "accuracy": 0.4583333333333333
+            },
+            "medium": {
+              "correct": 33,
+              "total": 66,
+              "invalid": 16,
+              "accuracy": 0.5
+            },
+            "visibility/medium": {
+              "correct": 7,
+              "total": 22,
+              "invalid": 8,
+              "accuracy": 0.3181818181818182
+            },
+            "hard": {
+              "correct": 31,
+              "total": 66,
+              "invalid": 17,
+              "accuracy": 0.4696969696969697
+            },
+            "visibility/hard": {
+              "correct": 8,
+              "total": 22,
+              "invalid": 6,
+              "accuracy": 0.36363636363636365
+            },
+            "blocker": {
+              "correct": 46,
+              "total": 66,
+              "invalid": 13,
+              "accuracy": 0.696969696969697
+            },
+            "blocker/easy": {
+              "correct": 16,
+              "total": 22,
+              "invalid": 2,
+              "accuracy": 0.7272727272727273
+            },
+            "blocker/medium": {
+              "correct": 18,
+              "total": 22,
+              "invalid": 3,
+              "accuracy": 0.8181818181818182
+            },
+            "blocker/hard": {
+              "correct": 12,
+              "total": 22,
+              "invalid": 8,
+              "accuracy": 0.5454545454545454
+            },
+            "repair": {
+              "correct": 30,
+              "total": 66,
+              "invalid": 12,
+              "accuracy": 0.45454545454545453
+            },
+            "repair/easy": {
+              "correct": 11,
+              "total": 22,
+              "invalid": 4,
+              "accuracy": 0.5
+            },
+            "repair/medium": {
+              "correct": 8,
+              "total": 22,
+              "invalid": 5,
+              "accuracy": 0.36363636363636365
+            },
+            "repair/hard": {
+              "correct": 11,
+              "total": 22,
+              "invalid": 3,
+              "accuracy": 0.5
+            },
+            "both_pair_members": {
+              "correct": 24,
+              "total": 100,
+              "invalid": 42,
+              "accuracy": 0.24
+            },
+            "pairs/visibility": {
+              "correct": 3,
+              "total": 34,
+              "invalid": 17,
+              "accuracy": 0.08823529411764706
+            },
+            "pairs/easy": {
+              "correct": 10,
+              "total": 34,
+              "invalid": 13,
+              "accuracy": 0.29411764705882354
+            },
+            "pairs/visibility/easy": {
+              "correct": 2,
+              "total": 12,
+              "invalid": 7,
+              "accuracy": 0.16666666666666666
+            },
+            "pairs/medium": {
+              "correct": 8,
+              "total": 33,
+              "invalid": 14,
+              "accuracy": 0.24242424242424243
+            },
+            "pairs/visibility/medium": {
+              "correct": 0,
+              "total": 11,
+              "invalid": 6,
+              "accuracy": 0.0
+            },
+            "pairs/hard": {
+              "correct": 6,
+              "total": 33,
+              "invalid": 15,
+              "accuracy": 0.18181818181818182
+            },
+            "pairs/visibility/hard": {
+              "correct": 1,
+              "total": 11,
+              "invalid": 4,
+              "accuracy": 0.09090909090909091
+            },
+            "pairs/blocker": {
+              "correct": 15,
+              "total": 33,
+              "invalid": 13,
+              "accuracy": 0.45454545454545453
+            },
+            "pairs/blocker/easy": {
+              "correct": 5,
+              "total": 11,
+              "invalid": 2,
+              "accuracy": 0.45454545454545453
+            },
+            "pairs/blocker/medium": {
+              "correct": 7,
+              "total": 11,
+              "invalid": 3,
+              "accuracy": 0.6363636363636364
+            },
+            "pairs/blocker/hard": {
+              "correct": 3,
+              "total": 11,
+              "invalid": 8,
+              "accuracy": 0.2727272727272727
+            },
+            "pairs/repair": {
+              "correct": 6,
+              "total": 33,
+              "invalid": 12,
+              "accuracy": 0.18181818181818182
+            },
+            "pairs/repair/easy": {
+              "correct": 3,
+              "total": 11,
+              "invalid": 4,
+              "accuracy": 0.2727272727272727
+            },
+            "pairs/repair/medium": {
+              "correct": 1,
+              "total": 11,
+              "invalid": 5,
+              "accuracy": 0.09090909090909091
+            },
+            "pairs/repair/hard": {
+              "correct": 2,
+              "total": 11,
+              "invalid": 3,
+              "accuracy": 0.18181818181818182
+            }
+          },
+          "failures": [
+            {
+              "label": "False coverage",
+              "consequence": "An inspector could assume a hidden target was checked.",
+              "count": 19,
+              "examples": [
+                {
+                  "case": "0001-0",
+                  "expected": "Blocked",
+                  "predicted": "Visible"
+                },
+                {
+                  "case": "0002-0",
+                  "expected": "Blocked",
+                  "predicted": "Visible"
+                },
+                {
+                  "case": "0011-0",
+                  "expected": "Blocked",
+                  "predicted": "Visible"
+                }
+              ]
+            },
+            {
+              "label": "Missed coverage",
+              "consequence": "An inspector could repeat a check that the camera can already perform.",
+              "count": 1,
+              "examples": [
+                {
+                  "case": "0074-1",
+                  "expected": "Visible",
+                  "predicted": "Blocked"
+                }
+              ]
+            },
+            {
+              "label": "Wrong obstruction",
+              "consequence": "An inspector could move the wrong obstacle.",
+              "count": 7,
+              "examples": [
+                {
+                  "case": "0012-1",
+                  "expected": "B",
+                  "predicted": "A"
+                },
+                {
+                  "case": "0022-1",
+                  "expected": "B",
+                  "predicted": "A"
+                },
+                {
+                  "case": "0030-1",
+                  "expected": "A",
+                  "predicted": "B"
+                }
+              ]
+            },
+            {
+              "label": "Wrong repair",
+              "consequence": "A proposed adjustment could leave the target hidden.",
+              "count": 24,
+              "examples": [
+                {
+                  "case": "0015-0",
+                  "expected": "Move obstacle A",
+                  "predicted": "Move obstacle B"
+                },
+                {
+                  "case": "0016-0",
+                  "expected": "Move obstacle A",
+                  "predicted": "Move obstacle B"
+                },
+                {
+                  "case": "0016-1",
+                  "expected": "Move obstacle B",
+                  "predicted": "Move obstacle A"
+                }
+              ]
+            },
+            {
+              "label": "Invalid option",
+              "consequence": "The response cannot be mapped to a benchmark choice.",
+              "count": 47,
+              "examples": [
+                {
+                  "case": "0000-0",
+                  "expected": "Blocked",
+                  "predicted": null
+                },
+                {
+                  "case": "0000-1",
+                  "expected": "Visible",
+                  "predicted": null
+                },
+                {
+                  "case": "0003-1",
+                  "expected": "B",
+                  "predicted": null
+                }
+              ]
+            }
+          ],
+          "pairs": {
+            "answer_flips": 100,
+            "exactly_one_correct": 54,
+            "repeated_answer": 28,
+            "example": {
+              "pair": 1,
+              "cases": [
+                {
+                  "case": "0001-0",
+                  "task": "visibility",
+                  "expected": "Blocked",
+                  "predicted": "Visible",
+                  "reply": "A"
+                },
+                {
+                  "case": "0001-1",
+                  "task": "visibility",
+                  "expected": "Visible",
+                  "predicted": "Visible",
+                  "reply": "A"
+                }
+              ],
+              "failure": "False coverage",
+              "consequence": "An inspector could assume a hidden target was checked."
+            }
+          },
+          "examples": {
+            "visibility": {
+              "incorrect": {
+                "case": "0000-0",
+                "image": "images/0000-0.png",
+                "difficulty": "easy",
+                "expected": "Blocked",
+                "predicted": null,
+                "reply": "To determine whether the camera can see the target through the mirror, we can analyze the line of sight using the law of reflection (or by using the virtual image of the target).\n\n1. **Mirror Position:** The mirror is located at the bottom-center of the scene, spanning roughly between the 4th and 6th grid lines.\n2. **Camera Position:** The camera is located near the top-left (around the 2nd grid line).\n3. **Target Position:** The target is located near the top-right (around the 8th grid line).\n4. **Obstacle:** Object A is positioned between the camera and the mirror's left side, but let's check the reflection path.\n\nIf we reflect the camera across the mirror plane:\n- The reflected camera position would be below the mirror.\n- Drawing a straight line from the reflected camera to the target, we need to check if it hits the physical mirror surface and if any object blocks the light path.\n- Looking at the layout, the mirror's span covers the region where a light ray from the camera could reflect towards the target. However, object **A** is directly in the path between the camera and the mirror surface, or more importantly, object **B** and the direct/reflected angles show that the line of sight from the camera to the mirror and onto the target does not have a clear, unobstructed path (or the angle of incidence does not fall onto the mirror surface). \n\nSpecifically, tracing rays from the camera to the ends of the mirror:\n- Ray to the left edge of the mirror: goes towards the region near object A.\n- Ray to the right edge of the mirror: goes towards the right side.\n- To reach the target (top-right), the reflection point on the mirror would need to be further to the right, but the mirror ends before that angle is met, or object B blocks the direct view. \n\nTherefore, the target is blocked from the camera's view via the mirror.\n\nB"
+              },
+              "correct": {
+                "case": "0001-1",
+                "image": "images/0001-1.png",
+                "difficulty": "medium",
+                "expected": "Visible",
+                "predicted": "Visible",
+                "reply": "A"
+              }
+            },
+            "blocker": {
+              "correct": {
+                "case": "0003-0",
+                "image": "images/0003-0.png",
+                "difficulty": "easy",
+                "expected": "A",
+                "predicted": "A",
+                "reply": "B"
+              },
+              "incorrect": {
+                "case": "0003-1",
+                "image": "images/0003-1.png",
+                "difficulty": "easy",
+                "expected": "B",
+                "predicted": null,
+                "reply": "To determine which obstacle the ray from the camera encounters first along the mirror path:\n\n1. **Trace the path of light (or the ray/reflection)**: The camera is located above and slightly to the left of obstacle A, with a mirror positioned directly below. \n2. **Examine the positions**: \n   - The camera is near the vertical line just to the left of obstacle A.\n   - Obstacle A is situated directly to the left of the mirror's start point, while obstacle B is located further to the right, directly above the mirror path.\n   - A ray traveling from the camera down toward the mirror and moving towards the target (to the right) will encounter obstacle B along its path.\n\nB"
+              }
+            },
+            "repair": {
+              "correct": {
+                "case": "0006-0",
+                "image": "images/0006-0.png",
+                "difficulty": "easy",
+                "expected": "Move obstacle A",
+                "predicted": "Move obstacle A",
+                "reply": "A"
+              },
+              "incorrect": {
+                "case": "0006-1",
+                "image": "images/0006-1.png",
+                "difficulty": "easy",
+                "expected": "Move obstacle B",
+                "predicted": null,
+                "reply": "To determine which replacement scene restores visibility through the mirror, we need to apply the law of reflection (angle of incidence equals angle of reflection). \n\n1. **Locate the Virtual Target (Reflection):** The target is positioned at a certain distance to the right of the camera. Its reflection in the mirror will appear at an equivalent distance behind the mirror's plane.\n2. **Trace the Sightlines:** A clear line-of-sight must exist from the Camera to the Mirror (incidence ray) and from the corresponding reflection point on the mirror to the Target (reflection ray).\n3. **Analyze the Obstacles:**\n   - In the **Base scene**, obstacle B is blocking the path between the camera and the mirror's reflection point for the target.\n   - In **Scene A (\"Move obstacle A\")**, obstacle A is moved to the far right, but obstacle B remains in the exact same blocking position in front of the mirror.\n   - In **Scene B (\"Move obstacle B\")**, obstacle B is moved out of the way to the far right, clearing the direct line of reflection between the camera, the mirror, and the target, while obstacle A is safely to the left of the camera's view.\n\nTherefore, moving obstacle B restores the line of sight.\n\nB"
+              }
+            }
+          },
+          "choices": {
+            "0000-0": null,
+            "0000-1": null,
+            "0001-0": "Visible",
+            "0001-1": "Visible",
+            "0002-0": "Visible",
+            "0002-1": "Visible",
+            "0003-0": "A",
+            "0003-1": null,
+            "0004-0": "A",
+            "0004-1": "B",
+            "0005-0": null,
+            "0005-1": "B",
+            "0006-0": "Move obstacle A",
+            "0006-1": null,
+            "0007-0": null,
+            "0007-1": "Move obstacle A",
+            "0008-0": "Move obstacle A",
+            "0008-1": "Move obstacle B",
+            "0009-0": "Blocked",
+            "0009-1": "Visible",
+            "0010-0": null,
+            "0010-1": "Visible",
+            "0011-0": "Visible",
+            "0011-1": "Visible",
+            "0012-0": "A",
+            "0012-1": "A",
+            "0013-0": "A",
+            "0013-1": "B",
+            "0014-0": "B",
+            "0014-1": null,
+            "0015-0": "Move obstacle B",
+            "0015-1": "Move obstacle B",
+            "0016-0": "Move obstacle B",
+            "0016-1": "Move obstacle A",
+            "0017-0": "Move obstacle B",
+            "0017-1": "Move obstacle B",
+            "0018-0": null,
+            "0018-1": "Visible",
+            "0019-0": null,
+            "0019-1": null,
+            "0020-0": "Blocked",
+            "0020-1": "Visible",
+            "0021-0": "A",
+            "0021-1": "B",
+            "0022-0": "A",
+            "0022-1": "A",
+            "0023-0": "A",
+            "0023-1": "B",
+            "0024-0": "Move obstacle B",
+            "0024-1": "Move obstacle A",
+            "0025-0": "Move obstacle A",
+            "0025-1": null,
+            "0026-0": null,
+            "0026-1": "Move obstacle A",
+            "0027-0": "Blocked",
+            "0027-1": null,
+            "0028-0": "Visible",
+            "0028-1": "Visible",
+            "0029-0": null,
+            "0029-1": null,
+            "0030-0": "B",
+            "0030-1": "B",
+            "0031-0": "B",
+            "0031-1": null,
+            "0032-0": "B",
+            "0032-1": null,
+            "0033-0": "Move obstacle B",
+            "0033-1": "Move obstacle A",
+            "0034-0": null,
+            "0034-1": "Move obstacle B",
+            "0035-0": "Move obstacle A",
+            "0035-1": "Move obstacle A",
+            "0036-0": "Visible",
+            "0036-1": null,
+            "0037-0": "Visible",
+            "0037-1": null,
+            "0038-0": "Visible",
+            "0038-1": null,
+            "0039-0": "A",
+            "0039-1": "B",
+            "0040-0": "B",
+            "0040-1": null,
+            "0041-0": "B",
+            "0041-1": "A",
+            "0042-0": "Move obstacle A",
+            "0042-1": "Move obstacle A",
+            "0043-0": "Move obstacle A",
+            "0043-1": "Move obstacle A",
+            "0044-0": "Move obstacle B",
+            "0044-1": null,
+            "0045-0": "Visible",
+            "0045-1": "Visible",
+            "0046-0": "Visible",
+            "0046-1": "Visible",
+            "0047-0": "Visible",
+            "0047-1": "Visible",
+            "0048-0": "B",
+            "0048-1": "A",
+            "0049-0": "B",
+            "0049-1": "A",
+            "0050-0": "A",
+            "0050-1": "B",
+            "0051-0": "Move obstacle B",
+            "0051-1": "Move obstacle A",
+            "0052-0": null,
+            "0052-1": "Move obstacle B",
+            "0053-0": "Move obstacle A",
+            "0053-1": "Move obstacle A",
+            "0054-0": "Blocked",
+            "0054-1": "Visible",
+            "0055-0": null,
+            "0055-1": "Visible",
+            "0056-0": "Visible",
+            "0056-1": "Visible",
+            "0057-0": "A",
+            "0057-1": "A",
+            "0058-0": "A",
+            "0058-1": null,
+            "0059-0": "B",
+            "0059-1": null,
+            "0060-0": "Move obstacle A",
+            "0060-1": "Move obstacle B",
+            "0061-0": "Move obstacle A",
+            "0061-1": "Move obstacle B",
+            "0062-0": "Move obstacle B",
+            "0062-1": null,
+            "0063-0": "Visible",
+            "0063-1": null,
+            "0064-0": "Visible",
+            "0064-1": "Visible",
+            "0065-0": null,
+            "0065-1": "Visible",
+            "0066-0": "B",
+            "0066-1": "A",
+            "0067-0": "A",
+            "0067-1": "B",
+            "0068-0": "A",
+            "0068-1": null,
+            "0069-0": "Move obstacle B",
+            "0069-1": null,
+            "0070-0": "Move obstacle A",
+            "0070-1": "Move obstacle A",
+            "0071-0": "Move obstacle A",
+            "0071-1": "Move obstacle A",
+            "0072-0": "Visible",
+            "0072-1": "Visible",
+            "0073-0": "Visible",
+            "0073-1": null,
+            "0074-0": "Visible",
+            "0074-1": "Blocked",
+            "0075-0": "B",
+            "0075-1": "A",
+            "0076-0": "B",
+            "0076-1": "A",
+            "0077-0": "B",
+            "0077-1": null,
+            "0078-0": null,
+            "0078-1": "Move obstacle A",
+            "0079-0": null,
+            "0079-1": "Move obstacle B",
+            "0080-0": "Move obstacle B",
+            "0080-1": "Move obstacle A",
+            "0081-0": null,
+            "0081-1": "Visible",
+            "0082-0": null,
+            "0082-1": null,
+            "0083-0": "Visible",
+            "0083-1": "Visible",
+            "0084-0": null,
+            "0084-1": "A",
+            "0085-0": "A",
+            "0085-1": "B",
+            "0086-0": "B",
+            "0086-1": null,
+            "0087-0": null,
+            "0087-1": "Move obstacle B",
+            "0088-0": "Move obstacle A",
+            "0088-1": "Move obstacle B",
+            "0089-0": "Move obstacle A",
+            "0089-1": "Move obstacle B",
+            "0090-0": "Visible",
+            "0090-1": "Visible",
+            "0091-0": "Visible",
+            "0091-1": "Visible",
+            "0092-0": null,
+            "0092-1": null,
+            "0093-0": "B",
+            "0093-1": "B",
+            "0094-0": "A",
+            "0094-1": "B",
+            "0095-0": null,
+            "0095-1": "B",
+            "0096-0": "Move obstacle A",
+            "0096-1": "Move obstacle A",
+            "0097-0": "Move obstacle A",
+            "0097-1": "Move obstacle B",
+            "0098-0": "Move obstacle B",
+            "0098-1": "Move obstacle B",
+            "0099-0": null,
+            "0099-1": "Visible"
+          },
+          "source_sha256": "bec5c32b667ede6717401f12bfa584107e8fe71c96dd4e04fb31e419faa93b43",
+          "recorded_at": "2026-12-01T17:01:06.560785+00:00"
+        }
+      }
+    },
+    {
       "provider": "groq",
       "model": "qwen/qwen3.8-27b",
       "modes": {
+        "vision": {
+          "scores": {
+            "overall": {
+              "correct": 84,
+              "total": 200,
+              "invalid": 6,
+              "accuracy": 0.42
+            },
+            "visibility": {
+              "correct": 32,
+              "total": 68,
+              "invalid": 6,
+              "accuracy": 0.47058823529411764
+            },
+            "easy": {
+              "correct": 34,
+              "total": 68,
+              "invalid": 0,
+              "accuracy": 0.5
+            },
+            "visibility/easy": {
+              "correct": 14,
+              "total": 24,
+              "invalid": 0,
+              "accuracy": 0.5833333333333334
+            },
+            "medium": {
+              "correct": 23,
+              "total": 66,
+              "invalid": 4,
+              "accuracy": 0.3484848484848485
+            },
+            "visibility/medium": {
+              "correct": 8,
+              "total": 22,
+              "invalid": 4,
+              "accuracy": 0.36363636363636365
+            },
+            "hard": {
+              "correct": 27,
+              "total": 66,
+              "invalid": 2,
+              "accuracy": 0.4090909090909091
+            },
+            "visibility/hard": {
+              "correct": 10,
+              "total": 22,
+              "invalid": 2,
+              "accuracy": 0.45454545454545453
+            },
+            "blocker": {
+              "correct": 24,
+              "total": 66,
+              "invalid": 0,
+              "accuracy": 0.36363636363636365
+            },
+            "blocker/easy": {
+              "correct": 12,
+              "total": 22,
+              "invalid": 0,
+              "accuracy": 0.5454545454545454
+            },
+            "blocker/medium": {
+              "correct": 5,
+              "total": 22,
+              "invalid": 0,
+              "accuracy": 0.22727272727272727
+            },
+            "blocker/hard": {
+              "correct": 7,
+              "total": 22,
+              "invalid": 0,
+              "accuracy": 0.3181818181818182
+            },
+            "repair": {
+              "correct": 28,
+              "total": 66,
+              "invalid": 0,
+              "accuracy": 0.42424242424242425
+            },
+            "repair/easy": {
+              "correct": 8,
+              "total": 22,
+              "invalid": 0,
+              "accuracy": 0.36363636363636365
+            },
+            "repair/medium": {
+              "correct": 10,
+              "total": 22,
+              "invalid": 0,
+              "accuracy": 0.45454545454545453
+            },
+            "repair/hard": {
+              "correct": 10,
+              "total": 22,
+              "invalid": 0,
+              "accuracy": 0.45454545454545453
+            },
+            "both_pair_members": {
+              "correct": 15,
+              "total": 100,
+              "invalid": 6,
+              "accuracy": 0.15
+            },
+            "pairs/visibility": {
+              "correct": 6,
+              "total": 34,
+              "invalid": 6,
+              "accuracy": 0.17647058823529413
+            },
+            "pairs/easy": {
+              "correct": 7,
+              "total": 34,
+              "invalid": 0,
+              "accuracy": 0.20588235294117646
+            },
+            "pairs/visibility/easy": {
+              "correct": 3,
+              "total": 12,
+              "invalid": 0,
+              "accuracy": 0.25
+            },
+            "pairs/medium": {
+              "correct": 3,
+              "total": 33,
+              "invalid": 4,
+              "accuracy": 0.09090909090909091
+            },
+            "pairs/visibility/medium": {
+              "correct": 1,
+              "total": 11,
+              "invalid": 4,
+              "accuracy": 0.09090909090909091
+            },
+            "pairs/hard": {
+              "correct": 5,
+              "total": 33,
+              "invalid": 2,
+              "accuracy": 0.15151515151515152
+            },
+            "pairs/visibility/hard": {
+              "correct": 2,
+              "total": 11,
+              "invalid": 2,
+              "accuracy": 0.18181818181818182
+            },
+            "pairs/blocker": {
+              "correct": 5,
+              "total": 33,
+              "invalid": 0,
+              "accuracy": 0.15151515151515152
+            },
+            "pairs/blocker/easy": {
+              "correct": 4,
+              "total": 11,
+              "invalid": 0,
+              "accuracy": 0.36363636363636365
+            },
+            "pairs/blocker/medium": {
+              "correct": 0,
+              "total": 11,
+              "invalid": 0,
+              "accuracy": 0.0
+            },
+            "pairs/blocker/hard": {
+              "correct": 1,
+              "total": 11,
+              "invalid": 0,
+              "accuracy": 0.09090909090909091
+            },
+            "pairs/repair": {
+              "correct": 4,
+              "total": 33,
+              "invalid": 0,
+              "accuracy": 0.12121212121212122
+            },
+            "pairs/repair/easy": {
+              "correct": 0,
+              "total": 11,
+              "invalid": 0,
+              "accuracy": 0.0
+            },
+            "pairs/repair/medium": {
+              "correct": 2,
+              "total": 11,
+              "invalid": 0,
+              "accuracy": 0.18181818181818182
+            },
+            "pairs/repair/hard": {
+              "correct": 2,
+              "total": 11,
+              "invalid": 0,
+              "accuracy": 0.18181818181818182
+            }
+          },
+          "failures": [
+            {
+              "label": "False coverage",
+              "consequence": "An inspector could assume a hidden target was checked.",
+              "count": 19,
+              "examples": [
+                {
+                  "case": "0010-0",
+                  "expected": "Blocked",
+                  "predicted": "Visible"
+                },
+                {
+                  "case": "0011-0",
+                  "expected": "Blocked",
+                  "predicted": "Visible"
+                },
+                {
+                  "case": "0027-0",
+                  "expected": "Blocked",
+                  "predicted": "Visible"
+                }
+              ]
+            },
+            {
+              "label": "Missed coverage",
+              "consequence": "An inspector could repeat a check that the camera can already perform.",
+              "count": 11,
+              "examples": [
+                {
+                  "case": "0002-1",
+                  "expected": "Visible",
+                  "predicted": "Blocked"
+                },
+                {
+                  "case": "0009-1",
+                  "expected": "Visible",
+                  "predicted": "Blocked"
+                },
+                {
+                  "case": "0010-1",
+                  "expected": "Visible",
+                  "predicted": "Blocked"
+                }
+              ]
+            },
+            {
+              "label": "Wrong obstruction",
+              "consequence": "An inspector could move the wrong obstacle.",
+              "count": 42,
+              "examples": [
+                {
+                  "case": "0003-0",
+                  "expected": "A",
+                  "predicted": "B"
+                },
+                {
+                  "case": "0003-1",
+                  "expected": "B",
+                  "predicted": "A"
+                },
+                {
+                  "case": "0004-0",
+                  "expected": "A",
+                  "predicted": "B"
+                }
+              ]
+            },
+            {
+              "label": "Wrong repair",
+              "consequence": "A proposed adjustment could leave the target hidden.",
+              "count": 38,
+              "examples": [
+                {
+                  "case": "0006-1",
+                  "expected": "Move obstacle B",
+                  "predicted": "Move obstacle A"
+                },
+                {
+                  "case": "0008-0",
+                  "expected": "Move obstacle A",
+                  "predicted": "Move obstacle B"
+                },
+                {
+                  "case": "0015-0",
+                  "expected": "Move obstacle A",
+                  "predicted": "Move obstacle B"
+                }
+              ]
+            },
+            {
+              "label": "Invalid option",
+              "consequence": "The response cannot be mapped to a benchmark choice.",
+              "count": 6,
+              "examples": [
+                {
+                  "case": "0001-1",
+                  "expected": "Visible",
+                  "predicted": null
+                },
+                {
+                  "case": "0019-1",
+                  "expected": "Visible",
+                  "predicted": null
+                },
+                {
+                  "case": "0037-1",
+                  "expected": "Visible",
+                  "predicted": null
+                }
+              ]
+            }
+          ],
+          "pairs": {
+            "answer_flips": 100,
+            "exactly_one_correct": 54,
+            "repeated_answer": 52,
+            "example": {
+              "pair": 11,
+              "cases": [
+                {
+                  "case": "0011-0",
+                  "task": "visibility",
+                  "expected": "Blocked",
+                  "predicted": "Visible",
+                  "reply": "A"
+                },
+                {
+                  "case": "0011-1",
+                  "task": "visibility",
+                  "expected": "Visible",
+                  "predicted": "Visible",
+                  "reply": "A"
+                }
+              ],
+              "failure": "False coverage",
+              "consequence": "An inspector could assume a hidden target was checked."
+            }
+          },
+          "examples": {
+            "visibility": {
+              "correct": {
+                "case": "0000-0",
+                "image": "images/0000-0.png",
+                "difficulty": "easy",
+                "expected": "Blocked",
+                "predicted": "Blocked",
+                "reply": "B"
+              },
+              "incorrect": {
+                "case": "0001-1",
+                "image": "images/0001-1.png",
+                "difficulty": "medium",
+                "expected": "Visible",
+                "predicted": null,
+                "reply": "A."
+              }
+            },
+            "blocker": {
+              "incorrect": {
+                "case": "0003-0",
+                "image": "images/0003-0.png",
+                "difficulty": "easy",
+                "expected": "A",
+                "predicted": "B",
+                "reply": "A"
+              },
+              "correct": {
+                "case": "0004-1",
+                "image": "images/0004-1.png",
+                "difficulty": "medium",
+                "expected": "B",
+                "predicted": "B",
+                "reply": "B"
+              }
+            },
+            "repair": {
+              "correct": {
+                "case": "0006-0",
+                "image": "images/0006-0.png",
+                "difficulty": "easy",
+                "expected": "Move obstacle A",
+                "predicted": "Move obstacle A",
+                "reply": "A"
+              },
+              "incorrect": {
+                "case": "0006-1",
+                "image": "images/0006-1.png",
+                "difficulty": "easy",
+                "expected": "Move obstacle B",
+                "predicted": "Move obstacle A",
+                "reply": "A"
+              }
+            }
+          },
+          "choices": {
+            "0000-0": "Blocked",
+            "0000-1": "Visible",
+            "0001-0": "Blocked",
+            "0001-1": null,
+            "0002-0": "Blocked",
+            "0002-1": "Blocked",
+            "0003-0": "B",
+            "0003-1": "A",
+            "0004-0": "B",
+            "0004-1": "B",
+            "0005-0": "B",
+            "0005-1": "C",
+            "0006-0": "Move obstacle A",
+            "0006-1": "Move obstacle A",
+            "0007-0": "Move obstacle B",
+            "0007-1": "Move obstacle A",
+            "0008-0": "Move obstacle B",
+            "0008-1": "Move obstacle B",
+            "0009-0": "Blocked",
+            "0009-1": "Blocked",
+            "0010-0": "Visible",
+            "0010-1": "Blocked",
+            "0011-0": "Visible",
+            "0011-1": "Visible",
+            "0012-0": "B",
+            "0012-1": "A",
+            "0013-0": "B",
+            "0013-1": "C",
+            "0014-0": "C",
+            "0014-1": "C",
+            "0015-0": "Move obstacle B",
+            "0015-1": "Move obstacle B",
+            "0016-0": "Move obstacle B",
+            "0016-1": "Move obstacle B",
+            "0017-0": "Move obstacle A",
+            "0017-1": "Move obstacle B",
+            "0018-0": "Blocked",
+            "0018-1": "Blocked",
+            "0019-0": "Blocked",
+            "0019-1": null,
+            "0020-0": "Blocked",
+            "0020-1": "Visible",
+            "0021-0": "A",
+            "0021-1": "A",
+            "0022-0": "A",
+            "0022-1": "A",
+            "0023-0": "B",
+            "0023-1": "B",
+            "0024-0": "Move obstacle B",
+            "0024-1": "Move obstacle A",
+            "0025-0": "Move obstacle B",
+            "0025-1": "Move obstacle B",
+            "0026-0": "Move obstacle B",
+            "0026-1": "Move obstacle B",
+            "0027-0": "Visible",
+            "0027-1": "Visible",
+            "0028-0": "Visible",
+            "0028-1": "Blocked",
+            "0029-0": "Visible",
+            "0029-1": "Blocked",
+            "0030-0": "B",
+            "0030-1": "B",
+            "0031-0": "A",
+            "0031-1": "C",
+            "0032-0": "B",
+            "0032-1": "A",
+            "0033-0": "Move obstacle B",
+            "0033-1": "Move obstacle B",
+            "0034-0": "Move obstacle B",
+            "0034-1": "Move obstacle A",
+            "0035-0": "Move obstacle A",
+            "0035-1": "Move obstacle B",
+            "0036-0": "Blocked",
+            "0036-1": "Visible",
+            "0037-0": "Visible",
+            "0037-1": null,
+            "0038-0": "Blocked",
+            "0038-1": "Visible",
+            "0039-0": "B",
+            "0039-1": "A",
+            "0040-0": "B",
+            "0040-1": "B",
+            "0041-0": "C",
+            "0041-1": "A",
+            "0042-0": "Move obstacle A",
+            "0042-1": "Move obstacle A",
+            "0043-0": "Move obstacle B",
+            "0043-1": "Move obstacle A",
+            "0044-0": "Move obstacle A",
+            "0044-1": "Move obstacle A",
+            "0045-0": "Visible",
+            "0045-1": "Visible",
+            "0046-0": "Visible",
+            "0046-1": "Visible",
+            "0047-0": "Blocked",
+            "0047-1": "Blocked",
+            "0048-0": "B",
+            "0048-1": "A",
+            "0049-0": "B",
+            "0049-1": "B",
+            "0050-0": "C",
+            "0050-1": "B",
+            "0051-0": "Move obstacle B",
+            "0051-1": "Move obstacle B",
+            "0052-0": "Move obstacle B",
+            "0052-1": "Move obstacle B",
+            "0053-0": "Move obstacle A",
+            "0053-1": "Move obstacle A",
+            "0054-0": "Visible",
+            "0054-1": "Blocked",
+            "0055-0": "Visible",
+            "0055-1": "Blocked",
+            "0056-0": "Visible",
+            "0056-1": "Visible",
+            "0057-0": "A",
+            "0057-1": "B",
+            "0058-0": "C",
+            "0058-1": "C",
+            "0059-0": "A",
+            "0059-1": "A",
+            "0060-0": "Move obstacle B",
+            "0060-1": "Move obstacle B",
+            "0061-0": "Move obstacle B",
+            "0061-1": "Move obstacle B",
+            "0062-0": "Move obstacle A",
+            "0062-1": "Move obstacle A",
+            "0063-0": "Visible",
+            "0063-1": "Visible",
+            "0064-0": "Blocked",
+            "0064-1": "Visible",
+            "0065-0": "Visible",
+            "0065-1": null,
+            "0066-0": "B",
+            "0066-1": "A",
+            "0067-0": "B",
+            "0067-1": "A",
+            "0068-0": "C",
+            "0068-1": "C",
+            "0069-0": "Move obstacle A",
+            "0069-1": "Move obstacle B",
+            "0070-0": "Move obstacle B",
+            "0070-1": "Move obstacle B",
+            "0071-0": "Move obstacle A",
+            "0071-1": "Move obstacle B",
+            "0072-0": "Blocked",
+            "0072-1": "Visible",
+            "0073-0": "Visible",
+            "0073-1": "Visible",
+            "0074-0": "Visible",
+            "0074-1": "Visible",
+            "0075-0": "B",
+            "0075-1": "B",
+            "0076-0": "A",
+            "0076-1": "A",
+            "0077-0": "C",
+            "0077-1": "C",
+            "0078-0": "Move obstacle A",
+            "0078-1": "Move obstacle A",
+            "0079-0": "Move obstacle B",
+            "0079-1": "Move obstacle A",
+            "0080-0": "Move obstacle B",
+            "0080-1": "Move obstacle B",
+            "0081-0": "Visible",
+            "0081-1": "Visible",
+            "0082-0": "Blocked",
+            "0082-1": null,
+            "0083-0": "Visible",
+            "0083-1": null,
+            "0084-0": "B",
+            "0084-1": "A",
+            "0085-0": "B",
+            "0085-1": "A",
+            "0086-0": "D",
+            "0086-1": "B",
+            "0087-0": "Move obstacle A",
+            "0087-1": "Move obstacle B",
+            "0088-0": "Move obstacle B",
+            "0088-1": "Move obstacle A",
+            "0089-0": "Move obstacle A",
+            "0089-1": "Move obstacle B",
+            "0090-0": "Visible",
+            "0090-1": "Visible",
+            "0091-0": "Blocked",
+            "0091-1": "Blocked",
+            "0092-0": "Blocked",
+            "0092-1": "Blocked",
+            "0093-0": "B",
+            "0093-1": "B",
+            "0094-0": "B",
+            "0094-1": "C",
+            "0095-0": "C",
+            "0095-1": "B",
+            "0096-0": "Move obstacle B",
+            "0096-1": "Move obstacle B",
+            "0097-0": "Move obstacle A",
+            "0097-1": "Move obstacle A",
+            "0098-0": "Move obstacle A",
+            "0098-1": "Move obstacle B",
+            "0099-0": "Visible",
+            "0099-1": "Visible"
+          },
+          "source_sha256": "655efb0ea9ed6c82167e1b63fca8853bbba14fe55a8fa573a197b058d2f2b979",
+          "recorded_at": "2026-11-27T03:59:36.949798+00:00"
+        },
         "question-only": {
           "scores": {
             "overall": {
@@ -2092,6 +3276,350 @@
           },
           "source_sha256": "6dcd9a827f5edbfd5f79534e0b63ca29ed203a0ae3a499f2aae6adcb90e3ea09",
           "recorded_at": "2026-11-27T03:59:36.949778+00:00"
+        }
+      },
+      "matched_comparison": {
+        "unit": "layout group",
+        "groups": 83,
+        "samples": 2000,
+        "scenes": {
+          "difference": -0.03,
+          "low": -0.105,
+          "high": 0.04455445544554455
+        },
+        "strict_pairs": {
+          "difference": 0.02,
+          "low": -0.06451612903225806,
+          "high": 0.10891089108910891
+        }
+      },
+      "tier_comparison": {
+        "visibility": {
+          "groups": 17,
+          "contrasts": {
+            "easy/image-minus-text": {
+              "draws": 2000,
+              "scenes": {
+                "difference": 0.04166666666666674,
+                "low": -0.1363636363636364,
+                "high": 0.2142857142857143
+              },
+              "strict_pairs": {
+                "difference": 0.16666666666666669,
+                "low": -0.16666666666666669,
+                "high": 0.46153846153846156
+              }
+            },
+            "medium/image-minus-text": {
+              "draws": 2000,
+              "scenes": {
+                "difference": -0.04545454545454547,
+                "low": -0.2777777777777778,
+                "high": 0.19999999999999996
+              },
+              "strict_pairs": {
+                "difference": 0.0,
+                "low": -0.25,
+                "high": 0.25
+              }
+            },
+            "hard/image-minus-text": {
+              "draws": 2000,
+              "scenes": {
+                "difference": 0.09090909090909088,
+                "low": -0.07692307692307693,
+                "high": 0.27272727272727265
+              },
+              "strict_pairs": {
+                "difference": 0.09090909090909091,
+                "low": -0.2222222222222222,
+                "high": 0.4
+              }
+            },
+            "medium-minus-easy/vision": {
+              "draws": 2000,
+              "scenes": {
+                "difference": -0.21969696969696972,
+                "low": -0.4423076923076923,
+                "high": 0.0
+              },
+              "strict_pairs": {
+                "difference": -0.1590909090909091,
+                "low": -0.45454545454545453,
+                "high": 0.1727272727272727
+              }
+            },
+            "medium-minus-easy/question-only": {
+              "draws": 2000,
+              "scenes": {
+                "difference": -0.1325757575757575,
+                "low": -0.3181818181818182,
+                "high": 0.045454545454545414
+              },
+              "strict_pairs": {
+                "difference": 0.007575757575757583,
+                "low": -0.23232323232323232,
+                "high": 0.25
+              }
+            },
+            "hard-minus-medium/vision": {
+              "draws": 2000,
+              "scenes": {
+                "difference": 0.09090909090909088,
+                "low": -0.2,
+                "high": 0.38636363636363635
+              },
+              "strict_pairs": {
+                "difference": 0.09090909090909091,
+                "low": -0.2,
+                "high": 0.4
+              }
+            },
+            "hard-minus-medium/question-only": {
+              "draws": 2000,
+              "scenes": {
+                "difference": -0.04545454545454547,
+                "low": -0.29166666666666663,
+                "high": 0.24545454545454543
+              },
+              "strict_pairs": {
+                "difference": 0.0,
+                "low": -0.23076923076923078,
+                "high": 0.23076923076923078
+              }
+            },
+            "hard-minus-easy/image-advantage": {
+              "draws": 2000,
+              "scenes": {
+                "difference": 0.04924242424242414,
+                "low": -0.1964285714285714,
+                "high": 0.2833333333333334
+              },
+              "strict_pairs": {
+                "difference": -0.07575757575757576,
+                "low": -0.525,
+                "high": 0.35
+              }
+            }
+          }
+        },
+        "blocker": {
+          "groups": 33,
+          "contrasts": {
+            "easy/image-minus-text": {
+              "draws": 2000,
+              "scenes": {
+                "difference": -0.09090909090909094,
+                "low": -0.33333333333333337,
+                "high": 0.2142857142857142
+              },
+              "strict_pairs": {
+                "difference": 0.0,
+                "low": -0.36363636363636365,
+                "high": 0.375
+              }
+            },
+            "medium/image-minus-text": {
+              "draws": 2000,
+              "scenes": {
+                "difference": -0.22727272727272727,
+                "low": -0.41666666666666663,
+                "high": 0.0
+              },
+              "strict_pairs": {
+                "difference": -0.09090909090909091,
+                "low": -0.3,
+                "high": 0.0
+              }
+            },
+            "hard/image-minus-text": {
+              "draws": 2000,
+              "scenes": {
+                "difference": -0.09090909090909094,
+                "low": -0.3636363636363636,
+                "high": 0.2222222222222222
+              },
+              "strict_pairs": {
+                "difference": 0.0,
+                "low": -0.26666666666666666,
+                "high": 0.25
+              }
+            },
+            "medium-minus-easy/vision": {
+              "draws": 2000,
+              "scenes": {
+                "difference": -0.3181818181818181,
+                "low": -0.5961538461538461,
+                "high": -0.04583333333333334
+              },
+              "strict_pairs": {
+                "difference": -0.36363636363636365,
+                "low": -0.6923076923076923,
+                "high": -0.09090909090909091
+              }
+            },
+            "medium-minus-easy/question-only": {
+              "draws": 2000,
+              "scenes": {
+                "difference": -0.18181818181818182,
+                "low": -0.4345238095238095,
+                "high": 0.0625
+              },
+              "strict_pairs": {
+                "difference": -0.2727272727272727,
+                "low": -0.6309523809523809,
+                "high": 0.06666666666666665
+              }
+            },
+            "hard-minus-medium/vision": {
+              "draws": 2000,
+              "scenes": {
+                "difference": 0.09090909090909091,
+                "low": -0.14705882352941174,
+                "high": 0.3416666666666666
+              },
+              "strict_pairs": {
+                "difference": 0.09090909090909091,
+                "low": 0.0,
+                "high": 0.3
+              }
+            },
+            "hard-minus-medium/question-only": {
+              "draws": 2000,
+              "scenes": {
+                "difference": -0.045454545454545414,
+                "low": -0.27777777777777785,
+                "high": 0.19444444444444448
+              },
+              "strict_pairs": {
+                "difference": 0.0,
+                "low": -0.25,
+                "high": 0.25
+              }
+            },
+            "hard-minus-easy/image-advantage": {
+              "draws": 2000,
+              "scenes": {
+                "difference": 0.0,
+                "low": -0.4017857142857143,
+                "high": 0.41666666666666663
+              },
+              "strict_pairs": {
+                "difference": 0.0,
+                "low": -0.45714285714285724,
+                "high": 0.4761904761904762
+              }
+            }
+          }
+        },
+        "repair": {
+          "groups": 33,
+          "contrasts": {
+            "easy/image-minus-text": {
+              "draws": 2000,
+              "scenes": {
+                "difference": 0.09090909090909094,
+                "low": 0.0,
+                "high": 0.2142857142857143
+              },
+              "strict_pairs": {
+                "difference": 0.0,
+                "low": 0.0,
+                "high": 0.0
+              }
+            },
+            "medium/image-minus-text": {
+              "draws": 2000,
+              "scenes": {
+                "difference": -0.09090909090909088,
+                "low": -0.4,
+                "high": 0.2
+              },
+              "strict_pairs": {
+                "difference": -0.09090909090909088,
+                "low": -0.4,
+                "high": 0.2222222222222222
+              }
+            },
+            "hard/image-minus-text": {
+              "draws": 2000,
+              "scenes": {
+                "difference": 0.045454545454545414,
+                "low": -0.11538461538461542,
+                "high": 0.2
+              },
+              "strict_pairs": {
+                "difference": 0.09090909090909091,
+                "low": -0.23076923076923078,
+                "high": 0.4
+              }
+            },
+            "medium-minus-easy/vision": {
+              "draws": 2000,
+              "scenes": {
+                "difference": 0.09090909090909088,
+                "low": -0.15384615384615385,
+                "high": 0.34871794871794876
+              },
+              "strict_pairs": {
+                "difference": 0.18181818181818182,
+                "low": 0.0,
+                "high": 0.45454545454545453
+              }
+            },
+            "medium-minus-easy/question-only": {
+              "draws": 2000,
+              "scenes": {
+                "difference": 0.2727272727272727,
+                "low": 0.013888888888888895,
+                "high": 0.5208333333333333
+              },
+              "strict_pairs": {
+                "difference": 0.2727272727272727,
+                "low": 0.0,
+                "high": 0.5555555555555556
+              }
+            },
+            "hard-minus-medium/vision": {
+              "draws": 2000,
+              "scenes": {
+                "difference": 0.0,
+                "low": -0.27941176470588236,
+                "high": 0.28333333333333327
+              },
+              "strict_pairs": {
+                "difference": 0.0,
+                "low": -0.3333333333333333,
+                "high": 0.3076923076923077
+              }
+            },
+            "hard-minus-medium/question-only": {
+              "draws": 2000,
+              "scenes": {
+                "difference": -0.1363636363636363,
+                "low": -0.3977272727272727,
+                "high": 0.13124999999999998
+              },
+              "strict_pairs": {
+                "difference": -0.1818181818181818,
+                "low": -0.5,
+                "high": 0.13186813186813184
+              }
+            },
+            "hard-minus-easy/image-advantage": {
+              "draws": 2000,
+              "scenes": {
+                "difference": -0.045454545454545525,
+                "low": -0.25000000000000006,
+                "high": 0.1375
+              },
+              "strict_pairs": {
+                "difference": 0.09090909090909091,
+                "low": -0.23076923076923078,
+                "high": 0.4
+              }
+            }
+          }
         }
       }
     }

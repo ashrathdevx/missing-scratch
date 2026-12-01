@@ -162,6 +162,75 @@
     {
       "provider": "groq",
       "model": "qwen/qwen3.8-27b",
+      "mode": "vision",
+      "replies": {
+        "overall": {
+          "correct": 84,
+          "invalid_other": 6,
+          "wrong_valid": 110
+        },
+        "visibility": {
+          "correct": 32,
+          "invalid_other": 6,
+          "wrong_valid": 30
+        },
+        "visibility/easy": {
+          "correct": 14,
+          "wrong_valid": 10
+        },
+        "visibility/medium": {
+          "correct": 8,
+          "invalid_other": 4,
+          "wrong_valid": 10
+        },
+        "visibility/hard": {
+          "correct": 10,
+          "wrong_valid": 10,
+          "invalid_other": 2
+        },
+        "blocker": {
+          "wrong_valid": 42,
+          "correct": 24
+        },
+        "blocker/easy": {
+          "wrong_valid": 10,
+          "correct": 12
+        },
+        "blocker/medium": {
+          "wrong_valid": 17,
+          "correct": 5
+        },
+        "blocker/hard": {
+          "wrong_valid": 15,
+          "correct": 7
+        },
+        "repair": {
+          "correct": 28,
+          "wrong_valid": 38
+        },
+        "repair/easy": {
+          "correct": 8,
+          "wrong_valid": 14
+        },
+        "repair/medium": {
+          "correct": 10,
+          "wrong_valid": 12
+        },
+        "repair/hard": {
+          "wrong_valid": 12,
+          "correct": 10
+        }
+      },
+      "visibility": {
+        "blocked": 34,
+        "false_visible": 19,
+        "pairs": 34,
+        "repeated": 17
+      }
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
       "mode": "question-only",
       "replies": {
         "overall": {
@@ -222,6 +291,84 @@
         "false_visible": 15,
         "pairs": 34,
         "repeated": 24
+      }
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "mode": "vision",
+      "replies": {
+        "overall": {
+          "invalid_other": 47,
+          "wrong_valid": 51,
+          "correct": 102
+        },
+        "visibility": {
+          "invalid_other": 22,
+          "wrong_valid": 20,
+          "correct": 26
+        },
+        "visibility/easy": {
+          "invalid_other": 8,
+          "correct": 11,
+          "wrong_valid": 5
+        },
+        "visibility/medium": {
+          "wrong_valid": 7,
+          "correct": 7,
+          "invalid_other": 8
+        },
+        "visibility/hard": {
+          "wrong_valid": 8,
+          "correct": 8,
+          "invalid_other": 6
+        },
+        "blocker": {
+          "correct": 46,
+          "invalid_other": 13,
+          "wrong_valid": 7
+        },
+        "blocker/easy": {
+          "correct": 16,
+          "invalid_other": 2,
+          "wrong_valid": 4
+        },
+        "blocker/medium": {
+          "correct": 18,
+          "wrong_valid": 1,
+          "invalid_other": 3
+        },
+        "blocker/hard": {
+          "invalid_other": 8,
+          "correct": 12,
+          "wrong_valid": 2
+        },
+        "repair": {
+          "correct": 30,
+          "invalid_other": 12,
+          "wrong_valid": 24
+        },
+        "repair/easy": {
+          "correct": 11,
+          "invalid_other": 4,
+          "wrong_valid": 7
+        },
+        "repair/medium": {
+          "invalid_other": 5,
+          "correct": 8,
+          "wrong_valid": 9
+        },
+        "repair/hard": {
+          "correct": 11,
+          "wrong_valid": 8,
+          "invalid_other": 3
+        }
+      },
+      "visibility": {
+        "blocked": 34,
+        "false_visible": 19,
+        "pairs": 34,
+        "repeated": 13
       }
     }
   ],

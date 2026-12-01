@@ -1535,7 +1535,8 @@ function renderMatchedPrefix(digest, report) {
   const scope = report.random_choice.overall;
   by('matched-prefix-scope').textContent = scope.scenes + ' of ' + report.total_dataset_scenes +
     ' frozen scenes form ' + scope.pairs + ' whole pairs shared by both models in both input modes. ' +
-    'This checkpoint comparison follows dataset order and describes the scenes available so far.';
+    (scope.scenes === report.total_dataset_scenes ? 'This comparison covers all of frozen V4.' :
+      'This checkpoint comparison follows dataset order and describes the scenes available so far.');
   const rows = by('matched-prefix-rows');
   const transitions = by('matched-prefix-transitions');
   const percentage = value => (value * 100).toFixed(1);
