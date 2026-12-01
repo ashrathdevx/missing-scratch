@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from fcntl import LOCK_EX, LOCK_NB, flock
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 from time import sleep
@@ -87,6 +88,9 @@ def run_batches(provider, model, args, digest, cases):
         interval = {('groq', 'vision'): 22, ('groq', 'question-only'): 3}.get((provider, mode), 7)
         if provider == 'openai':
             interval = 1
+        configured_interval = getattr(args, 'request_interval', None)
+        if configured_interval is not None:
+            interval = configured_interval
         print(f'{provider}/{mode}: resuming at {len(rows)}/{len(cases)}', flush=True)
         with path.open('a' if meta else 'x') as log:
             if not meta:
@@ -139,7 +143,12 @@ def main():
                         help='Run one stopped provider while other providers continue')
     parser.add_argument('--mode', choices=('vision', 'question-only'),
                         help='Resume a specific mode of one provider')
+    parser.add_argument('--request-interval', type=float,
+                        help='Seconds between calls for a single selected provider')
     args = parser.parse_args()
+    if args.request_interval is not None and (
+            not args.only or not math.isfinite(args.request_interval) or args.request_interval <= 0):
+        parser.error('--request-interval requires --only and a positive finite number')
     if args.mode and not args.only:
         parser.error('--mode requires --only')
     systems = [('gemini', args.gemini), ('groq', args.groq),

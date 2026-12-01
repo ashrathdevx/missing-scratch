@@ -53,17 +53,17 @@ cp runs/tabletop-v4/physical.csv runs/physical.csv
 
 Play the synthetic transition. Ask judges to commit both predictions, then reveal the ray. Use the recorded opening-pair mistake as a case study. Use reviewed physical frames once captured. Label synthetic, human, model and physical evidence separately.
 
-### Run all six batches
+### Resume the model matrix
 
-The target is 1,200 scored responses. Retries can add provider calls. Use the same frozen manifest and exact model IDs for every resume. Omit `--execute` to check the required environment variable names and see the target count without sending calls.
+The published plan is in [model-progress.json](../site/model-progress.json). The target is 1,200 replies across three model IDs and two input modes. The replacement Gemini model uses its own checkpoint folder so it cannot overwrite the original Gemini run. The unused OpenAI checkpoint remains in the local records. See the [matrix revision](../docs/BENCHMARK.md#matrix-revision).
 
 ```sh
 .venv/bin/python -m scratch.model_matrix --dataset datasets/v4/cases.json \
-  --gemini gemini-3.1-flash-lite --openai gpt-5-mini --groq qwen/qwen3.8-27b \
-  --out runs/official-v4 --execute
+  --gemini gemini-3.5-flash-lite --groq qwen/qwen3.8-27b --openai gpt-5-mini \
+  --out runs/official-v4/gemini-3.5-flash-lite --execute --only gemini
 ```
 
-Load credentials locally before running. Pass `--claude` instead of `--openai` for a separate Claude comparison and use a different output folder. Run only one matrix process per output folder. To resume, rerun the original command after that process has stopped. The runner verifies each saved response against the manifest order, writes new responses as they arrive, and generates `aggregate.json` after all six logs are complete. It pauses between requests and stops a provider on a persistent quota or access error while the others continue.
+Only the provider selected by `--only` is called. Load that provider's credential locally. To resume Groq, use `--out runs/official-v4 --only groq --mode vision`. Keep the same model ID, folder, and mode when resuming. The runner verifies the successful prefix against the frozen inputs and can resume from the first missing case. The optional `--request-interval` overrides the pause for one selected provider. Respect provider cooldowns before retrying.
 
 ### Run Groq within the project quota
 

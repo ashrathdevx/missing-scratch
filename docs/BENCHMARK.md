@@ -23,6 +23,10 @@ Each matched pair flips the reference answer through a controlled layout change.
 | Planned matrix | [Checkpoint counts](../site/model-progress.json) | Successful replies indicate progress. A mode enters the full report once complete. |
 | Earlier experiments | [Pilot record](../site/lab-pilot.json) and [practice record](../site/practice-pilot.json) | Pilot, Codex CLI, and Simulator scores have their own input scopes. |
 
+## Matrix revision
+
+On December 1, 2026 the original OpenAI GPT-5 mini credential was rejected as expired, with zero successful replies in either mode. The owner authorized a replacement. The third model is Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`). Availability and pacing probes are excluded from the matrix. It uses the same V4 inputs, parser, and two modes. Its checkpoint is kept in a separate model directory. The original OpenAI checkpoint remains in the local run records. This matrix compares three model IDs across two providers.
+
 ## Grading and uncertainty
 
 The same frozen question and ordered choices are used with and without the PNG. The parser accepts one offered option letter after case normalization and outer whitespace removal. Non-answers count as incorrect. The diagnostic reports separate wrong valid choices, blanks, image requests, and other invalid replies. Raw successful checkpoints remain private. The downloadable reports include normalized choices and hashes of their source logs.

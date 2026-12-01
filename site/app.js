@@ -1952,13 +1952,17 @@ async function loadMatrixProgress(digest) {
     if (!hex || progress.dataset !== hex) return;
     const received = progress.runs.reduce((sum, run) => sum + run.received, 0);
     const target = progress.runs.reduce((sum, run) => sum + run.target, 0);
-    if (received >= target) return;
     const row = by('matrix-progress');
     row.textContent = 'Checkpoint snapshot · ' + received + '/' + target +
       ' replies recorded as of ' + progress.recorded_at.slice(0, 10) + '. These counts track progress.';
     const items = [];
-    for (const provider of new Set(progress.runs.map(run => run.provider))) {
-      const runs = progress.runs.filter(run => run.provider === provider);
+    const models = new Map();
+    for (const run of progress.runs) {
+      const key = run.provider + '/' + run.model;
+      if (!models.has(key)) models.set(key, []);
+      models.get(key).push(run);
+    }
+    for (const runs of models.values()) {
       const item = document.createElement('li');
       item.textContent = runs[0].model + ' · ' + runs.map(run =>
         (run.mode === 'vision' ? 'With image' : 'Question only') + ' ' + run.received + '/' + run.target

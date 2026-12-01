@@ -3,6 +3,7 @@ import argparse
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
+import re
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
@@ -17,20 +18,23 @@ def snapshot(dataset, checkpoints, plan):
     digest = sha256(raw).hexdigest()
     if plan['dataset'] != digest:
         raise ValueError('Matrix plan belongs to another dataset')
-    expected = {(run['provider'], run['mode']) for run in plan['runs']}
+    expected = {(run['provider'], run['model'], run['mode']) for run in plan['runs']}
     models = {(run['provider'], run['model']) for run in plan['runs']}
     if (not cases or len(models) != 3 or len(plan['runs']) != 6
             or not all(provider in PROVIDER_KEYS and model for provider, model in models)
             or expected != {
-                (provider, mode) for provider, _ in models for mode in ('vision', 'question-only')
+                (provider, model, mode) for provider, model in models for mode in ('vision', 'question-only')
             }):
-        raise ValueError('Expected both modes for each of three distinct providers')
+        raise ValueError('Expected both modes for each of three distinct models')
     progress, complete = [], []
     for run in plan['runs']:
         identity = {key: run[key] for key in ('provider', 'model', 'mode')}
-        path = checkpoints / f"{run['provider']}-{run['mode']}.jsonl"
+        folder = run.get('checkpoint_folder')
+        if folder is not None and not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*', folder):
+            raise ValueError('Checkpoint folder must be a single directory name')
+        path = checkpoints / (folder or '') / f"{run['provider']}-{run['mode']}.jsonl"
         _, rows = read_checkpoint(path, dict(dataset=digest, **identity), cases)
-        progress.append(dict(**identity, received=len(rows), target=len(cases),
+        progress.append(dict(**identity, **({'checkpoint_folder': folder} if folder else {}), received=len(rows), target=len(cases),
                              with_input_hashes=sum('prompt_sha256' in row and 'image_sha256' in row
                                                    for row in rows)))
         if len(rows) == len(cases):

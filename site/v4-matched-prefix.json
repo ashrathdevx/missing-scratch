@@ -1,7 +1,7 @@
 {
   "dataset": "b1bb924611d7c0ef40a68d961309fa939f67535edd72f7a795e2c50859378423",
   "selection": "Ordered prefix shared by every mode, complete pairs only",
-  "candidate_scenes": 156,
+  "candidate_scenes": 166,
   "case_ids": [
     "0000-0",
     "0000-1",
@@ -158,20 +158,30 @@
     "0076-0",
     "0076-1",
     "0077-0",
-    "0077-1"
+    "0077-1",
+    "0078-0",
+    "0078-1",
+    "0079-0",
+    "0079-1",
+    "0080-0",
+    "0080-1",
+    "0081-0",
+    "0081-1",
+    "0082-0",
+    "0082-1"
   ],
   "excluded_unpaired": [],
   "total_dataset_scenes": 200,
   "random_choice": {
     "overall": {
-      "scenes": 156,
-      "pairs": 78,
-      "scene_accuracy": 0.4519230769230769,
-      "strict_pair_accuracy": 0.21233974358974358
+      "scenes": 166,
+      "pairs": 83,
+      "scene_accuracy": 0.45481927710843373,
+      "strict_pair_accuracy": 0.21460843373493976
     },
     "visibility": {
-      "scenes": 54,
-      "pairs": 27,
+      "scenes": 58,
+      "pairs": 29,
       "scene_accuracy": 0.5,
       "strict_pair_accuracy": 0.25
     },
@@ -182,8 +192,8 @@
       "strict_pair_accuracy": 0.1412037037037037
     },
     "repair": {
-      "scenes": 48,
-      "pairs": 24,
+      "scenes": 54,
+      "pairs": 27,
       "scene_accuracy": 0.5,
       "strict_pair_accuracy": 0.25
     }
@@ -198,46 +208,46 @@
           "received": 200,
           "scores": {
             "overall": {
-              "correct": 93,
-              "total": 156,
+              "correct": 100,
+              "total": 166,
               "invalid": 0,
-              "accuracy": 0.5961538461538461
+              "accuracy": 0.6024096385542169
             },
             "visibility": {
-              "correct": 27,
-              "total": 54,
+              "correct": 30,
+              "total": 58,
               "invalid": 0,
-              "accuracy": 0.5
+              "accuracy": 0.5172413793103449
             },
             "easy": {
-              "correct": 33,
-              "total": 52,
+              "correct": 36,
+              "total": 56,
               "invalid": 0,
-              "accuracy": 0.6346153846153846
+              "accuracy": 0.6428571428571429
             },
             "visibility/easy": {
-              "correct": 11,
-              "total": 18,
+              "correct": 13,
+              "total": 20,
               "invalid": 0,
-              "accuracy": 0.6111111111111112
+              "accuracy": 0.65
             },
             "medium": {
-              "correct": 28,
-              "total": 52,
+              "correct": 31,
+              "total": 56,
               "invalid": 0,
-              "accuracy": 0.5384615384615384
+              "accuracy": 0.5535714285714286
             },
             "visibility/medium": {
-              "correct": 7,
-              "total": 18,
+              "correct": 8,
+              "total": 20,
               "invalid": 0,
-              "accuracy": 0.3888888888888889
+              "accuracy": 0.4
             },
             "hard": {
-              "correct": 32,
-              "total": 52,
+              "correct": 33,
+              "total": 54,
               "invalid": 0,
-              "accuracy": 0.6153846153846154
+              "accuracy": 0.6111111111111112
             },
             "visibility/hard": {
               "correct": 9,
@@ -270,70 +280,70 @@
               "accuracy": 0.7777777777777778
             },
             "repair": {
-              "correct": 29,
-              "total": 48,
+              "correct": 33,
+              "total": 54,
               "invalid": 0,
-              "accuracy": 0.6041666666666666
+              "accuracy": 0.6111111111111112
             },
             "repair/easy": {
-              "correct": 11,
-              "total": 16,
+              "correct": 12,
+              "total": 18,
               "invalid": 0,
-              "accuracy": 0.6875
+              "accuracy": 0.6666666666666666
             },
             "repair/medium": {
-              "correct": 9,
-              "total": 16,
+              "correct": 11,
+              "total": 18,
               "invalid": 0,
-              "accuracy": 0.5625
+              "accuracy": 0.6111111111111112
             },
             "repair/hard": {
-              "correct": 9,
-              "total": 16,
+              "correct": 10,
+              "total": 18,
               "invalid": 0,
-              "accuracy": 0.5625
+              "accuracy": 0.5555555555555556
             },
             "both_pair_members": {
-              "correct": 24,
-              "total": 78,
+              "correct": 26,
+              "total": 83,
               "invalid": 0,
-              "accuracy": 0.3076923076923077
+              "accuracy": 0.3132530120481928
             },
             "pairs/visibility": {
-              "correct": 5,
-              "total": 27,
+              "correct": 6,
+              "total": 29,
               "invalid": 0,
-              "accuracy": 0.18518518518518517
+              "accuracy": 0.20689655172413793
             },
             "pairs/easy": {
-              "correct": 8,
-              "total": 26,
+              "correct": 9,
+              "total": 28,
               "invalid": 0,
-              "accuracy": 0.3076923076923077
+              "accuracy": 0.32142857142857145
             },
             "pairs/visibility/easy": {
-              "correct": 2,
-              "total": 9,
+              "correct": 3,
+              "total": 10,
               "invalid": 0,
-              "accuracy": 0.2222222222222222
+              "accuracy": 0.3
             },
             "pairs/medium": {
-              "correct": 6,
-              "total": 26,
+              "correct": 7,
+              "total": 28,
               "invalid": 0,
-              "accuracy": 0.23076923076923078
+              "accuracy": 0.25
             },
             "pairs/visibility/medium": {
               "correct": 0,
-              "total": 9,
+              "total": 10,
               "invalid": 0,
               "accuracy": 0.0
             },
             "pairs/hard": {
               "correct": 10,
-              "total": 26,
+              "total": 27,
               "invalid": 0,
-              "accuracy": 0.38461538461538464
+              "accuracy": 0.37037037037037035
             },
             "pairs/visibility/hard": {
               "correct": 3,
@@ -366,46 +376,46 @@
               "accuracy": 0.5555555555555556
             },
             "pairs/repair": {
-              "correct": 8,
-              "total": 24,
+              "correct": 9,
+              "total": 27,
               "invalid": 0,
               "accuracy": 0.3333333333333333
             },
             "pairs/repair/easy": {
               "correct": 4,
-              "total": 8,
+              "total": 9,
               "invalid": 0,
-              "accuracy": 0.5
+              "accuracy": 0.4444444444444444
             },
             "pairs/repair/medium": {
-              "correct": 2,
-              "total": 8,
+              "correct": 3,
+              "total": 9,
               "invalid": 0,
-              "accuracy": 0.25
+              "accuracy": 0.3333333333333333
             },
             "pairs/repair/hard": {
               "correct": 2,
-              "total": 8,
+              "total": 9,
               "invalid": 0,
-              "accuracy": 0.25
+              "accuracy": 0.2222222222222222
             }
           },
           "categories": {
             "overall": {
-              "correct": 93,
-              "wrong_valid": 63
+              "correct": 100,
+              "wrong_valid": 66
             },
             "visibility": {
-              "correct": 27,
-              "wrong_valid": 27
+              "correct": 30,
+              "wrong_valid": 28
             },
             "visibility/easy": {
-              "correct": 11,
+              "correct": 13,
               "wrong_valid": 7
             },
             "visibility/medium": {
-              "wrong_valid": 11,
-              "correct": 7
+              "wrong_valid": 12,
+              "correct": 8
             },
             "visibility/hard": {
               "wrong_valid": 9,
@@ -428,27 +438,27 @@
               "wrong_valid": 4
             },
             "repair": {
-              "correct": 29,
-              "wrong_valid": 19
+              "correct": 33,
+              "wrong_valid": 21
             },
             "repair/easy": {
-              "correct": 11,
-              "wrong_valid": 5
+              "correct": 12,
+              "wrong_valid": 6
             },
             "repair/medium": {
-              "correct": 9,
+              "correct": 11,
               "wrong_valid": 7
             },
             "repair/hard": {
-              "wrong_valid": 7,
-              "correct": 9
+              "wrong_valid": 8,
+              "correct": 10
             }
           },
           "visibility": {
-            "blocked": 27,
-            "false_visible": 10,
-            "pairs": 27,
-            "repeated": 17
+            "blocked": 29,
+            "false_visible": 11,
+            "pairs": 29,
+            "repeated": 18
           },
           "showcase": {
             "0001-0": "A",
@@ -610,7 +620,17 @@
             "0076-0": "B",
             "0076-1": "A",
             "0077-0": "B",
-            "0077-1": "B"
+            "0077-1": "B",
+            "0078-0": "Move obstacle A",
+            "0078-1": "Move obstacle A",
+            "0079-0": "Move obstacle B",
+            "0079-1": "Move obstacle A",
+            "0080-0": "Move obstacle B",
+            "0080-1": "Move obstacle B",
+            "0081-0": "Blocked",
+            "0081-1": "Visible",
+            "0082-0": "Visible",
+            "0082-1": "Visible"
           }
         },
         "question-only": {
@@ -618,46 +638,46 @@
           "received": 200,
           "scores": {
             "overall": {
-              "correct": 70,
-              "total": 156,
+              "correct": 76,
+              "total": 166,
               "invalid": 16,
-              "accuracy": 0.44871794871794873
+              "accuracy": 0.4578313253012048
             },
             "visibility": {
-              "correct": 27,
-              "total": 54,
+              "correct": 29,
+              "total": 58,
               "invalid": 0,
               "accuracy": 0.5
             },
             "easy": {
-              "correct": 24,
-              "total": 52,
+              "correct": 26,
+              "total": 56,
               "invalid": 0,
-              "accuracy": 0.46153846153846156
+              "accuracy": 0.4642857142857143
             },
             "visibility/easy": {
-              "correct": 7,
-              "total": 18,
+              "correct": 8,
+              "total": 20,
               "invalid": 0,
-              "accuracy": 0.3888888888888889
+              "accuracy": 0.4
             },
             "medium": {
-              "correct": 26,
-              "total": 52,
+              "correct": 28,
+              "total": 56,
               "invalid": 0,
               "accuracy": 0.5
             },
             "visibility/medium": {
-              "correct": 8,
-              "total": 18,
+              "correct": 9,
+              "total": 20,
               "invalid": 0,
-              "accuracy": 0.4444444444444444
+              "accuracy": 0.45
             },
             "hard": {
-              "correct": 20,
-              "total": 52,
+              "correct": 22,
+              "total": 54,
               "invalid": 16,
-              "accuracy": 0.38461538461538464
+              "accuracy": 0.4074074074074074
             },
             "visibility/hard": {
               "correct": 12,
@@ -690,70 +710,70 @@
               "accuracy": 0.0
             },
             "repair": {
-              "correct": 28,
-              "total": 48,
+              "correct": 32,
+              "total": 54,
               "invalid": 0,
-              "accuracy": 0.5833333333333334
+              "accuracy": 0.5925925925925926
             },
             "repair/easy": {
-              "correct": 10,
-              "total": 16,
+              "correct": 11,
+              "total": 18,
               "invalid": 0,
-              "accuracy": 0.625
+              "accuracy": 0.6111111111111112
             },
             "repair/medium": {
-              "correct": 10,
-              "total": 16,
+              "correct": 11,
+              "total": 18,
               "invalid": 0,
-              "accuracy": 0.625
+              "accuracy": 0.6111111111111112
             },
             "repair/hard": {
-              "correct": 8,
-              "total": 16,
+              "correct": 10,
+              "total": 18,
               "invalid": 0,
-              "accuracy": 0.5
+              "accuracy": 0.5555555555555556
             },
             "both_pair_members": {
-              "correct": 12,
-              "total": 78,
+              "correct": 13,
+              "total": 83,
               "invalid": 9,
-              "accuracy": 0.15384615384615385
+              "accuracy": 0.1566265060240964
             },
             "pairs/visibility": {
               "correct": 5,
-              "total": 27,
+              "total": 29,
               "invalid": 0,
-              "accuracy": 0.18518518518518517
+              "accuracy": 0.1724137931034483
             },
             "pairs/easy": {
               "correct": 3,
-              "total": 26,
+              "total": 28,
               "invalid": 0,
-              "accuracy": 0.11538461538461539
+              "accuracy": 0.10714285714285714
             },
             "pairs/visibility/easy": {
               "correct": 1,
-              "total": 9,
+              "total": 10,
               "invalid": 0,
-              "accuracy": 0.1111111111111111
+              "accuracy": 0.1
             },
             "pairs/medium": {
               "correct": 6,
-              "total": 26,
+              "total": 28,
               "invalid": 0,
-              "accuracy": 0.23076923076923078
+              "accuracy": 0.21428571428571427
             },
             "pairs/visibility/medium": {
               "correct": 1,
-              "total": 9,
+              "total": 10,
               "invalid": 0,
-              "accuracy": 0.1111111111111111
+              "accuracy": 0.1
             },
             "pairs/hard": {
-              "correct": 3,
-              "total": 26,
+              "correct": 4,
+              "total": 27,
               "invalid": 9,
-              "accuracy": 0.11538461538461539
+              "accuracy": 0.14814814814814814
             },
             "pairs/visibility/hard": {
               "correct": 3,
@@ -786,47 +806,47 @@
               "accuracy": 0.0
             },
             "pairs/repair": {
-              "correct": 5,
-              "total": 24,
+              "correct": 6,
+              "total": 27,
               "invalid": 0,
-              "accuracy": 0.20833333333333334
+              "accuracy": 0.2222222222222222
             },
             "pairs/repair/easy": {
               "correct": 2,
-              "total": 8,
+              "total": 9,
               "invalid": 0,
-              "accuracy": 0.25
+              "accuracy": 0.2222222222222222
             },
             "pairs/repair/medium": {
               "correct": 3,
-              "total": 8,
+              "total": 9,
               "invalid": 0,
-              "accuracy": 0.375
+              "accuracy": 0.3333333333333333
             },
             "pairs/repair/hard": {
-              "correct": 0,
-              "total": 8,
+              "correct": 1,
+              "total": 9,
               "invalid": 0,
-              "accuracy": 0.0
+              "accuracy": 0.1111111111111111
             }
           },
           "categories": {
             "overall": {
-              "correct": 70,
-              "wrong_valid": 70,
+              "correct": 76,
+              "wrong_valid": 74,
               "image_requested": 16
             },
             "visibility": {
-              "correct": 27,
-              "wrong_valid": 27
+              "correct": 29,
+              "wrong_valid": 29
             },
             "visibility/easy": {
-              "correct": 7,
-              "wrong_valid": 11
+              "correct": 8,
+              "wrong_valid": 12
             },
             "visibility/medium": {
-              "correct": 8,
-              "wrong_valid": 10
+              "correct": 9,
+              "wrong_valid": 11
             },
             "visibility/hard": {
               "correct": 12,
@@ -850,27 +870,27 @@
               "wrong_valid": 2
             },
             "repair": {
-              "wrong_valid": 20,
-              "correct": 28
+              "wrong_valid": 22,
+              "correct": 32
             },
             "repair/easy": {
-              "wrong_valid": 6,
-              "correct": 10
+              "wrong_valid": 7,
+              "correct": 11
             },
             "repair/medium": {
-              "correct": 10,
-              "wrong_valid": 6
+              "correct": 11,
+              "wrong_valid": 7
             },
             "repair/hard": {
-              "correct": 8,
+              "correct": 10,
               "wrong_valid": 8
             }
           },
           "visibility": {
-            "blocked": 27,
-            "false_visible": 13,
-            "pairs": 27,
-            "repeated": 17
+            "blocked": 29,
+            "false_visible": 14,
+            "pairs": 29,
+            "repeated": 19
           },
           "showcase": {
             "0001-0": "B",
@@ -1032,29 +1052,39 @@
             "0076-0": "A",
             "0076-1": "B",
             "0077-0": null,
-            "0077-1": null
+            "0077-1": null,
+            "0078-0": "Move obstacle B",
+            "0078-1": "Move obstacle B",
+            "0079-0": "Move obstacle B",
+            "0079-1": "Move obstacle B",
+            "0080-0": "Move obstacle B",
+            "0080-1": "Move obstacle A",
+            "0081-0": "Blocked",
+            "0081-1": "Blocked",
+            "0082-0": "Visible",
+            "0082-1": "Visible"
           }
         }
       },
       "transitions": {
-        "both_correct": 41,
-        "neither_correct": 34,
-        "question_only_correct": 29,
-        "vision_only_correct": 52
+        "both_correct": 45,
+        "neither_correct": 35,
+        "question_only_correct": 31,
+        "vision_only_correct": 55
       },
       "matched_comparison": {
         "unit": "layout group",
-        "groups": 65,
+        "groups": 69,
         "samples": 2000,
         "scenes": {
-          "difference": 0.14743589743589744,
-          "low": 0.0375,
-          "high": 0.2565789473684211
+          "difference": 0.14457831325301204,
+          "low": 0.041176470588235294,
+          "high": 0.25
         },
         "strict_pairs": {
-          "difference": 0.15384615384615385,
-          "low": 0.012987012987012988,
-          "high": 0.2894736842105263
+          "difference": 0.1566265060240964,
+          "low": 0.024390243902439025,
+          "high": 0.2962962962962963
         }
       }
     },
@@ -1063,50 +1093,50 @@
       "model": "qwen/qwen3.8-27b",
       "modes": {
         "vision": {
-          "checkpoint_sha256": "d5eebe74294f0567448b06f6069779a5dc673f85f5d100283f064b3612ce7d26",
-          "received": 156,
+          "checkpoint_sha256": "4eef98f7e56dbb3d63d1ebbf6bac33ec51672f15721a7ad73ee275998a69e51a",
+          "received": 166,
           "scores": {
             "overall": {
-              "correct": 68,
-              "total": 156,
-              "invalid": 4,
-              "accuracy": 0.4358974358974359
+              "correct": 74,
+              "total": 166,
+              "invalid": 5,
+              "accuracy": 0.4457831325301205
             },
             "visibility": {
-              "correct": 26,
-              "total": 54,
-              "invalid": 4,
-              "accuracy": 0.48148148148148145
+              "correct": 28,
+              "total": 58,
+              "invalid": 5,
+              "accuracy": 0.4827586206896552
             },
             "easy": {
-              "correct": 26,
-              "total": 52,
+              "correct": 28,
+              "total": 56,
               "invalid": 0,
               "accuracy": 0.5
             },
             "visibility/easy": {
-              "correct": 11,
-              "total": 18,
+              "correct": 12,
+              "total": 20,
               "invalid": 0,
-              "accuracy": 0.6111111111111112
+              "accuracy": 0.6
             },
             "medium": {
-              "correct": 18,
-              "total": 52,
-              "invalid": 3,
-              "accuracy": 0.34615384615384615
+              "correct": 21,
+              "total": 56,
+              "invalid": 4,
+              "accuracy": 0.375
             },
             "visibility/medium": {
-              "correct": 6,
-              "total": 18,
-              "invalid": 3,
-              "accuracy": 0.3333333333333333
+              "correct": 7,
+              "total": 20,
+              "invalid": 4,
+              "accuracy": 0.35
             },
             "hard": {
-              "correct": 24,
-              "total": 52,
+              "correct": 25,
+              "total": 54,
               "invalid": 1,
-              "accuracy": 0.46153846153846156
+              "accuracy": 0.46296296296296297
             },
             "visibility/hard": {
               "correct": 9,
@@ -1139,70 +1169,70 @@
               "accuracy": 0.3333333333333333
             },
             "repair": {
-              "correct": 22,
-              "total": 48,
+              "correct": 26,
+              "total": 54,
               "invalid": 0,
-              "accuracy": 0.4583333333333333
+              "accuracy": 0.48148148148148145
             },
             "repair/easy": {
-              "correct": 6,
-              "total": 16,
+              "correct": 7,
+              "total": 18,
               "invalid": 0,
-              "accuracy": 0.375
+              "accuracy": 0.3888888888888889
             },
             "repair/medium": {
-              "correct": 7,
-              "total": 16,
+              "correct": 9,
+              "total": 18,
               "invalid": 0,
-              "accuracy": 0.4375
+              "accuracy": 0.5
             },
             "repair/hard": {
-              "correct": 9,
-              "total": 16,
+              "correct": 10,
+              "total": 18,
               "invalid": 0,
-              "accuracy": 0.5625
+              "accuracy": 0.5555555555555556
             },
             "both_pair_members": {
-              "correct": 13,
-              "total": 78,
-              "invalid": 4,
-              "accuracy": 0.16666666666666666
+              "correct": 14,
+              "total": 83,
+              "invalid": 5,
+              "accuracy": 0.1686746987951807
             },
             "pairs/visibility": {
               "correct": 6,
-              "total": 27,
-              "invalid": 4,
-              "accuracy": 0.2222222222222222
+              "total": 29,
+              "invalid": 5,
+              "accuracy": 0.20689655172413793
             },
             "pairs/easy": {
               "correct": 6,
-              "total": 26,
+              "total": 28,
               "invalid": 0,
-              "accuracy": 0.23076923076923078
+              "accuracy": 0.21428571428571427
             },
             "pairs/visibility/easy": {
               "correct": 3,
-              "total": 9,
+              "total": 10,
               "invalid": 0,
-              "accuracy": 0.3333333333333333
+              "accuracy": 0.3
             },
             "pairs/medium": {
-              "correct": 2,
-              "total": 26,
-              "invalid": 3,
-              "accuracy": 0.07692307692307693
+              "correct": 3,
+              "total": 28,
+              "invalid": 4,
+              "accuracy": 0.10714285714285714
             },
             "pairs/visibility/medium": {
               "correct": 1,
-              "total": 9,
-              "invalid": 3,
-              "accuracy": 0.1111111111111111
+              "total": 10,
+              "invalid": 4,
+              "accuracy": 0.1
             },
             "pairs/hard": {
               "correct": 5,
-              "total": 26,
+              "total": 27,
               "invalid": 1,
-              "accuracy": 0.19230769230769232
+              "accuracy": 0.18518518518518517
             },
             "pairs/visibility/hard": {
               "correct": 2,
@@ -1235,48 +1265,48 @@
               "accuracy": 0.1111111111111111
             },
             "pairs/repair": {
-              "correct": 3,
-              "total": 24,
+              "correct": 4,
+              "total": 27,
               "invalid": 0,
-              "accuracy": 0.125
+              "accuracy": 0.14814814814814814
             },
             "pairs/repair/easy": {
               "correct": 0,
-              "total": 8,
+              "total": 9,
               "invalid": 0,
               "accuracy": 0.0
             },
             "pairs/repair/medium": {
-              "correct": 1,
-              "total": 8,
+              "correct": 2,
+              "total": 9,
               "invalid": 0,
-              "accuracy": 0.125
+              "accuracy": 0.2222222222222222
             },
             "pairs/repair/hard": {
               "correct": 2,
-              "total": 8,
+              "total": 9,
               "invalid": 0,
-              "accuracy": 0.25
+              "accuracy": 0.2222222222222222
             }
           },
           "categories": {
             "overall": {
-              "correct": 68,
-              "invalid_other": 4,
-              "wrong_valid": 84
+              "correct": 74,
+              "invalid_other": 5,
+              "wrong_valid": 87
             },
             "visibility": {
-              "correct": 26,
-              "invalid_other": 4,
-              "wrong_valid": 24
+              "correct": 28,
+              "invalid_other": 5,
+              "wrong_valid": 25
             },
             "visibility/easy": {
-              "correct": 11,
-              "wrong_valid": 7
+              "correct": 12,
+              "wrong_valid": 8
             },
             "visibility/medium": {
-              "correct": 6,
-              "invalid_other": 3,
+              "correct": 7,
+              "invalid_other": 4,
               "wrong_valid": 9
             },
             "visibility/hard": {
@@ -1301,27 +1331,27 @@
               "correct": 6
             },
             "repair": {
-              "correct": 22,
-              "wrong_valid": 26
+              "correct": 26,
+              "wrong_valid": 28
             },
             "repair/easy": {
-              "correct": 6,
-              "wrong_valid": 10
+              "correct": 7,
+              "wrong_valid": 11
             },
             "repair/medium": {
-              "correct": 7,
+              "correct": 9,
               "wrong_valid": 9
             },
             "repair/hard": {
-              "wrong_valid": 7,
-              "correct": 9
+              "wrong_valid": 8,
+              "correct": 10
             }
           },
           "visibility": {
-            "blocked": 27,
-            "false_visible": 15,
-            "pairs": 27,
-            "repeated": 12
+            "blocked": 29,
+            "false_visible": 16,
+            "pairs": 29,
+            "repeated": 13
           },
           "showcase": {
             "0001-0": "B",
@@ -1483,7 +1513,17 @@
             "0076-0": "A",
             "0076-1": "A",
             "0077-0": "C",
-            "0077-1": "C"
+            "0077-1": "C",
+            "0078-0": "Move obstacle A",
+            "0078-1": "Move obstacle A",
+            "0079-0": "Move obstacle B",
+            "0079-1": "Move obstacle A",
+            "0080-0": "Move obstacle B",
+            "0080-1": "Move obstacle B",
+            "0081-0": "Visible",
+            "0081-1": "Visible",
+            "0082-0": "Blocked",
+            "0082-1": null
           }
         },
         "question-only": {
@@ -1491,46 +1531,46 @@
           "received": 200,
           "scores": {
             "overall": {
-              "correct": 72,
-              "total": 156,
+              "correct": 77,
+              "total": 166,
               "invalid": 0,
-              "accuracy": 0.46153846153846156
+              "accuracy": 0.463855421686747
             },
             "visibility": {
-              "correct": 24,
-              "total": 54,
+              "correct": 26,
+              "total": 58,
               "invalid": 0,
-              "accuracy": 0.4444444444444444
+              "accuracy": 0.4482758620689655
             },
             "easy": {
-              "correct": 24,
-              "total": 52,
+              "correct": 26,
+              "total": 56,
               "invalid": 0,
-              "accuracy": 0.46153846153846156
+              "accuracy": 0.4642857142857143
             },
             "visibility/easy": {
-              "correct": 10,
-              "total": 18,
+              "correct": 11,
+              "total": 20,
               "invalid": 0,
-              "accuracy": 0.5555555555555556
+              "accuracy": 0.55
             },
             "medium": {
-              "correct": 26,
-              "total": 52,
+              "correct": 28,
+              "total": 56,
               "invalid": 0,
               "accuracy": 0.5
             },
             "visibility/medium": {
-              "correct": 7,
-              "total": 18,
+              "correct": 8,
+              "total": 20,
               "invalid": 0,
-              "accuracy": 0.3888888888888889
+              "accuracy": 0.4
             },
             "hard": {
-              "correct": 22,
-              "total": 52,
+              "correct": 23,
+              "total": 54,
               "invalid": 0,
-              "accuracy": 0.4230769230769231
+              "accuracy": 0.42592592592592593
             },
             "visibility/hard": {
               "correct": 7,
@@ -1563,70 +1603,70 @@
               "accuracy": 0.3888888888888889
             },
             "repair": {
-              "correct": 22,
-              "total": 48,
+              "correct": 25,
+              "total": 54,
               "invalid": 0,
-              "accuracy": 0.4583333333333333
+              "accuracy": 0.46296296296296297
             },
             "repair/easy": {
-              "correct": 4,
-              "total": 16,
+              "correct": 5,
+              "total": 18,
               "invalid": 0,
-              "accuracy": 0.25
+              "accuracy": 0.2777777777777778
             },
             "repair/medium": {
-              "correct": 10,
-              "total": 16,
+              "correct": 11,
+              "total": 18,
               "invalid": 0,
-              "accuracy": 0.625
+              "accuracy": 0.6111111111111112
             },
             "repair/hard": {
-              "correct": 8,
-              "total": 16,
+              "correct": 9,
+              "total": 18,
               "invalid": 0,
               "accuracy": 0.5
             },
             "both_pair_members": {
               "correct": 11,
-              "total": 78,
+              "total": 83,
               "invalid": 0,
-              "accuracy": 0.14102564102564102
+              "accuracy": 0.13253012048192772
             },
             "pairs/visibility": {
+              "correct": 3,
+              "total": 29,
+              "invalid": 0,
+              "accuracy": 0.10344827586206896
+            },
+            "pairs/easy": {
+              "correct": 3,
+              "total": 28,
+              "invalid": 0,
+              "accuracy": 0.10714285714285714
+            },
+            "pairs/visibility/easy": {
+              "correct": 1,
+              "total": 10,
+              "invalid": 0,
+              "accuracy": 0.1
+            },
+            "pairs/medium": {
+              "correct": 5,
+              "total": 28,
+              "invalid": 0,
+              "accuracy": 0.17857142857142858
+            },
+            "pairs/visibility/medium": {
+              "correct": 1,
+              "total": 10,
+              "invalid": 0,
+              "accuracy": 0.1
+            },
+            "pairs/hard": {
               "correct": 3,
               "total": 27,
               "invalid": 0,
               "accuracy": 0.1111111111111111
-            },
-            "pairs/easy": {
-              "correct": 3,
-              "total": 26,
-              "invalid": 0,
-              "accuracy": 0.11538461538461539
-            },
-            "pairs/visibility/easy": {
-              "correct": 1,
-              "total": 9,
-              "invalid": 0,
-              "accuracy": 0.1111111111111111
-            },
-            "pairs/medium": {
-              "correct": 5,
-              "total": 26,
-              "invalid": 0,
-              "accuracy": 0.19230769230769232
-            },
-            "pairs/visibility/medium": {
-              "correct": 1,
-              "total": 9,
-              "invalid": 0,
-              "accuracy": 0.1111111111111111
-            },
-            "pairs/hard": {
-              "correct": 3,
-              "total": 26,
-              "invalid": 0,
-              "accuracy": 0.11538461538461539
             },
             "pairs/visibility/hard": {
               "correct": 1,
@@ -1660,45 +1700,45 @@
             },
             "pairs/repair": {
               "correct": 4,
-              "total": 24,
+              "total": 27,
               "invalid": 0,
-              "accuracy": 0.16666666666666666
+              "accuracy": 0.14814814814814814
             },
             "pairs/repair/easy": {
               "correct": 0,
-              "total": 8,
+              "total": 9,
               "invalid": 0,
               "accuracy": 0.0
             },
             "pairs/repair/medium": {
               "correct": 3,
-              "total": 8,
+              "total": 9,
               "invalid": 0,
-              "accuracy": 0.375
+              "accuracy": 0.3333333333333333
             },
             "pairs/repair/hard": {
               "correct": 1,
-              "total": 8,
+              "total": 9,
               "invalid": 0,
-              "accuracy": 0.125
+              "accuracy": 0.1111111111111111
             }
           },
           "categories": {
             "overall": {
-              "correct": 72,
-              "wrong_valid": 84
+              "correct": 77,
+              "wrong_valid": 89
             },
             "visibility": {
-              "correct": 24,
-              "wrong_valid": 30
+              "correct": 26,
+              "wrong_valid": 32
             },
             "visibility/easy": {
-              "correct": 10,
-              "wrong_valid": 8
+              "correct": 11,
+              "wrong_valid": 9
             },
             "visibility/medium": {
-              "correct": 7,
-              "wrong_valid": 11
+              "correct": 8,
+              "wrong_valid": 12
             },
             "visibility/hard": {
               "correct": 7,
@@ -1721,27 +1761,27 @@
               "wrong_valid": 11
             },
             "repair": {
-              "correct": 22,
-              "wrong_valid": 26
+              "correct": 25,
+              "wrong_valid": 29
             },
             "repair/easy": {
-              "correct": 4,
-              "wrong_valid": 12
+              "correct": 5,
+              "wrong_valid": 13
             },
             "repair/medium": {
-              "correct": 10,
-              "wrong_valid": 6
+              "correct": 11,
+              "wrong_valid": 7
             },
             "repair/hard": {
-              "correct": 8,
-              "wrong_valid": 8
+              "correct": 9,
+              "wrong_valid": 9
             }
           },
           "visibility": {
-            "blocked": 27,
-            "false_visible": 12,
-            "pairs": 27,
-            "repeated": 18
+            "blocked": 29,
+            "false_visible": 13,
+            "pairs": 29,
+            "repeated": 20
           },
           "showcase": {
             "0001-0": "B",
@@ -1903,29 +1943,39 @@
             "0076-0": "A",
             "0076-1": "A",
             "0077-0": "C",
-            "0077-1": "B"
+            "0077-1": "B",
+            "0078-0": "Move obstacle B",
+            "0078-1": "Move obstacle B",
+            "0079-0": "Move obstacle B",
+            "0079-1": "Move obstacle B",
+            "0080-0": "Move obstacle A",
+            "0080-1": "Move obstacle A",
+            "0081-0": "Blocked",
+            "0081-1": "Blocked",
+            "0082-0": "Visible",
+            "0082-1": "Visible"
           }
         }
       },
       "transitions": {
-        "both_correct": 31,
-        "vision_only_correct": 37,
-        "question_only_correct": 41,
+        "both_correct": 32,
+        "vision_only_correct": 42,
+        "question_only_correct": 45,
         "neither_correct": 47
       },
       "matched_comparison": {
         "unit": "layout group",
-        "groups": 65,
+        "groups": 69,
         "samples": 2000,
         "scenes": {
-          "difference": -0.02564102564102564,
-          "low": -0.11805555555555555,
+          "difference": -0.018072289156626505,
+          "low": -0.10759493670886076,
           "high": 0.06329113924050633
         },
         "strict_pairs": {
-          "difference": 0.02564102564102564,
-          "low": -0.0875,
-          "high": 0.13095238095238096
+          "difference": 0.03614457831325301,
+          "low": -0.06329113924050633,
+          "high": 0.13414634146341464
         }
       }
     }

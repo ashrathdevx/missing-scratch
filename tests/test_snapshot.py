@@ -35,3 +35,16 @@ class SnapshotTests(unittest.TestCase):
             self.assertNotIn('question-only', results['reports'][0]['modes'])
             with self.assertRaises(ValueError):
                 snapshot(dataset, root, dict(plan, dataset='different'))
+            replacement = [dict(run, provider='gemini', model='replacement', checkpoint_folder='replacement')
+                           if run['provider'] == 'openai' else run for run in plan['runs']]
+            folder = root / 'replacement'
+            folder.mkdir()
+            run = replacement[-2]
+            (folder / 'gemini-vision.jsonl').write_text(
+                json.dumps(dict(dataset=digest, provider='gemini', model='replacement', mode='vision')) + '\n'
+                + json.dumps(dict(id='0', response='A')) + '\n'
+            )
+            progress, _ = snapshot(dataset, root, dict(plan, runs=replacement))
+            self.assertEqual([row['received'] for row in progress['runs']], [2, 1, 0, 0, 1, 0])
+            self.assertEqual(progress['runs'][-2]['model'], run['model'])
+            self.assertEqual(progress['runs'][-2]['checkpoint_folder'], 'replacement')
