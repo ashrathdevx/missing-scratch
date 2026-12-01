@@ -50,7 +50,7 @@ def main():
     mapping = {}
     with (args.out/'review.csv').open('w', newline='') as f:
         out = csv.writer(f)
-        out.writerow(['case_id','image','question','choices A onward','reviewer answer letter','ambiguity notes'])
+        out.writerow(['case_id','image','question','choices A onward','reviewer answer letter','ambiguity notes','ambiguous (yes/no)'])
         for i, case in enumerate(cases, 1):
             code = f'R{i:03d}'
             image = f'images/{code}.png'
@@ -58,7 +58,7 @@ def main():
             if hashlib.sha256(source).hexdigest() != case['image_sha256']:
                 raise ValueError(f"Image hash mismatch for {case['id']}")
             (args.out/image).write_bytes(source)
-            out.writerow([code, image, case['question'], ' | '.join(case['options']), '', ''])
+            out.writerow([code, image, case['question'], ' | '.join(case['options']), '', '', ''])
             mapping[code] = case['id']
     key_path.write_text(json.dumps(dict(dataset=hashlib.sha256(data).hexdigest(), cases=mapping), indent=2)+'\n')
     print(f'{len(cases)} cases. Coordinator key stored separately: {key_path}')

@@ -41,3 +41,12 @@ class ReviewTests(unittest.TestCase):
             data = json.loads(output.getvalue())
             self.assertEqual(data['ambiguous'], 1)
             self.assertEqual(data['issues'][0]['ambiguous'], [True, False])
+            with patch('sys.argv', [*args, '--summary-only']), redirect_stdout(StringIO()) as output:
+                main()
+            summary = json.loads(output.getvalue())
+            self.assertEqual(summary['reviewer_b_accuracy_over_all_cases'], 2 / 3)
+            self.assertEqual(summary['agreement_over_all_cases'], 2 / 3)
+            self.assertEqual(summary['by_task']['visibility']['reviewer_b_missing'], 1)
+            self.assertNotIn('issues', summary)
+            self.assertEqual(summary['issue_count'], len(data['issues']))
+            self.assertNotIn('"notes"', output.getvalue())

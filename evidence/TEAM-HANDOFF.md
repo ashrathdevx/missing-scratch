@@ -4,6 +4,17 @@ The coordinator should give the three work items below to separate teammates whe
 
 ## Blind diagram review
 
+Choose a coordinator who keeps the answer key. Record any prior exposure to the demo or answers for each reviewer. If a reviewer has seen the key, recruit a fresh reader.
+
+From a clean checkout, prepare the two archives below in a new private working directory under `runs/`. If the verified archives already exist, use those originals and their matching key.
+
+```sh
+python3 -m scratch.blind --dataset datasets/v4/cases.json --count 72 --seed 73 --out runs/handoff/packet
+python3 -m scratch.validation --dataset datasets/v4/cases.json --packet runs/handoff/packet --key runs/handoff/packet-private-key.json
+(cd runs/handoff/packet && python3 -m zipfile -c ../reviewer-a.zip review.csv images)
+cp runs/handoff/reviewer-a.zip runs/handoff/reviewer-b.zip
+```
+
 Send `runs/handoff/reviewer-a.zip` and `runs/handoff/reviewer-b.zip` privately to two people who have never seen the answer key. Each archive contains the same verified 72 diagrams, questions, and ordered choices. Never send the private coordinator key. Give reviewers these instructions:
 
 1. Open each PNG next to its question in `review.csv`. Work independently. Use only the image and question. Avoid the repository, simulator, other reviewer, and model tools until you submit.
@@ -14,10 +25,12 @@ On receipt, run the following privately with the original V4 coordinator key:
 
 ```sh
 python3 -m scratch.review --dataset datasets/v4/cases.json \
-  --key PRIVATE_KEY reviewer-a.csv reviewer-b.csv > runs/handoff/blind-review-result.json
+  --key runs/handoff/packet-private-key.json reviewer-a.csv reviewer-b.csv > runs/handoff/blind-review-result.json
+python3 -m scratch.review --dataset datasets/v4/cases.json --summary-only \
+  --key runs/handoff/packet-private-key.json reviewer-a.csv reviewer-b.csv > runs/handoff/blind-review-summary.json
 ```
 
-Keep skips and invalid responses in the published denominators. Separate pre-adjudication counts from later decisions. Before publishing, summarize disagreements by task and inspect the original PNG, geometry, and wording. Record the suspected cause and evidence in a separate adjudication sheet. Remove personal information and private notes from the public summary. Do not repeat the review after discussing a case and treat the new answer as independent.
+For existing archives, substitute their original coordinator key. Review the aggregate `blind-review-summary.json` for publication. Report each reader's matches / 72 and agreements / 72 using the `*_over_all_cases` fields; give agreement among jointly answered cases separately. Keep the detailed issue list, notes, key and original CSVs private. Keep skips and invalid responses in the published denominators. Separate pre-adjudication counts from later decisions. Before publishing, summarize disagreements by task and inspect the original PNG, geometry, and wording. Record the suspected cause and evidence in a separate adjudication sheet. Remove personal information and private notes from the public summary. Do not repeat the review after discussing a case and treat the new answer as independent.
 
 The V4 pixel audit flagged `0070-0` as sensitive under a ±3 pixel boundary perturbation. It is outside the 72-case packet. Check it as a separate follow-up after the blind responses are locked. A renderer fix must be regression-tested and published under a new frozen version if it changes a scored input.
 
