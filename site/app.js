@@ -729,7 +729,7 @@ function clearSceneReadout(readout) {
 }
 
 function renderSceneReadout(readout, scene, pilot) {
-  if (readout.id === 'practice-scene-readout') {
+  if (readout.matches('#practice-scene-readout, .judge-scene-readout')) {
     const replies = document.createElement('ul');
     replies.setAttribute('aria-label', 'Recorded model answers');
     const rows = recordedSceneReplies(scene, pilot).filter(({row}) => row.mode === 'vision');
@@ -1430,7 +1430,7 @@ function buildJudgePair(replay, pilot, finding) {
     result.hidden = true;
     result.tabIndex = -1;
     const readout = document.createElement('div');
-    readout.className = 'scene-readout';
+    readout.className = 'scene-readout judge-scene-readout';
     readout.hidden = true;
     const view = {card, response, choices, ray, proof, readout, result, selected:null};
     renderAnswerOptions(choices, scene.options, option => {
@@ -1438,7 +1438,8 @@ function buildJudgePair(replay, pilot, finding) {
       updatePredictionStatus();
       if (cards.every(item => item.selected !== null)) revealPair(view);
     });
-    card.append(title, readout, diagram);
+    diagram.append(readout);
+    card.append(title, diagram);
     if (pilot?.models.some(model => model.rows.some(row => row.case === scene.id))) {
       response.append(exactBenchmarkInput(scene, {pair:true}));
     }
