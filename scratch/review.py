@@ -29,6 +29,8 @@ def main():
     p.add_argument('--dataset',type=Path,default=Path('dist/cases.json'))
     p.add_argument('--require-complete', action='store_true')
     p.add_argument('--key',type=Path,help='Private coordinator key for opaque review IDs')
+    p.add_argument('--summary-only', action='store_true',
+                   help='Omit case identifiers, answer letters and free-text notes from the report')
     args=p.parse_args()
     data=args.dataset.read_bytes()
     cases={case['id']:case for case in json.loads(data)['cases']}
@@ -78,12 +80,17 @@ def main():
     report['issues'] = issues
     n=report['both_answered']
     for scores in (report, *by_task.values()):
+        total = scores['cases']
+        scores['agreement_over_all_cases'] = scores['reviewer_agreement'] / total if total else None
         answered = scores['both_answered']
         scores['agreement_rate'] = scores['reviewer_agreement'] / answered if answered else None
         for reviewer in ('a', 'b'):
             prefix = f'reviewer_{reviewer}'
+            scores[f'{prefix}_accuracy_over_all_cases'] = scores[f'{prefix}_matches'] / total if total else None
             valid = scores[f'{prefix}_answered']
             scores[f'{prefix}_accuracy'] = scores[f'{prefix}_matches'] / valid if valid else None
+    if args.summary_only:
+        report['issue_count'] = len(report.pop('issues'))
     report['by_task'] = dict(by_task)
     report['dataset']=hashlib.sha256(data).hexdigest()
     print(json.dumps(report,indent=2))

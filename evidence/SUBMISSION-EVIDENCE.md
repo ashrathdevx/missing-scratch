@@ -23,8 +23,15 @@ The exact [frozen PNG](../datasets/v4/images/0070-0.png) decodes to one working 
 
 Gemini 3.1 Flash-Lite completed three trials per input mode on the same 18 scenes. With images it scored 11/18, 9/18, and 12/18. Strict pair scores were 3/9 in all three image trials, while correctness on individual scenes changed at least once on 5/18 scenes. Question-only strict pair scores were 1/9, 0/9, and 1/9. The model marked the same [blocked scene](../datasets/v4/images/0019-0.png), `0019-0`, visible in all three image trials. The repeat JSON records the normalized choice per scene and trial. The blocked visibility subset has three unique scenes. These results demonstrate one recurring error in the planned sample.
 
-## Latest model checkpoint
+## Frozen model comparison
 
-The November 30 snapshot contains **755 of 1,200** planned replies. Gemini completed both 200-scene modes. Groq completed question only and recorded 155 of 200 image replies. OpenAI recorded zero replies because the configured key returned HTTP 401 with `expired_secret_key`. The most recent Groq run stopped on HTTP 429 with a provider-specified retry delay of 887 seconds. The next run can resume from the validated prefix once quota allows. The connection-reset retry has a regression test.
+The [December 1 checkpoint](../site/model-progress.json) records five complete 200-scene modes. Gemini 3.5 Flash-Lite has a complete image run and one question-only reply. The two models below completed both conditions on the same 100 pairs.
 
-The two systems share **154 scenes in 77 complete pairs** across both modes. The unmatched Groq reply stays in the checkpoint. With images, Gemini called **10/27** blocked targets visible and Groq Qwen called **15/27** visible. With images, strict pair scores were **24/77** and **13/77**, respectively. Without images, they were **12/77** and **11/77**. The [case-level report](../site/v4-matched-prefix.json) includes reply categories, chance baselines and uncertainty over the 64 layout groups in this cohort. The partial Groq image run is excluded from the full-suite results.
+| Model | Image scenes / 200 | Question-only scenes / 200 | Image strict pairs / 100 | Question-only strict pairs / 100 | Blocked targets called visible with images / 34 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Gemini 3.1 Flash-Lite | 122 | 89 | 34 | 14 | 14 |
+| Groq Qwen 3.8 27B | 84 | 90 | 15 | 13 | 19 |
+
+[Normalized case choices](../site/model-reports.json) · [Matched comparison and layout-group uncertainty](../site/v4-matched-prefix.json)
+
+For the walkthrough, use frozen pair `0001` and reveal both predictions together. The tabletop protocol uses pair `0000`. Its expected outcomes are recorded in advance; the observed outcomes await the original camera frames.

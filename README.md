@@ -25,7 +25,7 @@ These are the original model inputs. In a workcell, a false **Visible** answer c
 | --- | --- | --- |
 | **Full frozen Gemini run** | With images, **122/200 scenes** and **34/100 strict pairs** correct. Question only, **89/200 scenes** and **14/100 strict pairs**. | [Full-mode scores and case choices](site/model-reports.json) |
 | **False visibility** | With images, Gemini called **14/34 blocked targets visible** in its full run. | [Error counts and baselines](site/v4-evidence.json) |
-| **Two-model comparison** | Gemini and Groq Qwen are compared on the same complete pairs in both modes. The report identifies every scene and gives the observed false-visible count for each model. | [Matched comparison](site/v4-matched-prefix.json) |
+| **Two-model comparison** | On the same **100 pairs**, Groq Qwen answered both scenes correctly on **15/100** with images and **13/100** question only. With images it marked **19/34** blocked targets visible. | [Matched comparison](site/v4-matched-prefix.json) |
 | **Repeat study** | Gemini completed three trials per input mode on **18 unique scenes**. The same blocked scene, `0019-0`, was marked visible in every image trial. | [Trial choices and scores](site/v4-stability.json) |
 | **Coverage of the planned matrix** | Counts track successful replies separately from complete 200-scene modes. Smaller pilots and the ten Simulator cases have separate records. | [Checkpoint status](site/model-progress.json) |
 

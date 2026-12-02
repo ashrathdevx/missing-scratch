@@ -1406,7 +1406,7 @@ function buildJudgePair(replay, pilot, finding) {
     const card = document.createElement('article');
     const title = document.createElement('h3');
     const name = 'Scene ' + (index ? 'B' : 'A');
-    title.textContent = name + ' · ' + scene.id;
+    title.textContent = name;
     const response = document.createElement('section');
     const prompt = document.createElement('h3');
     prompt.textContent = name + ' prediction';
@@ -1415,7 +1415,7 @@ function buildJudgePair(replay, pilot, finding) {
     diagram.className = 'diagram judge-diagram';
     const image = document.createElement('img');
     image.src = scene.image;
-    image.alt = 'Frozen top-down camera, mirror and obstacle diagram for ' + scene.id;
+    image.alt = name + ': top-down diagram of the camera, mirror, target and obstacles';
     image.width = 680;
     image.height = 248;
     const {ray, proof} = frozenSightline(scene, replay[index].scene);
@@ -1489,7 +1489,11 @@ function buildJudgePair(replay, pilot, finding) {
         finding.false_visible + '/' + finding.blocked + ' blocked targets were marked visible, and the model repeated ' +
         'the same answer on ' + finding.repeated + '/' + finding.pairs +
         ' visibility pairs. An inspector relying on a false Visible reply could skip the hidden spot.';
-      summary.append(paragraph);
+      const rows = document.createElement('a');
+      rows.className = 'text-link';
+      rows.href = 'model-reports.json';
+      rows.textContent = 'Inspect recorded choices for ' + pair.map(scene => scene.id).join(' and ');
+      summary.append(paragraph, rows);
     } else if (pilot?.models.some(model => model.name === 'Gemini 3 Flash Preview' &&
         pair.every(scene => model.rows.some(row => row.case === scene.id && row.mode === 'vision' &&
           pilotPrediction(row, scene) === 'Blocked')))) {
