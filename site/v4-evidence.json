@@ -370,6 +370,83 @@
         "pairs": 34,
         "repeated": 13
       }
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "mode": "question-only",
+      "replies": {
+        "overall": {
+          "invalid_other": 93,
+          "correct": 51,
+          "wrong_valid": 53,
+          "image_requested": 3
+        },
+        "visibility": {
+          "invalid_other": 33,
+          "correct": 16,
+          "wrong_valid": 17,
+          "image_requested": 2
+        },
+        "visibility/easy": {
+          "invalid_other": 15,
+          "correct": 6,
+          "wrong_valid": 3
+        },
+        "visibility/medium": {
+          "wrong_valid": 7,
+          "invalid_other": 11,
+          "correct": 3,
+          "image_requested": 1
+        },
+        "visibility/hard": {
+          "correct": 7,
+          "wrong_valid": 7,
+          "invalid_other": 7,
+          "image_requested": 1
+        },
+        "blocker": {
+          "invalid_other": 60,
+          "correct": 2,
+          "image_requested": 1,
+          "wrong_valid": 3
+        },
+        "blocker/easy": {
+          "invalid_other": 17,
+          "image_requested": 1,
+          "wrong_valid": 3,
+          "correct": 1
+        },
+        "blocker/medium": {
+          "invalid_other": 21,
+          "correct": 1
+        },
+        "blocker/hard": {
+          "invalid_other": 22
+        },
+        "repair": {
+          "correct": 33,
+          "wrong_valid": 33
+        },
+        "repair/easy": {
+          "correct": 10,
+          "wrong_valid": 12
+        },
+        "repair/medium": {
+          "correct": 12,
+          "wrong_valid": 10
+        },
+        "repair/hard": {
+          "correct": 11,
+          "wrong_valid": 11
+        }
+      },
+      "visibility": {
+        "blocked": 34,
+        "false_visible": 16,
+        "pairs": 34,
+        "repeated": 6
+      }
     }
   ],
   "showcase": [

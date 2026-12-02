@@ -25,9 +25,9 @@ These are the original model inputs. In a workcell, a false **Visible** answer c
 | --- | --- | --- |
 | **Full frozen Gemini run** | With images, **122/200 scenes** and **34/100 strict pairs** correct. Question only, **89/200 scenes** and **14/100 strict pairs**. | [Full-mode scores and case choices](site/model-reports.json) |
 | **False visibility** | With images, Gemini called **14/34 blocked targets visible** in its full run. | [Error counts and baselines](site/v4-evidence.json) |
-| **Two-model comparison** | On the same **100 pairs**, Groq Qwen answered both scenes correctly on **15/100** with images and **13/100** question only. With images it marked **19/34** blocked targets visible. | [Matched comparison](site/v4-matched-prefix.json) |
+| **Three-model comparison** | On the same **100 pairs**, strict pair scores with images and question only were **34/100 and 14/100** for Gemini 3.1 Flash-Lite, **24/100 and 12/100** for Gemini 3.5 Flash-Lite, and **15/100 and 13/100** for Groq Qwen. | [Matched comparison](site/v4-matched-prefix.json) |
 | **Repeat study** | Gemini completed three trials per input mode on **18 unique scenes**. The same blocked scene, `0019-0`, was marked visible in every image trial. | [Trial choices and scores](site/v4-stability.json) |
-| **Coverage of the planned matrix** | Counts track successful replies separately from complete 200-scene modes. Smaller pilots and the ten Simulator cases have separate records. | [Checkpoint status](site/model-progress.json) |
+| **Coverage of the planned matrix** | **1,200 replies** across three models and two input modes, with **200 frozen scenes** per run. Pilots and the ten Simulator cases have separate records. | [Checkpoint status](site/model-progress.json) |
 
 Strict pair credit requires both answers to be correct. Question-only runs use the same wording and choice order as image runs. Incorrect valid answers, blanks, image requests, and other invalid replies remain distinguishable in the diagnostic reports. [Benchmark methods](docs/BENCHMARK.md)
 

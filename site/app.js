@@ -1538,7 +1538,8 @@ function renderMatchedPrefix(digest, report) {
   if (!digest || report?.dataset !== digest) return;
   const scope = report.random_choice.overall;
   by('matched-prefix-scope').textContent = scope.scenes + ' of ' + report.total_dataset_scenes +
-    ' frozen scenes form ' + scope.pairs + ' whole pairs shared by both models in both input modes. ' +
+    ' frozen scenes form ' + scope.pairs + ' whole pairs shared by ' + report.reports.length +
+    ' models in both input modes. ' +
     (scope.scenes === report.total_dataset_scenes ? 'This comparison covers all of frozen V4.' :
       'This checkpoint comparison follows dataset order and describes the scenes available so far.');
   const rows = by('matched-prefix-rows');
@@ -1546,7 +1547,8 @@ function renderMatchedPrefix(digest, report) {
   const percentage = value => (value * 100).toFixed(1);
   for (const {model, modes, transitions: changes, matched_comparison: comparison} of report.reports) {
     const name = model === 'qwen/qwen3.8-27b' ? 'Groq · Qwen 3.8 27B' :
-      model === 'gemini-3.1-flash-lite' ? 'Gemini 3.1 Flash-Lite' : model;
+      model === 'gemini-3.1-flash-lite' ? 'Gemini 3.1 Flash-Lite' :
+      model === 'gemini-3.5-flash-lite' ? 'Gemini 3.5 Flash-Lite' : model;
     for (const [mode, {scores, visibility}] of Object.entries(modes)) {
       const row = document.createElement('tr');
       const label = document.createElement('th');

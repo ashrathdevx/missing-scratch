@@ -18,7 +18,7 @@ Each matched pair flips the reference answer through a controlled layout change.
 | Scope | Artifact | Reading rule |
 | --- | --- | --- |
 | Complete frozen modes | [Model reports](../site/model-reports.json) | Scores require all 200 scenes in a mode. Model names and input conditions are explicit. |
-| Same-input model comparison | [Shared cohort](../site/v4-matched-prefix.json) | Use only the whole pairs available in both input modes for both models. This is a partial ordered cohort when any matched mode is incomplete. |
+| Same-input model comparison | [Shared cohort](../site/v4-matched-prefix.json) | Use only the whole pairs available in both input modes for every model included in the comparison. This is a partial ordered cohort when any matched mode is incomplete. |
 | Stability | [Predeclared sample](../evidence/V4-STABILITY-PLAN.json) and [results](../site/v4-stability.json) | Count unique diagrams separately from trial calls. Report recurring false-visible errors, answer agreement, and correctness changes. |
 | Planned matrix | [Checkpoint counts](../site/model-progress.json) | Successful replies indicate progress. A mode enters the full report once complete. |
 | Earlier experiments | [Pilot record](../site/lab-pilot.json) and [practice record](../site/practice-pilot.json) | Pilot, Codex CLI, and Simulator scores have their own input scopes. |

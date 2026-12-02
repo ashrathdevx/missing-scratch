@@ -1,6 +1,6 @@
 {
   "dataset": "b1bb924611d7c0ef40a68d961309fa939f67535edd72f7a795e2c50859378423",
-  "recorded_at": "2026-12-01T17:19:38.249606+00:00",
+  "recorded_at": "2026-12-02T09:05:39.543081+00:00",
   "runs": [
     {
       "provider": "gemini",
@@ -48,9 +48,9 @@
       "model": "gemini-3.5-flash-lite",
       "mode": "question-only",
       "checkpoint_folder": "gemini-3.5-flash-lite",
-      "received": 1,
+      "received": 200,
       "target": 200,
-      "with_input_hashes": 1
+      "with_input_hashes": 200
     }
   ]
 }
