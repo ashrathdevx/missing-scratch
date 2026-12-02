@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#eff6f4">
-<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=judge-benchmark-v2"><script src="bench.js?v=inspection-round-v2" defer></script><script src="builder.js?v=judge-evidence-v1" defer></script><script src="app.js?v=complete-matrix-v4" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
+<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=judge-benchmark-v2"><script src="bench.js?v=inspection-round-v2" defer></script><script src="builder.js?v=judge-evidence-v1" defer></script><script src="app.js?v=public-replies-v4" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
 </head>
 <body>
 <div class="site-opening" aria-hidden="true">
@@ -337,7 +337,13 @@
 <a class="text-link" href="model-progress.json" download>Download checkpoint counts</a>
 </details>
 <a id="full-report-download" class="text-link" href="model-reports.json" download hidden>Download complete-mode scores and uncertainty</a>
-<p class="detail">A pair counts as correct when both answers are correct. Scores use complete logs from this exact dataset. Codex CLI is tracked separately as an agent evaluation.</p></div>
+<p class="detail">A pair counts as correct when both answers are correct. The official matrix uses direct API runs on this frozen dataset.</p></div>
+<section class="panel table-panel question-only-results" aria-labelledby="benchmark-question-only-title">
+<h2 id="benchmark-question-only-title">What can models answer without the diagram?</h2>
+<p>These runs use the same 200 frozen questions and ordered choices. Gemini ran through the API. GPT-6 Luna ran through Codex CLI as a separate question-only evaluation.</p>
+<div data-question-only-replies role="region" aria-labelledby="benchmark-question-only-title"></div>
+<a class="text-link" href="v4-question-only-replies.json" download>Download 600 original replies and scores</a>
+</section>
 <section class="panel table-panel benchmark-methods" aria-labelledby="benchmark-validation-title">
 <h2 id="benchmark-validation-title">Verify the evidence</h2>
 <p>The release verifier checks all PNG hashes and pair membership. The public scoring audit recomputes the reported scores from published case-level choices.</p>
@@ -396,6 +402,19 @@
 <a class="text-link" href="#lab/benchmark/0003-0">Next benchmark case <span aria-hidden="true">→</span></a>
 <a class="text-link" href="#simulator">Browse practice cases</a>
 </nav>
+</section>
+
+<section class="evidence-section" aria-labelledby="evidence-replies-title">
+<h2 id="evidence-replies-title">Recorded model replies</h2>
+<div class="panel table-panel question-only-results">
+<p>The official comparison covers <strong>1,200 replies</strong> from three models in both input modes. The separate Codex CLI run adds <strong>200 question-only replies</strong>.</p>
+<div data-question-only-replies role="region" aria-labelledby="evidence-replies-title"></div>
+<div class="actions">
+<a class="text-link" href="v4-question-only-replies.json" download>Download the original Gemini and Codex replies</a>
+<a class="text-link" href="v4-matched-prefix.json" download>Download all six API condition scores and choices</a>
+<a class="text-link" href="#benchmark">See the full benchmark</a>
+</div>
+</div>
 </section>
 
 <section class="evidence-section" id="evidence-validation" tabindex="-1" aria-labelledby="evidence-validation-title">

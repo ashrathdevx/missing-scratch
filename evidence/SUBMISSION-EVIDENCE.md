@@ -15,6 +15,10 @@ The [full matrix progress file](../site/model-progress.json) separates completed
 
 In a judge walkthrough, open the [frozen challenge](https://missing-scratch-five.vercel.app/#evidence), ask for both predictions, then show the rays and recorded replies. Open the benchmark for full-run and shared-cohort results. Return to Evidence to inspect the repeats and held-out diagnostic. Add the original tabletop frames once received and verified.
 
+## Original replies for inspection
+
+The [question-only reply archive](../site/v4-question-only-replies.json) contains 600 original outputs with their frozen case IDs. Gemini 3.1 Flash-Lite and Gemini 3.5 Flash-Lite contribute 200 each from the official API matrix. GPT-6 Luna contributes 200 from a separate Codex CLI run. The CLI run scored **85/200 scenes** and **12/100 strict pairs**, with **33/200** replies that supplied no valid choice. The offline verifier recomputes all three summaries from the published text and checks the Gemini runs against the official reports. [Methods and limits](../docs/BENCHMARK.md#codex-cli-method)
+
 ## Follow-up on repair scene 0070-0
 
 The exact [frozen PNG](../datasets/v4/images/0070-0.png) decodes to one working repair, **Move obstacle B**. Moving A leaves B on the incoming leg. The successful alternative clears A by about **0.67 scene units** in the generator geometry. Shrinking the decoded boundaries by 3 pixels retains the answer. Expanding the obstacle footprints and mirror span by 3 pixels gives the successful alternative an intersection with A, so neither offered repair clears the ray under that perturbation. The automated layout audit found no clipping or label overlaps in any of the scene's three panels. The root cause of the sensitivity is the small geometric margin. Human readability for this scene remains unmeasured. The frozen files remain unchanged. [Per-case geometry](../site/difficulty-v4.json) · [PNG perturbation audit](../site/pixel-audit.json)
@@ -35,4 +39,4 @@ The [completed checkpoint](../site/model-progress.json) records 1,200 replies ac
 
 [Normalized case choices](../site/model-reports.json) · [Matched comparison and layout-group uncertainty](../site/v4-matched-prefix.json)
 
-For the walkthrough, use frozen pair `0001` and reveal both predictions together. The tabletop protocol uses pair `0000`. Its expected outcomes are recorded in advance; the observed outcomes await the original camera frames.
+For the walkthrough, open the [verified sightline figure](v4-pair-0001-verified.png) for frozen pair `0001` and reveal both predictions together. The tabletop protocol uses pair `0000`. Its expected outcomes are recorded in advance; the observed outcomes await the original camera frames.

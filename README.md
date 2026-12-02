@@ -1,42 +1,47 @@
 # Missing Scratch
 
-**Can an AI tell when a mirror hides the exact spot a factory needs to inspect?**
+**Can an AI tell whether a camera can see a scratch inspection point through a mirror?**
 
 A camera can show a metal bracket while missing the point that needs a scratch check. Missing Scratch generates controlled inspection diagrams, computes the reflected sightline, and measures when vision models claim that a hidden point is visible.
 
 [**Take the two-scene challenge**](https://missing-scratch-five.vercel.app/#evidence) · [Benchmark](https://missing-scratch-five.vercel.app/#benchmark) · [Generate a fresh pair](https://missing-scratch-five.vercel.app/#live) · [Verify the evidence locally](#verify-and-run)
 
-**200 frozen diagrams · 100 matched pairs · 3 inspection decisions · 200 answers recovered from the PNGs**
+**200 frozen diagrams · 100 matched pairs · 1,200 direct API replies · 200 separate Codex CLI replies**
 
 ## The result in one pair
 
 Move one carton. Keep the camera, mirror, target, and second carton fixed. The correct answer flips. Gemini 3.1 Flash-Lite answered **Visible** on both images.
 
-| Scene A · `0001-0` | Scene B · `0001-1` |
-| --- | --- |
-| ![Frozen scene 0001-0 with the carton in its original position](datasets/v4/images/0001-0.png) | ![Frozen scene 0001-1 with the carton moved](datasets/v4/images/0001-1.png) |
-| Verified answer **Blocked** · Gemini answer **Visible** | Verified answer **Visible** · Gemini answer **Visible** |
+![Verified sightlines for pair 0001. Carton A stops the ray in the first scene. The reflected ray reaches the target in the second. Gemini 3.1 answered Visible in both.](evidence/v4-pair-0001-verified.png)
 
-These are the original model inputs. In a workcell, a false **Visible** answer could let a required inspection point go unchecked. The challenge lets a judge commit both predictions before seeing the rays and recorded replies.
+In a workcell, a false **Visible** answer could let a required inspection point go unchecked. The live challenge shows the original diagrams and reveals the verified path after both predictions. The annotated figure uses the decoded geometry from the PNG audit. [Original blocked diagram](datasets/v4/images/0001-0.png) · [Original clear diagram](datasets/v4/images/0001-1.png) · [PNG audit](site/pixel-audit.json)
 
-## What the benchmark measures
+## What the models got wrong
 
-| Evidence | Result | Inspect |
-| --- | --- | --- |
-| **Full frozen Gemini run** | With images, **122/200 scenes** and **34/100 strict pairs** correct. Question only, **89/200 scenes** and **14/100 strict pairs**. | [Full-mode scores and case choices](site/model-reports.json) |
-| **False visibility** | With images, Gemini called **14/34 blocked targets visible** in its full run. | [Error counts and baselines](site/v4-evidence.json) |
-| **Three-model comparison** | On the same **100 pairs**, strict pair scores with images and question only were **34/100 and 14/100** for Gemini 3.1 Flash-Lite, **24/100 and 12/100** for Gemini 3.5 Flash-Lite, and **15/100 and 13/100** for Groq Qwen. | [Matched comparison](site/v4-matched-prefix.json) |
-| **Repeat study** | Gemini completed three trials per input mode on **18 unique scenes**. The same blocked scene, `0019-0`, was marked visible in every image trial. | [Trial choices and scores](site/v4-stability.json) |
-| **Coverage of the planned matrix** | **1,200 replies** across three models and two input modes, with **200 frozen scenes** per run. Pilots and the ten Simulator cases have separate records. | [Checkpoint status](site/model-progress.json) |
+All three API models answered the same 200 questions in both modes. A strict pair earns credit when both answers are correct.
 
-Strict pair credit requires both answers to be correct. Question-only runs use the same wording and choice order as image runs. Incorrect valid answers, blanks, image requests, and other invalid replies remain distinguishable in the diagnostic reports. [Benchmark methods](docs/BENCHMARK.md)
+| Direct API model | Scenes correct with image | Scenes correct question only | Strict pairs with image | Strict pairs question only | Blocked called visible with image |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Gemini 3.1 Flash-Lite | 122/200 | 89/200 | 34/100 | 14/100 | 14/34 |
+| Gemini 3.5 Flash-Lite | 102/200 | 51/200 | 24/100 | 12/100 | 19/34 |
+| Groq · Qwen 3.8 27B | 84/200 | 90/200 | 15/100 | 13/100 | 19/34 |
+
+- **The image helped both Gemini models on strict pairs.** Gemini 3.1 gained 20 fully correct pairs and Gemini 3.5 gained 12. Qwen gained two. Its layout-group interval includes zero.
+- **False visibility persisted with images.** Each model called at least 14 of the same 34 blocked targets visible. On a separate 18-scene repeat study, Gemini 3.1 called the same blocked scene, `0019-0`, visible in all three image trials.
+- **Strict response format affected the question-only scores.** Gemini 3.5 returned 96 replies without a valid option. A format failure earns zero under the frozen rule, so the score measures success at producing a correct, usable answer.
+
+[Case choices and matched uncertainty](site/v4-matched-prefix.json) · [Failure counts and chance baselines](site/v4-evidence.json) · [Repeat trials](site/v4-stability.json)
+
+### Separate Codex CLI evaluation
+
+GPT-6 Luna answered the same 200 frozen questions through Codex CLI without images. It got **85/200 scenes** and **12/100 strict pairs** correct. **33 replies** supplied no valid option. This run uses an agent CLI and is outside the 1,200-reply API matrix. The download contains all 200 original Codex replies and 400 original Gemini question-only replies. [Download and re-score the replies](site/v4-question-only-replies.json) · [Benchmark methods](docs/BENCHMARK.md)
 
 ## How the factory works
 
 1. **Generate.** A seeded generator builds layouts for visibility, first obstruction, and repair. Each pair makes one controlled layout change that flips the answer.
 2. **Verify.** Two exact-arithmetic geometry methods check the reference labels. A separate PNG decoder reconstructs the diagrams and recovers all 200 answers.
 3. **Evaluate.** The runner sends the frozen inputs, verifies each checkpoint against its case order and digest, then grades scene and strict pair accuracy.
-4. **Expose the proof.** The judge demo reveals the computed ray after prediction. The public evidence includes the manifest, PNGs, normalized case-level choices, and reproducible scores.
+4. **Expose the proof.** The judge demo reveals the computed ray after prediction. The public evidence includes the manifest, PNGs, case-level choices, original question-only replies, and runnable score verification.
 
 [Generator](scratch/build.py) · [Geometry](scratch/geometry.py) · [PNG audit](site/pixel-audit.json) · [Release manifest](datasets/v4/cases.json) · [Live API](https://missing-scratch-five.vercel.app/docs)
 

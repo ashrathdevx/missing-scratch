@@ -9,6 +9,7 @@ from string import ascii_uppercase
 from .evaluate import metrics, selected_option
 from .evidence_report import baseline, visibility_summary
 from .publish_reports import matched_uncertainty
+from .question_only import summarize
 from .stability import plan, repeat_findings
 
 
@@ -108,6 +109,37 @@ def verify(dataset, site):
                 run['matched_comparison'], 'Shared layout-group intervals differ')
     require(min(shared_counts) == shared['candidate_scenes'], 'Shared cohort exceeds a recorded mode')
 
+    text_runs = read('v4-question-only-replies')['runs']
+    text_identities = {
+        ('gemini', 'gemini-3.1-flash-lite'),
+        ('gemini', 'gemini-3.5-flash-lite'),
+        ('codex-cli', 'gpt-6-luna'),
+    }
+    require(len(text_runs) == len(text_identities), 'Wrong number of published question-only runs')
+    full_reports = {(run['provider'], run['model']): run for run in full}
+    failure_reports = {(run['provider'], run['model'], run['mode']): run for run in evidence['runs']}
+    for run in text_runs:
+        identity = (run['provider'], run['model'])
+        require(identity in text_identities and run['mode'] == 'question-only',
+                'Unexpected or duplicate published question-only run')
+        text_identities.remove(identity)
+        replies = run['replies']
+        require([row['id'] for row in replies] == list(manifest)
+                and all(isinstance(row['response'], str) for row in replies),
+                'Published question-only replies must match the complete frozen case order')
+        summary = summarize(cases, replies)
+        require(all(run[key] == value for key, value in summary.items()),
+                'Published question-only replies do not reproduce their summary')
+        if identity[0] == 'gemini':
+            official = full_reports[identity]['modes']['question-only']
+            failures = failure_reports[(*identity, 'question-only')]['replies']
+            require(all(run[key] == official[key] for key in ('source_sha256', 'choices', 'scores'))
+                    and failures == run['categories'],
+                    'Published Gemini replies differ from the official benchmark')
+        else:
+            require(bool(run['cli_version'] and run['tool_policy']),
+                    'Codex CLI must document its runner and tool policy')
+
     repeats = read('v4-stability')
     require(repeats['plan'] == plan(raw), 'The published repeat plan differs from the frozen plan')
     wanted = {case_id for group in repeats['plan']['strata'] for case_id in group['ids']}
@@ -128,7 +160,8 @@ def verify(dataset, site):
         for key, expected in repeat_findings(sample, choices).items():
             require(run[key] == expected, 'Repeat agreement or recurring failure differs from the case choices')
     return dict(manifest_sha256=digest, successful_replies=sum(received.values()), complete_modes=len(completed),
-                shared_scenes=len(cohort), shared_pairs=len(cohort) // 2, repeat_trial_modes=trials)
+                shared_scenes=len(cohort), shared_pairs=len(cohort) // 2, repeat_trial_modes=trials,
+                codex_cli_replies=len(cases), public_question_only_replies=len(text_runs) * len(cases))
 
 
 def main():

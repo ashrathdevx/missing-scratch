@@ -21,6 +21,7 @@ Each matched pair flips the reference answer through a controlled layout change.
 | Same-input model comparison | [Shared cohort](../site/v4-matched-prefix.json) | Use only the whole pairs available in both input modes for every model included in the comparison. This is a partial ordered cohort when any matched mode is incomplete. |
 | Stability | [Predeclared sample](../evidence/V4-STABILITY-PLAN.json) and [results](../site/v4-stability.json) | Count unique diagrams separately from trial calls. Report recurring false-visible errors, answer agreement, and correctness changes. |
 | Planned matrix | [Checkpoint counts](../site/model-progress.json) | Successful replies indicate progress. A mode enters the full report once complete. |
+| Original question-only replies | [Gemini API and GPT-6 Luna via Codex CLI](../site/v4-question-only-replies.json) | The two Gemini runs are part of the API matrix. The 200-reply Codex CLI run is separate and has no image condition in this release. |
 | Earlier experiments | [Pilot record](../site/lab-pilot.json) and [practice record](../site/practice-pilot.json) | Pilot, Codex CLI, and Simulator scores have their own input scopes. |
 
 ## Matrix revision
@@ -29,11 +30,15 @@ On December 1, 2026 the original OpenAI GPT-5 mini credential was rejected as ex
 
 ## Grading and uncertainty
 
-The same frozen question and ordered choices are used with and without the PNG. The parser accepts one offered option letter after case normalization and outer whitespace removal. Non-answers count as incorrect. The diagnostic reports separate wrong valid choices, blanks, image requests, and other invalid replies. Raw successful checkpoints remain private. The downloadable reports include normalized choices and hashes of their source logs.
+The same frozen question and ordered choices are used with and without the PNG. The parser accepts one offered option letter after case normalization and outer whitespace removal. Non-answers count as incorrect. The diagnostic reports separate wrong valid choices, blanks, image requests, and other invalid replies. Full checkpoint files remain private. The question-only download publishes the original response text and frozen case ID for each Gemini and Codex CLI reply. The reports include normalized choices and hashes of their source logs.
 
 The random baseline samples uniformly from the offered options. Pair chance is the product of the two scene probabilities. Matched image-minus-question-only intervals resample whole layout groups so closely related scenes remain together.
 
 The task tiers are generator settings. The [held-out geometry diagnostic](../site/difficulty-holdout-v4.json) found overlapping difficulty. V4 labels remain fixed. The synthetic setup approximates one planar reflection and gives no estimate of field defect-detection performance.
+
+## Codex CLI method
+
+Each question used a fresh ephemeral CLI session with a read-only sandbox and an empty working directory. The runner requested GPT-6 Luna, supplied the frozen question and ordered choices, and attached no image. It excluded replies with observed tool activity and scored the final reply using the same frozen option parser. The download records the CLI version and runner policy. This single question-only run supports an auditable text result for the CLI workflow. The matched image comparison uses the API runs.
 
 ## Re-score the evidence
 
@@ -42,4 +47,4 @@ python3 -m scratch.verify_release
 python3 -m scratch.verify_public_evidence
 ```
 
-The second command recomputes scene and pair scores from published normalized choices, verifies cohort membership and the repeat sample, and checks the reported matched intervals. The check establishes consistency with the published choices. Provider provenance remains tied to the original checkpoint hashes and run records.
+The second command recomputes scene and pair scores from published normalized choices, verifies cohort membership and the repeat sample, checks the reported matched intervals, and re-scores the 600 original question-only replies. The check establishes consistency with the published choices. Provider provenance remains tied to the original checkpoint hashes and run records.

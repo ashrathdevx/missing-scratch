@@ -12,7 +12,7 @@ class PublicEvidenceTests(unittest.TestCase):
         dataset = Path('datasets/v4/cases.json')
         artifacts = (
             'model-progress.json', 'model-reports.json', 'v4-evidence.json',
-            'v4-matched-prefix.json', 'v4-stability.json',
+            'v4-matched-prefix.json', 'v4-stability.json', 'v4-question-only-replies.json',
         )
         with TemporaryDirectory() as directory:
             site = Path(directory)
@@ -20,6 +20,16 @@ class PublicEvidenceTests(unittest.TestCase):
                 shutil.copyfile(Path('site') / name, site / name)
             report = verify(dataset, site)
             self.assertEqual(report['shared_pairs'] * 2, report['shared_scenes'])
+            self.assertEqual(report['codex_cli_replies'], 200)
+            text_path = site / 'v4-question-only-replies.json'
+            original = text_path.read_text()
+            text = json.loads(original)
+            reply = text['runs'][-1]['replies'][0]
+            reply['response'] = 'A' if reply['response'] != 'A' else 'B'
+            text_path.write_text(json.dumps(text))
+            with self.assertRaisesRegex(ValueError, 'reproduce their summary'):
+                verify(dataset, site)
+            text_path.write_text(original)
             path = site / 'model-reports.json'
             payload = json.loads(path.read_text())
             scores = payload['reports'][0]['modes']['vision']['scores']

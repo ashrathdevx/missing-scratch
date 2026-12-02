@@ -1714,6 +1714,7 @@ fetch('cases.json').then(response => {
   by('landing-pairs').textContent = by('pair-count').textContent;
   void loadReports(digest);
   void loadMatrixProgress(digest);
+  void loadQuestionOnlyReplies(digest);
   void Promise.all([
     digest,
     fetch('lab-pilot.json?v=matched-pilot-v1').then(response => response.json()).catch(() => null),
@@ -1947,6 +1948,53 @@ async function loadReports(digest) {
     by('report-status').textContent = 'No reports could be verified for this dataset.';
   } finally {
     by('report-loading').hidden = true;
+  }
+}
+
+async function loadQuestionOnlyReplies(digest) {
+  const panels = document.querySelectorAll('[data-question-only-replies]');
+  try {
+    const response = await fetch('v4-question-only-replies.json');
+    if (!response.ok) throw new Error('Question-only replies unavailable');
+    const report = await response.json();
+    if (report.dataset !== await digest) throw new Error('Replies belong to another dataset');
+
+    const table = document.createElement('table');
+    const header = table.createTHead().insertRow();
+    for (const label of ['Model and runner', 'Scenes correct', 'Pairs fully correct', 'No valid choice']) {
+      const cell = document.createElement('th');
+      cell.scope = 'col';
+      cell.textContent = label;
+      header.append(cell);
+    }
+    const body = table.createTBody();
+    for (const run of report.runs) {
+      const row = body.insertRow();
+      const model = document.createElement('th');
+      model.scope = 'row';
+      const names = {
+        'gemini-3.1-flash-lite': 'Gemini 3.1 Flash-Lite · API',
+        'gemini-3.5-flash-lite': 'Gemini 3.5 Flash-Lite · API',
+        'gpt-6-luna': 'GPT-6 Luna · Codex CLI',
+      };
+      model.textContent = names[run.model] ?? run.model;
+      row.append(model);
+      const {overall, both_pair_members: pairs} = run.scores;
+      for (const value of [scoreText(overall), scoreText(pairs), overall.invalid + '/' + overall.total]) {
+        row.insertCell().textContent = value;
+      }
+    }
+    const note = document.createElement('p');
+    note.className = 'detail';
+    note.textContent = 'A pair earns credit when both answers are correct. Replies without a single valid option earn zero. The download contains the original replies and the scoring breakdown.';
+    for (const panel of panels) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'scroll';
+      wrapper.append(table.cloneNode(true));
+      panel.replaceChildren(wrapper, note.cloneNode(true));
+    }
+  } catch {
+    for (const panel of panels) panel.textContent = 'The verified question-only results could not be loaded.';
   }
 }
 
