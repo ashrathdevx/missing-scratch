@@ -1389,7 +1389,7 @@ window.addEventListener('hashchange', event => {
 });
 simulate();
 
-function buildJudgePair(replay, pilot, finding) {
+function buildJudgePair(replay, pilot, finding, pairBreakdown = '') {
   const status = by('judge-pair-status');
   const reset = by('judge-reset');
   const summary = by('judge-pair-finding');
@@ -1489,11 +1489,11 @@ function buildJudgePair(replay, pilot, finding) {
       paragraph.textContent = 'Gemini 3.1 Flash-Lite answered Visible on both scenes. In the full with-image run, ' +
         finding.false_visible + '/' + finding.blocked + ' blocked targets were marked visible, and the model repeated ' +
         'the same answer on ' + finding.repeated + '/' + finding.pairs +
-        ' visibility pairs. An inspector relying on a false Visible reply could skip the hidden spot.';
+        ' visibility pairs. ' + pairBreakdown + ' An inspector relying on a false Visible reply could skip the hidden spot.';
       const rows = document.createElement('a');
       rows.className = 'text-link';
-      rows.href = 'model-reports.json';
-      rows.textContent = 'Inspect recorded choices for ' + pair.map(scene => scene.id).join(' and ');
+      rows.href = pairBreakdown ? 'v4-inspection-audit.json' : 'model-reports.json';
+      rows.textContent = pairBreakdown ? 'Inspect all visibility pair outcomes' : 'Inspect recorded choices';
       summary.append(paragraph, rows);
     } else if (pilot?.models.some(model => model.name === 'Gemini 3 Flash Preview' &&
         pair.every(scene => model.rows.some(row => row.case === scene.id && row.mode === 'vision' &&
@@ -1581,9 +1581,9 @@ function renderMatchedPrefix(digest, report) {
 
 async function loadEvidencePair(digest, pilot) {
   const read = name => fetch(name).then(response => response.ok ? response.json() : null).catch(() => null);
-  const [replay, pixels, report, repeats, matched, difficulty] = await Promise.all([
+  const [replay, pixels, report, repeats, matched, difficulty, inspection] = await Promise.all([
     read('replay.json'), read('pixel-audit.json'), read('v4-evidence.json'), read('v4-stability.json'),
-    read('v4-matched-prefix.json'), read('difficulty-holdout-v4.json')
+    read('v4-matched-prefix.json'), read('difficulty-holdout-v4.json'), read('v4-inspection-audit.json')
   ]);
   if (matched?.reports.length) renderMatchedPrefix(digest, matched);
   if (digest && difficulty?.dataset === digest) {
@@ -1595,6 +1595,21 @@ async function loadEvidencePair(digest, pilot) {
     by('difficulty-holdout-link').hidden = false;
   }
   const imageRun = report?.runs.find(run => run.model === 'gemini-3.1-flash-lite' && run.mode === 'vision');
+  let pairBreakdown = '';
+  if (digest && inspection?.dataset_sha256 === digest) {
+    const visibility = inspection.visibility;
+    if (visibility.model === imageRun?.model && visibility.mode === 'vision') {
+      const counts = visibility.counts;
+      pairBreakdown = 'Both answers were correct on ' + counts.both_correct + '/' + visibility.pairs.length +
+        ' pairs and reversed on ' + counts.reversed + '. It answered Blocked twice on ' + counts.both_blocked +
+        ' pairs and Visible twice on ' + counts.both_visible + '.';
+    }
+    const faults = inspection.fault_audit;
+    by('fault-audit-summary').textContent = 'The verifier accepted ' + faults.clean_accepted + '/' + faults.cases.length +
+      ' clean controls. It recovered the expected conflicting answer on ' + faults.outcomes.expected_mismatch +
+      '/' + faults.cases.length + ' planted errors across wrong keys, swapped obstacle letters and swapped repair views.';
+    by('fault-audit').hidden = false;
+  }
   const imageReplies = report?.showcase ?? [];
   const showcaseValid = digest && report?.dataset === digest && pixels?.dataset === digest && imageRun &&
     imageReplies.length === 2 && imageReplies.every(row => pixels.showcase[row.case] &&
@@ -1640,7 +1655,7 @@ async function loadEvidencePair(digest, pilot) {
     by('benchmark-risk-count').textContent = counts.false_visible + '/' + counts.blocked;
     by('benchmark-risk').hidden = false;
     by('v4-finding').textContent = 'Gemini 3.1 Flash-Lite with image marked ' + counts.false_visible + '/' + counts.blocked +
-      ' blocked targets visible and repeated its answer on ' + counts.repeated + '/' + counts.pairs + ' visibility pairs.';
+      ' blocked targets visible and repeated its answer on ' + counts.repeated + '/' + counts.pairs + ' visibility pairs. ' + pairBreakdown;
     const textRun = report.runs.find(run => run.model === imageRun.model && run.mode === 'question-only');
     if (textRun) by('v4-reply-categories').textContent = 'Question only: ' + (textRun.replies.overall.image_requested ?? 0) +
       ' requests for an image, ' + (textRun.replies.overall.blank ?? 0) + ' blank replies and ' +
@@ -1678,7 +1693,7 @@ async function loadEvidencePair(digest, pilot) {
         ({case:row.case, mode:'vision', predicted:replies[row.case]}))});
     }
     buildJudgePair(imageReplies.map(row => ({id:row.case, visible:row.answer === 'Visible',
-      scene:pixels.showcase[row.case]})), {models}, imageRun.visibility);
+      scene:pixels.showcase[row.case]})), {models}, imageRun.visibility, pairBreakdown);
   }
   window.addEventListener('hashchange', routePair);
   routePair();

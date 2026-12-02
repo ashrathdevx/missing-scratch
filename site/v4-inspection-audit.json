@@ -1,0 +1,531 @@
+{
+  "dataset_sha256": "b1bb924611d7c0ef40a68d961309fa939f67535edd72f7a795e2c50859378423",
+  "visibility": {
+    "model": "gemini-3.1-flash-lite",
+    "mode": "vision",
+    "source_sha256": "6d317080c67d07b7dba9b9d02b45a6552b197e28fdf45fa7bfcde5cb44568a2f",
+    "counts": {
+      "both_blocked": 13,
+      "both_visible": 7,
+      "reversed": 7,
+      "both_correct": 7
+    },
+    "pairs": [
+      {
+        "pair": 0,
+        "blocked_case": "0000-0",
+        "clear_case": "0000-1",
+        "blocked_prediction": "Blocked",
+        "clear_prediction": "Blocked",
+        "outcome": "both_blocked"
+      },
+      {
+        "pair": 1,
+        "blocked_case": "0001-0",
+        "clear_case": "0001-1",
+        "blocked_prediction": "Visible",
+        "clear_prediction": "Visible",
+        "outcome": "both_visible"
+      },
+      {
+        "pair": 2,
+        "blocked_case": "0002-0",
+        "clear_case": "0002-1",
+        "blocked_prediction": "Visible",
+        "clear_prediction": "Blocked",
+        "outcome": "reversed"
+      },
+      {
+        "pair": 9,
+        "blocked_case": "0009-0",
+        "clear_case": "0009-1",
+        "blocked_prediction": "Visible",
+        "clear_prediction": "Visible",
+        "outcome": "both_visible"
+      },
+      {
+        "pair": 10,
+        "blocked_case": "0010-0",
+        "clear_case": "0010-1",
+        "blocked_prediction": "Visible",
+        "clear_prediction": "Blocked",
+        "outcome": "reversed"
+      },
+      {
+        "pair": 11,
+        "blocked_case": "0011-0",
+        "clear_case": "0011-1",
+        "blocked_prediction": "Blocked",
+        "clear_prediction": "Visible",
+        "outcome": "both_correct"
+      },
+      {
+        "pair": 18,
+        "blocked_case": "0018-0",
+        "clear_case": "0018-1",
+        "blocked_prediction": "Blocked",
+        "clear_prediction": "Visible",
+        "outcome": "both_correct"
+      },
+      {
+        "pair": 19,
+        "blocked_case": "0019-0",
+        "clear_case": "0019-1",
+        "blocked_prediction": "Visible",
+        "clear_prediction": "Visible",
+        "outcome": "both_visible"
+      },
+      {
+        "pair": 20,
+        "blocked_case": "0020-0",
+        "clear_case": "0020-1",
+        "blocked_prediction": "Blocked",
+        "clear_prediction": "Blocked",
+        "outcome": "both_blocked"
+      },
+      {
+        "pair": 27,
+        "blocked_case": "0027-0",
+        "clear_case": "0027-1",
+        "blocked_prediction": "Blocked",
+        "clear_prediction": "Visible",
+        "outcome": "both_correct"
+      },
+      {
+        "pair": 28,
+        "blocked_case": "0028-0",
+        "clear_case": "0028-1",
+        "blocked_prediction": "Blocked",
+        "clear_prediction": "Blocked",
+        "outcome": "both_blocked"
+      },
+      {
+        "pair": 29,
+        "blocked_case": "0029-0",
+        "clear_case": "0029-1",
+        "blocked_prediction": "Blocked",
+        "clear_prediction": "Visible",
+        "outcome": "both_correct"
+      },
+      {
+        "pair": 36,
+        "blocked_case": "0036-0",
+        "clear_case": "0036-1",
+        "blocked_prediction": "Blocked",
+        "clear_prediction": "Blocked",
+        "outcome": "both_blocked"
+      },
+      {
+        "pair": 37,
+        "blocked_case": "0037-0",
+        "clear_case": "0037-1",
+        "blocked_prediction": "Visible",
+        "clear_prediction": "Blocked",
+        "outcome": "reversed"
+      },
+      {
+        "pair": 38,
+        "blocked_case": "0038-0",
+        "clear_case": "0038-1",
+        "blocked_prediction": "Blocked",
+        "clear_prediction": "Blocked",
+        "outcome": "both_blocked"
+      },
+      {
+        "pair": 45,
+        "blocked_case": "0045-0",
+        "clear_case": "0045-1",
+        "blocked_prediction": "Blocked",
+        "clear_prediction": "Blocked",
+        "outcome": "both_blocked"
+      },
+      {
+        "pair": 46,
+        "blocked_case": "0046-0",
+        "clear_case": "0046-1",
+        "blocked_prediction": "Blocked",
+        "clear_prediction": "Blocked",
+        "outcome": "both_blocked"
+      },
+      {
+        "pair": 47,
+        "blocked_case": "0047-0",
+        "clear_case": "0047-1",
+        "blocked_prediction": "Visible",
+        "clear_prediction": "Blocked",
+        "outcome": "reversed"
+      },
+      {
+        "pair": 54,
+        "blocked_case": "0054-0",
+        "clear_case": "0054-1",
+        "blocked_prediction": "Blocked",
+        "clear_prediction": "Blocked",
+        "outcome": "both_blocked"
+      },
+      {
+        "pair": 55,
+        "blocked_case": "0055-0",
+        "clear_case": "0055-1",
+        "blocked_prediction": "Blocked",
+        "clear_prediction": "Blocked",
+        "outcome": "both_blocked"
+      },
+      {
+        "pair": 56,
+        "blocked_case": "0056-0",
+        "clear_case": "0056-1",
+        "blocked_prediction": "Blocked",
+        "clear_prediction": "Blocked",
+        "outcome": "both_blocked"
+      },
+      {
+        "pair": 63,
+        "blocked_case": "0063-0",
+        "clear_case": "0063-1",
+        "blocked_prediction": "Visible",
+        "clear_prediction": "Visible",
+        "outcome": "both_visible"
+      },
+      {
+        "pair": 64,
+        "blocked_case": "0064-0",
+        "clear_case": "0064-1",
+        "blocked_prediction": "Visible",
+        "clear_prediction": "Visible",
+        "outcome": "both_visible"
+      },
+      {
+        "pair": 65,
+        "blocked_case": "0065-0",
+        "clear_case": "0065-1",
+        "blocked_prediction": "Blocked",
+        "clear_prediction": "Visible",
+        "outcome": "both_correct"
+      },
+      {
+        "pair": 72,
+        "blocked_case": "0072-0",
+        "clear_case": "0072-1",
+        "blocked_prediction": "Blocked",
+        "clear_prediction": "Blocked",
+        "outcome": "both_blocked"
+      },
+      {
+        "pair": 73,
+        "blocked_case": "0073-0",
+        "clear_case": "0073-1",
+        "blocked_prediction": "Blocked",
+        "clear_prediction": "Blocked",
+        "outcome": "both_blocked"
+      },
+      {
+        "pair": 74,
+        "blocked_case": "0074-0",
+        "clear_case": "0074-1",
+        "blocked_prediction": "Visible",
+        "clear_prediction": "Blocked",
+        "outcome": "reversed"
+      },
+      {
+        "pair": 81,
+        "blocked_case": "0081-0",
+        "clear_case": "0081-1",
+        "blocked_prediction": "Blocked",
+        "clear_prediction": "Visible",
+        "outcome": "both_correct"
+      },
+      {
+        "pair": 82,
+        "blocked_case": "0082-0",
+        "clear_case": "0082-1",
+        "blocked_prediction": "Visible",
+        "clear_prediction": "Visible",
+        "outcome": "both_visible"
+      },
+      {
+        "pair": 83,
+        "blocked_case": "0083-0",
+        "clear_case": "0083-1",
+        "blocked_prediction": "Visible",
+        "clear_prediction": "Blocked",
+        "outcome": "reversed"
+      },
+      {
+        "pair": 90,
+        "blocked_case": "0090-0",
+        "clear_case": "0090-1",
+        "blocked_prediction": "Visible",
+        "clear_prediction": "Blocked",
+        "outcome": "reversed"
+      },
+      {
+        "pair": 91,
+        "blocked_case": "0091-0",
+        "clear_case": "0091-1",
+        "blocked_prediction": "Visible",
+        "clear_prediction": "Visible",
+        "outcome": "both_visible"
+      },
+      {
+        "pair": 92,
+        "blocked_case": "0092-0",
+        "clear_case": "0092-1",
+        "blocked_prediction": "Blocked",
+        "clear_prediction": "Blocked",
+        "outcome": "both_blocked"
+      },
+      {
+        "pair": 99,
+        "blocked_case": "0099-0",
+        "clear_case": "0099-1",
+        "blocked_prediction": "Blocked",
+        "clear_prediction": "Visible",
+        "outcome": "both_correct"
+      }
+    ]
+  },
+  "fault_audit": {
+    "selection": "Both members of the lowest numbered pair per task and difficulty.",
+    "clean_accepted": 18,
+    "outcomes": {
+      "expected_mismatch": 18
+    },
+    "cases": [
+      {
+        "case": "0000-0",
+        "task": "visibility",
+        "difficulty": "easy",
+        "source_png_sha256": "3d2428c9c944b93dea201cc73f673eafcc7a78f48150a903da6d17714e506190",
+        "clean": "accepted",
+        "fault": "wrong_key",
+        "pixels_changed": false,
+        "submitted_key": "Visible",
+        "expected_from_pixels": "Blocked",
+        "result": "expected_mismatch",
+        "reason": "Decoded answer 'Blocked' differs from key 'Visible'"
+      },
+      {
+        "case": "0000-1",
+        "task": "visibility",
+        "difficulty": "easy",
+        "source_png_sha256": "c0f1b31b024936066272023ef673169bcc53dc9c8e571d86e2eeb9dbcf334716",
+        "clean": "accepted",
+        "fault": "wrong_key",
+        "pixels_changed": false,
+        "submitted_key": "Blocked",
+        "expected_from_pixels": "Visible",
+        "result": "expected_mismatch",
+        "reason": "Decoded answer 'Visible' differs from key 'Blocked'"
+      },
+      {
+        "case": "0001-0",
+        "task": "visibility",
+        "difficulty": "medium",
+        "source_png_sha256": "c8cc6035ab76b2b3bfc47e6157eba57411b8dd59d44b19976b70b97319209421",
+        "clean": "accepted",
+        "fault": "wrong_key",
+        "pixels_changed": false,
+        "submitted_key": "Visible",
+        "expected_from_pixels": "Blocked",
+        "result": "expected_mismatch",
+        "reason": "Decoded answer 'Blocked' differs from key 'Visible'"
+      },
+      {
+        "case": "0001-1",
+        "task": "visibility",
+        "difficulty": "medium",
+        "source_png_sha256": "32950cac56c242e5aa6cbf683d047d900e1d737fb5ff8d485e514738c76191ef",
+        "clean": "accepted",
+        "fault": "wrong_key",
+        "pixels_changed": false,
+        "submitted_key": "Blocked",
+        "expected_from_pixels": "Visible",
+        "result": "expected_mismatch",
+        "reason": "Decoded answer 'Visible' differs from key 'Blocked'"
+      },
+      {
+        "case": "0002-0",
+        "task": "visibility",
+        "difficulty": "hard",
+        "source_png_sha256": "1db07d25ecfd6442de9fa31dab7b5c3d1ba98f7f34b8e17eb58e0d12c7eb8f8b",
+        "clean": "accepted",
+        "fault": "wrong_key",
+        "pixels_changed": false,
+        "submitted_key": "Visible",
+        "expected_from_pixels": "Blocked",
+        "result": "expected_mismatch",
+        "reason": "Decoded answer 'Blocked' differs from key 'Visible'"
+      },
+      {
+        "case": "0002-1",
+        "task": "visibility",
+        "difficulty": "hard",
+        "source_png_sha256": "2bcb32d5464e67a8a76ddf9b77a25389c52bd498a469e4ba633bb336d7802cd6",
+        "clean": "accepted",
+        "fault": "wrong_key",
+        "pixels_changed": false,
+        "submitted_key": "Blocked",
+        "expected_from_pixels": "Visible",
+        "result": "expected_mismatch",
+        "reason": "Decoded answer 'Visible' differs from key 'Blocked'"
+      },
+      {
+        "case": "0003-0",
+        "task": "blocker",
+        "difficulty": "easy",
+        "source_png_sha256": "d7f0d15c4580392ba447a96b279aef6f686993688002467ab8482f1e60696ba5",
+        "clean": "accepted",
+        "fault": "swapped_obstacle_letters",
+        "pixels_changed": true,
+        "submitted_key": "A",
+        "expected_from_pixels": "B",
+        "result": "expected_mismatch",
+        "reason": "Decoded answer 'B' differs from key 'A'"
+      },
+      {
+        "case": "0003-1",
+        "task": "blocker",
+        "difficulty": "easy",
+        "source_png_sha256": "ca9931046eecb5edfb9d823503d0604117a50e84fba7ae3e9e0470ac1c944beb",
+        "clean": "accepted",
+        "fault": "swapped_obstacle_letters",
+        "pixels_changed": true,
+        "submitted_key": "B",
+        "expected_from_pixels": "A",
+        "result": "expected_mismatch",
+        "reason": "Decoded answer 'A' differs from key 'B'"
+      },
+      {
+        "case": "0004-0",
+        "task": "blocker",
+        "difficulty": "medium",
+        "source_png_sha256": "ca88595f40060bb004f809d140f355581d36ae106d36473a78aa5c8d92b65da5",
+        "clean": "accepted",
+        "fault": "swapped_obstacle_letters",
+        "pixels_changed": true,
+        "submitted_key": "A",
+        "expected_from_pixels": "B",
+        "result": "expected_mismatch",
+        "reason": "Decoded answer 'B' differs from key 'A'"
+      },
+      {
+        "case": "0004-1",
+        "task": "blocker",
+        "difficulty": "medium",
+        "source_png_sha256": "d4a1743a025cb2587c074383d29268820cf8ced25588819d9a0d0531561148e4",
+        "clean": "accepted",
+        "fault": "swapped_obstacle_letters",
+        "pixels_changed": true,
+        "submitted_key": "B",
+        "expected_from_pixels": "A",
+        "result": "expected_mismatch",
+        "reason": "Decoded answer 'A' differs from key 'B'"
+      },
+      {
+        "case": "0005-0",
+        "task": "blocker",
+        "difficulty": "hard",
+        "source_png_sha256": "a064d6f65b0a9a7d6183c5d093d53643af2698e83c3111ce79f0d75dde279429",
+        "clean": "accepted",
+        "fault": "swapped_obstacle_letters",
+        "pixels_changed": true,
+        "submitted_key": "A",
+        "expected_from_pixels": "B",
+        "result": "expected_mismatch",
+        "reason": "Decoded answer 'B' differs from key 'A'"
+      },
+      {
+        "case": "0005-1",
+        "task": "blocker",
+        "difficulty": "hard",
+        "source_png_sha256": "e91a7cd2a2e50f28de20234c9e3e5d9bb6e5eee28838f0197191a8e45bdc294a",
+        "clean": "accepted",
+        "fault": "swapped_obstacle_letters",
+        "pixels_changed": true,
+        "submitted_key": "B",
+        "expected_from_pixels": "A",
+        "result": "expected_mismatch",
+        "reason": "Decoded answer 'A' differs from key 'B'"
+      },
+      {
+        "case": "0006-0",
+        "task": "repair",
+        "difficulty": "easy",
+        "source_png_sha256": "ba1b47ca94735a1c1c6dc5263a74a8749d24c412a81e0a70d45c902a83993a9c",
+        "clean": "accepted",
+        "fault": "swapped_repair_views",
+        "pixels_changed": true,
+        "submitted_key": "Move obstacle A",
+        "expected_from_pixels": "Move obstacle B",
+        "result": "expected_mismatch",
+        "reason": "Decoded answer 'Move obstacle B' differs from key 'Move obstacle A'"
+      },
+      {
+        "case": "0006-1",
+        "task": "repair",
+        "difficulty": "easy",
+        "source_png_sha256": "2aad038cbd4399007d5f0c51ffb13711a4b9298aec91301240012945539cc20b",
+        "clean": "accepted",
+        "fault": "swapped_repair_views",
+        "pixels_changed": true,
+        "submitted_key": "Move obstacle B",
+        "expected_from_pixels": "Move obstacle A",
+        "result": "expected_mismatch",
+        "reason": "Decoded answer 'Move obstacle A' differs from key 'Move obstacle B'"
+      },
+      {
+        "case": "0007-0",
+        "task": "repair",
+        "difficulty": "medium",
+        "source_png_sha256": "76e2effd09fb771257b1803786b8decc4e5be926e2225d9c3d63ddb718bbb760",
+        "clean": "accepted",
+        "fault": "swapped_repair_views",
+        "pixels_changed": true,
+        "submitted_key": "Move obstacle B",
+        "expected_from_pixels": "Move obstacle A",
+        "result": "expected_mismatch",
+        "reason": "Decoded answer 'Move obstacle A' differs from key 'Move obstacle B'"
+      },
+      {
+        "case": "0007-1",
+        "task": "repair",
+        "difficulty": "medium",
+        "source_png_sha256": "c9416de28fd3a0e87e72e1aa90ba3c3f70be0cea532b72b9843a62ed7baccc3b",
+        "clean": "accepted",
+        "fault": "swapped_repair_views",
+        "pixels_changed": true,
+        "submitted_key": "Move obstacle A",
+        "expected_from_pixels": "Move obstacle B",
+        "result": "expected_mismatch",
+        "reason": "Decoded answer 'Move obstacle B' differs from key 'Move obstacle A'"
+      },
+      {
+        "case": "0008-0",
+        "task": "repair",
+        "difficulty": "hard",
+        "source_png_sha256": "90385e7828ca8cfc37364577978e69a69fc20d85c28baf756b9c9d0546ffab34",
+        "clean": "accepted",
+        "fault": "swapped_repair_views",
+        "pixels_changed": true,
+        "submitted_key": "Move obstacle A",
+        "expected_from_pixels": "Move obstacle B",
+        "result": "expected_mismatch",
+        "reason": "Decoded answer 'Move obstacle B' differs from key 'Move obstacle A'"
+      },
+      {
+        "case": "0008-1",
+        "task": "repair",
+        "difficulty": "hard",
+        "source_png_sha256": "e1ab07f787876cbabaf833f2a0bc2372785f051179a1dee59b1bfae3deb2332a",
+        "clean": "accepted",
+        "fault": "swapped_repair_views",
+        "pixels_changed": true,
+        "submitted_key": "Move obstacle B",
+        "expected_from_pixels": "Move obstacle A",
+        "result": "expected_mismatch",
+        "reason": "Decoded answer 'Move obstacle A' differs from key 'Move obstacle B'"
+      }
+    ]
+  }
+}
