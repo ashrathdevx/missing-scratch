@@ -1092,7 +1092,7 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
 }
 .judge-scenes article { min-width: 0; }
 .judge-scenes h3 { margin: .45rem 0; font-size: 1rem; }
-.judge-diagram { border-radius: 10px; overflow: hidden; }
+.judge-diagram { position: relative; border-radius: 10px; overflow: hidden; }
 .judge-diagram img { width: 100%; height: auto; }
 .judge-choices { margin-top: .6rem; grid-template-columns: repeat(2,minmax(0,1fr)); }
 .judge-actions { margin-top: 14px; }
@@ -1235,8 +1235,6 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
 .scene-readout ul { list-style: none; padding: 0; margin: 0; display: flex; gap: .25rem .4rem; flex-wrap: wrap; min-width: 0; }
 .scene-readout li { border-radius: 4px; background: #28433d; color: #fff; padding: .22rem .42rem; font-size: .73rem; line-height: 1.3; overflow-wrap: anywhere; }
 .scene-readout li[data-grade="wrong"] { background: #623d36; }
-.judge-scenes .scene-readout { border-radius: 9px 9px 0 0; }
-.judge-scenes .scene-readout:not([hidden]) + .judge-diagram { border-start-start-radius: 0; border-start-end-radius: 0; }
 
 #lab-stage:not([hidden]) {
   display: grid;
@@ -1391,9 +1389,9 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
   margin-block: .85rem;
 }
 
-#practice-scene-readout:not([hidden]) {
+:is(#practice-scene-readout, .judge-scene-readout):not([hidden]) {
   position: absolute;
-  inset: 48px auto auto 14px;
+  inset: var(--scene-readout-top, 48px) auto auto var(--scene-readout-left, 14px);
   z-index: 2;
   display: block;
   max-width: calc(100% - 16px);
@@ -1402,12 +1400,13 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
   background: none;
   pointer-events: none;
 }
-#practice-scene-readout ul { justify-items: start; gap: 3px; }
-#practice-scene-readout li {
+:is(#practice-scene-readout, .judge-scene-readout) ul { display: grid; justify-items: start; gap: 3px; }
+:is(#practice-scene-readout, .judge-scene-readout) li {
   padding: 3px 7px;
   background: rgb(13 25 34 / 90%);
   font-size: clamp(.875rem, 1.25vw, 1rem);
 }
+.judge-scene-readout { --scene-readout-top: 12px; --scene-readout-left: 12px; }
 @media (min-width: 1021px) {
   #sim-workspace[data-practice-view]:not([hidden]) {
     grid-template-columns: minmax(0, 3.5fr) minmax(270px, 1fr);
@@ -1446,7 +1445,7 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
 .evidence-question { font-size: 1.2em; font-weight: 650; }
 .evidence-page :is(.detail, .judge-result, .comparison-row p, .comparison-empty) { font-size: 1em; }
 .evidence-page :is(.judge-scenes, .judge-response-rail) h3 { font-size: 1.1em; }
-.evidence-page :is(.comparison-label, .comparison-status, .scene-readout li, .scene-readout-result span) { font-size: .9em; }
+.evidence-page :is(.comparison-label, .comparison-status) { font-size: .9em; }
 .evidence-page .judge-actions {
   justify-content: space-between;
   border-top: 1px solid var(--line);
