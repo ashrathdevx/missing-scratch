@@ -16,6 +16,8 @@ Move one carton. Keep the camera, mirror, target, and second carton fixed. The c
 
 In a workcell, a false **Visible** answer could let a required inspection point go unchecked. The live challenge shows the original diagrams and reveals the verified path after both predictions. The annotated figure uses the decoded geometry from the PNG audit. [Original blocked diagram](datasets/v4/images/0001-0.png) · [Original clear diagram](datasets/v4/images/0001-1.png) · [PNG audit](site/pixel-audit.json)
 
+Across all **34 visibility pairs**, Gemini 3.1 Flash-Lite with images got both scenes right on **7/34**. It reversed the two answers on 7 pairs, called both scenes blocked on 13, and called both visible on 7. That accounts for all 68 scenes and shows how 34/68 correct individual answers translate into just 7 completely correct pairs. [All 34 pair IDs and recorded choices](site/v4-inspection-audit.json)
+
 ## What the models got wrong
 
 All three API models answered the same 200 questions in both modes. A strict pair earns credit when both answers are correct.
@@ -44,6 +46,12 @@ GPT-6 Luna answered the same 200 frozen questions through Codex CLI without imag
 4. **Expose the proof.** The judge demo reveals the computed ray after prediction. The public evidence includes the manifest, PNGs, case-level choices, original question-only replies, and runnable score verification.
 
 [Generator](scratch/build.py) · [Geometry](scratch/geometry.py) · [PNG audit](site/pixel-audit.json) · [Release manifest](datasets/v4/cases.json) · [Live API](https://missing-scratch-five.vercel.app/docs)
+
+### Can the PNG verifier catch a planted error?
+
+We took both members of the lowest-numbered pair in each of nine task and difficulty combinations. The verifier accepted all **18/18 clean controls**. We flipped six visibility keys, exchanged the printed obstacle letters in six diagrams, and exchanged the two repair views beneath their original captions in six diagrams. For **6/6 cases in each group**, the pixel verifier recovered the specific conflicting answer we predicted. The wrong-key controls used identical image bytes. The two visual edits were tested directly in memory after the original PNG hash was checked. This audit covers these three error types on this sample. [Per-case inputs, expected answers and rejection reasons](site/v4-inspection-audit.json)
+
+With the repository dependencies installed, run `python -m scratch.inspection_audit` to reproduce the pair counts and fault report offline.
 
 ## What is established and what is pending
 
