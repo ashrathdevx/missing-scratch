@@ -110,29 +110,32 @@ def verify(dataset, site):
     require(min(shared_counts) == shared['candidate_scenes'], 'Shared cohort exceeds a recorded mode')
 
     text_runs = read('v4-question-only-replies')['runs']
-    text_identities = {
-        ('gemini', 'gemini-3.1-flash-lite'),
-        ('gemini', 'gemini-3.5-flash-lite'),
-        ('codex-cli', 'gpt-6-luna'),
+    image_runs = read('v4-codex-image-replies')['runs']
+    reply_identities = {
+        ('gemini', 'gemini-3.1-flash-lite', 'question-only'),
+        ('gemini', 'gemini-3.5-flash-lite', 'question-only'),
+        ('codex-cli', 'gpt-6-luna', 'question-only'),
+        ('codex-cli', 'gpt-6-luna', 'vision'),
     }
-    require(len(text_runs) == len(text_identities), 'Wrong number of published question-only runs')
+    require(len(text_runs) == 3 and len(image_runs) == 1
+            and all(run['mode'] == 'question-only' for run in text_runs)
+            and image_runs[0]['mode'] == 'vision', 'Wrong coverage for published original replies')
     full_reports = {(run['provider'], run['model']): run for run in full}
     failure_reports = {(run['provider'], run['model'], run['mode']): run for run in evidence['runs']}
-    for run in text_runs:
-        identity = (run['provider'], run['model'])
-        require(identity in text_identities and run['mode'] == 'question-only',
-                'Unexpected or duplicate published question-only run')
-        text_identities.remove(identity)
+    for run in text_runs + image_runs:
+        identity = (run['provider'], run['model'], run['mode'])
+        require(identity in reply_identities, 'Unexpected or duplicate published reply run')
+        reply_identities.remove(identity)
         replies = run['replies']
         require([row['id'] for row in replies] == list(manifest)
                 and all(isinstance(row['response'], str) for row in replies),
-                'Published question-only replies must match the complete frozen case order')
+                'Published original replies must match the complete frozen case order')
         summary = summarize(cases, replies)
         require(all(run[key] == value for key, value in summary.items()),
-                'Published question-only replies do not reproduce their summary')
+                'Published original replies do not reproduce their summary')
         if identity[0] == 'gemini':
-            official = full_reports[identity]['modes']['question-only']
-            failures = failure_reports[(*identity, 'question-only')]['replies']
+            official = full_reports[identity[:2]]['modes']['question-only']
+            failures = failure_reports[identity]['replies']
             require(all(run[key] == official[key] for key in ('source_sha256', 'choices', 'scores'))
                     and failures == run['categories'],
                     'Published Gemini replies differ from the official benchmark')
@@ -161,7 +164,7 @@ def verify(dataset, site):
             require(run[key] == expected, 'Repeat agreement or recurring failure differs from the case choices')
     return dict(manifest_sha256=digest, successful_replies=sum(received.values()), complete_modes=len(completed),
                 shared_scenes=len(cohort), shared_pairs=len(cohort) // 2, repeat_trial_modes=trials,
-                codex_cli_replies=len(cases), public_question_only_replies=len(text_runs) * len(cases))
+                codex_cli_replies=2 * len(cases), public_question_only_replies=len(text_runs) * len(cases))
 
 
 def main():

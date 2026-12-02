@@ -17,6 +17,11 @@ function route() {
   }
   if (currentPage && currentPage !== page) window.scrollTo(0, 0);
   currentPage = page;
+  if (slug === 'evidence' && section === 'replies') {
+    requestAnimationFrame(() => {
+      if (location.hash === '#evidence/replies') scrollToSection(by('evidence-replies'));
+    });
+  }
 }
 
 // Clip a segment against the obstacle rectangle in the planner coordinate space.
@@ -729,7 +734,7 @@ function clearSceneReadout(readout) {
 }
 
 function renderSceneReadout(readout, scene, pilot) {
-  if (readout.matches('#practice-scene-readout, .judge-scene-readout')) {
+  if (readout.id === 'practice-scene-readout') {
     const replies = document.createElement('ul');
     replies.setAttribute('aria-label', 'Recorded model answers');
     const rows = recordedSceneReplies(scene, pilot).filter(({row}) => row.mode === 'vision');
@@ -766,30 +771,20 @@ function renderSceneReadout(readout, scene, pilot) {
       ['Gemini', model => model.provider === 'gemini'],
       ['Groq', model => model.provider === 'groq'],
     ];
-    for (const [label, matches] of requestedModels) {
-      for (const {model, row} of imageReplies.filter(({model}) => matches(model))) {
-        appendReply(model, row);
-      }
-      if (!imageReplies.some(({model}) => matches(model))) {
-        const item = document.createElement('li');
-        item.dataset.grade = 'missing';
-        item.textContent = label + ' · No recorded image answer for this case';
-        replies.append(item);
-      }
-    }
-    for (const {model, row} of imageReplies) {
-      if (!requestedModels.some(([, matches]) => matches(model))) appendReply(model, row);
-    }
-    readout.append(replies);
-
-    function appendReply(model, row) {
+    const ordered = readout.classList.contains('judge-scene-readout') ? imageReplies :
+      requestedModels.flatMap(([, matches]) => imageReplies.filter(({model}) => matches(model)))
+        .concat(imageReplies.filter(({model}) => !requestedModels.some(([, matches]) => matches(model))));
+    for (const {model, row} of ordered) {
       const value = pilotPrediction(row, scene);
       const item = document.createElement('li');
       item.dataset.grade = value === 'Invalid response' ? 'invalid' : value === scene.answer ? 'correct' : 'wrong';
-      item.textContent = (model.provider === 'groq' ? 'Groq · ' : '') + pilotModelName(model) + ' · ' +
+      item.textContent = (model.provider === 'groq' ? 'Groq · ' : '') + pilotModelName(model) +
+        (model.runner && model.runner !== 'API' ? ' · ' + model.runner : '') + ' · ' +
         (value === 'Invalid response' && !(row.predicted ?? '').trim() ? 'Blank reply' : value);
       replies.append(item);
     }
+    readout.append(replies);
+
   }
   readout.hidden = false;
 }
@@ -869,7 +864,8 @@ function renderComparison(card, {scene, choice, proof, pilot, explain}) {
       if (!invalid) name.append(' · Option ' + raw);
       addResult(group, 'model', name, invalid ? (raw ? 'Invalid response' : 'Blank reply') : answer,
         invalid ? (raw ? 'Recorded reply “' + raw + '” does not match an offered option.' : 'No option was recorded in the reply.') :
-          (correct ? 'Why this answer matches. ' : 'Why this answer misses. ') + (explain?.(answer) ?? (Array.isArray(proof) ? proof.join(' ') : proof)),
+          pilot?.scope === 'Frozen V4' ? '' :
+            (correct ? 'Why this answer matches. ' : 'Why this answer misses. ') + (explain?.(answer) ?? (Array.isArray(proof) ? proof.join(' ') : proof)),
         invalid ? 'No point' : correct ? 'Correct' : 'Incorrect');
     }
     card.append(group);
@@ -993,13 +989,15 @@ function renderRoundTally(round, container) {
   container.replaceChildren(heading, scores, rule);
 }
 
-function buildLab(pilot, geometry = {}) {
+function buildLab(pilot, geometry = {}, luna = null) {
   const round = makeInspectionRound(pilot);
+  const frozenRecords = luna ? {scope:'Recorded V4 evaluations',
+    models:[...(pilot?.models ?? []).filter(model => model.name !== 'gpt-6-luna'), luna]} : pilot;
   const roundHref = scene => '#lab/round/' + scene.id;
   const roundTally = by('round-tally');
   const roundNext = by('round-next');
   const roundControls = by('round-controls');
-  const covered = new Set(pilot?.models.flatMap(model => model.rows.map(row => row.case)) ?? []);
+  const covered = new Set(frozenRecords?.models.flatMap(model => model.rows.map(row => row.case)) ?? []);
   if (covered.size) {
     const picker = by('lab-picker');
     picker.replaceChildren();
@@ -1074,7 +1072,8 @@ function buildLab(pilot, geometry = {}) {
       'Answer the question, then compare your result with the recorded model answers.';
     const practiceCase = practice ? practiceComparison(casePath, scenario) : null;
     by('lab-scope').textContent = inRound ? 'Six frozen V4 pilot scenes. The recorded comparison uses the image for each scene.' : practice ? 'Simulator practice pilot. These replies are separate from the frozen benchmark.' :
-      covered.size ? 'Recorded pilot covers ' + covered.size + ' scenes. The full benchmark run is incomplete.' : 'No verified pilot results are available.';
+      luna ? 'GPT-6 Luna has recorded image and question-only answers for all ' + covered.size + ' frozen cases.' :
+      covered.size ? 'Earlier pilot replies cover ' + covered.size + ' frozen cases.' : 'No verified pilot results are available.';
     if (practice) {
       scene = practiceCase.scene;
       openSimulation('simulator/' + casePath,true);
@@ -1130,7 +1129,7 @@ function buildLab(pilot, geometry = {}) {
         optics.replaceChildren(sightline.ray);
         optics.hidden = false;
       }
-      const records = practice ? practiceCase.pilot : inRound ? {models:round.models} : pilot;
+      const records = practice ? practiceCase.pilot : inRound ? {models:round.models} : frozenRecords;
       if (!practice) renderSceneReadout(by('lab-scene-readout'), scene, records);
       renderComparison(result, {scene, choice, pilot:records,
         proof:practice ? practiceSteps(scenario) : sightline?.steps ?? frozenProof(scene),
@@ -1438,8 +1437,7 @@ function buildJudgePair(replay, pilot, finding, pairBreakdown = '') {
       updatePredictionStatus();
       if (cards.every(item => item.selected !== null)) revealPair(view);
     });
-    diagram.append(readout);
-    card.append(title, diagram);
+    card.append(title, diagram, readout);
     if (pilot?.models.some(model => model.rows.some(row => row.case === scene.id))) {
       response.append(exactBenchmarkInput(scene, {pair:true}));
     }
@@ -1547,9 +1545,7 @@ function renderMatchedPrefix(digest, report) {
   const transitions = by('matched-prefix-transitions');
   const percentage = value => (value * 100).toFixed(1);
   for (const {model, modes, transitions: changes, matched_comparison: comparison} of report.reports) {
-    const name = model === 'qwen/qwen3.8-27b' ? 'Groq · Qwen 3.8 27B' :
-      model === 'gemini-3.1-flash-lite' ? 'Gemini 3.1 Flash-Lite' :
-      model === 'gemini-3.5-flash-lite' ? 'Gemini 3.5 Flash-Lite' : model;
+    const name = evaluationModelName({model});
     for (const [mode, {scores, visibility}] of Object.entries(modes)) {
       const row = document.createElement('tr');
       const label = document.createElement('th');
@@ -1581,9 +1577,9 @@ function renderMatchedPrefix(digest, report) {
 
 async function loadEvidencePair(digest, pilot) {
   const read = name => fetch(name).then(response => response.ok ? response.json() : null).catch(() => null);
-  const [replay, pixels, report, repeats, matched, difficulty, inspection] = await Promise.all([
+  const [replay, pixels, report, repeats, matched, difficulty, inspection, luna] = await Promise.all([
     read('replay.json'), read('pixel-audit.json'), read('v4-evidence.json'), read('v4-stability.json'),
-    read('v4-matched-prefix.json'), read('difficulty-holdout-v4.json'), read('v4-inspection-audit.json')
+    read('v4-matched-prefix.json'), read('difficulty-holdout-v4.json'), read('v4-inspection-audit.json'), frozenLuna(digest)
   ]);
   if (matched?.reports.length) renderMatchedPrefix(digest, matched);
   if (digest && difficulty?.dataset === digest) {
@@ -1651,15 +1647,18 @@ async function loadEvidencePair(digest, pilot) {
     }
   }
   if (showcaseValid) {
-    const counts = imageRun.visibility;
-    by('benchmark-risk-count').textContent = counts.false_visible + '/' + counts.blocked;
+    const imageRuns = report.runs.filter(run => run.mode === 'vision');
+    const total = imageRuns.reduce((sum, run) => sum + run.visibility.false_visible, 0);
+    const blocked = imageRuns.reduce((sum, run) => sum + run.visibility.blocked, 0);
+    by('benchmark-risk-count').textContent = total + '/' + blocked;
+    by('benchmark-risk-scope').textContent = 'Direct API replies with images. Each model saw the same ' +
+      imageRun.visibility.blocked + ' blocked scenes.';
+    by('benchmark-risk-models').replaceChildren(...imageRuns.map(run => {
+      const item = document.createElement('li');
+      item.textContent = evaluationModelName(run) + ' · ' + run.visibility.false_visible + '/' + run.visibility.blocked;
+      return item;
+    }));
     by('benchmark-risk').hidden = false;
-    by('v4-finding').textContent = 'Gemini 3.1 Flash-Lite with image marked ' + counts.false_visible + '/' + counts.blocked +
-      ' blocked targets visible and repeated its answer on ' + counts.repeated + '/' + counts.pairs + ' visibility pairs. ' + pairBreakdown;
-    const textRun = report.runs.find(run => run.model === imageRun.model && run.mode === 'question-only');
-    if (textRun) by('v4-reply-categories').textContent = 'Question only: ' + (textRun.replies.overall.image_requested ?? 0) +
-      ' requests for an image, ' + (textRun.replies.overall.blank ?? 0) + ' blank replies and ' +
-      (textRun.replies.overall.invalid_other ?? 0) + ' other invalid replies.';
     const pct = value => (100 * value).toFixed(1) + '%';
     by('v4-baselines').replaceChildren(...Object.entries(report.random_choice).map(([task, entry]) => {
       const item = document.createElement('li');
@@ -1668,7 +1667,6 @@ async function loadEvidencePair(digest, pilot) {
         pct(entry.strict_pair_accuracy) + ' across ' + entry.pairs + ' strict pairs';
       return item;
     }));
-    by('v4-controls').hidden = false;
   }
   let selection;
   function routePair() {
@@ -1684,19 +1682,43 @@ async function loadEvidencePair(digest, pilot) {
       buildJudgePair(replay ?? [], pilot);
       return;
     }
-    const models = [{name:'Gemini 3.1 Flash-Lite', provider:'gemini', rows:imageReplies.map(row =>
-      ({case:row.case, mode:'vision', predicted:row.reply}))}];
-    const groq = matched?.dataset === digest && matched.reports.find(run => run.model === 'qwen/qwen3.8-27b');
-    const replies = groq?.modes.vision.showcase;
-    if (replies && imageReplies.every(row => typeof replies[row.case] === 'string')) {
-      models.push({name:'Qwen 3.8 27B', provider:'groq', rows:imageReplies.map(row =>
-        ({case:row.case, mode:'vision', predicted:replies[row.case]}))});
+    const fullRuns = matched?.dataset === digest ? matched.reports : [];
+    const models = fullRuns.flatMap(run => {
+      const replies = run.modes.vision.showcase;
+      if (!replies || imageReplies.some(row => typeof replies[row.case] !== 'string')) return [];
+      return [{name:evaluationModelName(run).replace(/^Groq · /, ''), provider:run.provider, runner:'API', rows:imageReplies.map(row =>
+        ({case:row.case, mode:'vision', predicted:replies[row.case]}))}];
+    });
+    if (!models.some(model => model.name === 'Gemini 3.1 Flash-Lite')) {
+      models.unshift({name:'Gemini 3.1 Flash-Lite', provider:'gemini', rows:imageReplies.map(row =>
+        ({case:row.case, mode:'vision', predicted:row.reply}))});
     }
+    if (luna) models.push(luna);
     buildJudgePair(imageReplies.map(row => ({id:row.case, visible:row.answer === 'Visible',
-      scene:pixels.showcase[row.case]})), {models}, imageRun.visibility, pairBreakdown);
+      scene:pixels.showcase[row.case]})), {models, scope:"Frozen V4"}, imageRun.visibility, pairBreakdown);
   }
   window.addEventListener('hashchange', routePair);
   routePair();
+}
+
+async function loadReplyArchive(file) {
+  try {
+    const response = await fetch(file);
+    return response.ok ? await response.json() : null;
+  } catch {
+    return null;
+  }
+}
+const codexImageReady = loadReplyArchive('v4-codex-image-replies.json');
+const questionOnlyReady = loadReplyArchive('v4-question-only-replies.json');
+
+async function frozenLuna(digest) {
+  const [image, text] = await Promise.all([codexImageReady, questionOnlyReady]);
+  const runs = [image, text].flatMap(archive => digest && archive?.dataset === digest
+    ? archive.runs.filter(run => run.provider === 'codex-cli') : []);
+  if (!runs.length) return null;
+  return {name:'gpt-6-luna', provider:'openai', runner:'Codex CLI', rows:runs.flatMap(run =>
+    run.replies.map(row => ({case:row.id, mode:run.mode, predicted:row.response})))};
 }
 
 const practicePilotReady = fetch('practice-pilot.json')
@@ -1730,16 +1752,15 @@ fetch('cases.json').then(response => {
   by('landing-pairs').textContent = by('pair-count').textContent;
   void loadReports(digest);
   void loadMatrixProgress(digest);
-  void loadQuestionOnlyReplies(digest);
   void Promise.all([
     digest,
     fetch('lab-pilot.json?v=matched-pilot-v1').then(response => response.json()).catch(() => null),
     fetch('inspection-round.json').then(response => response.json()).catch(() => null),
     practicePilotReady
   ])
-    .then(([hash, pilot, roundGeometry]) => {
+    .then(async ([hash, pilot, roundGeometry]) => {
       const recordedPilot = hash && hash === pilot?.dataset ? pilot : null;
-      buildLab(recordedPilot, hash && hash === roundGeometry?.dataset ? roundGeometry.scenes : {});
+      buildLab(recordedPilot, hash && hash === roundGeometry?.dataset ? roundGeometry.scenes : {}, await frozenLuna(hash));
       renderBenchmarkPilot(recordedPilot);
       void loadEvidencePair(hash, recordedPilot)
         .catch(() => { by('judge-pair-status').textContent = 'The pair evidence is unavailable.'; });
@@ -1791,18 +1812,68 @@ function brandFor(run) {
 function scoreText(score) {
   return Number.isFinite(score?.accuracy) ? (score.accuracy * 100).toFixed(1) + '% · ' + score.correct + '/' + score.total : '—';
 }
-function modelRow(name, brand, values) {
-  const row = by('model-rows').insertRow();
-  const title = document.createElement('th');
-  title.scope = 'row';
-  const logo = document.createElement('img');
-  logo.alt = '';
-  logo.className = 'model-logo';
-  logo.src = 'logo-' + brand + '.svg';
-  title.append(logo, document.createTextNode(name));
-  row.append(title);
-  for (const value of values) row.insertCell().textContent = value;
+function evaluationModelName(run) {
+  return ({
+    'gemini-3.1-flash-lite': 'Gemini 3.1 Flash-Lite',
+    'gemini-3.5-flash-lite': 'Gemini 3.5 Flash-Lite',
+    'qwen/qwen3.8-27b': 'Groq · Qwen 3.8 27B',
+    'gpt-6-luna': 'GPT-6 Luna',
+  })[run.model] ?? run.model;
 }
+
+function renderEvaluationSummary(apiRuns, codex, codexImage) {
+  const table = document.createElement('table');
+  const caption = table.createCaption();
+  caption.textContent = 'Each completed run covers 200 scenes and 100 pairs.';
+  const header = table.createTHead().insertRow();
+  for (const label of ['Model', 'With image', 'Question only']) {
+    const cell = document.createElement('th');
+    cell.scope = 'col';
+    cell.textContent = label;
+    header.append(cell);
+  }
+  const api = table.createTBody();
+  for (const run of apiRuns) {
+    addRow(api, run, 'Direct API', brandFor(run), run.modes.vision?.scores, run.modes['question-only']?.scores);
+  }
+  if (codex) addRow(table.createTBody(), codex, 'Codex CLI', 'openai', codexImage?.scores, codex.scores);
+  for (const panel of document.querySelectorAll('[data-evaluation-summary]')) {
+    panel.replaceChildren(table.cloneNode(true));
+  }
+
+  function addRow(group, run, runner, brand, image, text) {
+    const row = group.insertRow();
+    const title = document.createElement('th');
+    title.scope = 'row';
+    const name = document.createElement('span');
+    name.className = 'evaluation-model';
+    if (brand) {
+      const logo = document.createElement('img');
+      logo.alt = '';
+      logo.className = 'model-logo';
+      logo.src = 'logo-' + brand + '.svg';
+      name.append(logo);
+    }
+    name.append(evaluationModelName(run));
+    const metadata = document.createElement('small');
+    metadata.textContent = runner;
+    title.append(name, metadata);
+    row.append(title);
+    for (const scores of [image, text]) {
+      const cell = row.insertCell();
+      if (!scores) {
+        cell.textContent = 'No run';
+        continue;
+      }
+      const scene = document.createElement('strong');
+      scene.textContent = scores.overall.correct + '/' + scores.overall.total + ' scenes';
+      const pair = document.createElement('span');
+      pair.textContent = scores.both_pair_members.correct + '/' + scores.both_pair_members.total + ' pairs';
+      cell.append(scene, pair);
+    }
+  }
+}
+
 function appendPairEvidence(details, pairs) {
   if (!pairs?.answer_flips) return;
   const summary = document.createElement('p');
@@ -1885,30 +1956,35 @@ function renderBenchmarkFeature(report) {
 
 async function loadReports(digest) {
   try {
-    const response = await fetch('model-reports.json');
-    if (!response.ok) throw new Error('Report file unavailable');
-    const report = await response.json();
+    const getReport = async file => {
+      const response = await fetch(file);
+      if (!response.ok) throw new Error('Report file unavailable');
+      return response.json();
+    };
+    const [report, replies, codexImages, hex] = await Promise.all([
+      getReport('model-reports.json'),
+      questionOnlyReady,
+      codexImageReady,
+      digest,
+    ]);
     if (report.reports.length) {
-      const hex = await digest;
       if (!hex || hex !== report.dataset) throw new Error('Reports belong to another dataset');
     }
     renderBenchmarkFeature(report);
     const completeModes = report.reports.reduce((total, run) => total + Object.keys(run.modes).length, 0);
     const completeMatrix = completeModes === 6 && report.reports.length === 3 &&
       report.reports.every(run => run.modes.vision && run.modes['question-only']);
-    const status = completeMatrix ? 'Three models completed both modes.' : completeModes ?
+    const status = completeMatrix ? '1,200 verified replies in the direct API matrix.' : completeModes ?
       completeModes + ' of 6 runs published. The full comparison is pending.' : 'No complete benchmark runs yet.';
     by('report-status').textContent = status;
-    by('score-table').hidden = !report.reports.length;
-    by('full-report-download').hidden = !report.reports.length;
+    const textRuns = hex && replies?.dataset === hex ? replies.runs : [];
+    const imageRuns = hex && codexImages?.dataset === hex ? codexImages.runs : [];
+    renderEvaluationSummary(report.reports, textRuns.find(run => run.provider === 'codex-cli'), imageRuns[0]);
+    if (textRuns.length) buildReplyInspector(textRuns, imageRuns);
     for (const run of report.reports) {
-      const vision = run.modes.vision?.scores;
-      const baseline = run.modes['question-only']?.scores;
-      modelRow(run.model, brandFor(run), [scoreText(vision?.overall), scoreText(baseline?.overall),
-        scoreText(vision?.both_pair_members), scoreText(baseline?.both_pair_members)]);
       const details = document.createElement('details');
       const summary = document.createElement('summary');
-      summary.textContent = run.model + ' · ' + run.provider + ' · Score breakdown and examples';
+      summary.textContent = evaluationModelName(run) + ' · Scores and examples';
       details.append(summary);
       if (run.matched_comparison) {
         const comparison = run.matched_comparison;
@@ -1962,55 +2038,67 @@ async function loadReports(digest) {
     }
   } catch {
     by('report-status').textContent = 'No reports could be verified for this dataset.';
-  } finally {
-    by('report-loading').hidden = true;
   }
 }
 
-async function loadQuestionOnlyReplies(digest) {
-  const panels = document.querySelectorAll('[data-question-only-replies]');
-  try {
-    const response = await fetch('v4-question-only-replies.json');
-    if (!response.ok) throw new Error('Question-only replies unavailable');
-    const report = await response.json();
-    if (report.dataset !== await digest) throw new Error('Replies belong to another dataset');
+function buildReplyInspector(textRuns, imageRuns) {
+  const picker = by('reply-case');
+  const mode = by('reply-mode');
+  const preview = by('reply-preview');
+  picker.replaceChildren(...state.cases.map(scene => {
+    const task = {visibility:'Visibility', blocker:'First obstruction', repair:'Repair'}[scene.type];
+    return new Option(scene.id + ' · ' + task, scene.id);
+  }));
+  picker.value = '0001-0';
+  picker.onchange = render;
+  mode.onchange = render;
+  mode.options[1].disabled = !imageRuns.length;
+  by('reply-inspector').hidden = false;
+  render();
 
-    const table = document.createElement('table');
-    const header = table.createTHead().insertRow();
-    for (const label of ['Model and runner', 'Scenes correct', 'Pairs fully correct', 'No valid choice']) {
-      const cell = document.createElement('th');
-      cell.scope = 'col';
-      cell.textContent = label;
-      header.append(cell);
+  function render() {
+    const index = picker.selectedIndex;
+    const scene = state.cases[index];
+    const question = document.createElement('h3');
+    question.textContent = scene.question;
+    const options = document.createElement('ol');
+    options.type = 'A';
+    for (const option of scene.options) {
+      const item = document.createElement('li');
+      item.textContent = option;
+      options.append(item);
     }
-    const body = table.createTBody();
-    for (const run of report.runs) {
-      const row = body.insertRow();
-      const model = document.createElement('th');
-      model.scope = 'row';
-      const names = {
-        'gemini-3.1-flash-lite': 'Gemini 3.1 Flash-Lite · API',
-        'gemini-3.5-flash-lite': 'Gemini 3.5 Flash-Lite · API',
-        'gpt-6-luna': 'GPT-6 Luna · Codex CLI',
-      };
-      model.textContent = names[run.model] ?? run.model;
-      row.append(model);
-      const {overall, both_pair_members: pairs} = run.scores;
-      for (const value of [scoreText(overall), scoreText(pairs), overall.invalid + '/' + overall.total]) {
-        row.insertCell().textContent = value;
-      }
+    const answer = document.createElement('p');
+    answer.textContent = 'Verified answer: ' + scene.answer;
+    const responses = document.createElement('div');
+    responses.className = 'reply-cards';
+    const withImage = mode.value === 'vision';
+    for (const run of withImage ? imageRuns : textRuns) {
+      const card = document.createElement('article');
+      const label = document.createElement('h4');
+      label.textContent = evaluationModelName(run);
+      const status = document.createElement('p');
+      status.className = 'detail';
+      const choice = run.choices[scene.id];
+      status.textContent = (run.provider === 'codex-cli' ? 'Codex CLI' : 'Direct API') + ' · ' +
+        (choice === null ? 'No valid option' : choice === scene.answer ? 'Correct' : 'Incorrect');
+      const reply = document.createElement('blockquote');
+      reply.textContent = run.replies[index].response || 'The reply was empty.';
+      card.append(label, status, reply);
+      responses.append(card);
     }
-    const note = document.createElement('p');
-    note.className = 'detail';
-    note.textContent = 'A pair earns credit when both answers are correct. Replies without a single valid option earn zero. The download contains the original replies and the scoring breakdown.';
-    for (const panel of panels) {
-      const wrapper = document.createElement('div');
-      wrapper.className = 'scroll';
-      wrapper.append(table.cloneNode(true));
-      panel.replaceChildren(wrapper, note.cloneNode(true));
+    preview.replaceChildren(question, options, answer);
+    if (withImage) {
+      const figure = document.createElement('figure');
+      const image = document.createElement('img');
+      image.src = scene.image;
+      image.alt = 'Original frozen diagram for case ' + scene.id;
+      const caption = document.createElement('figcaption');
+      caption.textContent = 'Exact diagram supplied to Codex CLI';
+      figure.append(image, caption);
+      preview.append(figure);
     }
-  } catch {
-    for (const panel of panels) panel.textContent = 'The verified question-only results could not be loaded.';
+    preview.append(responses);
   }
 }
 

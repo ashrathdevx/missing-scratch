@@ -21,7 +21,8 @@ Each matched pair flips the reference answer through a controlled layout change.
 | Same-input model comparison | [Shared cohort](../site/v4-matched-prefix.json) | Use only the whole pairs available in both input modes for every model included in the comparison. This is a partial ordered cohort when any matched mode is incomplete. |
 | Stability | [Predeclared sample](../evidence/V4-STABILITY-PLAN.json) and [results](../site/v4-stability.json) | Count unique diagrams separately from trial calls. Report recurring false-visible errors, answer agreement, and correctness changes. |
 | Planned matrix | [Checkpoint counts](../site/model-progress.json) | Successful replies indicate progress. A mode enters the full report once complete. |
-| Original question-only replies | [Gemini API and GPT-6 Luna via Codex CLI](../site/v4-question-only-replies.json) | The two Gemini runs are part of the API matrix. The 200-reply Codex CLI run is separate and has no image condition in this release. |
+| Original question-only replies | [Gemini API and GPT-6 Luna via Codex CLI](../site/v4-question-only-replies.json) | The two Gemini runs are part of the API matrix. The 200-reply CLI text run is reported separately. |
+| Original Codex CLI image replies | [GPT-6 Luna with the frozen PNGs](../site/v4-codex-image-replies.json) | The CLI image run covers the same 200 case IDs. |
 | Earlier experiments | [Pilot record](../site/lab-pilot.json) and [practice record](../site/practice-pilot.json) | Pilot, Codex CLI, and Simulator scores have their own input scopes. |
 
 ## Matrix revision
@@ -38,7 +39,7 @@ The task tiers are generator settings. The [held-out geometry diagnostic](../sit
 
 ## Codex CLI method
 
-Each question used a fresh ephemeral CLI session with a read-only sandbox and an empty working directory. The runner requested GPT-6 Luna, supplied the frozen question and ordered choices, and attached no image. It excluded replies with observed tool activity and scored the final reply using the same frozen option parser. The download records the CLI version and runner policy. This single question-only run supports an auditable text result for the CLI workflow. The matched image comparison uses the API runs.
+Each question used a fresh ephemeral CLI session with a read-only sandbox and an empty working directory. The runner requested GPT-6 Luna, supplied the frozen question and ordered choices, and attached the exact hashed PNG for the image run. The question-only run used the same prompt without an attachment. It excluded replies with observed tool activity and scored the final reply using the same frozen option parser. The download records the CLI version and runner policy. Both CLI conditions are auditable separately from the direct API matrix. Results reflect the requested model running through the Codex CLI harness.
 
 ## Re-score the evidence
 
@@ -47,4 +48,4 @@ python3 -m scratch.verify_release
 python3 -m scratch.verify_public_evidence
 ```
 
-The second command recomputes scene and pair scores from published normalized choices, verifies cohort membership and the repeat sample, checks the reported matched intervals, and re-scores the 600 original question-only replies. The check establishes consistency with the published choices. Provider provenance remains tied to the original checkpoint hashes and run records.
+The second command recomputes scene and pair scores from published normalized choices, verifies cohort membership and the repeat sample, checks the reported matched intervals, and re-scores 600 question-only replies and 200 Codex CLI image replies. The check establishes consistency with the published choices. Provider provenance remains tied to the original checkpoint hashes and run records.

@@ -6,7 +6,7 @@ A camera can show a metal bracket while missing the point that needs a scratch c
 
 [**Take the two-scene challenge**](https://missing-scratch-five.vercel.app/#evidence) · [Benchmark](https://missing-scratch-five.vercel.app/#benchmark) · [Generate a fresh pair](https://missing-scratch-five.vercel.app/#live) · [Verify the evidence locally](#verify-and-run)
 
-**200 frozen diagrams · 100 matched pairs · 1,200 direct API replies · 200 separate Codex CLI replies**
+**200 frozen diagrams · 100 matched pairs · 1,200 direct API replies · 400 separate Codex CLI replies**
 
 ## The result in one pair
 
@@ -36,7 +36,9 @@ All three API models answered the same 200 questions in both modes. A strict pai
 
 ### Separate Codex CLI evaluation
 
-GPT-6 Luna answered the same 200 frozen questions through Codex CLI without images. It got **85/200 scenes** and **12/100 strict pairs** correct. **33 replies** supplied no valid option. This run uses an agent CLI and is outside the 1,200-reply API matrix. The download contains all 200 original Codex replies and 400 original Gemini question-only replies. [Download and re-score the replies](site/v4-question-only-replies.json) · [Benchmark methods](docs/BENCHMARK.md)
+GPT-6 Luna ran through Codex CLI on the same 200 questions in each mode. With images it got **104/200 scenes** and **29/100 strict pairs** correct. The question-only run got **85/200 scenes** and **12/100 strict pairs** correct, with **33 replies** that supplied no valid option. Both CLI runs are reported separately from the 1,200-reply API matrix. Evidence lets you inspect a case in either mode.
+
+[Question-only reply archive](site/v4-question-only-replies.json) · [Luna image replies and scores](site/v4-codex-image-replies.json) · [Codex CLI method](docs/BENCHMARK.md#codex-cli-method)
 
 ## How the factory works
 

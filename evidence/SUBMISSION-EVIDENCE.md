@@ -17,7 +17,7 @@ In a judge walkthrough, open the [frozen challenge](https://missing-scratch-five
 
 ## Original replies for inspection
 
-The [question-only reply archive](../site/v4-question-only-replies.json) contains 600 original outputs with their frozen case IDs. Gemini 3.1 Flash-Lite and Gemini 3.5 Flash-Lite contribute 200 each from the official API matrix. GPT-6 Luna contributes 200 from a separate Codex CLI run. The CLI run scored **85/200 scenes** and **12/100 strict pairs**, with **33/200** replies that supplied no valid choice. The offline verifier recomputes all three summaries from the published text and checks the Gemini runs against the official reports. [Methods and limits](../docs/BENCHMARK.md#codex-cli-method)
+The [question-only reply archive](../site/v4-question-only-replies.json) contains 600 original outputs with their frozen case IDs. Gemini 3.1 Flash-Lite and Gemini 3.5 Flash-Lite contribute 200 each from the official API matrix. GPT-6 Luna contributes 200 from a separate Codex CLI run. The CLI question-only run scored **85/200 scenes** and **12/100 strict pairs**, with **33/200** replies that supplied no valid choice. The [Codex CLI image archive](../site/v4-codex-image-replies.json) adds 200 original answers from the same cases with their frozen PNGs. Luna scored **104/200 scenes** and **29/100 strict pairs** with images. The offline verifier recomputes both CLI summaries and both Gemini text summaries from the published replies and checks the Gemini runs against the official reports. [Methods and limits](../docs/BENCHMARK.md#codex-cli-method)
 
 ## Follow-up on repair scene 0070-0
 

@@ -1,0 +1,1265 @@
+{
+  "dataset": "b1bb924611d7c0ef40a68d961309fa939f67535edd72f7a795e2c50859378423",
+  "runs": [
+    {
+      "provider": "codex-cli",
+      "model": "gpt-6-luna",
+      "mode": "vision",
+      "cli_version": "codex-cli 0.171.0-alpha.13.2",
+      "tool_policy": "read-only, isolated empty working directory, observed tool activity excluded",
+      "source_sha256": "f6c7728bf543ce5d8b180ace0e5b6915e0e3c9b6767f603f3fcdd32e11c92123",
+      "scores": {
+        "overall": {
+          "correct": 104,
+          "total": 200,
+          "invalid": 0,
+          "accuracy": 0.52
+        },
+        "visibility": {
+          "correct": 34,
+          "total": 68,
+          "invalid": 0,
+          "accuracy": 0.5
+        },
+        "easy": {
+          "correct": 33,
+          "total": 68,
+          "invalid": 0,
+          "accuracy": 0.4852941176470588
+        },
+        "visibility/easy": {
+          "correct": 11,
+          "total": 24,
+          "invalid": 0,
+          "accuracy": 0.4583333333333333
+        },
+        "medium": {
+          "correct": 37,
+          "total": 66,
+          "invalid": 0,
+          "accuracy": 0.5606060606060606
+        },
+        "visibility/medium": {
+          "correct": 12,
+          "total": 22,
+          "invalid": 0,
+          "accuracy": 0.5454545454545454
+        },
+        "hard": {
+          "correct": 34,
+          "total": 66,
+          "invalid": 0,
+          "accuracy": 0.5151515151515151
+        },
+        "visibility/hard": {
+          "correct": 11,
+          "total": 22,
+          "invalid": 0,
+          "accuracy": 0.5
+        },
+        "blocker": {
+          "correct": 36,
+          "total": 66,
+          "invalid": 0,
+          "accuracy": 0.5454545454545454
+        },
+        "blocker/easy": {
+          "correct": 14,
+          "total": 22,
+          "invalid": 0,
+          "accuracy": 0.6363636363636364
+        },
+        "blocker/medium": {
+          "correct": 11,
+          "total": 22,
+          "invalid": 0,
+          "accuracy": 0.5
+        },
+        "blocker/hard": {
+          "correct": 11,
+          "total": 22,
+          "invalid": 0,
+          "accuracy": 0.5
+        },
+        "repair": {
+          "correct": 34,
+          "total": 66,
+          "invalid": 0,
+          "accuracy": 0.5151515151515151
+        },
+        "repair/easy": {
+          "correct": 8,
+          "total": 22,
+          "invalid": 0,
+          "accuracy": 0.36363636363636365
+        },
+        "repair/medium": {
+          "correct": 14,
+          "total": 22,
+          "invalid": 0,
+          "accuracy": 0.6363636363636364
+        },
+        "repair/hard": {
+          "correct": 12,
+          "total": 22,
+          "invalid": 0,
+          "accuracy": 0.5454545454545454
+        },
+        "both_pair_members": {
+          "correct": 29,
+          "total": 100,
+          "invalid": 0,
+          "accuracy": 0.29
+        },
+        "pairs/visibility": {
+          "correct": 8,
+          "total": 34,
+          "invalid": 0,
+          "accuracy": 0.23529411764705882
+        },
+        "pairs/easy": {
+          "correct": 11,
+          "total": 34,
+          "invalid": 0,
+          "accuracy": 0.3235294117647059
+        },
+        "pairs/visibility/easy": {
+          "correct": 4,
+          "total": 12,
+          "invalid": 0,
+          "accuracy": 0.3333333333333333
+        },
+        "pairs/medium": {
+          "correct": 12,
+          "total": 33,
+          "invalid": 0,
+          "accuracy": 0.36363636363636365
+        },
+        "pairs/visibility/medium": {
+          "correct": 2,
+          "total": 11,
+          "invalid": 0,
+          "accuracy": 0.18181818181818182
+        },
+        "pairs/hard": {
+          "correct": 6,
+          "total": 33,
+          "invalid": 0,
+          "accuracy": 0.18181818181818182
+        },
+        "pairs/visibility/hard": {
+          "correct": 2,
+          "total": 11,
+          "invalid": 0,
+          "accuracy": 0.18181818181818182
+        },
+        "pairs/blocker": {
+          "correct": 10,
+          "total": 33,
+          "invalid": 0,
+          "accuracy": 0.30303030303030304
+        },
+        "pairs/blocker/easy": {
+          "correct": 4,
+          "total": 11,
+          "invalid": 0,
+          "accuracy": 0.36363636363636365
+        },
+        "pairs/blocker/medium": {
+          "correct": 4,
+          "total": 11,
+          "invalid": 0,
+          "accuracy": 0.36363636363636365
+        },
+        "pairs/blocker/hard": {
+          "correct": 2,
+          "total": 11,
+          "invalid": 0,
+          "accuracy": 0.18181818181818182
+        },
+        "pairs/repair": {
+          "correct": 11,
+          "total": 33,
+          "invalid": 0,
+          "accuracy": 0.3333333333333333
+        },
+        "pairs/repair/easy": {
+          "correct": 3,
+          "total": 11,
+          "invalid": 0,
+          "accuracy": 0.2727272727272727
+        },
+        "pairs/repair/medium": {
+          "correct": 6,
+          "total": 11,
+          "invalid": 0,
+          "accuracy": 0.5454545454545454
+        },
+        "pairs/repair/hard": {
+          "correct": 2,
+          "total": 11,
+          "invalid": 0,
+          "accuracy": 0.18181818181818182
+        }
+      },
+      "categories": {
+        "overall": {
+          "correct": 104,
+          "wrong_valid": 96
+        },
+        "visibility": {
+          "correct": 34,
+          "wrong_valid": 34
+        },
+        "visibility/easy": {
+          "correct": 11,
+          "wrong_valid": 13
+        },
+        "visibility/medium": {
+          "wrong_valid": 10,
+          "correct": 12
+        },
+        "visibility/hard": {
+          "wrong_valid": 11,
+          "correct": 11
+        },
+        "blocker": {
+          "correct": 36,
+          "wrong_valid": 30
+        },
+        "blocker/easy": {
+          "correct": 14,
+          "wrong_valid": 8
+        },
+        "blocker/medium": {
+          "correct": 11,
+          "wrong_valid": 11
+        },
+        "blocker/hard": {
+          "wrong_valid": 11,
+          "correct": 11
+        },
+        "repair": {
+          "wrong_valid": 32,
+          "correct": 34
+        },
+        "repair/easy": {
+          "wrong_valid": 14,
+          "correct": 8
+        },
+        "repair/medium": {
+          "wrong_valid": 8,
+          "correct": 14
+        },
+        "repair/hard": {
+          "wrong_valid": 10,
+          "correct": 12
+        }
+      },
+      "choices": {
+        "0000-0": "Blocked",
+        "0000-1": "Visible",
+        "0001-0": "Visible",
+        "0001-1": "Visible",
+        "0002-0": "Visible",
+        "0002-1": "Blocked",
+        "0003-0": "A",
+        "0003-1": "A",
+        "0004-0": "A",
+        "0004-1": "C",
+        "0005-0": "D",
+        "0005-1": "B",
+        "0006-0": "Move obstacle B",
+        "0006-1": "Move obstacle A",
+        "0007-0": "Move obstacle A",
+        "0007-1": "Move obstacle B",
+        "0008-0": "Move obstacle B",
+        "0008-1": "Move obstacle A",
+        "0009-0": "Visible",
+        "0009-1": "Blocked",
+        "0010-0": "Blocked",
+        "0010-1": "Visible",
+        "0011-0": "Visible",
+        "0011-1": "Visible",
+        "0012-0": "A",
+        "0012-1": "B",
+        "0013-0": "B",
+        "0013-1": "A",
+        "0014-0": "B",
+        "0014-1": "B",
+        "0015-0": "Move obstacle B",
+        "0015-1": "Move obstacle A",
+        "0016-0": "Move obstacle B",
+        "0016-1": "Move obstacle A",
+        "0017-0": "Move obstacle B",
+        "0017-1": "Move obstacle B",
+        "0018-0": "Blocked",
+        "0018-1": "Visible",
+        "0019-0": "Visible",
+        "0019-1": "Blocked",
+        "0020-0": "Visible",
+        "0020-1": "Blocked",
+        "0021-0": "A",
+        "0021-1": "A",
+        "0022-0": "A",
+        "0022-1": "B",
+        "0023-0": "A",
+        "0023-1": "A",
+        "0024-0": "Move obstacle B",
+        "0024-1": "Move obstacle A",
+        "0025-0": "Move obstacle A",
+        "0025-1": "Move obstacle B",
+        "0026-0": "Move obstacle B",
+        "0026-1": "Move obstacle B",
+        "0027-0": "Visible",
+        "0027-1": "Blocked",
+        "0028-0": "Blocked",
+        "0028-1": "Blocked",
+        "0029-0": "Visible",
+        "0029-1": "Visible",
+        "0030-0": "B",
+        "0030-1": "B",
+        "0031-0": "B",
+        "0031-1": "A",
+        "0032-0": "B",
+        "0032-1": "A",
+        "0033-0": "Move obstacle B",
+        "0033-1": "Move obstacle A",
+        "0034-0": "Move obstacle B",
+        "0034-1": "Move obstacle B",
+        "0035-0": "Move obstacle A",
+        "0035-1": "Move obstacle A",
+        "0036-0": "Visible",
+        "0036-1": "Blocked",
+        "0037-0": "Visible",
+        "0037-1": "Visible",
+        "0038-0": "Blocked",
+        "0038-1": "Visible",
+        "0039-0": "A",
+        "0039-1": "A",
+        "0040-0": "B",
+        "0040-1": "A",
+        "0041-0": "B",
+        "0041-1": "C",
+        "0042-0": "Move obstacle A",
+        "0042-1": "Move obstacle B",
+        "0043-0": "Move obstacle A",
+        "0043-1": "Move obstacle B",
+        "0044-0": "Move obstacle B",
+        "0044-1": "Move obstacle A",
+        "0045-0": "Blocked",
+        "0045-1": "Visible",
+        "0046-0": "Visible",
+        "0046-1": "Visible",
+        "0047-0": "Visible",
+        "0047-1": "Visible",
+        "0048-0": "B",
+        "0048-1": "A",
+        "0049-0": "B",
+        "0049-1": "A",
+        "0050-0": "A",
+        "0050-1": "A",
+        "0051-0": "Move obstacle B",
+        "0051-1": "Move obstacle A",
+        "0052-0": "Move obstacle A",
+        "0052-1": "Move obstacle B",
+        "0053-0": "Move obstacle B",
+        "0053-1": "Move obstacle B",
+        "0054-0": "Visible",
+        "0054-1": "Visible",
+        "0055-0": "Blocked",
+        "0055-1": "Blocked",
+        "0056-0": "Blocked",
+        "0056-1": "Visible",
+        "0057-0": "A",
+        "0057-1": "B",
+        "0058-0": "C",
+        "0058-1": "A",
+        "0059-0": "A",
+        "0059-1": "B",
+        "0060-0": "Move obstacle B",
+        "0060-1": "Move obstacle A",
+        "0061-0": "Move obstacle B",
+        "0061-1": "Move obstacle A",
+        "0062-0": "Move obstacle A",
+        "0062-1": "Move obstacle B",
+        "0063-0": "Blocked",
+        "0063-1": "Visible",
+        "0064-0": "Visible",
+        "0064-1": "Visible",
+        "0065-0": "Visible",
+        "0065-1": "Visible",
+        "0066-0": "A",
+        "0066-1": "B",
+        "0067-0": "C",
+        "0067-1": "A",
+        "0068-0": "A",
+        "0068-1": "A",
+        "0069-0": "Move obstacle B",
+        "0069-1": "Move obstacle B",
+        "0070-0": "Move obstacle B",
+        "0070-1": "Move obstacle A",
+        "0071-0": "Move obstacle B",
+        "0071-1": "Move obstacle B",
+        "0072-0": "Visible",
+        "0072-1": "Blocked",
+        "0073-0": "Blocked",
+        "0073-1": "Visible",
+        "0074-0": "Visible",
+        "0074-1": "Visible",
+        "0075-0": "B",
+        "0075-1": "B",
+        "0076-0": "A",
+        "0076-1": "A",
+        "0077-0": "B",
+        "0077-1": "B",
+        "0078-0": "Move obstacle B",
+        "0078-1": "Move obstacle A",
+        "0079-0": "Move obstacle A",
+        "0079-1": "Move obstacle A",
+        "0080-0": "Move obstacle A",
+        "0080-1": "Move obstacle A",
+        "0081-0": "Visible",
+        "0081-1": "Visible",
+        "0082-0": "Visible",
+        "0082-1": "Visible",
+        "0083-0": "Visible",
+        "0083-1": "Visible",
+        "0084-0": "B",
+        "0084-1": "A",
+        "0085-0": "B",
+        "0085-1": "B",
+        "0086-0": "A",
+        "0086-1": "C",
+        "0087-0": "Move obstacle B",
+        "0087-1": "Move obstacle B",
+        "0088-0": "Move obstacle B",
+        "0088-1": "Move obstacle A",
+        "0089-0": "Move obstacle B",
+        "0089-1": "Move obstacle B",
+        "0090-0": "Visible",
+        "0090-1": "Blocked",
+        "0091-0": "Visible",
+        "0091-1": "Visible",
+        "0092-0": "Visible",
+        "0092-1": "Visible",
+        "0093-0": "A",
+        "0093-1": "A",
+        "0094-0": "C",
+        "0094-1": "C",
+        "0095-0": "A",
+        "0095-1": "B",
+        "0096-0": "Move obstacle A",
+        "0096-1": "Move obstacle B",
+        "0097-0": "Move obstacle B",
+        "0097-1": "Move obstacle A",
+        "0098-0": "Move obstacle B",
+        "0098-1": "Move obstacle B",
+        "0099-0": "Blocked",
+        "0099-1": "Blocked"
+      },
+      "replies": [
+        {
+          "id": "0000-0",
+          "response": "B"
+        },
+        {
+          "id": "0000-1",
+          "response": "A"
+        },
+        {
+          "id": "0001-0",
+          "response": "A"
+        },
+        {
+          "id": "0001-1",
+          "response": "A"
+        },
+        {
+          "id": "0002-0",
+          "response": "B"
+        },
+        {
+          "id": "0002-1",
+          "response": "A"
+        },
+        {
+          "id": "0003-0",
+          "response": "B"
+        },
+        {
+          "id": "0003-1",
+          "response": "B"
+        },
+        {
+          "id": "0004-0",
+          "response": "A"
+        },
+        {
+          "id": "0004-1",
+          "response": "C"
+        },
+        {
+          "id": "0005-0",
+          "response": "D"
+        },
+        {
+          "id": "0005-1",
+          "response": "B"
+        },
+        {
+          "id": "0006-0",
+          "response": "B"
+        },
+        {
+          "id": "0006-1",
+          "response": "A"
+        },
+        {
+          "id": "0007-0",
+          "response": "A"
+        },
+        {
+          "id": "0007-1",
+          "response": "B"
+        },
+        {
+          "id": "0008-0",
+          "response": "A"
+        },
+        {
+          "id": "0008-1",
+          "response": "B"
+        },
+        {
+          "id": "0009-0",
+          "response": "B"
+        },
+        {
+          "id": "0009-1",
+          "response": "A"
+        },
+        {
+          "id": "0010-0",
+          "response": "A"
+        },
+        {
+          "id": "0010-1",
+          "response": "B"
+        },
+        {
+          "id": "0011-0",
+          "response": "A"
+        },
+        {
+          "id": "0011-1",
+          "response": "A"
+        },
+        {
+          "id": "0012-0",
+          "response": "A"
+        },
+        {
+          "id": "0012-1",
+          "response": "B"
+        },
+        {
+          "id": "0013-0",
+          "response": "B"
+        },
+        {
+          "id": "0013-1",
+          "response": "C"
+        },
+        {
+          "id": "0014-0",
+          "response": "B"
+        },
+        {
+          "id": "0014-1",
+          "response": "B"
+        },
+        {
+          "id": "0015-0",
+          "response": "A"
+        },
+        {
+          "id": "0015-1",
+          "response": "B"
+        },
+        {
+          "id": "0016-0",
+          "response": "A"
+        },
+        {
+          "id": "0016-1",
+          "response": "B"
+        },
+        {
+          "id": "0017-0",
+          "response": "B"
+        },
+        {
+          "id": "0017-1",
+          "response": "B"
+        },
+        {
+          "id": "0018-0",
+          "response": "B"
+        },
+        {
+          "id": "0018-1",
+          "response": "A"
+        },
+        {
+          "id": "0019-0",
+          "response": "B"
+        },
+        {
+          "id": "0019-1",
+          "response": "A"
+        },
+        {
+          "id": "0020-0",
+          "response": "A"
+        },
+        {
+          "id": "0020-1",
+          "response": "B"
+        },
+        {
+          "id": "0021-0",
+          "response": "B"
+        },
+        {
+          "id": "0021-1",
+          "response": "B"
+        },
+        {
+          "id": "0022-0",
+          "response": "A"
+        },
+        {
+          "id": "0022-1",
+          "response": "B"
+        },
+        {
+          "id": "0023-0",
+          "response": "D"
+        },
+        {
+          "id": "0023-1",
+          "response": "D"
+        },
+        {
+          "id": "0024-0",
+          "response": "B"
+        },
+        {
+          "id": "0024-1",
+          "response": "A"
+        },
+        {
+          "id": "0025-0",
+          "response": "B"
+        },
+        {
+          "id": "0025-1",
+          "response": "A"
+        },
+        {
+          "id": "0026-0",
+          "response": "A"
+        },
+        {
+          "id": "0026-1",
+          "response": "A"
+        },
+        {
+          "id": "0027-0",
+          "response": "A"
+        },
+        {
+          "id": "0027-1",
+          "response": "B"
+        },
+        {
+          "id": "0028-0",
+          "response": "B"
+        },
+        {
+          "id": "0028-1",
+          "response": "B"
+        },
+        {
+          "id": "0029-0",
+          "response": "B"
+        },
+        {
+          "id": "0029-1",
+          "response": "B"
+        },
+        {
+          "id": "0030-0",
+          "response": "A"
+        },
+        {
+          "id": "0030-1",
+          "response": "A"
+        },
+        {
+          "id": "0031-0",
+          "response": "B"
+        },
+        {
+          "id": "0031-1",
+          "response": "A"
+        },
+        {
+          "id": "0032-0",
+          "response": "B"
+        },
+        {
+          "id": "0032-1",
+          "response": "A"
+        },
+        {
+          "id": "0033-0",
+          "response": "A"
+        },
+        {
+          "id": "0033-1",
+          "response": "B"
+        },
+        {
+          "id": "0034-0",
+          "response": "B"
+        },
+        {
+          "id": "0034-1",
+          "response": "B"
+        },
+        {
+          "id": "0035-0",
+          "response": "B"
+        },
+        {
+          "id": "0035-1",
+          "response": "B"
+        },
+        {
+          "id": "0036-0",
+          "response": "A"
+        },
+        {
+          "id": "0036-1",
+          "response": "B"
+        },
+        {
+          "id": "0037-0",
+          "response": "A"
+        },
+        {
+          "id": "0037-1",
+          "response": "A"
+        },
+        {
+          "id": "0038-0",
+          "response": "B"
+        },
+        {
+          "id": "0038-1",
+          "response": "A"
+        },
+        {
+          "id": "0039-0",
+          "response": "B"
+        },
+        {
+          "id": "0039-1",
+          "response": "B"
+        },
+        {
+          "id": "0040-0",
+          "response": "B"
+        },
+        {
+          "id": "0040-1",
+          "response": "A"
+        },
+        {
+          "id": "0041-0",
+          "response": "B"
+        },
+        {
+          "id": "0041-1",
+          "response": "C"
+        },
+        {
+          "id": "0042-0",
+          "response": "A"
+        },
+        {
+          "id": "0042-1",
+          "response": "B"
+        },
+        {
+          "id": "0043-0",
+          "response": "A"
+        },
+        {
+          "id": "0043-1",
+          "response": "B"
+        },
+        {
+          "id": "0044-0",
+          "response": "B"
+        },
+        {
+          "id": "0044-1",
+          "response": "A"
+        },
+        {
+          "id": "0045-0",
+          "response": "B"
+        },
+        {
+          "id": "0045-1",
+          "response": "A"
+        },
+        {
+          "id": "0046-0",
+          "response": "A"
+        },
+        {
+          "id": "0046-1",
+          "response": "A"
+        },
+        {
+          "id": "0047-0",
+          "response": "B"
+        },
+        {
+          "id": "0047-1",
+          "response": "B"
+        },
+        {
+          "id": "0048-0",
+          "response": "B"
+        },
+        {
+          "id": "0048-1",
+          "response": "A"
+        },
+        {
+          "id": "0049-0",
+          "response": "B"
+        },
+        {
+          "id": "0049-1",
+          "response": "A"
+        },
+        {
+          "id": "0050-0",
+          "response": "D"
+        },
+        {
+          "id": "0050-1",
+          "response": "D"
+        },
+        {
+          "id": "0051-0",
+          "response": "A"
+        },
+        {
+          "id": "0051-1",
+          "response": "B"
+        },
+        {
+          "id": "0052-0",
+          "response": "B"
+        },
+        {
+          "id": "0052-1",
+          "response": "A"
+        },
+        {
+          "id": "0053-0",
+          "response": "B"
+        },
+        {
+          "id": "0053-1",
+          "response": "B"
+        },
+        {
+          "id": "0054-0",
+          "response": "A"
+        },
+        {
+          "id": "0054-1",
+          "response": "A"
+        },
+        {
+          "id": "0055-0",
+          "response": "B"
+        },
+        {
+          "id": "0055-1",
+          "response": "B"
+        },
+        {
+          "id": "0056-0",
+          "response": "B"
+        },
+        {
+          "id": "0056-1",
+          "response": "A"
+        },
+        {
+          "id": "0057-0",
+          "response": "A"
+        },
+        {
+          "id": "0057-1",
+          "response": "B"
+        },
+        {
+          "id": "0058-0",
+          "response": "A"
+        },
+        {
+          "id": "0058-1",
+          "response": "C"
+        },
+        {
+          "id": "0059-0",
+          "response": "A"
+        },
+        {
+          "id": "0059-1",
+          "response": "B"
+        },
+        {
+          "id": "0060-0",
+          "response": "A"
+        },
+        {
+          "id": "0060-1",
+          "response": "B"
+        },
+        {
+          "id": "0061-0",
+          "response": "A"
+        },
+        {
+          "id": "0061-1",
+          "response": "B"
+        },
+        {
+          "id": "0062-0",
+          "response": "A"
+        },
+        {
+          "id": "0062-1",
+          "response": "B"
+        },
+        {
+          "id": "0063-0",
+          "response": "B"
+        },
+        {
+          "id": "0063-1",
+          "response": "A"
+        },
+        {
+          "id": "0064-0",
+          "response": "B"
+        },
+        {
+          "id": "0064-1",
+          "response": "B"
+        },
+        {
+          "id": "0065-0",
+          "response": "A"
+        },
+        {
+          "id": "0065-1",
+          "response": "A"
+        },
+        {
+          "id": "0066-0",
+          "response": "B"
+        },
+        {
+          "id": "0066-1",
+          "response": "A"
+        },
+        {
+          "id": "0067-0",
+          "response": "A"
+        },
+        {
+          "id": "0067-1",
+          "response": "C"
+        },
+        {
+          "id": "0068-0",
+          "response": "A"
+        },
+        {
+          "id": "0068-1",
+          "response": "A"
+        },
+        {
+          "id": "0069-0",
+          "response": "A"
+        },
+        {
+          "id": "0069-1",
+          "response": "A"
+        },
+        {
+          "id": "0070-0",
+          "response": "A"
+        },
+        {
+          "id": "0070-1",
+          "response": "B"
+        },
+        {
+          "id": "0071-0",
+          "response": "A"
+        },
+        {
+          "id": "0071-1",
+          "response": "A"
+        },
+        {
+          "id": "0072-0",
+          "response": "A"
+        },
+        {
+          "id": "0072-1",
+          "response": "B"
+        },
+        {
+          "id": "0073-0",
+          "response": "B"
+        },
+        {
+          "id": "0073-1",
+          "response": "A"
+        },
+        {
+          "id": "0074-0",
+          "response": "A"
+        },
+        {
+          "id": "0074-1",
+          "response": "A"
+        },
+        {
+          "id": "0075-0",
+          "response": "B"
+        },
+        {
+          "id": "0075-1",
+          "response": "B"
+        },
+        {
+          "id": "0076-0",
+          "response": "A"
+        },
+        {
+          "id": "0076-1",
+          "response": "A"
+        },
+        {
+          "id": "0077-0",
+          "response": "B"
+        },
+        {
+          "id": "0077-1",
+          "response": "B"
+        },
+        {
+          "id": "0078-0",
+          "response": "B"
+        },
+        {
+          "id": "0078-1",
+          "response": "A"
+        },
+        {
+          "id": "0079-0",
+          "response": "A"
+        },
+        {
+          "id": "0079-1",
+          "response": "A"
+        },
+        {
+          "id": "0080-0",
+          "response": "B"
+        },
+        {
+          "id": "0080-1",
+          "response": "B"
+        },
+        {
+          "id": "0081-0",
+          "response": "A"
+        },
+        {
+          "id": "0081-1",
+          "response": "A"
+        },
+        {
+          "id": "0082-0",
+          "response": "B"
+        },
+        {
+          "id": "0082-1",
+          "response": "B"
+        },
+        {
+          "id": "0083-0",
+          "response": "A"
+        },
+        {
+          "id": "0083-1",
+          "response": "A"
+        },
+        {
+          "id": "0084-0",
+          "response": "B"
+        },
+        {
+          "id": "0084-1",
+          "response": "A"
+        },
+        {
+          "id": "0085-0",
+          "response": "B"
+        },
+        {
+          "id": "0085-1",
+          "response": "B"
+        },
+        {
+          "id": "0086-0",
+          "response": "D"
+        },
+        {
+          "id": "0086-1",
+          "response": "B"
+        },
+        {
+          "id": "0087-0",
+          "response": "B"
+        },
+        {
+          "id": "0087-1",
+          "response": "B"
+        },
+        {
+          "id": "0088-0",
+          "response": "A"
+        },
+        {
+          "id": "0088-1",
+          "response": "B"
+        },
+        {
+          "id": "0089-0",
+          "response": "B"
+        },
+        {
+          "id": "0089-1",
+          "response": "B"
+        },
+        {
+          "id": "0090-0",
+          "response": "A"
+        },
+        {
+          "id": "0090-1",
+          "response": "B"
+        },
+        {
+          "id": "0091-0",
+          "response": "B"
+        },
+        {
+          "id": "0091-1",
+          "response": "B"
+        },
+        {
+          "id": "0092-0",
+          "response": "B"
+        },
+        {
+          "id": "0092-1",
+          "response": "B"
+        },
+        {
+          "id": "0093-0",
+          "response": "B"
+        },
+        {
+          "id": "0093-1",
+          "response": "B"
+        },
+        {
+          "id": "0094-0",
+          "response": "C"
+        },
+        {
+          "id": "0094-1",
+          "response": "C"
+        },
+        {
+          "id": "0095-0",
+          "response": "D"
+        },
+        {
+          "id": "0095-1",
+          "response": "C"
+        },
+        {
+          "id": "0096-0",
+          "response": "B"
+        },
+        {
+          "id": "0096-1",
+          "response": "A"
+        },
+        {
+          "id": "0097-0",
+          "response": "B"
+        },
+        {
+          "id": "0097-1",
+          "response": "A"
+        },
+        {
+          "id": "0098-0",
+          "response": "A"
+        },
+        {
+          "id": "0098-1",
+          "response": "A"
+        },
+        {
+          "id": "0099-0",
+          "response": "B"
+        },
+        {
+          "id": "0099-1",
+          "response": "B"
+        }
+      ]
+    }
+  ]
+}
