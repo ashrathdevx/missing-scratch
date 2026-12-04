@@ -50,7 +50,7 @@ python3 -m scratch.physical runs/handoff/opening-pair-observations.csv \
   --plan runs/handoff/opening-pair-captures.csv --opening-pair
 ```
 
-The deliverable is a tabletop check on one pair. The V4 model-error example uses `0001-0` and `0001-1`, a different pair. Keep the scopes explicit when presenting both.
+The deliverable is a tabletop check on one pair. The V4 judge walkthrough uses `0090-0` and `0090-1`, a separate frozen pair. Keep the scopes explicit when presenting both.
 
 ## Independent clean rebuild
 
