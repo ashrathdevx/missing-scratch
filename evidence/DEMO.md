@@ -1,7 +1,7 @@
 # 90-second judge walkthrough
 
 1. **0–15 seconds.** Open the [frozen Evidence challenge](https://missing-scratch-five.vercel.app/#evidence). Ask whether the camera can see the marked point in each scene.
-2. **15–45 seconds.** Let the judge predict both scenes. In pair `0090`, only carton A moves. Follow the first ray to the carton and the second ray through the mirror to the target.
+2. **15–45 seconds.** Let the judge predict both scenes. In pair `0090`, only carton A moves. Follow the first ray to the carton and the second ray through the mirror to the target. Read the model choices underneath each diagram.
 3. **45–70 seconds.** Show that all four API models marked the blocked scene visible. Explain that a technician who trusts this answer could leave the marked point unchecked. Open the [matched Benchmark](https://missing-scratch-five.vercel.app/#benchmark) for the full denominators and valid-choice coverage.
 4. **70–90 seconds.** Open the [submission evidence index](SUBMISSION-EVIDENCE.md) for the frozen PNGs, replies, verification steps, and pending validation. Present physical observations only once the team's original frames and records are verified.
 

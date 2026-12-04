@@ -1,6 +1,6 @@
 # Evidence runbook
 
-Use the frozen Docker v4 manifest throughout. Each report must bind to its SHA-256.
+Use the frozen V4 manifest throughout. The published comparison already covers four models and both input modes. Use the commands below for reproduction, validation, or separately recorded new runs. [Current run scopes](../docs/BENCHMARK.md)
 
 ## Reproduce the frozen release
 
@@ -12,20 +12,19 @@ python3.14 -m scratch.reproduce datasets/v4 --revision ab5b79ddd6345f803efb66361
 
 ## Collect the evidence
 
-Generate the answer-free packet from a clean checkout:
+Use the two existing verified archives when available. To regenerate the same answer-free selection from a clean checkout:
 
 ```sh
 python3 -m scratch.blind --dataset datasets/v4/cases.json \
-  --out runs/judge-review-72-v4 --count 72
+  --out runs/judge-review-72-v4 --count 72 --seed 73
 ```
 
 Share the packet directory with reviewers. Retain the sibling coordinator key privately.
 
-
 1. **Shortcut diagnostic.** Open Evidence → Download diagnostic. Each visibility fold holds out both camera layouts and their paired images. Interval rules are fit on the remaining groups. Exact coordinate lookup uses the training majority for ties and unseen positions. The audit tests obstacle position for visibility and also covers obstacle labels, camera side, option order, and panel order where applicable. See the [audit output](../datasets/v4/validity-audit.json) and the [case study](PILOT-FINDING.md) for residual signals and prompt-only rules.
-2. **Blind review.** Give the same answer-free packet to two different reviewers. Ask each to complete the CSV independently and note ambiguous diagrams. Keep the coordinator key offline. Run the command below once both are back. Archive the original CSVs and the pre-correction agreement counts overall and by task. For each reported issue, log the case ID, adjudicator, decision and rationale. Adjudicate before final model requests. If any cases or labels change, create a new manifest and regenerate the packet. Previous scores no longer attach to it.
-3. **Models.** Use one vision-capable Gemini, one Claude, and a third image-capable model such as Qwen via Groq. Get each exact model ID from the account you're using. For each, run the same 200 cases once in vision mode and once in question-only mode. Save separate logs, then publish aggregates. The exporter rejects incomplete or mismatched logs. The Benchmark page shows strict pair accuracy in both modes, counts by task and difficulty, and a recorded vision example when a model repeats its answer on a pair whose reference answer changed.
-4. **Physical checks.** Tape the tabletop positions, fix camera height and aim, and verify the target is outside the direct view for reflected checks. Record the prediction before looking at the live camera view. Photograph each setup and save the corresponding camera frame. Pick 5–10 cases spanning clear, obstructed, and restored paths. Capture the pair used on stage. Report setup limitations, calibration deviations and every mismatch. Keep private footage outside public assets unless cleared.
+2. **Blind review.** Give the same answer-free packet to two different reviewers. Ask each to complete the CSV independently and note ambiguous diagrams. Keep the coordinator key offline. Run the command below once both are back. Archive the original CSVs and the pre-correction agreement counts overall and by task. For each reported issue, log the case ID, adjudicator, decision and rationale. Keep pre-adjudication counts. If a future release changes cases or labels, freeze a new manifest and regenerate the packet before evaluating it.
+3. **Models.** Use the same frozen case list and ordered choices in both modes. Store each model and trial in a separate checkpoint. Re-score the current public results without making requests. Keep calibration, smoke, and repeat trials identifiable when adding evidence.
+4. **Physical checks.** Tape the tabletop positions, fix camera height and aim, and verify the target is outside the direct view for reflected checks. Record the prediction before looking at the live camera view. Photograph each setup and save the corresponding camera frame. Start with the separate fixed tabletop pair `0000`. Record clear and blocked views with the same camera, mirror, and target. Report setup limitations, calibration deviations and every mismatch. Keep private footage outside public assets unless cleared.
 
 ```sh
 .venv/bin/python -m scratch.review --require-complete \
@@ -40,7 +39,7 @@ Share the packet directory with reviewers. Retain the sibling coordinator key pr
 
 # Explicitly name the completed official logs. Do not include smoke logs.
 .venv/bin/python -m scratch.publish_reports --dataset datasets/v4/cases.json \
-  --out site/model-reports.json runs/gemini-vision.jsonl runs/gemini-question-only.jsonl \
+  --out runs/new-model-reports.json runs/gemini-vision.jsonl runs/gemini-question-only.jsonl \
   runs/claude-vision.jsonl runs/claude-question-only.jsonl \
   runs/third-model-vision.jsonl runs/third-model-question-only.jsonl
 
@@ -51,11 +50,11 @@ cp runs/tabletop-v4/physical.csv runs/physical.csv
 
 ## Finalist demo
 
-Play the synthetic transition. Ask judges to commit both predictions, then reveal the ray. Use the recorded opening-pair mistake as a case study. Use reviewed physical frames once captured. Label synthetic, human, model and physical evidence separately.
+Use synthetic pair `0090` for both judge predictions and the model-error reveal. Use reviewed physical frames for pair `0000` once captured. [90-second walkthrough](DEMO.md)
 
 ### Resume the model matrix
 
-The published plan is in [model-progress.json](../site/model-progress.json). The target is 1,200 replies across three model IDs and two input modes. The replacement Gemini model uses its own checkpoint folder so it cannot overwrite the original Gemini run. The unused OpenAI checkpoint remains in the local records. See the [matrix revision](../docs/BENCHMARK.md#matrix-revision).
+The completed original matrix is in [model-progress.json](../site/model-progress.json). It contains 1,200 replies across three models and two input modes. The two primary Haiku runs contribute 400 more replies to the [matched cohort](../site/v4-matched-prefix.json). The replacement Gemini model uses its own checkpoint folder so it cannot overwrite the original Gemini run. The unused OpenAI checkpoint remains in the local records. See the [matrix revision](../docs/BENCHMARK.md#matrix-revision).
 
 ```sh
 .venv/bin/python -m scratch.model_matrix --dataset datasets/v4/cases.json \
@@ -144,4 +143,4 @@ python3 -m scratch.claude_extension \
 python3 -m scratch.verify_public_evidence
 ```
 
-The archive contains original reply text, case IDs, and hashes of the source checkpoints. Keep credentials and full run logs outside the public tree. The ten Simulator replies use the practice capture manifest and belong in the Simulator pilot export.
+The archive contains original reply text, case IDs, and hashes of the source checkpoints. Keep credentials and full run logs outside the public tree. The ten Simulator cases have separate practice replies from each recorded model. Use the practice capture manifest for that export.

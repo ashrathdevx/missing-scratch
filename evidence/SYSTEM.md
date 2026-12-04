@@ -1,11 +1,13 @@
 # System card
 
-**Purpose.** Measure whether image-capable models distinguish reflected inspection coverage, first obstructions, and repairs in controlled paired diagrams.
+| Area | Scope |
+| --- | --- |
+| Purpose | Measure whether observed model replies distinguish mirror visibility, first obstruction, and repairs across answer-changing pairs. |
+| Inputs | Frozen V4 has 200 diagrams in 100 pairs. Each case fixes one question, ordered choices, one label and one image hash. |
+| Reference | Two geometric computations check each label. A separate V4 PNG decoder extracts geometry and recovers the label from the rendered diagram. |
+| Evaluation | Four direct API models completed both image and question-only modes. The Haiku image repeat and the GPT-6 Luna Codex CLI evaluation are reported separately. |
+| Scores | The strict parser accepts one offered option letter. Coverage counts valid choices. Both scenes must be correct to earn pair credit. |
+| Known limits | One ideal finite horizontal mirror, point camera and target, opaque rectangles, and no lens calibration or glare. Difficulty labels are generator settings. |
+| Missing validation | Independent blind responses, tabletop observations, and a separately attributed teammate rebuild remain pending. |
 
-**Pipeline.** Seed → synthetic scene → two geometry methods → image and reference manifest → private provider logs → manifest-verified aggregate reports. The site and Docker runtime receive only the static presentation, synthetic cases and published aggregates.
-
-**Score rules.** Accuracy uses the exact option selected. Pair accuracy counts both conditions together. Question-only repeats the same prompt and choices without the image. Publish exact provider IDs and compare the same manifest. Report failed or incomplete runs separately before attaching an official score.
-
-**Limits.** A single ideal horizontal mirror, opaque rectangles, a point camera and a point target. The rendered scenes do not model lens field of view, glare or calibration. The landing page switches between two actual synthetic cases from the deterministic benchmark generator. Human review and camera captures are separate evidence sources and are currently pending.
-
-**Repository reference.** [Spotlight, 1st place in its 2026 AI4Good problem case](https://github.com/ericgdevs/2026-AI4Good-Hackathon), grounds its README in a concrete need, distinguishes held-out measurements, and links a system card and limitations. Missing Scratch follows that evidence structure.
+[Technical architecture](../docs/TRD.md) · [Benchmark method](../docs/BENCHMARK.md) · [Evidence and limitations](SUBMISSION-EVIDENCE.md)

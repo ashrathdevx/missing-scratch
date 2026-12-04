@@ -18,7 +18,7 @@ The following notes document earlier dataset versions. Use the v4 manifest and m
 
 ## Finalist sequence
 
-Show one coverage-changing pair and ask judges to commit both predictions. Reveal the trace. Show the recorded opening-pair mistake and its consequence. Present its one-pair denominator. Follow with the corresponding physical frames only once captured. Keep the Evidence page one click away for the manifest and diagnostic.
+Open frozen pair `0090` and ask judges to commit both predictions. Reveal the trace and inspect the replies under each diagram. Show the shared error on 4/34 blocked scenes as the full-cohort finding. Use pair `0000` for the separate tabletop protocol. Report physical observations once the original frames have been captured and reviewed.
 
 ## Second-pass judge audit
 

@@ -1,25 +1,16 @@
-# Missing Scratch | Product Requirements Document
+# Product requirements
 
-**Purpose:** Help a judge or benchmark engineer determine whether vision models notice a change in camera coverage. The inspection application illustrates why an incorrect “visible” prediction matters: an obstructed target could be counted as inspected.
+Missing Scratch helps judges and benchmark engineers check whether a vision model notices a change in reflected camera coverage. The reference task concerns a marked inspection point that a fixture change can hide.
 
-## Users and journeys
+| User | Task | Acceptance evidence |
+| --- | --- | --- |
+| Judge | Predict visibility in both frozen scenes and inspect the proof | [Pair 0090](https://missing-scratch-five.vercel.app/#evidence) loads both diagrams before enabling predictions. Both answers are needed before reveal. The model readout appears beneath each diagram. Reset restores the unanswered pair. |
+| Evaluator | Compare the same cases and scoring rules across models | [Frozen V4](../datasets/v4/cases.json) contains 200 scenes, 100 matched pairs and three tasks. The [report](../site/v4-matched-prefix.json) covers four API models in both modes and reports strict pair accuracy and coverage. |
+| Operator | Generate an inspection example and verify a prediction | [Live Inspection](https://missing-scratch-five.vercel.app/#live) creates fresh tasks. The application reveals the verified path after prediction. |
+| Validation reviewer | Establish whether readers can solve the diagrams and whether a physical setup follows the model | The [handoff](../evidence/TEAM-HANDOFF.md) defines the 72-case independent review, separate tabletop pair 0000, and clean teammate rebuild. Results stay pending until verified. |
 
-| User | Job | Journey |
-|---|---|---|
-| Judge | Understand and reproduce the claim | Open Overview → compare a blocked and visible pair → record both predictions → reveal the ray and compare outcomes |
-| Benchmark engineer | Run a fair comparison | Freeze the dataset → run each model with and without images → replay the records and publish aggregate metrics |
-| Blind reviewer | Check that the image supports its label | Receive the image and question packet → answer independently → return completed CSV before reading the key |
-| Camera reviewer | Check limited real-world transfer | Capture a representative physical scene and compare the observed frame with its geometric prediction |
+## Release scope
 
-## Scope and acceptance
+The browser experience includes Overview, Simulator, Live Inspection, Benchmark, Lab, and Evidence. Desktop and phone layouts support keyboard interaction and reduced motion. The frozen challenge and archived scores run without credentials. New provider runs and protected live features use optional credentials.
 
-- **Dataset:** 200 image/question/reference-answer cases in 100 pairs covering visibility, obstructions and repair. Both geometry methods must agree, and each registered pair must flip its answer.
-- **Demo:** Generate a fresh simulated layout, predict visibility, evaluate, and reveal the path. The fixed challenge has Previous and Next controls and reveals reference answers after both predictions.
-- **Results:** Compare at least three image-capable models on identical frozen cases. Publish vision, question-only, per-task and strict pair accuracy with denominators. Record provider failures separately. A report must match the served manifest.
-- **Evidence:** Record blind agreement on 50–100 cases and adjudication, and 5–10 physical cases with matches and mismatches. Keep both records distinct from mathematical validation.
-- **Access:** Fast local demo, keyboard-accessible controls, reduced-motion support, named model marks, and visible loading and pending states.
-- **Non-goals:** Live CCTV integration, field-of-view calibration, multi-mirror scenes, and guaranteed competition placement.
-
-## Release criteria
-
-A reviewer can regenerate the fixed dataset, confirm its manifest hash, run the browser demo, and replay a complete recorded model log. The submission may describe physical testing and model failures only after that evidence is recorded. Report depth and judge usability take priority over adding task families.
+The benchmark assumes a single planar reflection. Camera calibration, multiple mirrors, and industrial defect-detection performance are outside the modeled scope. [System card](../evidence/SYSTEM.md) · [Technical requirements](TRD.md)

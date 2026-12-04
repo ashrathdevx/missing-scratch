@@ -1,6 +1,6 @@
 # Reading the Missing Scratch benchmark
 
-The unit of work is a frozen inspection diagram with one question and ordered options. The V4 manifest binds the prompt, options, label, and PNG hash. The evaluation checks whether a model can infer a reflected optical path from the pixels.
+Frozen V4 contains 200 scenes and 100 pairs. The primary comparison uses four direct API models on the same cases in both input modes. Each scene has one question and ordered options. The V4 manifest binds the prompt, options, label, and PNG hash. The evaluation checks whether a model can infer a reflected optical path from the pixels.
 
 ## Tasks and denominators
 
@@ -17,21 +17,21 @@ Each matched pair flips the reference answer through a controlled layout change.
 
 | Scope | Artifact | Reading rule |
 | --- | --- | --- |
-| Complete frozen modes | [Model reports](../site/model-reports.json) | Scores require all 200 scenes in a mode. Model names and input conditions are explicit. |
-| Same-input model comparison | [Shared cohort](../site/v4-matched-prefix.json) | Use only the whole pairs available in both input modes for every model included in the comparison. This is a partial ordered cohort when any matched mode is incomplete. |
+| Original API matrix | [Model reports](../site/model-reports.json) and [checkpoint counts](../site/model-progress.json) | The initial three models contributed 1,200 replies across six complete modes. |
+| Primary matched API comparison | [Shared cohort](../site/v4-matched-prefix.json) | 1,600 replies across eight complete 200-scene runs, including Haiku’s primary image and question-only runs. |
 | Stability | [Predeclared sample](../evidence/V4-STABILITY-PLAN.json) and [results](../site/v4-stability.json) | Count unique diagrams separately from trial calls. Report recurring false-visible errors, answer agreement, and correctness changes. |
-| Planned matrix | [Checkpoint counts](../site/model-progress.json) | Successful replies indicate progress. A mode enters the full report once complete. |
+| Haiku replies and repeat | [Original replies](../site/v4-claude-replies.json) | 400 primary replies and 200 additional image-repeat replies on the same scenes. |
 | Original question-only replies | [Gemini API and GPT-6 Luna via Codex CLI](../site/v4-question-only-replies.json) | The two Gemini runs are part of the API matrix. The 200-reply CLI text run is reported separately. |
 | Original Codex CLI image replies | [GPT-6 Luna with the frozen PNGs](../site/v4-codex-image-replies.json) | The CLI image run covers the same 200 case IDs. |
 | Earlier experiments | [Pilot record](../site/lab-pilot.json) and [practice record](../site/practice-pilot.json) | Pilot, Codex CLI, and Simulator scores have their own input scopes. |
 
 ## Matrix revision
 
-On December 1, 2026 the original OpenAI GPT-5 mini credential was rejected as expired, with zero successful replies in either mode. The owner authorized a replacement. The third model is Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`). Availability and pacing probes are excluded from the matrix. It uses the same V4 inputs, parser, and two modes. Its checkpoint is kept in a separate model directory. The original OpenAI checkpoint remains in the local run records. This matrix compares three model IDs across two providers.
+On December 1, 2026 the original OpenAI GPT-5 mini credential was rejected as expired, with zero successful replies in either mode. The owner authorized a replacement. The third model is Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`). Availability and pacing probes are excluded from the matrix. It uses the same V4 inputs, parser, and two modes. Its checkpoint is kept in a separate model directory. The original OpenAI checkpoint remains in the local run records. This original matrix compares three model IDs across two providers. Haiku joined the full matched cohort through a separate verified archive.
 
 ## Grading and uncertainty
 
-The same frozen question and ordered choices are used with and without the PNG. The parser accepts one offered option letter after case normalization and outer whitespace removal. Non-answers count as incorrect. The diagnostic reports separate wrong valid choices, blanks, image requests, and other invalid replies. Full checkpoint files remain private. The question-only download publishes the original response text and frozen case ID for each Gemini and Codex CLI reply. The reports include normalized choices and hashes of their source logs.
+The same frozen question and ordered choices are used with and without the PNG. The parser accepts one offered option letter after case normalization and outer whitespace removal. Strict accuracy divides correct choices by all assigned scenes. Valid-choice coverage divides replies with a valid option by all assigned scenes. Accuracy among valid choices divides correct choices by valid choices and is undefined when coverage is zero. A request for visual context earns zero under the strict rule. The diagnostic reports separate wrong valid choices, blanks, image requests, and other invalid replies. Full checkpoint files remain private. The question-only download publishes the original response text and frozen case ID for each Gemini and Codex CLI reply. The reports include normalized choices and hashes of their source logs.
 
 The random baseline samples uniformly from the offered options. Pair chance is the product of the two scene probabilities. Matched image-minus-question-only intervals resample whole layout groups so closely related scenes remain together.
 
@@ -43,7 +43,7 @@ Claude Haiku 5.5 (`claude-haiku-5-5`) adds 400 matched API replies and a separat
 
 ## Codex CLI method
 
-Each question used a fresh ephemeral CLI session with a read-only sandbox and an empty working directory. The runner requested GPT-6 Luna, supplied the frozen question and ordered choices, and attached the exact hashed PNG for the image run. The question-only run used the same prompt without an attachment. It excluded replies with observed tool activity and scored the final reply using the same frozen option parser. The download records the CLI version and runner policy. Both CLI conditions are auditable separately from the direct API matrix. Results reflect the requested model running through the Codex CLI harness.
+Each question used a fresh ephemeral CLI session with a read-only sandbox and an empty working directory. The runner requested GPT-6 Luna, supplied the frozen question and ordered choices, and attached the exact hashed PNG for the image run. The question-only run used the same prompt without an attachment. It excluded replies with observed tool activity and scored the final reply using the same frozen option parser. The download records the CLI version and runner policy. Both 200-scene CLI conditions are auditable separately from the direct API matrix. Results reflect the requested model running through the Codex CLI harness.
 
 ## Re-score the evidence
 

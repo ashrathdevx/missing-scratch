@@ -1,6 +1,8 @@
 # Reproduce frozen V4
 
-From a clean Missing Scratch checkout, run this command with Python 3.14 and Docker Desktop or a Docker daemon with ARM64 build support:
+First run `python3 -m scratch.verify_release` and `python3 -m scratch.verify_public_evidence` from the repository root. These checks require no model credentials.
+
+For the independent byte-level rebuild, start from a clean Missing Scratch checkout and run this command with Python 3.14 and Docker Desktop or a Docker daemon with ARM64 build support:
 
 ```sh
 python3.14 -m scratch.reproduce datasets/v4 --revision ab5b79ddd6345f803efb6636110e6a5c93bdc0e0 --platform linux/arm64 --record rebuild-v4.json

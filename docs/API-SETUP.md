@@ -1,6 +1,6 @@
 # Model API setup
 
-Create a project key in [Google AI Studio](https://aistudio.google.com/app/apikey), [GroqCloud](https://console.groq.com/keys), or the [Claude Console](https://platform.claude.com/settings/keys). Choose an organization or workspace you control. Enter keys only in a trusted local shell or secret manager. The benchmark site does not accept keys.
+Create a project key in [Google AI Studio](https://aistudio.google.com/app/apikey), [GroqCloud](https://console.groq.com/keys), or the [Claude Console](https://platform.claude.com/settings/keys). Choose an organization or workspace you control. Enter keys only in a trusted local shell or secret manager. The benchmark site does not accept keys. Browsing the recorded results, playing the judge demo, and running the offline verifiers need no provider credentials.
 
 | Service | Runner provider | Environment variable |
 |---|---|---|
@@ -26,7 +26,7 @@ read -rs 'OPENAI_API_KEY?OpenAI key: '; echo; export OPENAI_API_KEY
 
 Pick an image-capable model ID available in each account. The Groq [vision documentation](https://console.groq.com/docs/vision) lists supported models and image limits. Groq runs a selected model, so cite the exact model ID and provider in reported results.
 
-For a capped Groq smoke run, replace the model placeholder with a vision model ID supported by your project:
+For a capped Groq smoke run, replace the model placeholder with a vision model ID supported by your project. Use a fresh path for the probe log.
 
 ```sh
 .venv/bin/python -m scratch.evaluate --dataset datasets/v4/cases.json \
@@ -34,4 +34,4 @@ For a capped Groq smoke run, replace the model placeholder with a vision model I
   --max-requests 2 --record runs/groq-smoke.jsonl
 ```
 
-A smoke run should never be published as a benchmark result. For publication, run the full frozen dataset in both vision and question-only modes and use distinct log paths. API calls can incur usage charges.
+Keep smoke runs separate from benchmark results. For a new evaluation, use the full frozen dataset in both modes and use distinct checkpoint paths. A new run adds evidence and should retain the original logs and published scores. API calls can incur usage charges. [Current run scopes](BENCHMARK.md) · [Resume and publication commands](../evidence/RUNBOOK.md)

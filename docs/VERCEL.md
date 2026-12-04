@@ -26,11 +26,9 @@ workflows.
 ## Release checks
 
 1. Deploy the fix branch as a preview and wait for Vercel to report Ready.
-2. Verify the homepage, `/health`, and `/cases.json`. Check case `0000-0` and
-   its PNG. Open the Benchmark, Evidence, and Live Inspection views.
+2. Verify the homepage, `/health`, and `/cases.json`. Check both PNGs in pair `0090`, the matched benchmark, and the public reply downloads.
 3. Request a pair from `POST /api/tasks/generate-pair` and retain the session
    cookie. The input PNG must load. Both reveal routes must return 403 before
    predictions and after the first lock. Lock the second answer and verify the
    reveal and its PNG. Verify another session has no reveal access.
-4. Merge only after the preview passes. Repeat the same checks on the
-   production URL and compare the deployment Git SHA with `main`.
+4. After merging, rerun the checks on production and compare the deployed Git SHA with `main`. At desktop and phone widths, verify the Evidence pair waits for both images and predictions, the caption leaves the optical proof visible, Reset clears the result, and Reload frozen diagrams recovers from a failed request.

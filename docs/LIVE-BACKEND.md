@@ -26,12 +26,9 @@ For backend development outside Docker, use Python 3.12 and install `requirement
 
 ## Tabletop reference pair
 
-The default Live Inspection pair is freshly generated. **Open tabletop pair** loads the fixed
-Visibility setup with case IDs `TABLETOP-V1-A` and `TABLETOP-V1-B`. Both cases use the same
-camera, target, and obstacles. The fixture uses two mirror angles.
+The default Live Inspection pair is freshly generated. The API also offers a fixed V3 tabletop fixture with case IDs `TABLETOP-V1-A` and `TABLETOP-V1-B`. Its camera, target, and obstacles stay fixed while the mirror angle changes. The [submission’s separate V4 tabletop protocol](../evidence/TEAM-HANDOFF.md#opening-tabletop-pair) uses carton movement in pair `0000`.
 
-1. Open the tabletop pair in the intended deployment, or initialize it with
-   `POST /api/tasks/tabletop-pair`. Keep captures and predictions in the same deployment as those cases.
+1. Initialize the fixed fixture with `POST /api/tasks/tabletop-pair`. Keep captures and predictions in the same deployment as those cases.
 2. With operator access, download each case's printable template and nominal dimensions using
    `GET /api/v1/validation/tasks/{taskId}/fixture`. Print at actual size and check the scale bar.
 3. Follow the [physical capture protocol](../evidence/DEMO.md#physical-camera-pair)

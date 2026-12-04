@@ -1,20 +1,16 @@
-# Missing Scratch | Software Development Life Cycle
+# Release process
 
-| Stage | Owner role | Gate |
-|---|---|---|
-| Define | Product lead | Agree on the task definitions, scoring rules, supported geometry and evidence limits. |
-| Design | Geometry and UX leads | Review both geometry methods, figure legibility, repair criteria and the judge flow. |
-| Build | Engineering | Generate PNGs and a manifest from a seed. Keep credentials and private run files outside the static site. |
-| Verify | Teammate or reviewer | Replay a fresh build in the same runtime, compare hashes, run CI, and exercise the simulator and paired reveal. Record failures. |
-| Validate | Human and camera reviewers | Blind-answer exact inputs, resolve disagreements, and record representative real camera matches and mismatches. Freeze labels before final API runs. |
-| Evaluate | Benchmark lead | Run comparable vision and text baselines, retain exact model IDs and logs, and replay scores. Investigate false visibility claims, wrong blockers and ineffective repairs. |
-| Release | Maintainer | Review CI/audit output, approve aggregates and evidence, then deploy the integrated app from an approved revision, then verify the public API and frozen manifest. |
-| Maintain | Maintainer | Rebuild on changes, rerun geometry and scans, refresh reports only against a matching manifest, and retain the previous release for rollback. |
+| Stage | Gate |
+| --- | --- |
+| Design | Document the inspection task, expected answer flip, rule for strict pair credit, and geometry assumptions. |
+| Build and freeze | Generate diagrams and reference labels. Cross-check geometry and PNG decoding before binding the release manifest. |
+| Evaluate | Bind exact prompts, choices, PNGs, model IDs, and input mode to recorded runs. Keep partial runs and repeat trials identifiable. |
+| Validate | Run the release and public evidence verifiers, deterministic build comparison, unit and integration tests, and dependency and container scans. Independent human and physical checks follow their own protocols. |
+| Deploy | Verify the deployed Git revision, build and health check, frozen pair reveal, all practice links, and live generation in a clean desktop and phone session. |
+| Maintain | Keep V4 evidence reproducible. Put changed scored inputs in a new version and preserve the previous manifest and reports. Check database compatibility before rolling back production. |
 
-## Change and rollback
+## Current release
 
-Changing seeds, scene geometry, images, question text, or answer order invalidates existing reports for the new dataset. Treat label changes as a new dataset. Keep the previous manifest, private evidence and Git revision so a release can be recreated. Restore the prior deployment and matching report bundle to roll back. Check compatibility with the current live database schema before switching production traffic. A new browser animation alone does not require re-running models when the manifest is identical.
+Frozen V4 ships with **1,600 matched API replies**, **200 Haiku image-repeat replies**, and **400 separate Codex CLI replies**. The judge walkthrough uses pair `0090`. The separately recorded Simulator practice uses ten cases. The [evidence index](../evidence/SUBMISSION-EVIDENCE.md) tracks the two independent review sheets, tabletop capture bundle, and separately attributed teammate rebuild that remain pending.
 
-## Current release state
-
-The public repository ships the frozen V4 dataset, judge UI, integrated Live Inspection API, report exporter, and the opening-pair pilot. Independent human review, physical camera captures, and full model comparisons remain pending. CI executes geometry checks, deterministic rebuild comparison, dependency audit and a container image scan.
+[CI workflow](../.github/workflows/ci.yml) · [Deployment checklist](VERCEL.md) · [Evidence runbook](../evidence/RUNBOOK.md)
