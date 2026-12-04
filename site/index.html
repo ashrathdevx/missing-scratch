@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#eff6f4">
-<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=simulator-reveal-v4"><script src="bench.js?v=simulator-reveal-v4" defer></script><script src="builder.js?v=judge-evidence-v1" defer></script><script src="app.js?v=simulator-reveal-v4" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
+<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=simulator-reveal-v4"><script src="bench.js?v=simulator-reveal-v4" defer></script><script src="builder.js?v=judge-evidence-v1" defer></script><script src="app.js?v=matched-haiku-v4" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
 </head>
 <body>
 <div class="site-opening" aria-hidden="true">
@@ -337,12 +337,15 @@
 <div class="control-heading"><h2 id="matched-prefix-title">Do the models catch a blocked view?</h2><a class="secondary" href="#evidence">Predict both scenes</a></div>
 <p id="matched-prefix-scope" class="detail"></p>
 <div class="scroll"><table aria-labelledby="matched-prefix-title"><thead><tr>
-<th scope="col">Model and input</th><th scope="col">Scenes correct</th><th scope="col">Both scenes correct</th><th scope="col">Blocked marked visible</th><th scope="col">Same choice across pair</th>
+<th scope="col">Model and input</th><th scope="col">Scenes correct</th><th scope="col">Both scenes correct</th><th scope="col">Valid choices</th><th scope="col">Blocked marked visible</th><th scope="col">Same choice across pair</th>
 </tr></thead><tbody id="matched-prefix-rows"></tbody></table></div>
 <p id="matched-prefix-baseline" class="detail"></p>
 <details><summary>Where the image changed correctness</summary><ul id="matched-prefix-transitions"></ul></details>
 <details><summary>Random-choice baselines by task</summary><ul id="v4-baselines"></ul></details>
+<div class="actions">
 <a class="text-link" href="v4-matched-prefix.json" download>Download the cohort and case-level choices</a>
+<a class="text-link" href="v4-claude-replies.json" download>Download Haiku’s recorded replies</a>
+</div>
 </section>
 <details class="panel table-panel benchmark-audit"><summary>Sources, checkpoints, and task breakdowns</summary>
 <p class="detail">Easy, Medium, and Hard are generator settings. Compare them within each inspection task. <a class="text-link" href="difficulty-rubric.md">Read the rubric</a></p>

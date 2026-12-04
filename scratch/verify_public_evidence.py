@@ -112,20 +112,30 @@ def verify(dataset, site):
         require(selected_option(case, {'response': row['reply']}) == row['choice'] == expected,
                 'Showcase reply differs from the full image run')
 
+    claude = read('v4-claude-replies')
+    claude_replies = verify_claude_extension(cases, claude)
+    claude_matched = {(run['provider'], run['model'], run['mode']): run for run in claude['runs'][:2]}
     shared = read('v4-matched-prefix')
     prefix = cases[:shared['candidate_scenes']]
     pairs = Counter(case['pair'] for case in prefix)
     cohort = [case for case in prefix if pairs[case['pair']] == 2]
     require(shared['case_ids'] == [case['id'] for case in cohort], 'The shared cohort must contain whole frozen pairs')
     require(shared['random_choice'] == baseline(cohort), 'Shared random-choice baseline differs')
-    shared_counts = []
+    shared_counts = {}
     for run in shared['reports']:
         rows_by_mode = {}
         for mode, result in run['modes'].items():
             key = (run['provider'], run['model'], mode)
-            require(result['received'] == received[key], 'Shared cohort and checkpoint progress disagree')
-            shared_counts.append(result['received'])
+            require(key not in shared_counts, 'Duplicate mode in the matched cohort')
+            archived = claude_matched.get(key)
+            expected_count = len(archived['replies']) if archived else received[key]
+            require(result['received'] == expected_count, 'Shared cohort and checkpoint progress disagree')
+            shared_counts[key] = result['received']
             rows_by_mode[mode] = score(cohort, result)
+            if archived:
+                require(result['checkpoint_sha256'] == archived['source_sha256']
+                        and result['choices'] == {case['id']: archived['choices'][case['id']] for case in cohort},
+                        'Matched Haiku choices or checkpoint differ from the original trial')
             if key in completed:
                 full_by_id = dict(zip(manifest, completed[key], strict=True))
                 require(rows_by_mode[mode] == [full_by_id[case['id']] for case in cohort],
@@ -137,7 +147,8 @@ def verify(dataset, site):
                     'Reply categories do not reconcile with the public score')
         require(matched_uncertainty(cohort, rows_by_mode['vision'], rows_by_mode['question-only']) ==
                 run['matched_comparison'], 'Shared layout-group intervals differ')
-    require(min(shared_counts) == shared['candidate_scenes'], 'Shared cohort exceeds a recorded mode')
+    require(set(shared_counts) == set(received) | set(claude_matched), 'Matched cohort is missing a recorded mode')
+    require(min(shared_counts.values()) == shared['candidate_scenes'], 'Shared cohort exceeds a recorded mode')
 
     text_runs = read('v4-question-only-replies')['runs']
     image_runs = read('v4-codex-image-replies')['runs']
@@ -192,8 +203,6 @@ def verify(dataset, site):
         require(bool(choices), 'Repeat report has no scored trials')
         for key, expected in repeat_findings(sample, choices).items():
             require(run[key] == expected, 'Repeat agreement or recurring failure differs from the case choices')
-    claude = read('v4-claude-replies')
-    claude_replies = verify_claude_extension(cases, claude)
     reply_audit = read('v4-reply-audit')
     raw_runs = {run['source_sha256']: run for run in [*text_runs, *image_runs, *claude['runs']]}
     expected_audit = {mode['source_sha256']: (mode['scores']['overall'], mode['scores']['both_pair_members'])

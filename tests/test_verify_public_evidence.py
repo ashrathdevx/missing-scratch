@@ -33,6 +33,15 @@ class PublicEvidenceTests(unittest.TestCase):
             shutil.copyfile(claude, archive)
             self.assertEqual(report['shared_pairs'] * 2, report['shared_scenes'])
             self.assertEqual(report['codex_cli_replies'], 400)
+            matched = site / 'v4-matched-prefix.json'
+            original_matched = matched.read_text()
+            payload = json.loads(original_matched)
+            haiku = next(run for run in payload['reports'] if run['provider'] == 'anthropic')
+            haiku['modes']['vision']['checkpoint_sha256'] = json.loads(claude.read_text())['runs'][2]['source_sha256']
+            matched.write_text(json.dumps(payload))
+            with self.assertRaisesRegex(ValueError, 'differ from the original trial'):
+                verify(dataset, site)
+            matched.write_text(original_matched)
             text_path = site / 'v4-question-only-replies.json'
             original = text_path.read_text()
             text = json.loads(original)

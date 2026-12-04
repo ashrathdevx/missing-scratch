@@ -1543,8 +1543,12 @@ function renderMatchedPrefix(digest, report) {
       label.scope = 'row';
       label.textContent = name + ' · ' + (mode === 'vision' ? 'With image' : 'Question only');
       row.append(label);
+      const valid = scores.overall.total - scores.overall.invalid;
+      const hasVisibilityChoices = scores.visibility.invalid < scores.visibility.total;
       for (const value of [scoreText(scores.overall), scoreText(scores.both_pair_members),
-        visibility.false_visible + '/' + visibility.blocked, visibility.repeated + '/' + visibility.pairs]) {
+        valid + '/' + scores.overall.total,
+        hasVisibilityChoices ? visibility.false_visible + '/' + visibility.blocked : 'N/A',
+        hasVisibilityChoices ? visibility.repeated + '/' + visibility.pairs : 'N/A']) {
         const cell = document.createElement('td');
         cell.textContent = value;
         row.append(cell);
@@ -1562,7 +1566,7 @@ function renderMatchedPrefix(digest, report) {
   }
   by('matched-prefix-baseline').textContent = 'Uniform guessing on this cohort would average ' +
     percentage(scope.scene_accuracy) + '% on individual scenes and ' + percentage(scope.strict_pair_accuracy) +
-    '% on whole pairs. Whole-pair credit requires two correct answers. The last two columns count visibility cases only.';
+    '% on whole pairs. Whole-pair credit requires two correct answers. The last two columns cover visibility only and show N/A when a run returned zero valid visibility choices.';
   by('matched-prefix').hidden = false;
 }
 
