@@ -781,7 +781,7 @@ function renderSceneReadout(readout, scene, pilot) {
       item.dataset.grade = value === 'Invalid response' ? 'invalid' : value === scene.answer ? 'correct' : 'wrong';
       item.textContent = (model.provider === 'groq' ? 'Groq · ' : '') + pilotModelName(model) +
         (model.runner && model.runner !== 'API' ? ' · ' + model.runner : '') + ' · ' +
-        (value === 'Invalid response' && !(row.predicted ?? '').trim() ? 'Blank reply' : value);
+        (value === 'Invalid response' && !(row.predicted ?? '').trim() && !row.recordedChoice ? 'Blank reply' : value);
       replies.append(item);
     }
     readout.append(replies);
@@ -873,8 +873,8 @@ function renderComparison(card, {scene, choice, proof, pilot, explain}) {
       if (model.runner && model.runner !== 'API') name.append(' · ' + model.runner);
       const raw = (row.predicted ?? '').trim();
       if (!invalid) name.append(' · Option ' + raw);
-      addResult(group, 'model', name, invalid ? (raw ? 'Invalid response' : 'Blank reply') : answer,
-        invalid ? (raw ? 'The reply did not contain a single valid option letter.' : 'No option was recorded in the reply.') :
+      addResult(group, 'model', name, invalid ? (raw || row.recordedChoice ? 'No valid option' : 'Blank reply') : answer,
+        invalid ? (raw ? 'The reply did not contain a single valid option letter.' : 'No valid option was recorded.') :
           pilot?.scope === 'Frozen V4' ? '' :
             (correct ? 'Why this answer matches. ' : 'Why this answer misses. ') + (explain?.(answer) ?? (Array.isArray(proof) ? proof.join(' ') : proof)),
         invalid ? 'No point' : correct ? 'Correct' : 'Incorrect', invalid ? row.predicted : '');
@@ -1000,10 +1000,9 @@ function renderRoundTally(round, container) {
   container.replaceChildren(heading, scores, rule);
 }
 
-function buildLab(pilot, geometry = {}, luna = null) {
+function buildLab(pilot, geometry = {}, evaluated = null) {
   const round = makeInspectionRound(pilot);
-  const frozenRecords = luna ? {scope:'Recorded V4 evaluations',
-    models:[...(pilot?.models ?? []).filter(model => model.name !== 'gpt-6-luna'), luna]} : pilot;
+  const frozenRecords = evaluated ?? pilot;
   const roundHref = scene => '#lab/round/' + scene.id;
   const roundTally = by('round-tally');
   const roundNext = by('round-next');
@@ -1083,7 +1082,7 @@ function buildLab(pilot, geometry = {}, luna = null) {
       'Answer the question, then compare your result with the recorded model answers.';
     const practiceCase = practice ? practiceComparison(casePath, scenario) : null;
     by('lab-scope').textContent = inRound ? 'Six frozen V4 pilot scenes. The recorded comparison uses the image for each scene.' : practice ? 'Simulator practice pilot. These replies are separate from the frozen benchmark.' :
-      luna ? 'GPT-6 Luna has recorded image and question-only answers for all ' + covered.size + ' frozen cases.' :
+      evaluated ? 'Recorded image and question-only replies cover ' + covered.size + ' frozen cases.' :
       covered.size ? 'Earlier pilot replies cover ' + covered.size + ' frozen cases.' : 'No verified pilot results are available.';
     if (practice) {
       scene = practiceCase.scene;
@@ -1730,6 +1729,7 @@ async function loadReplyArchive(file) {
 const codexImageReady = loadReplyArchive('v4-codex-image-replies.json');
 const questionOnlyReady = loadReplyArchive('v4-question-only-replies.json');
 const claudeReady = loadReplyArchive('v4-claude-replies.json');
+const apiReportsReady = loadReplyArchive('model-reports.json');
 
 async function frozenLuna(digest) {
   const [image, text] = await Promise.all([codexImageReady, questionOnlyReady]);
@@ -1738,6 +1738,34 @@ async function frozenLuna(digest) {
   if (!runs.length) return null;
   return {name:'gpt-6-luna', provider:'openai', runner:'Codex CLI', rows:runs.flatMap(run =>
     run.replies.map(row => ({case:row.id, mode:run.mode, predicted:row.response})))};
+}
+
+async function frozenEvaluation(digest) {
+  const [api, questionOnly, claude, luna] = await Promise.all([
+    apiReportsReady, questionOnlyReady, claudeReady, frozenLuna(digest),
+  ]);
+  if (!digest || api?.dataset !== digest) return null;
+  const models = api.reports.map(run => ({
+    name:evaluationModelName(run).replace(/^Groq · /, ''), provider:run.provider, runner:'API',
+    rows:Object.entries(run.modes).flatMap(([mode, report]) => {
+      const original = questionOnly?.dataset === digest && questionOnly.runs.find(
+        candidate => candidate.model === run.model && candidate.mode === mode);
+      if (original) return original.replies.map(row => ({case:row.id, mode, predicted:row.response}));
+      return state.cases.map(scene => {
+        const choice = report.choices[scene.id];
+        return {case:scene.id, mode, recordedChoice:true,
+          predicted:choice == null ? '' : String.fromCharCode(65 + scene.options.indexOf(choice))};
+      });
+    }),
+  }));
+  if (claude?.dataset === digest) {
+    const [image, text] = claude.runs;
+    models.push({name:evaluationModelName(image), provider:image.provider, runner:'API',
+      rows:[image, text].flatMap(run => run.replies.map(row =>
+        ({case:row.id, mode:run.mode, predicted:row.response})))});
+  }
+  if (luna) models.push(luna);
+  return {scope:'Frozen V4', models};
 }
 
 const practicePilotReady = fetch('practice-pilot.json')
@@ -1779,7 +1807,7 @@ fetch('cases.json').then(response => {
   ])
     .then(async ([hash, pilot, roundGeometry]) => {
       const recordedPilot = hash && hash === pilot?.dataset ? pilot : null;
-      buildLab(recordedPilot, hash && hash === roundGeometry?.dataset ? roundGeometry.scenes : {}, await frozenLuna(hash));
+      buildLab(recordedPilot, hash && hash === roundGeometry?.dataset ? roundGeometry.scenes : {}, await frozenEvaluation(hash));
       renderBenchmarkPilot(recordedPilot);
       void loadEvidencePair(hash, recordedPilot)
         .catch(() => { by('judge-pair-status').textContent = 'The pair evidence is unavailable.'; });
@@ -1976,13 +2004,8 @@ function renderBenchmarkFeature(report) {
 
 async function loadReports(digest) {
   try {
-    const getReport = async file => {
-      const response = await fetch(file);
-      if (!response.ok) throw new Error('Report file unavailable');
-      return response.json();
-    };
     const [report, replies, codexImages, claude, hex] = await Promise.all([
-      getReport('model-reports.json'),
+      apiReportsReady,
       questionOnlyReady,
       codexImageReady,
       claudeReady,
@@ -2024,7 +2047,14 @@ async function loadReports(digest) {
     }
     renderEvaluationSummary(apiRuns, textRuns.find(run => run.provider === 'codex-cli'),
       imageRuns.find(run => run.provider === 'codex-cli'));
-    if (textRuns.length) buildReplyInspector(textRuns, imageRuns);
+    if (textRuns.length) {
+      const forInspector = (mode, originals) => report.reports.flatMap(run => {
+        const original = originals.find(record => record.model === run.model);
+        const result = run.modes[mode];
+        return original ? [original] : result ? [{...run, choices:result.choices}] : [];
+      }).concat(originals.filter(run => run.provider === 'anthropic' || run.provider === 'codex-cli'));
+      buildReplyInspector(forInspector('question-only', textRuns), forInspector('vision', imageRuns));
+    }
     for (const run of apiRuns) {
       const details = document.createElement('details');
       const summary = document.createElement('summary');
@@ -2127,7 +2157,8 @@ function buildReplyInspector(textRuns, imageRuns) {
       status.textContent = (run.provider === 'codex-cli' ? 'Codex CLI' : 'Direct API') + ' · ' +
         (choice === null ? 'No valid option' : choice === scene.answer ? 'Correct' : 'Incorrect');
       const reply = document.createElement('blockquote');
-      reply.textContent = run.replies[index].response || 'The reply was empty.';
+      reply.textContent = run.replies ? run.replies[index].response || 'The reply was empty.' :
+        'Recorded choice · ' + (choice ?? 'No valid option');
       card.append(label, status, reply);
       responses.append(card);
     }

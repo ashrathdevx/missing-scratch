@@ -20,13 +20,15 @@ def publish(dataset, logs, output):
             meta = json.loads(source.readline())
         provider, name = meta['provider'], meta['model']
         identity = (provider, name)
-        if provider not in PROVIDER_KEYS or identity in identities:
+        is_cli = identity == ('codex-cli', 'gpt-6-luna')
+        if (provider not in PROVIDER_KEYS and not is_cli) or identity in identities:
             raise ValueError(f'Unexpected or duplicate practice model: {identity}')
         identities.add(identity)
         _, rows = read_checkpoint(log, dict(dataset=digest, provider=provider, model=name, mode='vision'), cases)
         if rows:
             settings = {'settings': meta['settings']} if 'settings' in meta else {}
-            models.append(dict(name=meta['title'], model=name, provider=provider, runner='API', **settings, rows=[
+            models.append(dict(name=meta['title'], model=name, provider='openai' if is_cli else provider,
+                               runner='Codex CLI' if is_cli else 'API', **settings, rows=[
                 dict(case=row['id'], mode='vision', predicted=row['response'],
                      at=row['at'], prompt_sha256=row['prompt_sha256'], image_sha256=row['image_sha256'])
                 for row in rows

@@ -37,7 +37,7 @@ All four API models answered the same 200 questions in both modes. A strict pair
 
 ### Haiku repeat and Simulator
 
-The official direct API evidence includes 1,600 matched replies and a 200-reply Haiku image repeat. Haiku scored **37/200 scenes and 2/100 pairs** on that second trial and gave the same valid answer in both image trials on **52/200** scenes. Under the frozen single-letter scoring rule, all 200 Haiku question-only replies and 132 of 200 first-trial image replies supplied no valid choice. These are scored as zero. The ten Simulator replies are a separate practice set. [Haiku’s original replies](site/v4-claude-replies.json) · [Simulator records](site/practice-pilot.json)
+The official direct API evidence includes 1,600 matched replies and a 200-reply Haiku image repeat. Haiku scored **37/200 scenes and 2/100 pairs** on that second trial and gave the same valid answer in both image trials on **52/200** scenes. Under the frozen single-letter scoring rule, all 200 Haiku question-only replies and 132 of 200 first-trial image replies supplied no valid choice. These are scored as zero. Each of the ten Simulator cases has recorded image replies from Gemini, Groq, Haiku, and Luna via Codex CLI. Those replies form a separate practice set. [Compare the frozen answers in Lab](https://missing-scratch-five.vercel.app/#lab) [Haiku’s original replies](site/v4-claude-replies.json) · [Simulator records](site/practice-pilot.json)
 
 ### Separate Codex CLI evaluation
 
