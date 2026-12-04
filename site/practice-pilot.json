@@ -295,6 +295,100 @@
           "image_sha256": "86473d9d3c4a20d8e3904dcf256860afc6638461910ad123610e8d3ac619f409"
         }
       ]
+    },
+    {
+      "name": "Claude Haiku 5.5",
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "runner": "API",
+      "settings": {
+        "max_tokens": 1024,
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "rows": [
+        {
+          "case": "dock/easy/1",
+          "mode": "vision",
+          "predicted": "B",
+          "at": "2026-12-04T18:29:30.921343+00:00",
+          "prompt_sha256": "afb96fbbfbe9aff4a90c1b0f9574a6e1125aeb0593a5edabb040fd1663bd8d43",
+          "image_sha256": "457213cf85c95ea8ccaaa5f01153dfee6719b85a60dddb0133394f73fa55ce8b"
+        },
+        {
+          "case": "cell/fixture-clearance",
+          "mode": "vision",
+          "predicted": "B",
+          "at": "2026-12-04T18:29:31.895518+00:00",
+          "prompt_sha256": "bffefaa8c2cc2fc8f8b47afbddb1d626d00ab0fa9e894f942df201baecdd941a",
+          "image_sha256": "6df8e88af88a18a684a1407e63818fd57bd57eee5361cfd7b63b873c602225e0"
+        },
+        {
+          "case": "warehouse/staging-clearance",
+          "mode": "vision",
+          "predicted": "B",
+          "at": "2026-12-04T18:29:32.777425+00:00",
+          "prompt_sha256": "dc4b308bc6c717989924789591fc191194b27bd2dfa88864d504ff6ada2e6bf6",
+          "image_sha256": "ccf6c9e772e3f5e8adb854d5c69293b5db5ba0fd11195d6a010411438a10dba7"
+        },
+        {
+          "case": "warehouse/medium/2",
+          "mode": "vision",
+          "predicted": "A",
+          "at": "2026-12-04T18:29:34.125812+00:00",
+          "prompt_sha256": "b751c74cb81e5f1526dd017e4f8fccc2333bf7374261105700853d9f431e91ac",
+          "image_sha256": "7093a64327fb7522665f0a28603b20b876984c74a4c6787fa6125d75f57e8d8f"
+        },
+        {
+          "case": "dock/mirror-alignment",
+          "mode": "vision",
+          "predicted": "The camera is at top, the target is at right-top. The mirror is at bottom, horizontal. Light from camera to target: camera at (265,230), target at (870,295). The mirror is at y\u2248583, far below. The camera sees the target via reflection off the mirror: reflect target across mirror line y\u2248583: target image at y\u2248871, x=870. Line from camera (265,230) to image (870,871): passes through mirror line y=583 at x = 265 + (583-230)/(871-230)*(605) \u2248 265 + 0.5507*605 \u2248 598, which is within the mirror span (268\u2013522)? No, 598 is beyond 522, so past the mirror edge.\n\nAnswer: B\n\nB",
+          "at": "2026-12-04T18:29:36.505673+00:00",
+          "prompt_sha256": "1177e28b555c3c617d9017ccd1445b76d819406d1cca1ac269f1b10d282a697f",
+          "image_sha256": "6cc8446c4386742aca8d4c6f7226d6028ec2d32a66476ef77defdc9923e07c95"
+        },
+        {
+          "case": "dock/first-of-two",
+          "mode": "vision",
+          "predicted": "A",
+          "at": "2026-12-04T18:29:37.377010+00:00",
+          "prompt_sha256": "ff3ebd85df1cf12ef61bf44d1b7d521a6ab04b8283ca91d8fa495827a7b72d57",
+          "image_sha256": "14a52eb8780fbbee431c441717d52f831712abc3a894b62ca7cdb2daeefed514"
+        },
+        {
+          "case": "cell/return-path",
+          "mode": "vision",
+          "predicted": "We need to determine the optical path: camera at top, pointing down toward the mirror at bottom center (horizontal mirror). The target is at top right. The camera sees the mirror, which reflects the view to the target? Camera at (~265, 230), mirror at y~585 spanning x 430-680. Target at (870, 295). Light from camera hits mirror, reflects upward toward target. Reflection path from camera image point to mirror then to target: mirror is horizontal (along x), so reflection about y=585 maps target at (870,295) to virtual image at (870, 875). Line from camera (265,260) to virtual target (870,875): slope = 615/605 \u2248 1.02. Check where it crosses mirror y=585: x = 265 + (585-260)/1.02 \u2248 265+319 = 584, within mirror span 430-680. Good, so reflection hits mirror.\n\nReflected path from (584,585) to target (870,295): does it pass Rack B (698-770, 373-438)? Line from (584,585) to (870,295): slope = -290/286 \u2248 -1.01. At x=698, y = 585 - 1.01*114 \u2248 470; at x=770, y \u2248 397. Rack B spans y 373-438 at x 698-770. At x=740, y \u2248 585-1.01*156 \u2248 427, which is inside Rack B's y range (373-438). So the reflected path intersects Rack B.\n\nSo the path fails at an obstacle after reflection.\n\nC",
+          "at": "2026-12-04T18:29:41.204330+00:00",
+          "prompt_sha256": "16bcd3379696ae9d9237829c90d760fe894d2b5486d289d0c3deb60b3064f469",
+          "image_sha256": "a53e2ad899a9ba570da3a990eb156c3253b66c2e30d8124905abd08b41ad5a0e"
+        },
+        {
+          "case": "cell/hard/1",
+          "mode": "vision",
+          "predicted": "The camera is at top-left, the marked spot is at right, and the mirror is at bottom center. The mirror is presumably blocking or not reflecting the marked spot into the camera's view. The camera looks down (view direction roughly downward/right). To restore the view of the marked spot via the mirror, the mirror must be positioned so the reflection path from marked spot to camera hits it. Currently the mirror is horizontal at bottom, spanning x from ~430 to ~680, and the marked spot is at x~870, y~295. The camera at x~265, y~230. The line from camera to marked spot passes above the mirror, not through it. Reflecting the marked spot off the mirror requires the mirror to intersect the reflection geometry; sliding it sideways to be on the line of reflection is the adjustment that aligns it.\n\nGiven the mirror is horizontal (along x), the reflection path from the marked spot would bounce off it toward the camera if the mirror's position lines up with the spot's image. Sliding sideways shifts the mirror's x-position so it intersects the correct reflection path.\n\nA",
+          "at": "2026-12-04T18:29:44.553551+00:00",
+          "prompt_sha256": "496e22376603ee030e9eedf577416672bbebd930bdfeb0daa917a2f30ef4d316",
+          "image_sha256": "0582492692fd9a94396046e007ff289133d77cd5cd4d6c648083dc23bd5e5ba8"
+        },
+        {
+          "case": "dock/maintenance-recovery",
+          "mode": "vision",
+          "predicted": "C",
+          "at": "2026-12-04T18:29:45.594074+00:00",
+          "prompt_sha256": "b82803bb56ced9e59ac420a1cf9f754229444fb0841f99fbc29e2b078dac3d4b",
+          "image_sha256": "e748f11245632cf9511c0391470996fd6650ae70b66a4aab05127f4fa4c43a77"
+        },
+        {
+          "case": "warehouse/two-segment-repair",
+          "mode": "vision",
+          "predicted": "A",
+          "at": "2026-12-04T18:29:46.696146+00:00",
+          "prompt_sha256": "56a4f734eff5c05caed36cac18d4ac1b0f2548d7204c43961798544b20711f96",
+          "image_sha256": "86473d9d3c4a20d8e3904dcf256860afc6638461910ad123610e8d3ac619f409"
+        }
+      ]
     }
   ]
 }

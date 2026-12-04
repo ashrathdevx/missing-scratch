@@ -51,3 +51,33 @@ class ResumeTests(unittest.TestCase):
             self.assertEqual(send.call_args.args[2]['id'], 'b')
             self.assertEqual(list(map(json.loads, output.read_text().splitlines()[1:])),
                              [first, dict(id='b', response='A')])
+
+
+class AnthropicRequestTests(unittest.TestCase):
+    def test_haiku_uses_the_same_answer_budget_in_both_modes(self):
+        import hashlib
+        import io
+        import json
+        import os
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+
+        from scratch import evaluate
+
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            image = b'test image'
+            (folder / 'scene.png').write_bytes(image)
+            case = dict(id='test', question='Visible?', options=['Yes', 'No'],
+                        image='scene.png', image_sha256=hashlib.sha256(image).hexdigest())
+            for mode in ('vision', 'question-only'):
+                with patch.dict(os.environ, {'ANTHROPIC_API_KEY': 'fixture'}), patch.object(
+                        evaluate, 'urlopen', return_value=io.BytesIO(b'{"content":[{"type":"text","text":"A"}]}')) as send:
+                    self.assertEqual(evaluate.request_model('anthropic', 'claude-haiku-5-5', case, folder, mode), 'A')
+                body = json.loads(send.call_args.args[0].data)
+                self.assertEqual(body['max_tokens'], 1024)
+                self.assertEqual(body['thinking'], {'type': 'disabled'})
+                parts = body['messages'][0]['content']
+                self.assertEqual(parts[-1]['text'], evaluate.lettered_prompt(case))
+                self.assertEqual(len(parts), 2 if mode == 'vision' else 1)

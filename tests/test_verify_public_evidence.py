@@ -18,7 +18,19 @@ class PublicEvidenceTests(unittest.TestCase):
             site = Path(directory)
             for name in artifacts:
                 shutil.copyfile(Path('site') / name, site / name)
+            claude = Path('site/v4-claude-replies.json')
+            archive = site / claude.name
+            shutil.copyfile(claude, archive)
             report = verify(dataset, site)
+            self.assertEqual(report['claude_replies'], 600)
+            self.assertEqual(report['direct_api_matched_replies'], 1600)
+            self.assertEqual(report['successful_replies'], 1800)
+            payload = json.loads(archive.read_text())
+            payload['image_valid_agreement'] += 1
+            archive.write_text(json.dumps(payload))
+            with self.assertRaisesRegex(ValueError, 'Claude repeat agreement differs'):
+                verify(dataset, site)
+            shutil.copyfile(claude, archive)
             self.assertEqual(report['shared_pairs'] * 2, report['shared_scenes'])
             self.assertEqual(report['codex_cli_replies'], 400)
             text_path = site / 'v4-question-only-replies.json'

@@ -11,7 +11,7 @@ from pathlib import Path
 from time import sleep
 from urllib.error import HTTPError, URLError
 
-from .evaluate import PROVIDER_KEYS, input_hashes, input_hashes_match, request_model
+from .evaluate import HAIKU_SETTINGS, PROVIDER_KEYS, input_hashes, input_hashes_match, request_model
 from .publish_reports import report
 
 
@@ -85,6 +85,9 @@ def run_batches(provider, model, args, digest, cases):
         path = args.out / f'{provider}-{mode}.jsonl'
         identity = dict(dataset=digest, provider=provider, model=model, mode=mode)
         meta, rows = read_checkpoint(path, identity, cases)
+        haiku = provider == 'anthropic' and model == 'claude-haiku-5-5'
+        if haiku and meta and meta.get('settings') != HAIKU_SETTINGS:
+            raise ValueError(f'{path}: start a new folder for Haiku’s current request settings')
         interval = {('groq', 'vision'): 22, ('groq', 'question-only'): 3}.get((provider, mode), 7)
         if provider == 'openai':
             interval = 1
@@ -95,7 +98,7 @@ def run_batches(provider, model, args, digest, cases):
         with path.open('a' if meta else 'x') as log:
             if not meta:
                 log.write(json.dumps(dict(identity, recorded_at=datetime.now(timezone.utc).isoformat(),
-                                          settings={'prompt': 'frozen question and ordered lettered choices',
+                                          settings=HAIKU_SETTINGS if haiku else {'prompt': 'frozen question and ordered lettered choices',
                                                     'image': 'exact frozen PNG' if mode == 'vision' else None,
                                                     'sampling': 'provider defaults'})) + '\n')
                 log.flush()

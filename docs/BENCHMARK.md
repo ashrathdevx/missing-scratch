@@ -37,6 +37,10 @@ The random baseline samples uniformly from the offered options. Pair chance is t
 
 The task tiers are generator settings. The [held-out geometry diagnostic](../site/difficulty-holdout-v4.json) found overlapping difficulty. V4 labels remain fixed. The synthetic setup approximates one planar reflection and gives no estimate of field defect-detection performance.
 
+## Claude Haiku extension
+
+Claude Haiku 5.5 (`claude-haiku-5-5`) adds 400 matched API replies and a separate 200-reply image repeat on V4. Across models, the direct API evidence contains 1,600 matched replies and 200 repeat replies. The repeat uses the same 200 unique scenes. It measures agreement across two image trials and is reported separately from the primary Haiku row. All published Haiku runs use a 1,024-token output cap with adaptive thinking disabled. Preliminary trials with the earlier 512-token cap often exhausted the budget before returning an answer. Those trials and the diagnostic calls are excluded from the 1,800 total. The ten Simulator cases have their own recorded Haiku image replies. [Original Haiku replies, hashes, and scores](../site/v4-claude-replies.json)
+
 ## Codex CLI method
 
 Each question used a fresh ephemeral CLI session with a read-only sandbox and an empty working directory. The runner requested GPT-6 Luna, supplied the frozen question and ordered choices, and attached the exact hashed PNG for the image run. The question-only run used the same prompt without an attachment. It excluded replies with observed tool activity and scored the final reply using the same frozen option parser. The download records the CLI version and runner policy. Both CLI conditions are auditable separately from the direct API matrix. Results reflect the requested model running through the Codex CLI harness.
@@ -48,4 +52,4 @@ python3 -m scratch.verify_release
 python3 -m scratch.verify_public_evidence
 ```
 
-The second command recomputes scene and pair scores from published normalized choices, verifies cohort membership and the repeat sample, checks the reported matched intervals, and re-scores 600 question-only replies and 200 Codex CLI image replies. The check establishes consistency with the published choices. Provider provenance remains tied to the original checkpoint hashes and run records.
+The second command recomputes scene and pair scores from published normalized choices, verifies cohort membership and the repeat sample, checks the reported matched intervals, and re-scores the 800 original Gemini and Luna replies and verifies all 600 Haiku replies against the frozen prompts and image hashes. The check establishes consistency with the published choices. Provider provenance remains tied to the original checkpoint hashes and run records.

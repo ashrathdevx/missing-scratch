@@ -25,7 +25,8 @@ def publish(dataset, logs, output):
         identities.add(identity)
         _, rows = read_checkpoint(log, dict(dataset=digest, provider=provider, model=name, mode='vision'), cases)
         if rows:
-            models.append(dict(name=meta['title'], model=name, provider=provider, runner='API', rows=[
+            settings = {'settings': meta['settings']} if 'settings' in meta else {}
+            models.append(dict(name=meta['title'], model=name, provider=provider, runner='API', **settings, rows=[
                 dict(case=row['id'], mode='vision', predicted=row['response'],
                      at=row['at'], prompt_sha256=row['prompt_sha256'], image_sha256=row['image_sha256'])
                 for row in rows

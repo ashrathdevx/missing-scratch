@@ -6,7 +6,7 @@ A camera can show a metal bracket while missing the point that needs a scratch c
 
 [**Take the two-scene challenge**](https://missing-scratch-five.vercel.app/#evidence) · [Benchmark](https://missing-scratch-five.vercel.app/#benchmark) · [Generate a fresh pair](https://missing-scratch-five.vercel.app/#live) · [Verify the evidence locally](#verify-and-run)
 
-**200 frozen diagrams · 100 matched pairs · 1,200 direct API replies · 400 separate Codex CLI replies**
+**200 frozen diagrams · 100 matched pairs · 1,800 direct API replies · 400 separate Codex CLI replies**
 
 ## The result in one pair
 
@@ -20,23 +20,28 @@ Across all **34 visibility pairs**, Gemini 3.1 Flash-Lite with images got both s
 
 ## What the models got wrong
 
-All three API models answered the same 200 questions in both modes. A strict pair earns credit when both answers are correct.
+All four API models answered the same 200 questions in both modes. A strict pair earns credit when both answers are correct.
 
 | Direct API model | Scenes correct with image | Scenes correct question only | Strict pairs with image | Strict pairs question only | Blocked called visible with image |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Gemini 3.1 Flash-Lite | 122/200 | 89/200 | 34/100 | 14/100 | 14/34 |
 | Gemini 3.5 Flash-Lite | 102/200 | 51/200 | 24/100 | 12/100 | 19/34 |
 | Groq · Qwen 3.8 27B | 84/200 | 90/200 | 15/100 | 13/100 | 19/34 |
+| Claude Haiku 5.5 | 33/200 | 0/200 | 1/100 | 0/100 | 19/34 |
 
 - **The image helped both Gemini models on strict pairs.** Gemini 3.1 gained 20 fully correct pairs and Gemini 3.5 gained 12. Qwen gained two. Its layout-group interval includes zero.
-- **False visibility persisted with images.** Each model called at least 14 of the same 34 blocked targets visible. On a separate 18-scene repeat study, Gemini 3.1 called the same blocked scene, `0019-0`, visible in all three image trials.
+- **False visibility persisted with images.** Each of the three original API models called at least 14 of the same 34 blocked targets visible. On a separate 18-scene repeat study, Gemini 3.1 called the same blocked scene, `0019-0`, visible in all three image trials.
 - **Strict response format affected the question-only scores.** Gemini 3.5 returned 96 replies without a valid option. A format failure earns zero under the frozen rule, so the score measures success at producing a correct, usable answer.
 
 [Case choices and matched uncertainty](site/v4-matched-prefix.json) · [Failure counts and chance baselines](site/v4-evidence.json) · [Repeat trials](site/v4-stability.json)
 
+### Haiku repeat and Simulator
+
+The official direct API evidence includes 1,600 matched replies and a 200-reply Haiku image repeat. Haiku scored **37/200 scenes and 2/100 pairs** on that second trial and gave the same valid answer in both image trials on **52/200** scenes. Under the frozen single-letter scoring rule, all 200 Haiku question-only replies and 132 of 200 first-trial image replies supplied no valid choice. These are scored as zero. The ten Simulator replies are a separate practice set. [Haiku’s original replies](site/v4-claude-replies.json) · [Simulator records](site/practice-pilot.json)
+
 ### Separate Codex CLI evaluation
 
-GPT-6 Luna ran through Codex CLI on the same 200 questions in each mode. With images it got **104/200 scenes** and **29/100 strict pairs** correct. The question-only run got **85/200 scenes** and **12/100 strict pairs** correct, with **33 replies** that supplied no valid option. Both CLI runs are reported separately from the 1,200-reply API matrix. Evidence lets you inspect a case in either mode.
+GPT-6 Luna ran through Codex CLI on the same 200 questions in each mode. With images it got **104/200 scenes** and **29/100 strict pairs** correct. The question-only run got **85/200 scenes** and **12/100 strict pairs** correct, with **33 replies** that supplied no valid option. Both CLI runs are reported separately from the direct API benchmark. Evidence lets you inspect a case in either mode.
 
 [Question-only reply archive](site/v4-question-only-replies.json) · [Luna image replies and scores](site/v4-codex-image-replies.json) · [Codex CLI method](docs/BENCHMARK.md#codex-cli-method)
 

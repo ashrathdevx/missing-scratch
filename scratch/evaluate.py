@@ -47,6 +47,12 @@ def input_hashes_match(case, mode, row):
     return all(key in row and row[key] == digest for key, digest in input_hashes(case, mode).items())
 
 
+HAIKU_SETTINGS = {
+    'max_tokens': 1024,
+    'thinking': {'type': 'disabled'},
+}
+
+
 def request_model(provider, model, case, folder, mode):
     prompt = lettered_prompt(case)
     encoded = None
@@ -77,6 +83,8 @@ def request_model(provider, model, case, folder, mode):
         content.append({'type': 'text', 'text': prompt})
         body = {'model': model, 'max_tokens': 512,
                 'messages': [{'role': 'user', 'content': content}]}
+        if model == 'claude-haiku-5-5':
+            body.update(HAIKU_SETTINGS)
     else:
         key_name = PROVIDER_KEYS[provider]
         endpoint = CHAT_ENDPOINTS[provider]

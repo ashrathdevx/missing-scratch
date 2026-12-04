@@ -131,3 +131,17 @@ Run `python -m scratch.pixel_audit` to decode the frozen diagram geometry, obsta
 The predeclared repeat sample and selection rule are in [V4-STABILITY-PLAN.json](V4-STABILITY-PLAN.json). It uses nine whole pairs across task and difficulty so a three-trial run needs 108 requests per model instead of 1,200. Use `python -m scratch.stability run` and `python -m scratch.stability report`. Supply the exact provider and model when running another model. Requests use the original letter-only prompt and provider defaults. Record active checkpoint counts and complete trials separately. Agreement is the count of scenes with the same valid choice across all completed trials. Turn the sample into a full-dataset repeat only through a separate declared plan and quota.
 
 Run `python -m scratch.evidence_report` with the complete official checkpoint files to regenerate `site/v4-evidence.json`. Independent random guessing uses the number of offered options per scene. Pair chance is the product of the two scene probabilities. An image request is detected by wording such as “provide the image” and retains its zero score under the frozen scoring rule.
+
+### Export the Claude Haiku extension
+
+The extension uses the exact frozen V4 inputs. The primary image run and question-only run form the matched comparison. The independent second image trial measures answer agreement on the same 200 cases. Use separate checkpoints for the two image calls to each case. The exporter requires the shared Haiku settings in each checkpoint header.
+
+```sh
+python3 -m scratch.claude_extension \
+  runs/claude-v4/matched-image/anthropic-vision.jsonl \
+  runs/claude-v4/matched-text/anthropic-question-only.jsonl \
+  runs/claude-v4/image-repeat/anthropic-vision.jsonl > site/v4-claude-replies.json
+python3 -m scratch.verify_public_evidence
+```
+
+The archive contains original reply text, case IDs, and hashes of the source checkpoints. Keep credentials and full run logs outside the public tree. The ten Simulator replies use the practice capture manifest and belong in the Simulator pilot export.

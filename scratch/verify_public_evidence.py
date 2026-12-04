@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from string import ascii_uppercase
 
-from .evaluate import metrics, selected_option
+from .evaluate import HAIKU_SETTINGS, input_hashes, metrics, selected_option
 from .evidence_report import baseline, visibility_summary
 from .publish_reports import matched_uncertainty
 from .question_only import summarize
@@ -35,6 +35,35 @@ def score(cases, mode):
         require(visibility_summary(cases, rows) == mode['visibility'],
                 'Published visibility errors differ from the case choices')
     return rows
+
+
+def verify_claude_extension(cases, payload):
+    runs = payload['runs']
+    require([run['mode'] for run in runs] == ['vision', 'question-only', 'vision']
+            and all((run['provider'], run['model']) == ('anthropic', 'claude-haiku-5-5') for run in runs),
+            'Unexpected Claude trial plan')
+    require(len({run['source_sha256'] for run in runs}) == 3, 'Duplicate Claude checkpoint')
+    for run in runs:
+        require(run['settings'] == HAIKU_SETTINGS, 'Unexpected Claude request settings')
+        replies = run['replies']
+        require([row['id'] for row in replies] == [case['id'] for case in cases]
+                and all(isinstance(row['response'], str) for row in replies),
+                'Claude replies must match the complete frozen case order')
+        require(all(row.get(key) == value and key in row
+                    for case, row in zip(cases, replies, strict=True)
+                    for key, value in input_hashes(case, run['mode']).items()),
+                'Claude reply input hashes differ')
+        require(all(run[key] == value for key, value in summarize(cases, replies).items()),
+                'Published Claude replies do not reproduce their scores')
+    image, text, repeat = runs
+    require(matched_uncertainty(cases, image['replies'], text['replies']) == payload['matched_comparison'],
+            'Claude matched uncertainty differs')
+    agreement = sum(choice == repeat['choices'][case['id']]
+                    for case in cases if (choice := image['choices'][case['id']]) is not None)
+    require(agreement == payload['image_valid_agreement'], 'Claude repeat agreement differs')
+    require(visibility_summary(cases, image['replies']) == payload['image_visibility'],
+            'Claude visibility failures differ')
+    return sum(len(run['replies']) for run in runs)
 
 
 def verify(dataset, site):
@@ -162,7 +191,10 @@ def verify(dataset, site):
         require(bool(choices), 'Repeat report has no scored trials')
         for key, expected in repeat_findings(sample, choices).items():
             require(run[key] == expected, 'Repeat agreement or recurring failure differs from the case choices')
-    return dict(manifest_sha256=digest, successful_replies=sum(received.values()), complete_modes=len(completed),
+    claude_replies = verify_claude_extension(cases, read('v4-claude-replies'))
+    return dict(manifest_sha256=digest, successful_replies=sum(received.values()) + claude_replies,
+                direct_api_matched_replies=sum(received.values()) + 2 * len(cases),
+                claude_replies=claude_replies, complete_modes=len(completed) + 2,
                 shared_scenes=len(cohort), shared_pairs=len(cohort) // 2, repeat_trial_modes=trials,
                 codex_cli_replies=2 * len(cases), public_question_only_replies=len(text_runs) * len(cases))
 

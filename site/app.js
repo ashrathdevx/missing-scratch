@@ -530,9 +530,9 @@ function modelIdentity(model) {
   const label = document.createElement('span');
   label.className = 'pilot-model-identity';
   const brand = model.provider;
-  if (brand === 'openai' || brand === 'gemini') {
+  if (['openai', 'gemini', 'anthropic'].includes(brand)) {
     const mark = document.createElement('img');
-    mark.src = 'logo-' + brand + '.svg';
+    mark.src = 'logo-' + (brand === 'anthropic' ? 'claude' : brand) + '.svg';
     mark.alt = '';
     mark.width = mark.height = 16;
     mark.className = 'pilot-provider-mark lab-brand-' + brand;
@@ -742,6 +742,7 @@ function renderSceneReadout(readout, scene, pilot) {
       ['Luna', model => model.name === 'gpt-6-luna'],
       ['Gemini', model => model.provider === 'gemini'],
       ['Groq', model => model.provider === 'groq'],
+      ['Claude Haiku', model => model.provider === 'anthropic'],
     ]) {
       const recorded = rows.find(({model}) => matches(model));
       const item = document.createElement('li');
@@ -797,7 +798,7 @@ function renderComparison(card, {scene, choice, proof, pilot, explain}) {
   const verdicts = document.createElement('div');
   verdicts.className = 'comparison-verdicts';
   card.append(heading, verdicts);
-  function addResult(parent, kind, label, answer, note, verdict) {
+  function addResult(parent, kind, label, answer, note, verdict, originalReply = '') {
     const row = document.createElement('div');
     row.className = 'comparison-row';
     row.dataset.kind = kind;
@@ -819,6 +820,16 @@ function renderComparison(card, {scene, choice, proof, pilot, explain}) {
       const copy = document.createElement('p');
       copy.textContent = note;
       row.append(copy);
+    }
+    if (originalReply) {
+      const details = document.createElement('details');
+      details.className = 'comparison-original-reply';
+      const summary = document.createElement('summary');
+      summary.textContent = 'Read the original reply';
+      const copy = document.createElement('p');
+      copy.textContent = originalReply;
+      details.append(summary, copy);
+      row.append(details);
     }
     parent.append(row);
   }
@@ -863,10 +874,10 @@ function renderComparison(card, {scene, choice, proof, pilot, explain}) {
       const raw = (row.predicted ?? '').trim();
       if (!invalid) name.append(' · Option ' + raw);
       addResult(group, 'model', name, invalid ? (raw ? 'Invalid response' : 'Blank reply') : answer,
-        invalid ? (raw ? 'Recorded reply “' + raw + '” does not match an offered option.' : 'No option was recorded in the reply.') :
+        invalid ? (raw ? 'The reply did not contain a single valid option letter.' : 'No option was recorded in the reply.') :
           pilot?.scope === 'Frozen V4' ? '' :
             (correct ? 'Why this answer matches. ' : 'Why this answer misses. ') + (explain?.(answer) ?? (Array.isArray(proof) ? proof.join(' ') : proof)),
-        invalid ? 'No point' : correct ? 'Correct' : 'Incorrect');
+        invalid ? 'No point' : correct ? 'Correct' : 'Incorrect', invalid ? row.predicted : '');
     }
     card.append(group);
   }
@@ -1577,9 +1588,9 @@ function renderMatchedPrefix(digest, report) {
 
 async function loadEvidencePair(digest, pilot) {
   const read = name => fetch(name).then(response => response.ok ? response.json() : null).catch(() => null);
-  const [replay, pixels, report, repeats, matched, difficulty, inspection, luna] = await Promise.all([
+  const [replay, pixels, report, repeats, matched, difficulty, inspection, luna, claude] = await Promise.all([
     read('replay.json'), read('pixel-audit.json'), read('v4-evidence.json'), read('v4-stability.json'),
-    read('v4-matched-prefix.json'), read('difficulty-holdout-v4.json'), read('v4-inspection-audit.json'), frozenLuna(digest)
+    read('v4-matched-prefix.json'), read('difficulty-holdout-v4.json'), read('v4-inspection-audit.json'), frozenLuna(digest), claudeReady
   ]);
   if (matched?.reports.length) renderMatchedPrefix(digest, matched);
   if (digest && difficulty?.dataset === digest) {
@@ -1693,6 +1704,13 @@ async function loadEvidencePair(digest, pilot) {
       models.unshift({name:'Gemini 3.1 Flash-Lite', provider:'gemini', rows:imageReplies.map(row =>
         ({case:row.case, mode:'vision', predicted:row.reply}))});
     }
+    if (claude?.dataset === digest) {
+      const [image, text] = claude.runs;
+      const ids = new Set(imageReplies.map(row => row.case));
+      models.push({name:evaluationModelName(image), provider:'anthropic', runner:'API',
+        rows:[image, text].flatMap(run => run.replies.filter(row => ids.has(row.id))
+          .map(row => ({case:row.id, mode:run.mode, predicted:row.response})))});
+    }
     if (luna) models.push(luna);
     buildJudgePair(imageReplies.map(row => ({id:row.case, visible:row.answer === 'Visible',
       scene:pixels.showcase[row.case]})), {models, scope:"Frozen V4"}, imageRun.visibility, pairBreakdown);
@@ -1711,6 +1729,7 @@ async function loadReplyArchive(file) {
 }
 const codexImageReady = loadReplyArchive('v4-codex-image-replies.json');
 const questionOnlyReady = loadReplyArchive('v4-question-only-replies.json');
+const claudeReady = loadReplyArchive('v4-claude-replies.json');
 
 async function frozenLuna(digest) {
   const [image, text] = await Promise.all([codexImageReady, questionOnlyReady]);
@@ -1818,6 +1837,7 @@ function evaluationModelName(run) {
     'gemini-3.5-flash-lite': 'Gemini 3.5 Flash-Lite',
     'qwen/qwen3.8-27b': 'Groq · Qwen 3.8 27B',
     'gpt-6-luna': 'GPT-6 Luna',
+    'claude-haiku-5-5': 'Claude Haiku 5.5',
   })[run.model] ?? run.model;
 }
 
@@ -1961,10 +1981,11 @@ async function loadReports(digest) {
       if (!response.ok) throw new Error('Report file unavailable');
       return response.json();
     };
-    const [report, replies, codexImages, hex] = await Promise.all([
+    const [report, replies, codexImages, claude, hex] = await Promise.all([
       getReport('model-reports.json'),
       questionOnlyReady,
       codexImageReady,
+      claudeReady,
       digest,
     ]);
     if (report.reports.length) {
@@ -1976,12 +1997,35 @@ async function loadReports(digest) {
       report.reports.every(run => run.modes.vision && run.modes['question-only']);
     const status = completeMatrix ? '1,200 verified replies in the direct API matrix.' : completeModes ?
       completeModes + ' of 6 runs published. The full comparison is pending.' : 'No complete benchmark runs yet.';
-    by('report-status').textContent = status;
+    const extension = hex && claude?.dataset === hex ? claude : null;
+    by('report-status').textContent = extension
+      ? '1,800 direct API replies across the matched runs and Haiku image repeat.' : status;
     const textRuns = hex && replies?.dataset === hex ? replies.runs : [];
     const imageRuns = hex && codexImages?.dataset === hex ? codexImages.runs : [];
-    renderEvaluationSummary(report.reports, textRuns.find(run => run.provider === 'codex-cli'), imageRuns[0]);
+    const apiRuns = [...report.reports];
+    if (extension) {
+      const [image, text, repeat] = extension.runs;
+      apiRuns.push({provider:image.provider, model:image.model,
+        modes:{vision:image, 'question-only':text}, matched_comparison:extension.matched_comparison});
+      textRuns.splice(textRuns.findIndex(run => run.provider === 'codex-cli'), 0, text);
+      imageRuns.unshift({...image, trial:1}, {...repeat, trial:2});
+      const risk = extension.image_visibility;
+      by('claude-repeat-result').textContent = 'In Haiku’s first image run, ' + risk.false_visible + '/' + risk.blocked +
+        ' blocked targets were marked visible. Image repeat · ' + scoreText(repeat.scores.overall) +
+        ' scenes correct and ' + scoreText(repeat.scores.both_pair_members) +
+        ' pairs fully correct. Same valid answer in both image trials on ' + extension.image_valid_agreement + '/200 scenes.';
+      by('claude-format-result').textContent = 'Replies without a single valid option letter · ' +
+        image.scores.overall.invalid + '/200 with images, ' + text.scores.overall.invalid +
+        '/200 question only, and ' + repeat.scores.overall.invalid + '/200 in the image repeat. ' +
+        'These earn zero under the frozen scoring rule.';
+      const evidenceScope = by('evidence-api-count');
+      evidenceScope.textContent = 'The direct API evaluation covers 1,600 matched replies plus a 200-reply Haiku image repeat.';
+      for (const node of document.querySelectorAll('[data-claude-report]')) node.hidden = false;
+    }
+    renderEvaluationSummary(apiRuns, textRuns.find(run => run.provider === 'codex-cli'),
+      imageRuns.find(run => run.provider === 'codex-cli'));
     if (textRuns.length) buildReplyInspector(textRuns, imageRuns);
-    for (const run of report.reports) {
+    for (const run of apiRuns) {
       const details = document.createElement('details');
       const summary = document.createElement('summary');
       summary.textContent = evaluationModelName(run) + ' · Scores and examples';
@@ -2076,7 +2120,7 @@ function buildReplyInspector(textRuns, imageRuns) {
     for (const run of withImage ? imageRuns : textRuns) {
       const card = document.createElement('article');
       const label = document.createElement('h4');
-      label.textContent = evaluationModelName(run);
+      label.textContent = evaluationModelName(run) + (run.trial ? ' · Trial ' + run.trial : '');
       const status = document.createElement('p');
       status.className = 'detail';
       const choice = run.choices[scene.id];
@@ -2094,7 +2138,7 @@ function buildReplyInspector(textRuns, imageRuns) {
       image.src = scene.image;
       image.alt = 'Original frozen diagram for case ' + scene.id;
       const caption = document.createElement('figcaption');
-      caption.textContent = 'Exact diagram supplied to Codex CLI';
+      caption.textContent = 'Exact diagram supplied in the image condition';
       figure.append(image, caption);
       preview.append(figure);
     }

@@ -27,6 +27,10 @@ The exact [frozen PNG](../datasets/v4/images/0070-0.png) decodes to one working 
 
 Gemini 3.1 Flash-Lite completed three trials per input mode on the same 18 scenes. With images it scored 11/18, 9/18, and 12/18. Strict pair scores were 3/9 in all three image trials, while correctness on individual scenes changed at least once on 5/18 scenes. Question-only strict pair scores were 1/9, 0/9, and 1/9. The model marked the same [blocked scene](../datasets/v4/images/0019-0.png), `0019-0`, visible in all three image trials. The repeat JSON records the normalized choice per scene and trial. The blocked visibility subset has three unique scenes. These results demonstrate one recurring error in the planned sample.
 
+## Claude Haiku extension
+
+Claude Haiku 5.5 completed the same 200 frozen scenes in both modes. It got **33/200 scenes and 1/100 pairs** correct with images and **0/200 scenes and 0/100 pairs** correct question only. A second image trial got **37/200 scenes and 2/100 pairs** correct. The two image trials agreed on a valid choice for **52/200** scenes. Haiku supplied no valid single-letter choice in 132 image replies, all 200 question-only replies, and 130 image-repeat replies. The 600 Haiku benchmark replies bring the direct API total to 1,800, including the repeat. [Original replies and input hashes](../site/v4-claude-replies.json) · [Ten separate Simulator answers](../site/practice-pilot.json)
+
 ## Frozen model comparison
 
 The [completed checkpoint](../site/model-progress.json) records 1,200 replies across all six 200-scene runs. Each model answered the same 100 pairs in both input modes.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#eff6f4">
-<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=judge-results-v4"><script src="bench.js?v=inspection-round-v2" defer></script><script src="builder.js?v=judge-evidence-v1" defer></script><script src="app.js?v=judge-results-v4" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
+<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=claude-haiku-v4"><script src="bench.js?v=inspection-round-v2" defer></script><script src="builder.js?v=judge-evidence-v1" defer></script><script src="app.js?v=claude-haiku-v4" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
 </head>
 <body>
 <div class="site-opening" aria-hidden="true">
@@ -277,9 +277,12 @@
 <h2 id="benchmark-results-title">Model results</h2>
 <p id="report-status" class="detail" role="status">Checking the frozen results…</p>
 <div data-evaluation-summary aria-label="Benchmark model results"></div>
-<p class="detail">A pair earns credit when both answers are correct. GPT-6 Luna ran through Codex CLI on the same frozen inputs. The direct API matrix contains the three API models.</p>
+<p id="claude-repeat-result" data-claude-report hidden></p>
+<p id="claude-format-result" class="detail" data-claude-report hidden></p>
+<p class="detail">A pair earns credit when both answers are correct. GPT-6 Luna ran through Codex CLI on the same frozen inputs. Haiku’s main row uses its first image run and question-only run.</p>
 <div class="actions">
-<a class="text-link" href="model-reports.json" download>Download API scores and case choices</a>
+<a class="text-link" href="model-reports.json" download>Download original three-model scores</a>
+<a class="text-link" href="v4-claude-replies.json" data-claude-report hidden download>Download Haiku’s 600 replies</a>
 <a class="text-link" href="#evidence/replies">Inspect original replies</a>
 </div>
 </section>
@@ -405,15 +408,16 @@
 <section class="evidence-section" id="evidence-replies" tabindex="-1" aria-labelledby="evidence-replies-title">
 <h2 id="evidence-replies-title">Recorded model replies</h2>
 <div class="panel table-panel evaluation-summary">
-<p>The direct API matrix covers <strong>1,200 replies</strong>. GPT-6 Luna contributes <strong>400 additional replies</strong> through Codex CLI across both modes.</p>
+<p><span id="evidence-api-count">The direct API matrix covers 1,200 replies.</span> GPT-6 Luna contributes <strong>400 additional replies</strong> through Codex CLI across both modes.</p>
 <div data-evaluation-summary aria-label="Evidence model results"></div>
 <details id="reply-inspector" class="reply-inspector" hidden>
 <summary>Read the original replies for a case</summary>
-<div class="reply-picker"><label for="reply-case">Frozen case</label><select id="reply-case"></select><label for="reply-mode">Input</label><select id="reply-mode"><option value="question-only">Question only</option><option value="vision">With image · Codex CLI</option></select></div>
+<div class="reply-picker"><label for="reply-case">Frozen case</label><select id="reply-case"></select><label for="reply-mode">Input</label><select id="reply-mode"><option value="question-only">Question only</option><option value="vision">With image</option></select></div>
 <div id="reply-preview"></div>
 </details>
 <div class="actions">
-<a class="text-link" href="v4-question-only-replies.json" download>Download 600 question-only replies</a>
+<a class="text-link" href="v4-question-only-replies.json" download>Download Gemini and Luna question-only replies</a>
+<a class="text-link" href="v4-claude-replies.json" data-claude-report hidden download>Download Haiku’s 600 replies</a>
 <a class="text-link" href="v4-codex-image-replies.json" download>Download 200 Luna image replies</a>
 <a class="text-link" href="v4-matched-prefix.json" download>Download the API comparison and choices</a>
 <a class="text-link" href="#benchmark">See the full benchmark</a>

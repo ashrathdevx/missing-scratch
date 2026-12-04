@@ -1609,3 +1609,6 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
   .evaluation-model { gap: .3rem; }
   .evaluation-model .model-logo { width: 16px; height: 16px; }
 }
+
+.comparison-original-reply { grid-column: 1 / -1; min-width: 0; }
+.comparison-original-reply p { white-space: pre-wrap; overflow-wrap: anywhere; }
