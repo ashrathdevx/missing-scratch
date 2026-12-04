@@ -1375,6 +1375,14 @@ window.addEventListener('hashchange', event => {
 });
 simulate();
 
+const judgeRetry = by('judge-retry');
+judgeRetry.addEventListener('click', () => location.reload());
+
+function showJudgeLoadError(message) {
+  by('judge-pair-status').textContent = message;
+  judgeRetry.hidden = false;
+}
+
 function buildJudgePair(replay, pilot, finding, pairBreakdown = '', sharedPair = false) {
   const status = by('judge-pair-status');
   const reset = by('judge-reset');
@@ -1382,9 +1390,10 @@ function buildJudgePair(replay, pilot, finding, pairBreakdown = '', sharedPair =
   const pair = replay.map(item => state.cases.find(scene => scene.id === item.id));
   if (pair.length !== 2 || pair.some((scene,index) => !scene ||
       replay[index].visible !== (scene.answer === 'Visible'))) {
-    status.textContent = 'The pair evidence could not be verified.';
+    showJudgeLoadError('The pair evidence could not be verified.');
     return;
   }
+  judgeRetry.hidden = true;
   summary.hidden = true;
   summary.replaceChildren();
   by('judge-pair-title').textContent = sharedPair ? 'Can you catch the blind spot?' : finding ? 'Full-run visibility challenge' : 'Opening pilot challenge';
@@ -1820,7 +1829,7 @@ fetch('cases.json').then(response => {
       buildLab(recordedPilot, hash && hash === roundGeometry?.dataset ? roundGeometry.scenes : {}, await frozenEvaluation(hash));
       renderBenchmarkPilot(recordedPilot);
       void loadEvidencePair(hash, recordedPilot)
-        .catch(() => { by('judge-pair-status').textContent = 'The pair evidence is unavailable.'; });
+        .catch(() => showJudgeLoadError('The pair evidence is unavailable.'));
       const coverage = new Set(recordedPilot?.models.flatMap(model => model.rows.map(row => row.case)) ?? []);
       by('benchmark-pilot-count').textContent = coverage.size
         ? coverage.size + ' scenes with recorded pilot answers' : 'No verified pilot results are available.';
@@ -1828,11 +1837,11 @@ fetch('cases.json').then(response => {
     .catch(() => {
       by('benchmark-pilot-count').textContent = 'No verified pilot results are available.';
       buildLab(null);
-      by('judge-pair-status').textContent = 'The opening pair evidence is unavailable.';
+      showJudgeLoadError('The opening pair evidence is unavailable.');
     });
 }).catch(() => {
   by('lab-question').textContent = 'The synthetic dataset could not be loaded.';
-  by('judge-pair-status').textContent = 'The frozen diagrams are unavailable.';
+  showJudgeLoadError('The frozen diagrams are unavailable.');
 });
 
 function scrollToSection(target) {
