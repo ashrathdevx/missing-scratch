@@ -5,10 +5,10 @@ Source: [Hack2Skill's Track 2 criteria](https://hack2skill.com/event/innodata/?s
 | Criterion | Evidence available | Finish before submitting |
 |---|---|---|
 | Implementation · 25% | Seeded generator, exact manifest, Docker demo, reproducible scoring. The [clean rebuild](../site/reproduction.json) matched the v4 manifest and all 200 images. | Have a teammate repeat the rebuild and record their result. |
-| Validity · 25% | Two geometry methods, checksums, answers recovered from all 200 PNGs, and held-out shortcut checks | Have two reviewers independently complete the 72-case packet. Report agreement, ambiguities and any exclusions. Complete question-only controls across all 200 cases. |
+| Validity · 25% | Two geometry methods, checksums, answers recovered from all 200 PNGs, and held-out shortcut checks | Have two reviewers independently complete the 72-case packet. Report agreement, ambiguities and any exclusions. Question-only controls are complete for all four API models across all 200 cases. |
 | Variation · 20% | Three tasks and 100 pairs. The report computes task-by-difficulty scores for both model modes. | Treat the difficulty labels as generated settings until measured results show how performance changes. |
-| Engineering judgment · 15% | Corrected a synthetic shortcut and measured the effect. The report surfaces both diagrams when a model repeats an answer across an answer-changing pair. | Complete Groq image and a third model in both modes. The current shared-pair comparison, full Gemini run, and predeclared Gemini repeat study are published. |
-| Impact and communication · 15% | Paired judge challenge and live simulator | Show how false coverage can leave a target uninspected. Add 5–10 camera checks when recorded, including mismatches. |
+| Engineering judgment · 15% | Corrected a synthetic shortcut and measured the effect. The report surfaces both diagrams when a model repeats an answer across an answer-changing pair. | Use the published four-model matched comparison and predeclared Gemini repeat study. Explain strict scoring and valid-choice coverage together. |
+| Impact and communication · 15% | Paired judge challenge and live simulator | Show how false coverage can leave a target uninspected. Capture the fixed two-scene tabletop pair and report both observations, including mismatches. |
 
 ## Measured design finding
 
@@ -30,11 +30,11 @@ Visibility pairs now occur in layout groups of two. Each group keeps two obstacl
 
 ## v4 obstruction and repair checks
 
-In both tasks the two cases share the labeled obstacles and answer option order. The intervention moves the camera. Repair also keeps the alternatives in the same panel order. The tested labeled-obstacle, option-order and repair panel-order rules each scored 33/66 on held-out pairs. The tested camera-side-only rule scored 38/66 for obstruction and 36/66 for repair, so residual predictive cues remain possible. This is a synthetic design diagnostic. Blind review and three real image-versus-text model comparisons are still required before final claims.
+In both tasks the two cases share the labeled obstacles and answer option order. The intervention moves the camera. Repair also keeps the alternatives in the same panel order. The tested labeled-obstacle, option-order and repair panel-order rules each scored 33/66 on held-out pairs. The tested camera-side-only rule scored 38/66 for obstruction and 36/66 for repair, so residual predictive cues remain possible. This is a synthetic design diagnostic. The four matched API comparisons are complete. Blind human review remains pending.
 
 ## Reference project comparison
 
-[Visual Task Factory](https://github.com/alex-epstein/innodata-hack/) makes its playable task, reported subset, and recorded model results easy to find. It grounds its topographic tasks in USGS elevation data and publishes the model selection protocol and run artifacts. Missing Scratch uses synthetic inspection geometry, frozen counterfactual pairs, and matching question-only controls. Its artifact table makes clear which parts of that evaluation are measured and which still need data. The strongest remaining comparison gap is full matched model runs with raw, traceable evaluation records.
+[Visual Task Factory](https://github.com/alex-epstein/innodata-hack/) makes its playable task, reported subset, and recorded model results easy to find. It grounds its topographic tasks in USGS elevation data and publishes the model selection protocol and run artifacts. Missing Scratch uses synthetic inspection geometry, frozen counterfactual pairs, and matching question-only controls. Its artifact table makes clear which parts of that evaluation are measured and which still need data. The remaining validation gaps are independent human review, tabletop captures, and a teammate rebuild.
 
 ## Reproduce the current evidence
 
