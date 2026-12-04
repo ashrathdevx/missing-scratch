@@ -1418,6 +1418,7 @@ function buildJudgePair(replay, pilot, finding, pairBreakdown = '', sharedPair =
     diagram.append(image, ray);
     const choices = document.createElement('div');
     choices.className = 'choices judge-choices';
+    choices.hidden = true;
     choices.setAttribute('role', 'group');
     choices.setAttribute('aria-label', 'Answer for ' + title.textContent);
     const result = document.createElement('section');
@@ -1427,7 +1428,7 @@ function buildJudgePair(replay, pilot, finding, pairBreakdown = '', sharedPair =
     const readout = document.createElement('div');
     readout.className = 'scene-readout judge-scene-readout';
     readout.hidden = true;
-    const view = {card, response, choices, ray, proof, readout, result, selected:null};
+    const view = {card, response, choices, image, ray, proof, readout, result, selected:null};
     renderAnswerOptions(choices, scene.options, option => {
       view.selected = option;
       updatePredictionStatus();
@@ -1449,7 +1450,15 @@ function buildJudgePair(replay, pilot, finding, pairBreakdown = '', sharedPair =
 
   by('judge-scenes').replaceChildren(...cards.map(view => view.card));
   by('judge-response-rail').replaceChildren(...cards.map(view => view.response));
-  updatePredictionStatus();
+  reset.disabled = true;
+  status.textContent = 'Loading the frozen diagrams…';
+  void Promise.all(cards.map(view => view.image.decode())).then(() => {
+    if (!cards[0].card.isConnected) return;
+    for (const view of cards) view.choices.hidden = false;
+    updatePredictionStatus();
+  }).catch(() => {
+    if (cards[0].card.isConnected) showJudgeLoadError('The frozen images could not load.');
+  });
   function revealPair(focusView) {
     const correct = cards.filter((view,index) => view.selected === pair[index].answer).length;
     cards.forEach((view,index) => {
