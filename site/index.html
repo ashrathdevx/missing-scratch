@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#eff6f4">
-<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=shared-failures-v4"><script src="bench.js?v=inspection-round-v2" defer></script><script src="builder.js?v=judge-evidence-v1" defer></script><script src="app.js?v=shared-failures-v4" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
+<title>Missing Scratch · Camera Coverage Lab</title><link rel="icon" type="image/png" href="favicon.png?v=2" sizes="48x48"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="product.css?v=simulator-nav-v2"><link rel="stylesheet" href="typography.css?v=simulator-reveal-v4"><script src="bench.js?v=simulator-reveal-v4" defer></script><script src="builder.js?v=judge-evidence-v1" defer></script><script src="app.js?v=simulator-reveal-v4" defer></script><script src="replay.js" defer></script><script src="live.js?v=automatic-reveal-v1" defer></script>
 </head>
 <body>
 <div class="site-opening" aria-hidden="true">
@@ -180,8 +180,9 @@
 <button id="bench-auto" type="button" aria-pressed="false">Auto-rotate</button><button id="bench-orbit" type="button" aria-pressed="false">Orbit drag</button>
 <button id="bench-out" type="button" aria-label="Zoom out">−</button>
 <button id="bench-in" type="button" aria-label="Zoom in">+</button>
+<span class="bench-view-tag" id="bench-view-tag">3D view</span>
 </div>
-<div class="sim-view"><div class="scene-readout" id="practice-scene-readout" hidden></div><button id="skip-case-intro" type="button" hidden>Skip intro <span aria-hidden="true">↗</span></button><span class="bench-view-tag" id="bench-view-tag">3D view</span><svg id="layout" viewBox="0 0 760 410" role="img" tabindex="0" aria-label="Optical bench" aria-describedby="bench-help">
+<div class="sim-view"><button id="skip-case-intro" type="button" hidden>Skip intro <span aria-hidden="true">↗</span></button><svg id="layout" viewBox="0 0 760 410" role="img" tabindex="0" aria-label="Optical bench" aria-describedby="bench-help">
 <defs>
 <linearGradient id="bench-rail" x2="100%" y2="100%"><stop stop-color="#566275"/><stop offset="1" stop-color="#1d2736"/></linearGradient>
 <radialGradient id="bench-backdrop" cx="50%" cy="30%" r="70%"><stop stop-color="#23334a"/><stop offset="1" stop-color="#0b111c"/></radialGradient>
@@ -202,7 +203,7 @@
 <div class="mission-site"><p id="mission-context" class="detail" hidden></p><span id="mission-difficulty" class="difficulty-tag"></span></div>
 <h2 id="coverage" aria-live="polite" tabindex="-1">Calculating coverage</h2>
 <div id="practice-exact-input"></div>
-<div class="question-clock" id="practice-clock" hidden><span></span><progress aria-label="Time remaining"></progress></div>
+<div class="question-clock" id="practice-clock" hidden><span></span><progress aria-label="Suggested answering time remaining"></progress></div>
 <div id="trial-actions" class="mission-answers" role="group" aria-label="Submit your inspection decision" hidden></div>
 <section id="trial-result" class="answer-comparison" tabindex="-1" hidden></section>
 <p id="practice-tally" class="detail round-tally" hidden></p>

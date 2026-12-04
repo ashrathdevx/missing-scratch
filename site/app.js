@@ -134,12 +134,12 @@ function startQuestionTimer(id, seconds, expire) {
   clock.hidden = false;
   function update() {
     const remaining = Math.max(0, (deadline - performance.now()) / 1000);
-    count.textContent = Math.ceil(remaining) + ' s left';
+    count.textContent = expire ? Math.ceil(remaining) + ' s left' : 'Suggested pace · ' + Math.ceil(remaining) + ' s';
     bar.value = remaining;
     clock.toggleAttribute('data-low', remaining <= 10);
     if (remaining === 0) {
       stopQuestionTimer();
-      expire();
+      expire?.();
     }
   }
   const interval = setInterval(update, 100);
@@ -152,14 +152,7 @@ function startQuestionTimer(id, seconds, expire) {
 
 function startPracticeTimer() {
   if (trialPrediction !== null || !activeCasePath) return;
-  const casePath = activeCasePath;
-  startQuestionTimer('practice-clock', practiceSeconds[practiceOrder.indexOf(casePath)], () => {
-    if (location.hash !== '#simulator/' + casePath) return;
-    trialPrediction = timedOut;
-    humanAnswers.set(casePath, timedOut);
-    simulate();
-    by('trial-result').focus({preventScroll:true});
-  });
+  startQuestionTimer('practice-clock', practiceSeconds[practiceOrder.indexOf(activeCasePath)]);
 }
 
 let mission = null;
@@ -174,7 +167,6 @@ function setTrial(active) {
   trialActive = active;
   trialPrediction = null;
   by('trial-actions').hidden = !active;
-  clearSceneReadout(by('practice-scene-readout'));
   by('mission-context').hidden = !active;
   const brief = by('mission-brief');
   brief.hidden = !active || !mission?.brief;
@@ -338,7 +330,6 @@ function simulate() {
       const {scene, pilot} = practiceComparison(activeCasePath, activeMission);
       renderComparison(result, {scene, pilot, choice:trialPrediction, proof:practiceSteps(activeMission),
         explain:answer => practiceReplyProof(activeMission, answer, expected)});
-      renderSceneReadout(by('practice-scene-readout'), scene, pilot);
       result.hidden = false;
       const answers = [...humanAnswers].map(([path, answer]) => answer === referenceAnswer(practiceCases[path], practiceCases[path].layout));
       const tally = by('practice-tally');
@@ -458,7 +449,7 @@ function openSimulation(fragment = location.hash.slice(1), inLab = false, animat
     window.opticsBench.framePlan();
     return;
   }
-  by('practice-notes').open = Boolean(humanAnswers.get(activeCasePath));
+  by('practice-notes').open = false;
   by('mission-context').textContent = mission.site;
   by('mission-difficulty').textContent = mission.difficulty;
   const {scene, pilot} = practiceComparison(casePath, mission);
@@ -472,13 +463,6 @@ function openSimulation(fragment = location.hash.slice(1), inLab = false, animat
     simulate();
     by('trial-result').focus({preventScroll:true});
   });
-  const savedChoice = humanAnswers.get(activeCasePath);
-  if (savedChoice) {
-    trialPrediction = savedChoice;
-    for (const option of answers.children) {
-      option.setAttribute('aria-pressed', String(option.dataset.trialAnswer === savedChoice));
-    }
-  }
   if (showPractice) window.scrollTo(0, 0);
   const version = openingVersion;
   let panelReady = Promise.resolve();
@@ -734,26 +718,6 @@ function clearSceneReadout(readout) {
 }
 
 function renderSceneReadout(readout, scene, pilot) {
-  if (readout.id === 'practice-scene-readout') {
-    const replies = document.createElement('ul');
-    replies.setAttribute('aria-label', 'Recorded model answers');
-    const rows = recordedSceneReplies(scene, pilot).filter(({row}) => row.mode === 'vision');
-    for (const [label, matches] of [
-      ['Luna', model => model.name === 'gpt-6-luna'],
-      ['Gemini', model => model.provider === 'gemini'],
-      ['Groq', model => model.provider === 'groq'],
-      ['Claude Haiku', model => model.provider === 'anthropic'],
-    ]) {
-      const recorded = rows.find(({model}) => matches(model));
-      const item = document.createElement('li');
-      const answer = recorded ? pilotPrediction(recorded.row, scene) : 'No recorded answer';
-      item.textContent = label + ': ' + answer;
-      replies.append(item);
-    }
-    readout.replaceChildren(replies);
-    readout.hidden = false;
-    return;
-  }
   const result = document.createElement('div');
   result.className = 'scene-readout-result';
   const label = document.createElement('span');
@@ -790,14 +754,26 @@ function renderSceneReadout(readout, scene, pilot) {
   readout.hidden = false;
 }
 
+const practiceModelOrder = ['claude-haiku-5-5', 'gpt-6-luna', 'gemini-3.1-flash-lite', 'qwen/qwen3.8-27b'];
+
 function renderComparison(card, {scene, choice, proof, pilot, explain}) {
   card.replaceChildren();
   const heading = document.createElement('h3');
+  const practice = pilot?.scope === 'Practice pilot';
   const rows = recordedSceneReplies(scene, pilot);
+  if (practice) {
+    rows.sort((a,b) => modelPosition(a.model) - modelPosition(b.model));
+  }
+  card.classList.toggle('practice-comparison', practice);
   heading.textContent = rows.length ? 'You vs. the models' : 'Your result';
   const verdicts = document.createElement('div');
   verdicts.className = 'comparison-verdicts';
   card.append(heading, verdicts);
+  function modelPosition(model) {
+    const index = practiceModelOrder.indexOf(model.model);
+    return index === -1 ? practiceModelOrder.length : index;
+  }
+
   function addResult(parent, kind, label, answer, note, verdict, originalReply = '') {
     const row = document.createElement('div');
     row.className = 'comparison-row';
@@ -833,11 +809,11 @@ function renderComparison(card, {scene, choice, proof, pilot, explain}) {
     }
     parent.append(row);
   }
-  addResult(verdicts, 'verified', 'Verified', scene.answer ?? 'Unavailable', 'Computed from the scene geometry');
-  addResult(verdicts, 'human', 'You', choice, '', scene.answer == null ? 'Unscored' :
+  addResult(verdicts, 'verified', practice ? 'Verified answer' : 'Verified', scene.answer ?? 'Unavailable', 'Computed from the scene geometry');
+  addResult(verdicts, 'human', practice ? 'Your answer' : 'You', choice, '', scene.answer == null ? 'Unscored' :
     choice === timedOut ? 'Timed out' : choice === scene.answer ? 'Correct' : 'Incorrect');
-  if (proof) {
-    const explanation = document.createElement('div');
+  const explanation = proof ? document.createElement('div') : null;
+  if (explanation) {
     explanation.className = 'comparison-proof';
     const label = document.createElement('strong');
     label.textContent = 'Why this is the answer';
@@ -848,7 +824,7 @@ function renderComparison(card, {scene, choice, proof, pilot, explain}) {
       steps.append(item);
     }
     explanation.append(label, steps);
-    card.append(explanation);
+    if (!practice || !rows.length) card.append(explanation);
   }
   if (!rows.length) {
     const note = document.createElement('p');
@@ -863,7 +839,7 @@ function renderComparison(card, {scene, choice, proof, pilot, explain}) {
     const group = document.createElement(mode === 'vision' ? 'section' : 'details');
     group.className = 'comparison-models';
     const title = document.createElement(mode === 'vision' ? 'h4' : 'summary');
-    title.textContent = label + ' · ' + (pilot?.scope ?? 'Recorded pilot');
+    title.textContent = practice ? 'Recorded practice answers' : label + ' · ' + (pilot?.scope ?? 'Recorded pilot');
     group.append(title);
     for (const {model, row} of entries) {
       const answer = pilotPrediction(row, scene);
@@ -877,10 +853,11 @@ function renderComparison(card, {scene, choice, proof, pilot, explain}) {
         invalid ? (raw ? 'The reply did not contain a single valid option letter.' : 'No valid option was recorded.') :
           pilot?.scope === 'Frozen V4' ? '' :
             (correct ? 'Why this answer matches. ' : 'Why this answer misses. ') + (explain?.(answer) ?? (Array.isArray(proof) ? proof.join(' ') : proof)),
-        invalid ? 'No point' : correct ? 'Correct' : 'Incorrect', invalid ? row.predicted : '');
+        invalid ? (practice ? 'Unscored' : 'No point') : correct ? 'Correct' : 'Incorrect', invalid ? row.predicted : '');
     }
     card.append(group);
   }
+  if (practice && explanation) card.append(explanation);
 }
 
 function frozenSightline(scene, layout) {

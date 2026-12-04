@@ -230,8 +230,9 @@
         texture(assets[kind],point([x+inset,y],height),point([u-inset,y],height),point([x+inset,v],height),group);
       }
     }
-    const [tx,ty] = point([(x+u)/2,y], height);
-    element('text',{x:tx,y:ty-9,'text-anchor':'middle','class':'bench-label'},group).textContent = label;
+    const belowMirror = kind === 'mirror' && locked && view.tilt === 0;
+    const [tx,ty] = point([(x+u)/2,belowMirror ? v : y], height);
+    element('text',{x:tx,y:ty+(belowMirror ? 17 : -9),'text-anchor':'middle',class:'bench-label'},group).textContent = label;
     return group;
   }
 
