@@ -10,6 +10,7 @@ from .evaluate import HAIKU_SETTINGS, input_hashes, metrics, selected_option
 from .evidence_report import baseline, visibility_summary
 from .publish_reports import matched_uncertainty
 from .question_only import summarize
+from .reply_audit import category
 from .stability import plan, repeat_findings
 
 
@@ -191,7 +192,31 @@ def verify(dataset, site):
         require(bool(choices), 'Repeat report has no scored trials')
         for key, expected in repeat_findings(sample, choices).items():
             require(run[key] == expected, 'Repeat agreement or recurring failure differs from the case choices')
-    claude_replies = verify_claude_extension(cases, read('v4-claude-replies'))
+    claude = read('v4-claude-replies')
+    claude_replies = verify_claude_extension(cases, claude)
+    reply_audit = read('v4-reply-audit')
+    raw_runs = {run['source_sha256']: run for run in [*text_runs, *image_runs, *claude['runs']]}
+    expected_audit = {mode['source_sha256']: (mode['scores']['overall'], mode['scores']['both_pair_members'])
+                      for run in full for mode in run['modes'].values()}
+    expected_audit.update({digest: (run['scores']['overall'], run['scores']['both_pair_members'])
+                           for digest, run in raw_runs.items()})
+    for row in reply_audit['runs']:
+        source = row['source_sha256']
+        require(expected_audit.pop(source) == (row['scenes'], row['pairs']), 'Reply audit scores differ')
+        counts = row['categories']
+        visual = row['visual_context_requests']
+        require(sum(counts.values()) == row['scenes']['total']
+                and counts.get('correct', 0) == row['scenes']['correct']
+                and counts.get('wrong_valid', 0) == row['scenes']['total'] - row['scenes']['invalid'] - row['scenes']['correct']
+                and len(set(visual)) == len(visual) == counts.get('visual_context_request', 0)
+                and set(visual) <= set(manifest), 'Reply audit categories do not reconcile')
+        if source in raw_runs:
+            original = raw_runs[source]['replies']
+            classified = [category(case, reply) for case, reply in zip(cases, original, strict=True)]
+            require(Counter(classified) == counts and visual == [
+                case['id'] for case, label in zip(cases, classified, strict=True) if label == 'visual_context_request'
+            ], 'Published reply audit categories differ from the raw replies')
+    require(not expected_audit, 'Reply audit is missing a completed run')
     return dict(manifest_sha256=digest, successful_replies=sum(received.values()) + claude_replies,
                 direct_api_matched_replies=sum(received.values()) + 2 * len(cases),
                 claude_replies=claude_replies, complete_modes=len(completed) + 2,

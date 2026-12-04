@@ -1574,7 +1574,7 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
 .evaluation-summary th,
 .evaluation-summary td { padding: .7rem .55rem; vertical-align: middle; }
 .evaluation-summary tbody:first-of-type th { font-weight: 650; }
-.evaluation-summary tbody + tbody tr { background: #e6f3ee; }
+.evaluation-summary .evaluation-cli { background: #e6f3ee; }
 .evaluation-summary :is(small, td span) {
   display: block;
   color: var(--muted);
@@ -1612,3 +1612,6 @@ body:has(#simulator-page:not([hidden]) #sim-workspace[data-practice-view]) main 
 
 .comparison-original-reply { grid-column: 1 / -1; min-width: 0; }
 .comparison-original-reply p { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+[data-reply-audit-rows] table { table-layout: auto; min-width: 48rem; }
+#shared-failure-links { gap: .4rem .8rem; }

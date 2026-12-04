@@ -44,3 +44,12 @@ The [completed checkpoint](../site/model-progress.json) records 1,200 replies ac
 [Normalized case choices](../site/model-reports.json) · [Matched comparison and layout-group uncertainty](../site/v4-matched-prefix.json)
 
 For the walkthrough, open the [verified sightline figure](v4-pair-0001-verified.png) for frozen pair `0001` and reveal both predictions together. The tabletop protocol uses pair `0000`. Its expected outcomes are recorded in advance; the observed outcomes await the original camera frames.
+
+
+## Shared visual failure and reply audit
+
+All four direct API image runs marked the same four blocked scenes visible: `0037-0`, `0063-0`, `0083-0`, and `0090-0`. PNG decoding and both exact geometry methods confirmed the outcomes. In pair `0090`, only carton A moves. It blocks the camera-to-mirror leg in the first scene, then clears the reflected path in the second. All four API models supplied valid choices in both scenes and none earned pair credit. [Verified ray figure](v4-pair-0090-verified.png) · [Prediction-first walkthrough](https://missing-scratch-five.vercel.app/#evidence)
+
+The [reply audit](../site/v4-reply-audit.json) shows strict scores, coverage, conditional accuracy inputs, and separate response categories. A diagnostic text rule identifies explicit requests for visual context in all 200 Haiku question-only replies. The frozen parser still awards zero strict credit and valid-choice accuracy is undefined. Transport events are counted only from available retry and stop logs. No diagnostic model rerun was needed to verify these published observations.
+
+Both local 72-case reviewer sheets are blank. The original tabletop frames and a separately attributed teammate rebuild are still pending. [Review handoff](TEAM-HANDOFF.md) · [Tabletop setup and capture card](CAPTURE.md)

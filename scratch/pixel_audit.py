@@ -187,7 +187,7 @@ def audit(root):
         matches[case['type']] += 1
         if borderline:
             sensitive.append(case['id'])
-        if case['id'] in {'0001-0','0001-1'}:
+        if case['id'].split('-')[0] in {'0001', '0037', '0063', '0083', '0090'}:
             showcase[case['id']] = showcase_layout(panels[0][1])
     return dict(dataset=sha256(raw).hexdigest(), cases=len(cases), decoded_and_matched=sum(matches.values()),
                 matches_by_task=dict(matches), sensitivity='Answer or uniqueness changed at ±3 px obstacle and mirror margins',

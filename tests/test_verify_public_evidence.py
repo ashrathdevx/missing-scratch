@@ -12,7 +12,7 @@ class PublicEvidenceTests(unittest.TestCase):
         dataset = Path('datasets/v4/cases.json')
         artifacts = (
             'model-progress.json', 'model-reports.json', 'v4-evidence.json',
-            'v4-matched-prefix.json', 'v4-stability.json', 'v4-question-only-replies.json', 'v4-codex-image-replies.json',
+            'v4-matched-prefix.json', 'v4-stability.json', 'v4-question-only-replies.json', 'v4-codex-image-replies.json', 'v4-reply-audit.json',
         )
         with TemporaryDirectory() as directory:
             site = Path(directory)

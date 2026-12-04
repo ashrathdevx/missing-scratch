@@ -10,11 +10,13 @@ A camera can show a metal bracket while missing the point that needs a scratch c
 
 ## The result in one pair
 
-Move one carton. Keep the camera, mirror, target, and second carton fixed. The correct answer flips. Gemini 3.1 Flash-Lite answered **Visible** on both images.
+In frozen pair `0090`, moving carton A changes the correct answer from **Blocked** to **Visible**. In the blocked scene, carton A stops the ray before it reaches the mirror. All four direct API models answered **Visible** for that blocked scene.
 
-![Verified sightlines for pair 0001. Carton A stops the ray in the first scene. The reflected ray reaches the target in the second. Gemini 3.1 answered Visible in both.](evidence/v4-pair-0001-verified.png)
+![Verified rays for pair 0090. Carton A stops the incoming ray in Scene A. The reflected ray reaches the target in Scene B.](evidence/v4-pair-0090-verified.png)
 
-In a workcell, a false **Visible** answer could let a required inspection point go unchecked. The live challenge shows the original diagrams and reveals the verified path after both predictions. The annotated figure uses the decoded geometry from the PNG audit. [Original blocked diagram](datasets/v4/images/0001-0.png) · [Original clear diagram](datasets/v4/images/0001-1.png) · [PNG audit](site/pixel-audit.json)
+A technician who accepts that answer could skip the marked inspection point. The live challenge reveals the rays and recorded replies after both predictions. [Try the challenge](https://missing-scratch-five.vercel.app/#evidence) · [Blocked diagram](datasets/v4/images/0090-0.png) · [Clear diagram](datasets/v4/images/0090-1.png) · [PNG audit](site/pixel-audit.json)
+
+All four API models called the same **four of 34 blocked scenes** visible. The PNG decoder and both geometry checks confirmed their reference labels. [0037-0](https://missing-scratch-five.vercel.app/#lab/benchmark/0037-0) · [0063-0](https://missing-scratch-five.vercel.app/#lab/benchmark/0063-0) · [0083-0](https://missing-scratch-five.vercel.app/#lab/benchmark/0083-0) · [0090-0](https://missing-scratch-five.vercel.app/#lab/benchmark/0090-0)
 
 Across all **34 visibility pairs**, Gemini 3.1 Flash-Lite with images got both scenes right on **7/34**. It reversed the two answers on 7 pairs, called both scenes blocked on 13, and called both visible on 7. That accounts for all 68 scenes and shows how 34/68 correct individual answers translate into just 7 completely correct pairs. [All 34 pair IDs and recorded choices](site/v4-inspection-audit.json)
 
@@ -22,22 +24,22 @@ Across all **34 visibility pairs**, Gemini 3.1 Flash-Lite with images got both s
 
 All four API models answered the same 200 questions in both modes. A strict pair earns credit when both answers are correct.
 
-| Direct API model | Scenes correct with image | Scenes correct question only | Strict pairs with image | Strict pairs question only | Blocked called visible with image |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Gemini 3.1 Flash-Lite | 122/200 | 89/200 | 34/100 | 14/100 | 14/34 |
-| Gemini 3.5 Flash-Lite | 102/200 | 51/200 | 24/100 | 12/100 | 19/34 |
-| Groq · Qwen 3.8 27B | 84/200 | 90/200 | 15/100 | 13/100 | 19/34 |
-| Claude Haiku 5.5 | 33/200 | 0/200 | 1/100 | 0/100 | 19/34 |
+| Direct API model | Scenes correct with image | Scenes correct question only | Strict pairs with image | Strict pairs question only | Blocked called visible with image | Valid choices on blocked scenes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Gemini 3.1 Flash-Lite | 122/200 | 89/200 | 34/100 | 14/100 | 14/34 | 34/34 |
+| Gemini 3.5 Flash-Lite | 102/200 | 51/200 | 24/100 | 12/100 | 19/34 | 23/34 |
+| Groq · Qwen 3.8 27B | 84/200 | 90/200 | 15/100 | 13/100 | 19/34 | 34/34 |
+| Claude Haiku 5.5 | 33/200 | 0/200 | 1/100 | 0/100 | 19/34 | 29/34 |
 
 - **The image helped both Gemini models on strict pairs.** Gemini 3.1 gained 20 fully correct pairs and Gemini 3.5 gained 12. Qwen gained two. Its layout-group interval includes zero.
 - **False visibility persisted with images.** Each of the three original API models called at least 14 of the same 34 blocked targets visible. On a separate 18-scene repeat study, Gemini 3.1 called the same blocked scene, `0019-0`, visible in all three image trials.
 - **Strict response format affected the question-only scores.** Gemini 3.5 returned 96 replies without a valid option. A format failure earns zero under the frozen rule, so the score measures success at producing a correct, usable answer.
 
-[Case choices and matched uncertainty](site/v4-matched-prefix.json) · [Failure counts and chance baselines](site/v4-evidence.json) · [Repeat trials](site/v4-stability.json)
+[Case choices and matched uncertainty](site/v4-matched-prefix.json) · [Failure counts and chance baselines](site/v4-evidence.json) · [Repeat trials](site/v4-stability.json) · [Reply and coverage audit](site/v4-reply-audit.json)
 
 ### Haiku repeat and Simulator
 
-The official direct API evidence includes 1,600 matched replies and a 200-reply Haiku image repeat. Haiku scored **37/200 scenes and 2/100 pairs** on that second trial and gave the same valid answer in both image trials on **52/200** scenes. Under the frozen single-letter scoring rule, all 200 Haiku question-only replies and 132 of 200 first-trial image replies supplied no valid choice. These are scored as zero. Each of the ten Simulator cases has recorded image replies from Gemini, Groq, Haiku, and Luna via Codex CLI. Those replies form a separate practice set. [Compare the frozen answers in Lab](https://missing-scratch-five.vercel.app/#lab) [Haiku’s original replies](site/v4-claude-replies.json) · [Simulator records](site/practice-pilot.json)
+The official direct API evidence includes 1,600 matched replies and a 200-reply Haiku image repeat. Haiku scored **37/200 scenes and 2/100 pairs** on that second trial and gave the same valid answer in both image trials on **52/200** scenes. Under the frozen single-letter scoring rule, all 200 Haiku question-only replies and 132 of 200 first-trial image replies supplied no valid choice. All 200 question-only replies explicitly requested visual context under the separate reply audit. Those replies earn zero on the strict score, with N/A for accuracy among valid choices. Each of the ten Simulator cases has recorded image replies from Gemini, Groq, Haiku, and Luna via Codex CLI. Those replies form a separate practice set. [Compare the frozen answers in Lab](https://missing-scratch-five.vercel.app/#lab) [Haiku’s original replies](site/v4-claude-replies.json) · [Simulator records](site/practice-pilot.json)
 
 ### Separate Codex CLI evaluation
 

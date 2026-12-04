@@ -1398,7 +1398,7 @@ window.addEventListener('hashchange', event => {
 });
 simulate();
 
-function buildJudgePair(replay, pilot, finding, pairBreakdown = '') {
+function buildJudgePair(replay, pilot, finding, pairBreakdown = '', sharedPair = false) {
   const status = by('judge-pair-status');
   const reset = by('judge-reset');
   const summary = by('judge-pair-finding');
@@ -1410,7 +1410,7 @@ function buildJudgePair(replay, pilot, finding, pairBreakdown = '') {
   }
   summary.hidden = true;
   summary.replaceChildren();
-  by('judge-pair-title').textContent = finding ? 'Full-run visibility challenge' : 'Opening pilot challenge';
+  by('judge-pair-title').textContent = sharedPair ? 'Can you catch the blind spot?' : finding ? 'Full-run visibility challenge' : 'Opening pilot challenge';
   const cards = pair.map((scene,index) => {
     const card = document.createElement('article');
     const title = document.createElement('h3');
@@ -1492,7 +1492,11 @@ function buildJudgePair(replay, pilot, finding, pairBreakdown = '') {
       list.append(item);
     }
     if (list.childElementCount) summary.append(list);
-    if (finding) {
+    if (sharedPair) {
+      const paragraph = document.createElement('p');
+      paragraph.textContent = 'All four direct API models called Scene A visible. Carton A blocks the camera’s view, so accepting that answer could leave the marked spot unchecked.';
+      summary.append(paragraph);
+    } else if (finding) {
       const paragraph = document.createElement('p');
       paragraph.textContent = 'Gemini 3.1 Flash-Lite answered Visible on both scenes. In the full with-image run, ' +
         finding.false_visible + '/' + finding.blocked + ' blocked targets were marked visible, and the model repeated ' +
@@ -1554,7 +1558,7 @@ function renderMatchedPrefix(digest, report) {
   const rows = by('matched-prefix-rows');
   const transitions = by('matched-prefix-transitions');
   const percentage = value => (value * 100).toFixed(1);
-  for (const {model, modes, transitions: changes, matched_comparison: comparison} of report.reports) {
+  for (const {model, modes, transitions: changes, matched_comparison: comparison} of orderedEvaluations(report.reports)) {
     const name = evaluationModelName({model});
     for (const [mode, {scores, visibility}] of Object.entries(modes)) {
       const row = document.createElement('tr');
@@ -1587,9 +1591,9 @@ function renderMatchedPrefix(digest, report) {
 
 async function loadEvidencePair(digest, pilot) {
   const read = name => fetch(name).then(response => response.ok ? response.json() : null).catch(() => null);
-  const [replay, pixels, report, repeats, matched, difficulty, inspection, luna, claude] = await Promise.all([
+  const [replay, pixels, report, repeats, matched, difficulty, inspection, luna, claude, evaluated] = await Promise.all([
     read('replay.json'), read('pixel-audit.json'), read('v4-evidence.json'), read('v4-stability.json'),
-    read('v4-matched-prefix.json'), read('difficulty-holdout-v4.json'), read('v4-inspection-audit.json'), frozenLuna(digest), claudeReady
+    read('v4-matched-prefix.json'), read('difficulty-holdout-v4.json'), read('v4-inspection-audit.json'), frozenLuna(digest), claudeReady, frozenEvaluation(digest)
   ]);
   if (matched?.reports.length) renderMatchedPrefix(digest, matched);
   if (digest && difficulty?.dataset === digest) {
@@ -1657,16 +1661,30 @@ async function loadEvidencePair(digest, pilot) {
     }
   }
   if (showcaseValid) {
-    const imageRuns = report.runs.filter(run => run.mode === 'vision');
-    const total = imageRuns.reduce((sum, run) => sum + run.visibility.false_visible, 0);
-    const blocked = imageRuns.reduce((sum, run) => sum + run.visibility.blocked, 0);
-    by('benchmark-risk-count').textContent = total + '/' + blocked;
-    by('benchmark-risk-scope').textContent = 'Direct API replies with images. Each model saw the same ' +
-      imageRun.visibility.blocked + ' blocked scenes.';
-    by('benchmark-risk-models').replaceChildren(...imageRuns.map(run => {
+    const blocked = state.cases.filter(scene => scene.type === 'visibility' && scene.answer === 'Blocked');
+    const api = evaluated?.models.filter(model => model.runner === 'API') ?? [];
+    const decisions = api.map(model => {
+      const rows = new Map(model.rows.filter(row => row.mode === 'vision').map(row => [row.case, row]));
+      const choices = blocked.map(scene => rows.has(scene.id) ? pilotPrediction(rows.get(scene.id), scene) : 'Invalid response');
+      return {model, choices, falseVisible:choices.filter(choice => choice === 'Visible').length,
+        valid:choices.filter(choice => choice === 'Visible' || choice === 'Blocked').length};
+    });
+    const shared = api.length === 4 ? blocked.filter((_, index) =>
+      decisions.every(run => run.choices[index] === 'Visible')) : [];
+    by('benchmark-risk-count').textContent = shared.length + '/' + blocked.length;
+    by('benchmark-risk-scope').textContent = 'Blocked scenes marked visible by every direct API model in its primary image run.';
+    by('benchmark-risk-models').replaceChildren(...decisions.map(({model, falseVisible, valid}) => {
       const item = document.createElement('li');
-      item.textContent = evaluationModelName(run) + ' · ' + run.visibility.false_visible + '/' + run.visibility.blocked;
+      item.textContent = pilotModelName(model) + ' · ' + falseVisible + '/' + blocked.length +
+        ' false visible · ' + valid + '/' + blocked.length + ' valid choices';
       return item;
+    }));
+    by('shared-failure-links').replaceChildren(...shared.map(scene => {
+      const link = document.createElement('a');
+      link.className = 'text-link';
+      link.href = '#lab/benchmark/' + scene.id;
+      link.textContent = scene.id;
+      return link;
     }));
     by('benchmark-risk').hidden = false;
     const pct = value => (100 * value).toFixed(1) + '%';
@@ -1681,15 +1699,26 @@ async function loadEvidencePair(digest, pilot) {
   let selection;
   function routePair() {
     if (!location.hash.startsWith('#evidence')) return;
-    const showOpening = !showcaseValid || location.hash === '#evidence/opening';
-    if (selection === showOpening) return;
-    selection = showOpening;
+    const fragment = location.hash;
+    const shared = ['0090-0', '0090-1'].map(id => state.cases.find(scene => scene.id === id));
+    const hasShared = evaluated && pixels?.dataset === digest &&
+      shared.every(scene => scene && pixels.showcase[scene.id]);
+    const route = fragment === '#evidence/opening' || !showcaseValid ? 'opening' :
+      fragment === '#evidence/original' || !hasShared ? 'original' : 'shared';
+    if (selection === route) return;
+    selection = route;
+    const current = {opening:'#evidence/opening', original:'#evidence/original', shared:'#evidence'}[route];
     for (const link of by('judge-pair').querySelectorAll('nav[aria-label="Evidence examples"] a')) {
-      if (link.hash === (showOpening ? '#evidence/opening' : '#evidence')) link.setAttribute('aria-current', 'location');
+      if (link.hash === current) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
-    if (showOpening) {
+    if (route === 'opening') {
       buildJudgePair(replay ?? [], pilot);
+      return;
+    }
+    if (route === 'shared') {
+      buildJudgePair(shared.map(scene => ({id:scene.id, visible:scene.answer === 'Visible',
+        scene:pixels.showcase[scene.id]})), evaluated, null, '', true);
       return;
     }
     const fullRuns = matched?.dataset === digest ? matched.reports : [];
@@ -1736,7 +1765,7 @@ async function frozenLuna(digest) {
   const runs = [image, text].flatMap(archive => digest && archive?.dataset === digest
     ? archive.runs.filter(run => run.provider === 'codex-cli') : []);
   if (!runs.length) return null;
-  return {name:'gpt-6-luna', provider:'openai', runner:'Codex CLI', rows:runs.flatMap(run =>
+  return {name:'gpt-6-luna', model:'gpt-6-luna', provider:'openai', runner:'Codex CLI', rows:runs.flatMap(run =>
     run.replies.map(row => ({case:row.id, mode:run.mode, predicted:row.response})))};
 }
 
@@ -1746,7 +1775,7 @@ async function frozenEvaluation(digest) {
   ]);
   if (!digest || api?.dataset !== digest) return null;
   const models = api.reports.map(run => ({
-    name:evaluationModelName(run).replace(/^Groq · /, ''), provider:run.provider, runner:'API',
+    name:evaluationModelName(run).replace(/^Groq · /, ''), model:run.model, provider:run.provider, runner:'API',
     rows:Object.entries(run.modes).flatMap(([mode, report]) => {
       const original = questionOnly?.dataset === digest && questionOnly.runs.find(
         candidate => candidate.model === run.model && candidate.mode === mode);
@@ -1760,12 +1789,12 @@ async function frozenEvaluation(digest) {
   }));
   if (claude?.dataset === digest) {
     const [image, text] = claude.runs;
-    models.push({name:evaluationModelName(image), provider:image.provider, runner:'API',
+    models.push({name:evaluationModelName(image), model:image.model, provider:image.provider, runner:'API',
       rows:[image, text].flatMap(run => run.replies.map(row =>
         ({case:row.id, mode:run.mode, predicted:row.response})))});
   }
   if (luna) models.push(luna);
-  return {scope:'Frozen V4', models};
+  return {scope:'Frozen V4', models:orderedEvaluations(models)};
 }
 
 const practicePilotReady = fetch('practice-pilot.json')
@@ -1869,6 +1898,17 @@ function evaluationModelName(run) {
   })[run.model] ?? run.model;
 }
 
+const evaluationOrder = ['claude-haiku-5-5', 'gpt-6-luna', 'gemini-3.5-flash-lite',
+  'qwen/qwen3.8-27b', 'gemini-3.1-flash-lite'];
+
+function orderedEvaluations(runs) {
+  const position = run => {
+    const index = evaluationOrder.indexOf(run.model);
+    return index < 0 ? evaluationOrder.length : index;
+  };
+  return [...runs].sort((a,b) => position(a) - position(b));
+}
+
 function renderEvaluationSummary(apiRuns, codex, codexImage) {
   const table = document.createElement('table');
   const caption = table.createCaption();
@@ -1880,17 +1920,21 @@ function renderEvaluationSummary(apiRuns, codex, codexImage) {
     cell.textContent = label;
     header.append(cell);
   }
-  const api = table.createTBody();
-  for (const run of apiRuns) {
-    addRow(api, run, 'Direct API', brandFor(run), run.modes.vision?.scores, run.modes['question-only']?.scores);
+  const group = table.createTBody();
+  const runs = [...apiRuns];
+  if (codex) runs.push({...codex, modes:{vision:codexImage, 'question-only':codex}});
+  for (const run of orderedEvaluations(runs)) {
+    const cli = run.provider === 'codex-cli';
+    addRow(group, run, cli ? 'Codex CLI' : 'Direct API', cli ? 'openai' : brandFor(run),
+      run.modes.vision?.scores, run.modes['question-only']?.scores);
   }
-  if (codex) addRow(table.createTBody(), codex, 'Codex CLI', 'openai', codexImage?.scores, codex.scores);
   for (const panel of document.querySelectorAll('[data-evaluation-summary]')) {
     panel.replaceChildren(table.cloneNode(true));
   }
 
   function addRow(group, run, runner, brand, image, text) {
     const row = group.insertRow();
+    row.classList.toggle('evaluation-cli', run.provider === 'codex-cli');
     const title = document.createElement('th');
     title.scope = 'row';
     const name = document.createElement('span');
@@ -2002,19 +2046,69 @@ function renderBenchmarkFeature(report) {
   by('benchmark-feature-chart').hidden = false;
 }
 
+function renderReplyAudit(audit) {
+  const table = document.createElement('table');
+  const caption = table.createCaption();
+  caption.textContent = 'Original scoring and diagnostic reply categories';
+  const header = table.createTHead().insertRow();
+  for (const title of ['Model and mode', 'Strict scenes', 'Strict pairs', 'Valid choices',
+    'Correct among valid', 'Wrong valid', 'Visual context requests', 'Other invalid', 'Blank']) {
+    const cell = document.createElement('th');
+    cell.scope = 'col';
+    cell.textContent = title;
+    header.append(cell);
+  }
+  const body = table.createTBody();
+  let seenHaikuImage = false;
+  for (const run of orderedEvaluations(audit.runs)) {
+    const format = (n, d) => d ? n + '/' + d + ' · ' + (100*n/d).toFixed(1) + '%' : 'N/A';
+    const {scenes, pairs, categories} = run;
+    const valid = scenes.total - scenes.invalid;
+    const row = body.insertRow();
+    const title = document.createElement('th');
+    title.scope = 'row';
+    const image = run.mode === 'vision';
+    const repeat = run.provider === 'anthropic' && image && seenHaikuImage;
+    title.textContent = evaluationModelName(run) + ' · ' +
+      (repeat ? 'Image repeat' : image ? 'With image' : 'Question only');
+    if (run.provider === 'anthropic' && image) seenHaikuImage = true;
+    row.append(title);
+    for (const value of [format(scenes.correct, scenes.total), format(pairs.correct, pairs.total),
+      format(valid, scenes.total), format(scenes.correct, valid), categories.wrong_valid ?? 0,
+      categories.visual_context_request ?? 0, categories.invalid_format ?? 0, categories.blank ?? 0]) {
+      row.insertCell().textContent = value;
+    }
+  }
+  const transport = audit.recorded_transport_events.map(event => evaluationModelName(event) + ' · ' +
+    (event.mode === 'vision' ? 'With image' : 'Question only') + ' · ' + event.count +
+    (event.kind === 'retry' ? ' logged retries' : ' logged stops')).join('. ');
+  const haiku = audit.runs.find(run => run.model === 'claude-haiku-5-5' && run.mode === 'question-only');
+  for (const panel of document.querySelectorAll('[data-reply-audit]')) {
+    panel.querySelector('[data-haiku-requests]').textContent = 'Haiku asked for visual context in ' +
+      haiku.visual_context_requests.length + '/' + haiku.scenes.total +
+      ' question-only replies. Accuracy among valid choices is N/A because this run had zero valid choices.';
+    panel.querySelector('[data-reply-audit-rows]').replaceChildren(table.cloneNode(true));
+    panel.querySelector('[data-transport-events]').textContent = transport
+      ? 'Recorded transport events · ' + transport + '. These events are outside the scored replies.' : '';
+    panel.hidden = false;
+  }
+}
+
 async function loadReports(digest) {
   try {
-    const [report, replies, codexImages, claude, hex] = await Promise.all([
+    const [report, replies, codexImages, claude, replyAudit, hex] = await Promise.all([
       apiReportsReady,
       questionOnlyReady,
       codexImageReady,
       claudeReady,
+      loadReplyArchive('v4-reply-audit.json'),
       digest,
     ]);
     if (report.reports.length) {
       if (!hex || hex !== report.dataset) throw new Error('Reports belong to another dataset');
     }
     renderBenchmarkFeature(report);
+    if (hex && replyAudit?.dataset === hex) renderReplyAudit(replyAudit);
     const completeModes = report.reports.reduce((total, run) => total + Object.keys(run.modes).length, 0);
     const completeMatrix = completeModes === 6 && report.reports.length === 3 &&
       report.reports.every(run => run.modes.vision && run.modes['question-only']);
@@ -2055,7 +2149,7 @@ async function loadReports(digest) {
       }).concat(originals.filter(run => run.provider === 'anthropic' || run.provider === 'codex-cli'));
       buildReplyInspector(forInspector('question-only', textRuns), forInspector('vision', imageRuns));
     }
-    for (const run of apiRuns) {
+    for (const run of orderedEvaluations(apiRuns)) {
       const details = document.createElement('details');
       const summary = document.createElement('summary');
       summary.textContent = evaluationModelName(run) + ' · Scores and examples';
@@ -2147,7 +2241,7 @@ function buildReplyInspector(textRuns, imageRuns) {
     const responses = document.createElement('div');
     responses.className = 'reply-cards';
     const withImage = mode.value === 'vision';
-    for (const run of withImage ? imageRuns : textRuns) {
+    for (const run of orderedEvaluations(withImage ? imageRuns : textRuns)) {
       const card = document.createElement('article');
       const label = document.createElement('h4');
       label.textContent = evaluationModelName(run) + (run.trial ? ' · Trial ' + run.trial : '');
