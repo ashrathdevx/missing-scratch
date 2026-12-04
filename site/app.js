@@ -1425,7 +1425,9 @@ function buildJudgePair(replay, pilot, finding, pairBreakdown = '', sharedPair =
     result.className = 'answer-comparison judge-result';
     result.hidden = true;
     result.tabIndex = -1;
-    const readout = document.createElement('div');
+    const proofFigure = document.createElement('figure');
+    proofFigure.className = 'judge-proof-figure';
+    const readout = document.createElement('figcaption');
     readout.className = 'scene-readout judge-scene-readout';
     readout.hidden = true;
     const view = {card, response, choices, image, ray, proof, readout, result, selected:null};
@@ -1434,7 +1436,8 @@ function buildJudgePair(replay, pilot, finding, pairBreakdown = '', sharedPair =
       updatePredictionStatus();
       if (cards.every(item => item.selected !== null)) revealPair(view);
     });
-    card.append(title, diagram, readout);
+    proofFigure.append(diagram, readout);
+    card.append(title, proofFigure);
     if (pilot?.models.some(model => model.rows.some(row => row.case === scene.id))) {
       response.append(exactBenchmarkInput(scene, {pair:true}));
     }
