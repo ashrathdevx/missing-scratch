@@ -11,6 +11,6 @@
 
 ## Current release
 
-Frozen V4 ships with **1,600 matched API replies**, **200 Haiku image-repeat replies**, and **400 separate Codex CLI replies**. The judge walkthrough uses pair `0090`. The separately recorded Simulator practice uses ten cases. The [evidence index](../evidence/SUBMISSION-EVIDENCE.md) tracks the two independent review sheets, tabletop capture bundle, and separately attributed teammate rebuild that remain pending.
+Frozen V4 ships with **1,600 matched API replies**, **200 Haiku image-repeat replies**, and **400 separate Codex CLI replies**. The judge walkthrough uses pair `0090`. The separately recorded Simulator practice uses ten cases. The [evidence index](../evidence/SUBMISSION-EVIDENCE.md) tracks the second independent review sheet, tabletop capture bundle, and separately attributed teammate rebuild that remain pending.
 
 [CI workflow](../.github/workflows/ci.yml) · [Deployment checklist](VERCEL.md) · [Evidence runbook](../evidence/RUNBOOK.md)

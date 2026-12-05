@@ -8,6 +8,6 @@
 | Evaluation | Four direct API models completed both image and question-only modes. The Haiku image repeat and the GPT-6 Luna Codex CLI evaluation are reported separately. |
 | Scores | The strict parser accepts one offered option letter. Coverage counts valid choices. Both scenes must be correct to earn pair credit. |
 | Known limits | One ideal finite horizontal mirror, point camera and target, opaque rectangles, and no lens calibration or glare. Difficulty labels are generator settings. |
-| Missing validation | Independent blind responses, tabletop observations, and a separately attributed teammate rebuild remain pending. |
+| Missing validation | A second blind response sheet, reviewer agreement, tabletop observations, and a separately attributed teammate rebuild remain pending. |
 
 [Technical architecture](../docs/TRD.md) · [Benchmark method](../docs/BENCHMARK.md) · [Evidence and limitations](SUBMISSION-EVIDENCE.md)

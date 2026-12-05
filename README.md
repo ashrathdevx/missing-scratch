@@ -63,7 +63,7 @@ For a static preview, install `requirements.txt`, run `python -m scratch.vercel_
 
 ## Evidence and limits
 
-V4 measures synthetic, planar, single-mirror inspection with opaque obstacle footprints. Repair scene `0070-0` is sensitive to a three-pixel change in decoded boundaries. A held-out study found overlapping difficulty tiers. Two blind reviewer submissions, original tabletop frames, and a separately attributed teammate rebuild are still pending. [Evidence and limitations](evidence/SUBMISSION-EVIDENCE.md) · [Team validation handoff](evidence/TEAM-HANDOFF.md)
+V4 measures synthetic, planar, single-mirror inspection with opaque obstacle footprints. Repair scene `0070-0` is sensitive to a three-pixel change in decoded boundaries. A held-out study found overlapping difficulty tiers. One submitted blind-review sheet scored **72/72** on the frozen packet, including **24/24 per task**. A second independent review, original tabletop frames, and a separately attributed teammate rebuild are still pending. [Anonymized review scores](site/v4-blind-review.json) [Evidence and limitations](evidence/SUBMISSION-EVIDENCE.md) · [Team validation handoff](evidence/TEAM-HANDOFF.md)
 
 ## Repository guide
 

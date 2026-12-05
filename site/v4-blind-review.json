@@ -1,0 +1,115 @@
+{
+  "dataset": "b1bb924611d7c0ef40a68d961309fa939f67535edd72f7a795e2c50859378423",
+  "reviewers_received": 1,
+  "sample_seed": 73,
+  "overall": {
+    "cases": 72,
+    "correct": 72,
+    "valid": 72,
+    "blank": 0,
+    "invalid": 0,
+    "ambiguous": 0
+  },
+  "by_task": {
+    "blocker": {
+      "cases": 24,
+      "correct": 24,
+      "valid": 24,
+      "blank": 0,
+      "invalid": 0,
+      "ambiguous": 0
+    },
+    "repair": {
+      "cases": 24,
+      "correct": 24,
+      "valid": 24,
+      "blank": 0,
+      "invalid": 0,
+      "ambiguous": 0
+    },
+    "visibility": {
+      "cases": 24,
+      "correct": 24,
+      "valid": 24,
+      "blank": 0,
+      "invalid": 0,
+      "ambiguous": 0
+    }
+  },
+  "by_task_difficulty": {
+    "blocker/easy": {
+      "cases": 8,
+      "correct": 8,
+      "valid": 8,
+      "blank": 0,
+      "invalid": 0,
+      "ambiguous": 0
+    },
+    "blocker/hard": {
+      "cases": 8,
+      "correct": 8,
+      "valid": 8,
+      "blank": 0,
+      "invalid": 0,
+      "ambiguous": 0
+    },
+    "blocker/medium": {
+      "cases": 8,
+      "correct": 8,
+      "valid": 8,
+      "blank": 0,
+      "invalid": 0,
+      "ambiguous": 0
+    },
+    "repair/easy": {
+      "cases": 8,
+      "correct": 8,
+      "valid": 8,
+      "blank": 0,
+      "invalid": 0,
+      "ambiguous": 0
+    },
+    "repair/hard": {
+      "cases": 8,
+      "correct": 8,
+      "valid": 8,
+      "blank": 0,
+      "invalid": 0,
+      "ambiguous": 0
+    },
+    "repair/medium": {
+      "cases": 8,
+      "correct": 8,
+      "valid": 8,
+      "blank": 0,
+      "invalid": 0,
+      "ambiguous": 0
+    },
+    "visibility/easy": {
+      "cases": 8,
+      "correct": 8,
+      "valid": 8,
+      "blank": 0,
+      "invalid": 0,
+      "ambiguous": 0
+    },
+    "visibility/hard": {
+      "cases": 8,
+      "correct": 8,
+      "valid": 8,
+      "blank": 0,
+      "invalid": 0,
+      "ambiguous": 0
+    },
+    "visibility/medium": {
+      "cases": 8,
+      "correct": 8,
+      "valid": 8,
+      "blank": 0,
+      "invalid": 0,
+      "ambiguous": 0
+    }
+  },
+  "inter_reviewer_agreement": null,
+  "scope": "Single submitted review. Scoring and packet identity verified. Review conditions reported by the team."
+}
