@@ -77,3 +77,7 @@ V4 measures synthetic, planar, single-mirror inspection with opaque obstacle foo
 | Release and verification | [Release process](docs/SDLC.md) · [Automated checks](.github/workflows/) · [Deployment](docs/VERCEL.md) |
 
 Model marks are from [Lobe Icons](https://github.com/lobehub/lobe-icons).
+
+### Equal-distance carton diagnostic
+
+[Inspect the 12 frozen layouts and scoring instructions](datasets/carton-triplets/README.md). Each layout includes an answer-changing move and an equally large answer-preserving move. Model runs are pending.

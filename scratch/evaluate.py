@@ -213,9 +213,12 @@ def main():
     else:
         rng=random.Random(42)
         output=[{'response':chr(65+rng.randrange(len(case['options'])))} for case in cases]
+    score = metrics
+    if json.loads(data).get('study') == 'carton-triplets-v1':
+        from .triplets import metrics as score
     print(json.dumps(dict(source='synthetic chance baseline' if args.chance else 'model log',
                           dataset=digest,scored=len(output),errors=sum('error' in row for row in output),
-                          metrics=metrics(cases,output)),indent=2))
+                          metrics=score(cases,output)),indent=2))
 
 
 if __name__=='__main__':
