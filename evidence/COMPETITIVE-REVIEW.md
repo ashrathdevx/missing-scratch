@@ -30,7 +30,7 @@ The current [matched report](../site/v4-matched-prefix.json) covers all 200 froz
 
 | Priority | Owner | Acceptance evidence |
 |---|---|---|
-| Blind human readability | Two reviewers and the team coordinator | One submitted sheet scored 72/72. Collect a second independent sheet on the same packet. Publish pre-adjudication agreement and accuracy by task, ambiguity notes, and any adjudication. See [runbook](RUNBOOK.md#collect-the-evidence). |
+| Blind human readability | Two reviewers and the team coordinator | The replacement sheet scored 46/72 with exact option text accepted and 12/72 under the letter-only rule. Review the 24 explicit ambiguity flags before drawing conclusions about diagram readability. Collect a second independent sheet on the same packet. Publish pre-adjudication agreement and accuracy by task, ambiguity notes, and any adjudication. See [runbook](RUNBOOK.md#collect-the-evidence). |
 | Physical setup | A teammate with a phone, mirror, target and carton | Overhead photos, both original mirror-view frames and predictions recorded before moving the carton. Include any disagreement with the simulated result. See [capture protocol](CAPTURE.md). |
 | End-to-end rebuild | A teammate using a separate clean checkout | Supply an independent rebuild record with exact commit, manifest digest, environment, commands and 200 PNG comparisons. See [judge checklist](JUDGING.md). |
 | Difficulty and rendering generalization | Benchmark owner after blind review | Measure variation within each task. Check print or alternative rendering in a separately frozen release after pilot review. Keep the V4 manifest immutable. |

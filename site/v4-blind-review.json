@@ -4,102 +4,174 @@
   "sample_seed": 73,
   "overall": {
     "cases": 72,
-    "correct": 72,
-    "valid": 72,
-    "blank": 0,
-    "invalid": 0,
-    "ambiguous": 0
+    "correct": 46,
+    "valid": 61,
+    "blank": 9,
+    "invalid": 2,
+    "ambiguous": 24,
+    "ambiguity_nonstandard": 11,
+    "ambiguity_blank": 35,
+    "ambiguity_no": 2,
+    "strict_letter_correct": 12,
+    "strict_letter_valid": 24,
+    "exact_option_text_valid": 37
   },
   "by_task": {
     "blocker": {
       "cases": 24,
-      "correct": 24,
-      "valid": 24,
+      "correct": 12,
+      "valid": 23,
       "blank": 0,
-      "invalid": 0,
-      "ambiguous": 0
+      "invalid": 1,
+      "ambiguous": 8,
+      "ambiguity_nonstandard": 1,
+      "ambiguity_blank": 15,
+      "ambiguity_no": 0,
+      "strict_letter_correct": 12,
+      "strict_letter_valid": 23,
+      "exact_option_text_valid": 0
     },
     "repair": {
       "cases": 24,
-      "correct": 24,
-      "valid": 24,
-      "blank": 0,
-      "invalid": 0,
-      "ambiguous": 0
+      "correct": 13,
+      "valid": 14,
+      "blank": 9,
+      "invalid": 1,
+      "ambiguous": 5,
+      "ambiguity_nonstandard": 4,
+      "ambiguity_blank": 13,
+      "ambiguity_no": 2,
+      "strict_letter_correct": 0,
+      "strict_letter_valid": 1,
+      "exact_option_text_valid": 13
     },
     "visibility": {
       "cases": 24,
-      "correct": 24,
+      "correct": 21,
       "valid": 24,
       "blank": 0,
       "invalid": 0,
-      "ambiguous": 0
+      "ambiguous": 11,
+      "ambiguity_nonstandard": 6,
+      "ambiguity_blank": 7,
+      "ambiguity_no": 0,
+      "strict_letter_correct": 0,
+      "strict_letter_valid": 0,
+      "exact_option_text_valid": 24
     }
   },
   "by_task_difficulty": {
     "blocker/easy": {
       "cases": 8,
-      "correct": 8,
-      "valid": 8,
+      "correct": 3,
+      "valid": 7,
       "blank": 0,
-      "invalid": 0,
-      "ambiguous": 0
+      "invalid": 1,
+      "ambiguous": 1,
+      "ambiguity_nonstandard": 1,
+      "ambiguity_blank": 6,
+      "ambiguity_no": 0,
+      "strict_letter_correct": 3,
+      "strict_letter_valid": 7,
+      "exact_option_text_valid": 0
     },
     "blocker/hard": {
       "cases": 8,
-      "correct": 8,
+      "correct": 4,
       "valid": 8,
       "blank": 0,
       "invalid": 0,
-      "ambiguous": 0
+      "ambiguous": 4,
+      "ambiguity_nonstandard": 0,
+      "ambiguity_blank": 4,
+      "ambiguity_no": 0,
+      "strict_letter_correct": 4,
+      "strict_letter_valid": 8,
+      "exact_option_text_valid": 0
     },
     "blocker/medium": {
       "cases": 8,
-      "correct": 8,
+      "correct": 5,
       "valid": 8,
       "blank": 0,
       "invalid": 0,
-      "ambiguous": 0
+      "ambiguous": 3,
+      "ambiguity_nonstandard": 0,
+      "ambiguity_blank": 5,
+      "ambiguity_no": 0,
+      "strict_letter_correct": 5,
+      "strict_letter_valid": 8,
+      "exact_option_text_valid": 0
     },
     "repair/easy": {
       "cases": 8,
-      "correct": 8,
-      "valid": 8,
-      "blank": 0,
+      "correct": 5,
+      "valid": 5,
+      "blank": 3,
       "invalid": 0,
-      "ambiguous": 0
+      "ambiguous": 2,
+      "ambiguity_nonstandard": 1,
+      "ambiguity_blank": 4,
+      "ambiguity_no": 1,
+      "strict_letter_correct": 0,
+      "strict_letter_valid": 0,
+      "exact_option_text_valid": 5
     },
     "repair/hard": {
       "cases": 8,
-      "correct": 8,
-      "valid": 8,
-      "blank": 0,
-      "invalid": 0,
-      "ambiguous": 0
+      "correct": 3,
+      "valid": 4,
+      "blank": 3,
+      "invalid": 1,
+      "ambiguous": 2,
+      "ambiguity_nonstandard": 1,
+      "ambiguity_blank": 4,
+      "ambiguity_no": 1,
+      "strict_letter_correct": 0,
+      "strict_letter_valid": 1,
+      "exact_option_text_valid": 3
     },
     "repair/medium": {
       "cases": 8,
-      "correct": 8,
-      "valid": 8,
-      "blank": 0,
+      "correct": 5,
+      "valid": 5,
+      "blank": 3,
       "invalid": 0,
-      "ambiguous": 0
+      "ambiguous": 1,
+      "ambiguity_nonstandard": 2,
+      "ambiguity_blank": 5,
+      "ambiguity_no": 0,
+      "strict_letter_correct": 0,
+      "strict_letter_valid": 0,
+      "exact_option_text_valid": 5
     },
     "visibility/easy": {
       "cases": 8,
-      "correct": 8,
+      "correct": 7,
       "valid": 8,
       "blank": 0,
       "invalid": 0,
-      "ambiguous": 0
+      "ambiguous": 3,
+      "ambiguity_nonstandard": 4,
+      "ambiguity_blank": 1,
+      "ambiguity_no": 0,
+      "strict_letter_correct": 0,
+      "strict_letter_valid": 0,
+      "exact_option_text_valid": 8
     },
     "visibility/hard": {
       "cases": 8,
-      "correct": 8,
+      "correct": 6,
       "valid": 8,
       "blank": 0,
       "invalid": 0,
-      "ambiguous": 0
+      "ambiguous": 6,
+      "ambiguity_nonstandard": 0,
+      "ambiguity_blank": 2,
+      "ambiguity_no": 0,
+      "strict_letter_correct": 0,
+      "strict_letter_valid": 0,
+      "exact_option_text_valid": 8
     },
     "visibility/medium": {
       "cases": 8,
@@ -107,9 +179,20 @@
       "valid": 8,
       "blank": 0,
       "invalid": 0,
-      "ambiguous": 0
+      "ambiguous": 2,
+      "ambiguity_nonstandard": 2,
+      "ambiguity_blank": 4,
+      "ambiguity_no": 0,
+      "strict_letter_correct": 0,
+      "strict_letter_valid": 0,
+      "exact_option_text_valid": 8
     }
   },
   "inter_reviewer_agreement": null,
-  "scope": "Single submitted review. Scoring and packet identity verified. Review conditions reported by the team."
+  "scoring": {
+    "answer_rule": "Accept an in-range option letter or a unique exact option label after trimming and case folding. Keep blanks and unmatched answers in the 72-case denominator.",
+    "strict_letter_rule": "Only in-range option letters qualify. Strict single-letter counts are reported separately.",
+    "ambiguity_rule": "Count explicit yes flags. Report nonstandard and blank entries separately without inferring their meaning."
+  },
+  "scope": "One replacement reviewer sheet. All 72 supplied row IDs, image paths, prompts and ordered options matched the seed-73 packet, and the archived PNG hashes matched frozen V4. Reviewer independence and prior exposure have not been independently verified. No paired review or adjudication is included."
 }

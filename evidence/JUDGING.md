@@ -30,7 +30,7 @@ Visibility pairs now occur in layout groups of two. Each group keeps two obstacl
 
 ## v4 obstruction and repair checks
 
-In both tasks the two cases share the labeled obstacles and answer option order. The intervention moves the camera. Repair also keeps the alternatives in the same panel order. The tested labeled-obstacle, option-order and repair panel-order rules each scored 33/66 on held-out pairs. The tested camera-side-only rule scored 38/66 for obstruction and 36/66 for repair, so residual predictive cues remain possible. This is a synthetic design diagnostic. The four matched API comparisons are complete. One submitted blind-review sheet scored 72/72. A second independent sheet and agreement remain pending.
+In both tasks the two cases share the labeled obstacles and answer option order. The intervention moves the camera. Repair also keeps the alternatives in the same panel order. The tested labeled-obstacle, option-order and repair panel-order rules each scored 33/66 on held-out pairs. The tested camera-side-only rule scored 38/66 for obstruction and 36/66 for repair, so residual predictive cues remain possible. This is a synthetic design diagnostic. The four matched API comparisons are complete. The replacement blind-review sheet scored 46/72 with exact option text accepted and 12/72 under the letter-only rule. It contained 24 explicit ambiguity flags. A second independent sheet and agreement remain pending.
 
 ## Reference project comparison
 
