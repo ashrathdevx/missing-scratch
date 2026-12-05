@@ -848,12 +848,21 @@ function renderComparison(card, {scene, choice, proof, pilot, explain}) {
       const name = modelIdentity(model);
       if (model.runner && model.runner !== 'API') name.append(' · ' + model.runner);
       const raw = (row.predicted ?? '').trim();
+      // Practice-only diagnostic. The frozen parser still grades the unchanged reply.
+      const finalLetter = practice && invalid && model.model === 'claude-haiku-5-5'
+        ? raw.match(/\r?\n\s*([A-Z])$/)?.[1] : null;
+      const finalChoice = finalLetter ? scene.options[finalLetter.charCodeAt(0) - 65] : null;
+      const formatNote = raw ? 'The reply did not contain a single valid option letter.' : 'No valid option was recorded.';
       if (!invalid) name.append(' · Option ' + raw);
       addResult(group, 'model', name, invalid ? (raw || row.recordedChoice ? 'No valid option' : 'Blank reply') : answer,
-        invalid ? (raw ? 'The reply did not contain a single valid option letter.' : 'No valid option was recorded.') :
+        invalid ? (finalChoice
+          ? 'Final choice in the reply: ' + finalLetter + ' · ' + finalChoice + ' (' +
+            (finalChoice === scene.answer ? 'matches the verified answer' : 'differs from the verified answer') +
+            '). The extra text earns 0 under strict scoring.'
+          : formatNote) :
           pilot?.scope === 'Frozen V4' ? '' :
             (correct ? 'Why this answer matches. ' : 'Why this answer misses. ') + (explain?.(answer) ?? (Array.isArray(proof) ? proof.join(' ') : proof)),
-        invalid ? (practice ? 'Unscored' : 'No point') : correct ? 'Correct' : 'Incorrect', invalid ? row.predicted : '');
+        invalid ? (practice ? '0/1 · Format' : 'No point') : correct ? 'Correct' : 'Incorrect', invalid ? row.predicted : '');
     }
     card.append(group);
   }
