@@ -756,6 +756,52 @@ function renderSceneReadout(readout, scene, pilot) {
 
 const practiceModelOrder = ['claude-haiku-5-5', 'gpt-6-luna', 'gemini-3.1-flash-lite', 'qwen/qwen3.8-27b'];
 
+function explicitFinalPracticeChoice(reply, options) {
+  const letter = reply.trim().match(/\r?\n\s*([A-Z])$/)?.[1];
+  const choice = letter && options[letter.charCodeAt(0) - 65];
+  return choice ? {letter, choice} : null;
+}
+
+function renderHaikuPracticeSummary() {
+  const results = practiceOrder.map(path => {
+    const scenario = practiceCases[path];
+    const {scene, pilot} = practiceComparison(path, scenario);
+    const entry = recordedSceneReplies(scene, pilot).find(({model, row}) =>
+      model.model === 'claude-haiku-5-5' && row.mode === 'vision');
+    if (!entry || scene.answer == null) return null;
+    const strictAnswer = pilotPrediction(entry.row, scene);
+    const invalid = strictAnswer === 'Invalid response';
+    const final = invalid ? explicitFinalPracticeChoice(entry.row.predicted ?? '', scene.options) : null;
+    return {path, title:scenario.title, invalid, strictCorrect:strictAnswer === scene.answer,
+      finalCorrect:final ? final.choice === scene.answer : strictAnswer === scene.answer};
+  });
+  if (results.some(result => !result)) return;
+  const strict = results.filter(result => result.strictCorrect).length;
+  const final = results.filter(result => result.finalCorrect).length;
+  const invalid = results.filter(result => result.invalid);
+
+  for (const panel of document.querySelectorAll('[data-haiku-practice]')) {
+    panel.querySelector('summary').textContent = 'Claude Haiku 5.5 · Simulator practice · ' +
+      strict + '/' + results.length + ' strict';
+    panel.querySelector('[data-haiku-practice-score]').textContent =
+      (results.length - invalid.length) + '/' + results.length + ' replies followed the required format. ' +
+      'Counting explicit final choices in longer replies, ' + final + '/' + results.length +
+      ' matched the verified answer. The strict score remains ' + strict + '/' + results.length +
+      '. These ten image-based practice cases are outside frozen V4.';
+    const items = invalid.map(result => {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.className = 'text-link';
+      link.href = '#lab/' + result.path;
+      link.textContent = result.title;
+      item.append(link);
+      return item;
+    });
+    panel.querySelector('ul').replaceChildren(...items);
+    panel.hidden = false;
+  }
+}
+
 function renderComparison(card, {scene, choice, proof, pilot, explain}) {
   card.replaceChildren();
   const heading = document.createElement('h3');
@@ -849,15 +895,14 @@ function renderComparison(card, {scene, choice, proof, pilot, explain}) {
       if (model.runner && model.runner !== 'API') name.append(' · ' + model.runner);
       const raw = (row.predicted ?? '').trim();
       // Practice-only diagnostic. The frozen parser still grades the unchanged reply.
-      const finalLetter = practice && invalid && model.model === 'claude-haiku-5-5'
-        ? raw.match(/\r?\n\s*([A-Z])$/)?.[1] : null;
-      const finalChoice = finalLetter ? scene.options[finalLetter.charCodeAt(0) - 65] : null;
+      const finalChoice = practice && invalid && model.model === 'claude-haiku-5-5'
+        ? explicitFinalPracticeChoice(raw, scene.options) : null;
       const formatNote = raw ? 'The reply did not contain a single valid option letter.' : 'No valid option was recorded.';
       if (!invalid) name.append(' · Option ' + raw);
       addResult(group, 'model', name, invalid ? (raw || row.recordedChoice ? 'No valid option' : 'Blank reply') : answer,
         invalid ? (finalChoice
-          ? 'Final choice in the reply: ' + finalLetter + ' · ' + finalChoice + ' (' +
-            (finalChoice === scene.answer ? 'matches the verified answer' : 'differs from the verified answer') +
+          ? 'Final choice in the reply: ' + finalChoice.letter + ' · ' + finalChoice.choice + ' (' +
+            (finalChoice.choice === scene.answer ? 'matches the verified answer' : 'differs from the verified answer') +
             '). The extra text earns 0 under strict scoring.'
           : formatNote) :
           pilot?.scope === 'Frozen V4' ? '' :
@@ -1813,6 +1858,7 @@ const practicePilotReady = fetch('practice-pilot.json')
   .catch(() => null)
   .then(pilot => {
     state.practicePilot = pilot;
+    if (pilot) renderHaikuPracticeSummary();
     if (activeCasePath && currentPage?.dataset.page === 'simulator') {
       const {scene, pilot:matched} = practiceComparison(activeCasePath, mission);
       if (matched) by('practice-exact-input').replaceChildren(exactBenchmarkInput(scene, {practice:true}));

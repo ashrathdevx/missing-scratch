@@ -33,6 +33,8 @@ Gemini 3.1 Flash-Lite completed three trials per input mode on the same 18 scene
 
 Claude Haiku 5.5 completed the same 200 frozen scenes in both modes. It got **33/200 scenes and 1/100 pairs** correct with images and **0/200 scenes and 0/100 pairs** correct question only. A second image trial got **37/200 scenes and 2/100 pairs** correct. The two image trials agreed on a valid choice for **52/200** scenes. Haiku supplied no valid single-letter choice in 132 image replies, all 200 question-only replies, and 130 image-repeat replies. The 600 Haiku benchmark replies bring the direct API total to 1,800, including the repeat. [Original replies and input hashes](../site/v4-claude-replies.json) · [Ten separate Simulator answers](../site/practice-pilot.json)
 
+**Simulator practice.** Haiku scored **4/10 strict**. Its explicit final choices matched **6/10** when longer replies were read separately. Three replies lost strict credit because they included extra text. [Practice breakdown](../docs/BENCHMARK.md#haiku-simulator-practice)
+
 ## Frozen model comparison
 
 The [matched comparison](../site/v4-matched-prefix.json) covers 1,600 replies across eight 200-scene runs. The [original three-model checkpoint](../site/model-progress.json) accounts for 1,200 replies, and the first two Haiku modes account for 400 more. The 200 Haiku image-repeat replies and 400 Codex CLI replies are reported separately.

@@ -41,6 +41,18 @@ The task tiers are generator settings. The [held-out geometry diagnostic](../sit
 
 Claude Haiku 5.5 (`claude-haiku-5-5`) adds 400 matched API replies and a separate 200-reply image repeat on V4. Across models, the direct API evidence contains 1,600 matched replies and 200 repeat replies. The repeat uses the same 200 unique scenes. It measures agreement across two image trials and is reported separately from the primary Haiku row. All published Haiku runs use a 1,024-token output cap with adaptive thinking disabled. Preliminary trials with the earlier 512-token cap often exhausted the budget before returning an answer. Those trials and the diagnostic calls are excluded from the 1,800 total. The ten Simulator cases have their own recorded Haiku image replies. [Original Haiku replies, hashes, and scores](../site/v4-claude-replies.json)
 
+## Haiku Simulator practice
+
+The ten recorded image-based practice questions are a separate set. Haiku 5.5 got **4/10 correct under strict scoring**, with **7/10** replies in the required single-letter format. Its choices matched on **6/10** when the three explicit final letters in longer replies were read as a diagnostic. The diagnostic adds no strict credit.
+
+| Practice case | Explicit final choice | Choice comparison | Strict score |
+| --- | --- | --- | ---: |
+| [Check a replacement mirror](https://missing-scratch-five.vercel.app/#lab/dock/mirror-alignment) | B · Past the mirror edge | Matches | 0/1 |
+| [Diagnose a new parts rack](https://missing-scratch-five.vercel.app/#lab/cell/return-path) | C · At an obstacle after reflection | Matches | 0/1 |
+| [Recover the bracket inspection spot](https://missing-scratch-five.vercel.app/#lab/cell/hard/1) | A · Slide the mirror sideways | Differs | 0/1 |
+
+The diagnostic reads a terminal standalone option letter in an otherwise invalid Haiku practice reply. Lab reveals the original text and the choice comparison after prediction. [Recorded practice inputs and replies](../site/practice-pilot.json)
+
 ## Codex CLI method
 
 Each question used a fresh ephemeral CLI session with a read-only sandbox and an empty working directory. The runner requested GPT-6 Luna, supplied the frozen question and ordered choices, and attached the exact hashed PNG for the image run. The question-only run used the same prompt without an attachment. It excluded replies with observed tool activity and scored the final reply using the same frozen option parser. The download records the CLI version and runner policy. Both 200-scene CLI conditions are auditable separately from the direct API matrix. Results reflect the requested model running through the Codex CLI harness.

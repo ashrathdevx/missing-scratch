@@ -33,6 +33,8 @@ Each direct API model completed the same 200 scenes in both input modes. A stric
 
 The direct API evidence contains **1,600 matched replies** plus a **200-reply Haiku image repeat**. The **400 GPT-6 Luna replies via Codex CLI** and ten Simulator practice cases have separate reports. [Scoring and run definitions](docs/BENCHMARK.md) · [Submission evidence](evidence/SUBMISSION-EVIDENCE.md)
 
+**Simulator practice.** Haiku scored **4/10 strict**. Its explicit final choices matched **6/10** when longer replies were read separately. Three replies lost strict credit because they included extra text. [Practice breakdown](docs/BENCHMARK.md#haiku-simulator-practice)
+
 ## How the factory works
 
 | Step | What you can inspect |
