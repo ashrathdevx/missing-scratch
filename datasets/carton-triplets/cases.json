@@ -1,0 +1,1553 @@
+{
+  "study": "carton-triplets-v1",
+  "cases": [
+    {
+      "id": "t00",
+      "layout": 11,
+      "role": "original",
+      "scene": {
+        "camera": [
+          12,
+          23
+        ],
+        "target": [
+          79,
+          23
+        ],
+        "mirror": [
+          36,
+          62
+        ],
+        "blocks": {
+          "A": [
+            28,
+            6,
+            33,
+            10
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Visible",
+        "Blocked"
+      ],
+      "answer": "Blocked",
+      "image": "images/t00.png",
+      "image_sha256": "9e98640b28b15d8a52734f3aa0dc1282a415f07c4ec0409121987ba6317a5a93",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t01",
+      "layout": 5,
+      "role": "preserve",
+      "scene": {
+        "camera": [
+          16,
+          23
+        ],
+        "target": [
+          73,
+          23
+        ],
+        "mirror": [
+          34,
+          66
+        ],
+        "blocks": {
+          "A": [
+            39,
+            10,
+            44,
+            14
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Blocked",
+        "Visible"
+      ],
+      "answer": "Visible",
+      "image": "images/t01.png",
+      "image_sha256": "ddabde85dcbc0ed518e0ebeebbab17892b97c252f8188362e82e95622e0180c3",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t02",
+      "layout": 4,
+      "role": "flip",
+      "scene": {
+        "camera": [
+          15,
+          22
+        ],
+        "target": [
+          72,
+          22
+        ],
+        "mirror": [
+          37,
+          65
+        ],
+        "blocks": {
+          "A": [
+            33,
+            9,
+            38,
+            13
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Blocked",
+        "Visible"
+      ],
+      "answer": "Visible",
+      "image": "images/t02.png",
+      "image_sha256": "3bb2175fe9866f23ccc044ab6d55c32156405efb73320dd64852573cb6366b3c",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t03",
+      "layout": 12,
+      "role": "flip",
+      "scene": {
+        "camera": [
+          13,
+          24
+        ],
+        "target": [
+          80,
+          24
+        ],
+        "mirror": [
+          37,
+          63
+        ],
+        "blocks": {
+          "A": [
+            40,
+            7,
+            45,
+            11
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Blocked",
+        "Visible"
+      ],
+      "answer": "Visible",
+      "image": "images/t03.png",
+      "image_sha256": "56c3897161693cb8544c6c489685c63048b027c460a9a0d76d7d508c2d59dedc",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t04",
+      "layout": 12,
+      "role": "preserve",
+      "scene": {
+        "camera": [
+          13,
+          24
+        ],
+        "target": [
+          80,
+          24
+        ],
+        "mirror": [
+          37,
+          63
+        ],
+        "blocks": {
+          "A": [
+            28,
+            7,
+            33,
+            11
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Blocked",
+        "Visible"
+      ],
+      "answer": "Blocked",
+      "image": "images/t04.png",
+      "image_sha256": "8077a463c7e100e20c7acd63aaa4f2f1870985bf5600f0433d1d2bc192868a29",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t05",
+      "layout": 10,
+      "role": "flip",
+      "scene": {
+        "camera": [
+          16,
+          22
+        ],
+        "target": [
+          78,
+          22
+        ],
+        "mirror": [
+          35,
+          66
+        ],
+        "blocks": {
+          "A": [
+            24,
+            10,
+            29,
+            14
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Visible",
+        "Blocked"
+      ],
+      "answer": "Blocked",
+      "image": "images/t05.png",
+      "image_sha256": "b3d6d9823ed37561ad14615bb4f797a4f1cad355219c17b1910fc0ec47cd644a",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t06",
+      "layout": 1,
+      "role": "preserve",
+      "scene": {
+        "camera": [
+          12,
+          19
+        ],
+        "target": [
+          69,
+          22
+        ],
+        "mirror": [
+          34,
+          62
+        ],
+        "blocks": {
+          "A": [
+            36,
+            6,
+            41,
+            10
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Blocked",
+        "Visible"
+      ],
+      "answer": "Visible",
+      "image": "images/t06.png",
+      "image_sha256": "d3d8b0333c7312a1f97ab275d380a5d33cd37aae9193bb2b57011dbb32d732eb",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t07",
+      "layout": 4,
+      "role": "preserve",
+      "scene": {
+        "camera": [
+          15,
+          22
+        ],
+        "target": [
+          72,
+          22
+        ],
+        "mirror": [
+          37,
+          65
+        ],
+        "blocks": {
+          "A": [
+            25,
+            9,
+            30,
+            13
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Blocked",
+        "Visible"
+      ],
+      "answer": "Blocked",
+      "image": "images/t07.png",
+      "image_sha256": "88c4b25ec324fb0c06346b8bc281e4c08a713e287dfb331ddca2bd1f59d59205",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t08",
+      "layout": 9,
+      "role": "original",
+      "scene": {
+        "camera": [
+          15,
+          21
+        ],
+        "target": [
+          77,
+          24
+        ],
+        "mirror": [
+          34,
+          65
+        ],
+        "blocks": {
+          "A": [
+            33,
+            9,
+            38,
+            13
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Blocked",
+        "Visible"
+      ],
+      "answer": "Visible",
+      "image": "images/t08.png",
+      "image_sha256": "86806c0db82a618dde4a3e8aa3b840882f59cce3b73252aad8d719d78b59df3f",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t09",
+      "layout": 5,
+      "role": "flip",
+      "scene": {
+        "camera": [
+          16,
+          23
+        ],
+        "target": [
+          73,
+          23
+        ],
+        "mirror": [
+          34,
+          66
+        ],
+        "blocks": {
+          "A": [
+            29,
+            10,
+            34,
+            14
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Blocked",
+        "Visible"
+      ],
+      "answer": "Blocked",
+      "image": "images/t09.png",
+      "image_sha256": "d644b7c1ea31ed7c90685c5b0b2764572d18aa3b6baff31bbb38122980652150",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t10",
+      "layout": 6,
+      "role": "flip",
+      "scene": {
+        "camera": [
+          12,
+          24
+        ],
+        "target": [
+          74,
+          24
+        ],
+        "mirror": [
+          35,
+          62
+        ],
+        "blocks": {
+          "A": [
+            27,
+            6,
+            32,
+            10
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Visible",
+        "Blocked"
+      ],
+      "answer": "Blocked",
+      "image": "images/t10.png",
+      "image_sha256": "2b859e3b034be3fdfcd4b514ac267ed59bb67e07c94030a9e4888b5f14820b47",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t11",
+      "layout": 2,
+      "role": "flip",
+      "scene": {
+        "camera": [
+          13,
+          20
+        ],
+        "target": [
+          70,
+          23
+        ],
+        "mirror": [
+          35,
+          63
+        ],
+        "blocks": {
+          "A": [
+            22,
+            7,
+            27,
+            11
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Visible",
+        "Blocked"
+      ],
+      "answer": "Blocked",
+      "image": "images/t11.png",
+      "image_sha256": "d18bf15ff4dcdedabb37e75b88856b22078e6dbdd6f4101f3870676ae8f99164",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t12",
+      "layout": 12,
+      "role": "original",
+      "scene": {
+        "camera": [
+          13,
+          24
+        ],
+        "target": [
+          80,
+          24
+        ],
+        "mirror": [
+          37,
+          63
+        ],
+        "blocks": {
+          "A": [
+            34,
+            7,
+            39,
+            11
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Blocked",
+        "Visible"
+      ],
+      "answer": "Blocked",
+      "image": "images/t12.png",
+      "image_sha256": "6de868d4604a28b51e1028c18dfabdbff4488abcef378c392315d6c3865e0793",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t13",
+      "layout": 6,
+      "role": "preserve",
+      "scene": {
+        "camera": [
+          12,
+          24
+        ],
+        "target": [
+          74,
+          24
+        ],
+        "mirror": [
+          35,
+          62
+        ],
+        "blocks": {
+          "A": [
+            15,
+            6,
+            20,
+            10
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Visible",
+        "Blocked"
+      ],
+      "answer": "Visible",
+      "image": "images/t13.png",
+      "image_sha256": "50ae0d0c339923462bcad8dae4c8e826e48736c45568e0cb8b38b3da5a2ba9bd",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t14",
+      "layout": 3,
+      "role": "original",
+      "scene": {
+        "camera": [
+          14,
+          21
+        ],
+        "target": [
+          71,
+          24
+        ],
+        "mirror": [
+          36,
+          64
+        ],
+        "blocks": {
+          "A": [
+            22,
+            8,
+            27,
+            12
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Visible",
+        "Blocked"
+      ],
+      "answer": "Blocked",
+      "image": "images/t14.png",
+      "image_sha256": "7ec3c2febe6af7bf1fa6217126c02f422434234e38115f958fc3eeda771dee31",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t15",
+      "layout": 1,
+      "role": "original",
+      "scene": {
+        "camera": [
+          12,
+          19
+        ],
+        "target": [
+          69,
+          22
+        ],
+        "mirror": [
+          34,
+          62
+        ],
+        "blocks": {
+          "A": [
+            32,
+            6,
+            37,
+            10
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Blocked",
+        "Visible"
+      ],
+      "answer": "Visible",
+      "image": "images/t15.png",
+      "image_sha256": "686d93217c8310185994dc9ffcf93d45ce5b2861cb83e5ebcf8199d754ed294d",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t16",
+      "layout": 7,
+      "role": "flip",
+      "scene": {
+        "camera": [
+          13,
+          19
+        ],
+        "target": [
+          75,
+          22
+        ],
+        "mirror": [
+          36,
+          63
+        ],
+        "blocks": {
+          "A": [
+            18,
+            7,
+            23,
+            11
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Visible",
+        "Blocked"
+      ],
+      "answer": "Visible",
+      "image": "images/t16.png",
+      "image_sha256": "2e3ab0447cbd248d8a3d54e89fd370ba5a3949e524cea336ff8c183255549de8",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t17",
+      "layout": 9,
+      "role": "preserve",
+      "scene": {
+        "camera": [
+          15,
+          21
+        ],
+        "target": [
+          77,
+          24
+        ],
+        "mirror": [
+          34,
+          65
+        ],
+        "blocks": {
+          "A": [
+            39,
+            9,
+            44,
+            13
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Blocked",
+        "Visible"
+      ],
+      "answer": "Visible",
+      "image": "images/t17.png",
+      "image_sha256": "0d44339d35c6620b497bd69eda4c60e0e344dcb574e17df4bc64de8e07d09061",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t18",
+      "layout": 11,
+      "role": "flip",
+      "scene": {
+        "camera": [
+          12,
+          23
+        ],
+        "target": [
+          79,
+          23
+        ],
+        "mirror": [
+          36,
+          62
+        ],
+        "blocks": {
+          "A": [
+            23,
+            6,
+            28,
+            10
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Visible",
+        "Blocked"
+      ],
+      "answer": "Visible",
+      "image": "images/t18.png",
+      "image_sha256": "55aa6894825230d934caf5861d9b9147a516aa57bf769018a114633192d5d81f",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t19",
+      "layout": 2,
+      "role": "original",
+      "scene": {
+        "camera": [
+          13,
+          20
+        ],
+        "target": [
+          70,
+          23
+        ],
+        "mirror": [
+          35,
+          63
+        ],
+        "blocks": {
+          "A": [
+            17,
+            7,
+            22,
+            11
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Visible",
+        "Blocked"
+      ],
+      "answer": "Visible",
+      "image": "images/t19.png",
+      "image_sha256": "e759a87cb01234364358fd2c6c32c32f3439273ea079b50053f6ad271af9bdc8",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t20",
+      "layout": 10,
+      "role": "preserve",
+      "scene": {
+        "camera": [
+          16,
+          22
+        ],
+        "target": [
+          78,
+          22
+        ],
+        "mirror": [
+          35,
+          66
+        ],
+        "blocks": {
+          "A": [
+            16,
+            10,
+            21,
+            14
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Visible",
+        "Blocked"
+      ],
+      "answer": "Visible",
+      "image": "images/t20.png",
+      "image_sha256": "db3b92dde8adcaef9aae0714d2468abe7ab0a5ead00aa2ce23e1a6812d904e9e",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t21",
+      "layout": 1,
+      "role": "flip",
+      "scene": {
+        "camera": [
+          12,
+          19
+        ],
+        "target": [
+          69,
+          22
+        ],
+        "mirror": [
+          34,
+          62
+        ],
+        "blocks": {
+          "A": [
+            28,
+            6,
+            33,
+            10
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Blocked",
+        "Visible"
+      ],
+      "answer": "Blocked",
+      "image": "images/t21.png",
+      "image_sha256": "9e251ca9fb0d3c579656805b293dc007171ff3a084c1c70e0e6e866920abc685",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t22",
+      "layout": 4,
+      "role": "original",
+      "scene": {
+        "camera": [
+          15,
+          22
+        ],
+        "target": [
+          72,
+          22
+        ],
+        "mirror": [
+          37,
+          65
+        ],
+        "blocks": {
+          "A": [
+            29,
+            9,
+            34,
+            13
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Blocked",
+        "Visible"
+      ],
+      "answer": "Blocked",
+      "image": "images/t22.png",
+      "image_sha256": "3d5983446af8ce2a73ae8e1a176644eff995b6ac2165d970124ffd9f738aeaab",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t23",
+      "layout": 6,
+      "role": "original",
+      "scene": {
+        "camera": [
+          12,
+          24
+        ],
+        "target": [
+          74,
+          24
+        ],
+        "mirror": [
+          35,
+          62
+        ],
+        "blocks": {
+          "A": [
+            21,
+            6,
+            26,
+            10
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Visible",
+        "Blocked"
+      ],
+      "answer": "Visible",
+      "image": "images/t23.png",
+      "image_sha256": "b197cce32a66060f73f6661b160a52142e991516dad413f25bf553f31918186d",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t24",
+      "layout": 8,
+      "role": "original",
+      "scene": {
+        "camera": [
+          14,
+          20
+        ],
+        "target": [
+          76,
+          23
+        ],
+        "mirror": [
+          37,
+          64
+        ],
+        "blocks": {
+          "A": [
+            28,
+            8,
+            33,
+            12
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Blocked",
+        "Visible"
+      ],
+      "answer": "Blocked",
+      "image": "images/t24.png",
+      "image_sha256": "466f94a6fa13be18f32e9c7fd7a3ead15cc337d128cc3da98ba3d66c268124df",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t25",
+      "layout": 5,
+      "role": "original",
+      "scene": {
+        "camera": [
+          16,
+          23
+        ],
+        "target": [
+          73,
+          23
+        ],
+        "mirror": [
+          34,
+          66
+        ],
+        "blocks": {
+          "A": [
+            34,
+            10,
+            39,
+            14
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Blocked",
+        "Visible"
+      ],
+      "answer": "Visible",
+      "image": "images/t25.png",
+      "image_sha256": "8aa8016f07bf9968643e133322dfb33cd80ababf6cbe54073220eecc3cc88b94",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t26",
+      "layout": 8,
+      "role": "flip",
+      "scene": {
+        "camera": [
+          14,
+          20
+        ],
+        "target": [
+          76,
+          23
+        ],
+        "mirror": [
+          37,
+          64
+        ],
+        "blocks": {
+          "A": [
+            33,
+            8,
+            38,
+            12
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Blocked",
+        "Visible"
+      ],
+      "answer": "Visible",
+      "image": "images/t26.png",
+      "image_sha256": "534cea92e3ddd1f2ffa50b359fad2535d4f8b39e51f7bae311c574ee62e348ee",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t27",
+      "layout": 3,
+      "role": "preserve",
+      "scene": {
+        "camera": [
+          14,
+          21
+        ],
+        "target": [
+          71,
+          24
+        ],
+        "mirror": [
+          36,
+          64
+        ],
+        "blocks": {
+          "A": [
+            28,
+            8,
+            33,
+            12
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Visible",
+        "Blocked"
+      ],
+      "answer": "Blocked",
+      "image": "images/t27.png",
+      "image_sha256": "35dfdb0a222feda4c244356cbe4191e19f2fe8f4c69e50f39ba90b5f2a663db2",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t28",
+      "layout": 7,
+      "role": "preserve",
+      "scene": {
+        "camera": [
+          13,
+          19
+        ],
+        "target": [
+          75,
+          22
+        ],
+        "mirror": [
+          36,
+          63
+        ],
+        "blocks": {
+          "A": [
+            26,
+            7,
+            31,
+            11
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Visible",
+        "Blocked"
+      ],
+      "answer": "Blocked",
+      "image": "images/t28.png",
+      "image_sha256": "741a0289b40b40e7d6c27430fbff1592e9fd0834045fc5f887d5e70e82c58714",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t29",
+      "layout": 11,
+      "role": "preserve",
+      "scene": {
+        "camera": [
+          12,
+          23
+        ],
+        "target": [
+          79,
+          23
+        ],
+        "mirror": [
+          36,
+          62
+        ],
+        "blocks": {
+          "A": [
+            33,
+            6,
+            38,
+            10
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Visible",
+        "Blocked"
+      ],
+      "answer": "Blocked",
+      "image": "images/t29.png",
+      "image_sha256": "693c4c39a21b28cf5681852be76642ab5d00ef64f8934f80b322167c43a2de4e",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t30",
+      "layout": 9,
+      "role": "flip",
+      "scene": {
+        "camera": [
+          15,
+          21
+        ],
+        "target": [
+          77,
+          24
+        ],
+        "mirror": [
+          34,
+          65
+        ],
+        "blocks": {
+          "A": [
+            27,
+            9,
+            32,
+            13
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Blocked",
+        "Visible"
+      ],
+      "answer": "Blocked",
+      "image": "images/t30.png",
+      "image_sha256": "378a2f354814bb7048c01958a48d513ad667915c0afedc6872cb57c40489a482",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t31",
+      "layout": 2,
+      "role": "preserve",
+      "scene": {
+        "camera": [
+          13,
+          20
+        ],
+        "target": [
+          70,
+          23
+        ],
+        "mirror": [
+          35,
+          63
+        ],
+        "blocks": {
+          "A": [
+            12,
+            7,
+            17,
+            11
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Visible",
+        "Blocked"
+      ],
+      "answer": "Visible",
+      "image": "images/t31.png",
+      "image_sha256": "8ffbea87593a84d1be0140d99cb730cee7622204fd046886f0fbfe36e551e297",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t32",
+      "layout": 8,
+      "role": "preserve",
+      "scene": {
+        "camera": [
+          14,
+          20
+        ],
+        "target": [
+          76,
+          23
+        ],
+        "mirror": [
+          37,
+          64
+        ],
+        "blocks": {
+          "A": [
+            23,
+            8,
+            28,
+            12
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Blocked",
+        "Visible"
+      ],
+      "answer": "Blocked",
+      "image": "images/t32.png",
+      "image_sha256": "44dc125f9bd30119aacce605f4f88c59203b58748ef35724b876ab7cd8701b81",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t33",
+      "layout": 10,
+      "role": "original",
+      "scene": {
+        "camera": [
+          16,
+          22
+        ],
+        "target": [
+          78,
+          22
+        ],
+        "mirror": [
+          35,
+          66
+        ],
+        "blocks": {
+          "A": [
+            20,
+            10,
+            25,
+            14
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Visible",
+        "Blocked"
+      ],
+      "answer": "Visible",
+      "image": "images/t33.png",
+      "image_sha256": "64462b95af2bb8f77b8d9ba01a2b0ced241b159196a9cff96ebc1f2cf4499fee",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t34",
+      "layout": 3,
+      "role": "flip",
+      "scene": {
+        "camera": [
+          14,
+          21
+        ],
+        "target": [
+          71,
+          24
+        ],
+        "mirror": [
+          36,
+          64
+        ],
+        "blocks": {
+          "A": [
+            16,
+            8,
+            21,
+            12
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Visible",
+        "Blocked"
+      ],
+      "answer": "Visible",
+      "image": "images/t34.png",
+      "image_sha256": "39aab1938f3384d9efc4c39c34730bab30e47d7b5c50aef20127bb22d5434b3b",
+      "sensitive_at_3px": false
+    },
+    {
+      "id": "t35",
+      "layout": 7,
+      "role": "original",
+      "scene": {
+        "camera": [
+          13,
+          19
+        ],
+        "target": [
+          75,
+          22
+        ],
+        "mirror": [
+          36,
+          63
+        ],
+        "blocks": {
+          "A": [
+            22,
+            7,
+            27,
+            11
+          ],
+          "B": [
+            90,
+            4,
+            94,
+            8
+          ]
+        }
+      },
+      "type": "visibility",
+      "question": "Can the camera see the marked target through the mirror?",
+      "options": [
+        "Visible",
+        "Blocked"
+      ],
+      "answer": "Blocked",
+      "image": "images/t35.png",
+      "image_sha256": "d8bdd893d4d33e1774850f4dd5243a41188d39018082927258a165478b8ec3ae",
+      "sensitive_at_3px": false
+    }
+  ]
+}
