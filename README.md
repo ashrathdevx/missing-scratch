@@ -1,8 +1,8 @@
 # Missing Scratch
 
-**Can a vision model tell when a camera has lost sight of a scratch inspection point?**
+**Can a vision model infer an idealized 2D reflected path to a marked inspection point?**
 
-A fixture change can hide the exact point a quality team needs to inspect, even while the part is still on screen. Missing Scratch generates paired mirror-inspection diagrams, computes the reflected sightline, and tests whether models recognize when that point is hidden.
+Missing Scratch generates paired diagrams with a point camera, a finite horizontal mirror, a point target, and opaque obstacle footprints. It tests geometric path visibility. V4 does not model camera orientation, lens field of view, calibration, glare, or real scratch detection; its answers are not a claim about a calibrated camera’s full image.
 
 [**Play the two-scene challenge**](https://missing-scratch-five.vercel.app/#evidence) · [Benchmark](https://missing-scratch-five.vercel.app/#benchmark) · [Generate a fresh pair](https://missing-scratch-five.vercel.app/#live) · [Reproduce locally](#verify-and-run)
 
@@ -65,7 +65,7 @@ For a static preview, install `requirements.txt`, run `python -m scratch.vercel_
 
 ## Evidence and limits
 
-V4 measures synthetic, planar, single-mirror inspection with opaque obstacle footprints. Repair scene `0070-0` is sensitive to a three-pixel change in decoded boundaries. A held-out study found overlapping difficulty tiers. One replacement blind-review sheet scored **46/72** when exact option text was accepted and **12/72** under the letter-only rule. It recorded 24 explicit ambiguity flags. Reviewer independence and prior exposure have yet to be verified. A second independent review, original tabletop frames, and a separately attributed teammate rebuild are still pending. [Anonymized review scores](site/v4-blind-review.json) [Evidence and limitations](evidence/SUBMISSION-EVIDENCE.md) · [Team validation handoff](evidence/TEAM-HANDOFF.md)
+V4 is an idealized 2D path benchmark: its camera and target are points, the mirror is a finite horizontal segment, and obstacles are opaque rectangles. It does not model camera orientation or lens field of view, calibration, glare, or scratch detection. Repair scene `0070-0` is sensitive to a three-pixel boundary expansion. A held-out study found overlapping difficulty tiers. One reviewer scored **46/72** when exact option text was accepted and **12/72** under the letter-only rule; the sheet also had 9 blanks, 2 unmatched answers, 24 explicit ambiguity flags, and 11 nonstandard flag entries. The comments do not identify specific diagram features to change, so V4 images and scores remain frozen pending case-specific evidence. Reviewer independence and prior exposure remain unverified. [Review interpretation](evidence/REVIEW-CLARITY-TRIAGE.md) · [Anonymized review scores](site/v4-blind-review.json) · [Evidence and limitations](evidence/SUBMISSION-EVIDENCE.md)
 
 ## Repository guide
 
