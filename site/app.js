@@ -2073,6 +2073,60 @@ async function manifestDigest(raw) {
   const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw));
   return Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
 }
+function renderFailureGallery(cases, report) {
+  const host = by('failure-gallery-items');
+  const run = report.reports.find(item => item.model === 'gemini-3.1-flash-lite');
+  const choices = run?.modes.vision?.choices;
+  if (!choices) {
+    host.replaceChildren(Object.assign(document.createElement('p'), {
+      className:'detail', textContent:'No complete Gemini 3.1 vision run is available.'
+    }));
+    return;
+  }
+  const labels = {visibility:'Visibility', blocker:'First obstruction', repair:'Repair'};
+  const cards = [];
+  for (const task of Object.keys(labels)) {
+    const scene = cases.find(item => item.type === task && choices[item.id] !== item.answer);
+    if (!scene) continue;
+    const article = document.createElement('article');
+    article.className = 'failure-case';
+    const heading = document.createElement('h3');
+    heading.textContent = labels[task] + ' · ' + scene.id;
+    const figure = document.createElement('figure');
+    const link = document.createElement('a');
+    link.href = scene.image;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.setAttribute('aria-label', 'Open original model input for ' + scene.id);
+    const image = document.createElement('img');
+    image.src = scene.image;
+    image.alt = 'Original model-input diagram for ' + scene.id;
+    image.loading = 'lazy';
+    image.width = 680;
+    image.height = 248;
+    link.append(image);
+    const caption = document.createElement('figcaption');
+    caption.textContent = scene.id + ' · ' + scene.difficulty + ' · frozen V4 input';
+    figure.append(link, caption);
+    const question = document.createElement('p');
+    question.className = 'detail';
+    question.textContent = scene.question;
+    const result = document.createElement('dl');
+    result.className = 'failure-case-result';
+    for (const [label, value] of [['Geometry reference', scene.answer],
+      ['Recorded model choice', choices[scene.id] ?? 'No valid choice']]) {
+      const term = document.createElement('dt');
+      term.textContent = label;
+      const description = document.createElement('dd');
+      description.textContent = value;
+      result.append(term, description);
+    }
+    article.append(heading, figure, question, result);
+    cards.push(article);
+  }
+  host.replaceChildren(...cards);
+}
+
 function renderBenchmarkFeature(report) {
   const gemini = report.reports.find(run => run.model === 'gemini-3.1-flash-lite');
   if (!gemini?.modes.vision || !gemini.modes['question-only']) return;
@@ -2164,6 +2218,7 @@ async function loadReports(digest) {
     if (report.reports.length) {
       if (!hex || hex !== report.dataset) throw new Error('Reports belong to another dataset');
     }
+    renderFailureGallery(state.cases, report);
     renderBenchmarkFeature(report);
     if (hex && replyAudit?.dataset === hex) renderReplyAudit(replyAudit);
     const completeModes = report.reports.reduce((total, run) => total + Object.keys(run.modes).length, 0);
