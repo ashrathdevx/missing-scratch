@@ -46,14 +46,15 @@ The direct API evidence contains **1,600 matched replies** plus a **200-reply Ha
 
 ## Verify and run
 
-Run these two credential-free checks from the repository root:
+Run one credential-free check from the repository root:
 
 ```sh
 git clone https://github.com/ashrathdevx/missing-scratch.git
 cd missing-scratch
-python3 -m scratch.verify_release
-python3 -m scratch.verify_public_evidence
+python3 -m scratch.verify_submission
 ```
+
+This rechecks the frozen manifest and image hashes, then recomputes published scene and strict-pair scores, model failure counts, repeats, and archived replies without provider calls. Add `--rebuild` to regenerate all 200 diagrams from the pinned source commit with a no-cache Linux ARM64 Docker build before replaying the saved scores. The rebuild does not call models.
 
 Start the complete app with Docker Compose at [localhost:8000](http://127.0.0.1:8000/).
 
@@ -65,7 +66,7 @@ For a static preview, install `requirements.txt`, run `python -m scratch.vercel_
 
 ## Evidence and limits
 
-V4 is an idealized 2D path benchmark: its camera and target are points, the mirror is a finite horizontal segment, and obstacles are opaque rectangles. It does not model camera orientation or lens field of view, calibration, glare, or scratch detection. Repair scene `0070-0` is sensitive to a three-pixel boundary expansion. A held-out study found overlapping difficulty tiers. One reviewer scored **46/72** when exact option text was accepted and **12/72** under the letter-only rule; the sheet also had 9 blanks, 2 unmatched answers, 24 explicit ambiguity flags, and 11 nonstandard flag entries. The comments do not identify specific diagram features to change, so V4 images and scores remain frozen pending case-specific evidence. Reviewer independence and prior exposure remain unverified. [Review interpretation](evidence/REVIEW-CLARITY-TRIAGE.md) · [Anonymized review scores](site/v4-blind-review.json) · [Evidence and limitations](evidence/SUBMISSION-EVIDENCE.md)
+V4 is an idealized 2D path benchmark: its camera and target are points, the mirror is a finite horizontal segment, and obstacles are opaque rectangles. It does not model camera orientation or lens field of view, calibration, glare, or scratch detection. Repair scene `0070-0` is sensitive to a three-pixel boundary expansion. A held-out study found overlapping difficulty tiers. One reviewer scored **46/72** when exact option text was accepted and **12/72** under the letter-only rule; the sheet also had 9 blanks, 2 unmatched answers, 24 explicit ambiguity flags, and 11 nonstandard flag entries. The review utility accepts a single CSV, keeps answer format counts separate, and does not infer the meaning of notes or nonstandard ambiguity flags. The Benchmark page links representative wrong inputs for visibility, obstruction, and repair. The comments do not identify specific diagram features to change, so V4 images and scores remain frozen pending case-specific evidence. Reviewer independence and prior exposure remain unverified. [Review interpretation](evidence/REVIEW-CLARITY-TRIAGE.md) · [Anonymized review scores](site/v4-blind-review.json) · [Evidence and limitations](evidence/SUBMISSION-EVIDENCE.md)
 
 ## Repository guide
 

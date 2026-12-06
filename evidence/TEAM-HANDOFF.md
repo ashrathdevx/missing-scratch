@@ -34,7 +34,7 @@ For existing archives, substitute their original coordinator key. Review the agg
 
 The V4 pixel audit flagged `0070-0` as sensitive under a ±3 pixel boundary perturbation. It is outside the 72-case packet. Check it as a separate follow-up after the blind responses are locked. A renderer fix must be regression-tested and published under a new frozen version if it changes a scored input.
 
-The first submitted review used option text for many answers and nonstandard ambiguity values; see the [review interpretation](REVIEW-CLARITY-TRIAGE.md). Preserve that original sheet unchanged. The stricter instructions above apply only to a new review.
+The first submitted review used option text for many answers and nonstandard ambiguity values; see the [review interpretation](REVIEW-CLARITY-TRIAGE.md). Preserve that original sheet unchanged. The stricter instructions above apply only to a new review. The review command can summarize one returned CSV when a second reader is unavailable; such a report leaves inter-reviewer agreement undefined. It accepts exact option text for historical submissions, reports that format separately, and counts only literal `yes` as an explicit ambiguity response. Nonstandard values, blank fields, and comments are listed separately.
 
 ## Opening tabletop pair
 
