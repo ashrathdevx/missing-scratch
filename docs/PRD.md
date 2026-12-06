@@ -1,6 +1,6 @@
 # Product requirements
 
-Missing Scratch helps judges and benchmark engineers check whether a vision model notices a change in reflected camera coverage. The reference task concerns a marked inspection point that a fixture change can hide.
+Missing Scratch measures whether vision models infer an idealized 2D reflected path from a diagram to a marked point. The camera and target are modeled as points, the mirror as a finite horizontal segment, and obstacles as opaque rectangles. The benchmark does not model camera orientation, lens field of view, calibration, or physical scratch detection.
 
 | User | Task | Acceptance evidence |
 | --- | --- | --- |
@@ -13,4 +13,4 @@ Missing Scratch helps judges and benchmark engineers check whether a vision mode
 
 The browser experience includes Overview, Simulator, Live Inspection, Benchmark, Lab, and Evidence. Desktop and phone layouts support keyboard interaction and reduced motion. The frozen challenge and archived scores run without credentials. New provider runs and protected live features use optional credentials.
 
-The benchmark assumes a single planar reflection. Camera calibration, multiple mirrors, and industrial defect-detection performance are outside the modeled scope. [System card](../evidence/SYSTEM.md) · [Technical requirements](TRD.md)
+The benchmark assumes one ideal planar reflection to a point camera. It does not model camera pose or orientation, lens field of view, lens calibration, sensor response, lighting, glare, or industrial defect-detection performance. A valid geometry label means only that the idealized reflected path reaches the point without intersecting the modeled blockers; it does not establish that a real camera image contains the target. [System card](../evidence/SYSTEM.md) · [Technical requirements](TRD.md)

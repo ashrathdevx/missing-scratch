@@ -18,7 +18,7 @@ cp runs/handoff/reviewer-a.zip runs/handoff/reviewer-b.zip
 Send `runs/handoff/reviewer-a.zip` and `runs/handoff/reviewer-b.zip` privately to two people who have never seen the answer key. Each archive contains the same verified 72 diagrams, questions, and ordered choices. Never send the private coordinator key. Give reviewers these instructions:
 
 1. Open each PNG next to its question in `review.csv`. Work independently. Use only the image and question. Avoid the repository, simulator, other reviewer, and model tools until you submit.
-2. Enter one offered answer letter. Leave the answer blank if you cannot decide. Mark **yes** or **no** if the diagram or wording seems ambiguous and add an optional note about what was unclear.
+2. In the answer field, enter only one offered letter (`A`, `B`, `C`, or `D`); do not copy the option text. Leave it blank if you cannot decide. In the ambiguity field, enter exactly `yes` or `no`. If `yes`, add a short, specific note naming the unclear label, geometry, wording, or choice. Do not use variants such as `yess`; they cannot be scored consistently.
 3. Save and return the original CSV as `reviewer-a.csv` or `reviewer-b.csv`. Tell the coordinator if you had seen any of the answers before reviewing. The coordinator should preserve both submissions before discussing any disagreements.
 
 On receipt, run the following privately with the original V4 coordinator key:
@@ -33,6 +33,8 @@ python3 -m scratch.review --dataset datasets/v4/cases.json --summary-only \
 For existing archives, substitute their original coordinator key. Review the aggregate `blind-review-summary.json` for publication. Report each reader's matches / 72 and agreements / 72 using the `*_over_all_cases` fields; give agreement among jointly answered cases separately. Keep the detailed issue list, notes, key and original CSVs private. Keep skips and invalid responses in the published denominators. Separate pre-adjudication counts from later decisions. Before publishing, summarize disagreements by task and inspect the original PNG, geometry, and wording. Record the suspected cause and evidence in a separate adjudication sheet. Remove personal information and private notes from the public summary. Do not repeat the review after discussing a case and treat the new answer as independent.
 
 The V4 pixel audit flagged `0070-0` as sensitive under a ±3 pixel boundary perturbation. It is outside the 72-case packet. Check it as a separate follow-up after the blind responses are locked. A renderer fix must be regression-tested and published under a new frozen version if it changes a scored input.
+
+The first submitted review used option text for many answers and nonstandard ambiguity values; see the [review interpretation](REVIEW-CLARITY-TRIAGE.md). Preserve that original sheet unchanged. The stricter instructions above apply only to a new review.
 
 ## Opening tabletop pair
 
